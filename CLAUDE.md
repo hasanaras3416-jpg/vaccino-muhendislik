@@ -7,7 +7,13 @@ Kaptan: Hasan Aras Aslan. Depoda **iki ayrı Claude hesabı dönüşümlü çal�
 1. `DEVIR/00_BASLA_BURADAN.md` ve `DEVIR/09_CALISMA_TERCIHLERI.md` dosyalarını oku.
 2. `DEVIR/08_ACIK_ISLER.md` ile `DEVIR/KRONOLOJI.md` dosyasının son girdilerine bak. Son oturumda ne yapıldığını buradan öğrenirsin.
 3. Konunun md dosyasını oku: mekanik için `02`, elektrik için `03`, kabuk için `04`, Robotaksi için `05`, site için `06`. Kod ve CAD işinde `07` dosyasını da oku.
-4. `git pull` yap. Diğer hesap senden sonra commit atmış olabilir.
+4. `git checkout main && git pull` yap. Diğer hesap senden sonra commit atmış olabilir.
+
+## Dal kuralı (6 Ara, kaptan kararı: seçenek a)
+- İki hesap da **doğrudan `main`'de** çalışır ve `main`'e push eder; kaptan bunun için kalıcı izin verdi.
+- Oturum kendi `claude/...` dalında başlarsa işi `main`'e birleştir: `git checkout main && git pull --rebase && git merge --no-edit <dal> && git push origin main`.
+- Push reddedilirse `git pull --rebase` yapıp tekrar dene; force-push yasak.
+- Tek gerçek kaynak bu depodur. Web sitesindeki (`vaccino-showcase`) eski karar ve verilere dayanma; çelişki varsa bu depo geçerlidir.
 
 ## Oturum sonunda (iki hesabın birlikte çalışması buna bağlı)
 - İşi commit et ve push et. Yarım iş varsa da `wip:` önekiyle gönder; konteyner kapanınca commit edilmemiş her şey kaybolur.

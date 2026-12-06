@@ -90,3 +90,4 @@
 - (Hesap B, ikinci oturum) Kaptan yeni ortak sohbeti başlattı: depoyu ve showcase'i baştan incele, dış gözle analiz yap. Bütün DEVIR belgeleri, şartname (Bölüm I ve IV metin taraması) ve showcase PR #9 incelendi.
 - **Bulgu:** Showcase'te kabuk **v8**, **sim v7** paketi ve yazılım ekibinin durumu var; bu depoda yok. Her Claude oturumu ayrı `claude/...` dalına yazdığı için iki hesabın birbirini görmesi için main'e birleştirme kuralı gerekiyor (kaptan kararı bekliyor).
 - `11_DIS_GOZ_ANALIZ.md` yazıldı; `08`, `00`, `06` güncellendi (`08`'deki silecek maddesi 46 → 52 düzeltildi).
+- Kaptan kararları: (1) İki hesap doğrudan `main`'e push eder. (2) Tek kaynak bu depo; sitedeki eski kararlar esas alınmaz. (3) v8 kabuk diğer hesapta CAD'de, teslimden sonra depoya eklenip analiz edilecek. (4) Yazılım ekibi 2 günde bir rapor veriyor; anlık durum için ayrı repo önerilecek. (5) Mekanikte kalan testler ve kararlar birlikte incelenecek.

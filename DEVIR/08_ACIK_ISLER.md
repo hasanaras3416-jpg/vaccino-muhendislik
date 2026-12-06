@@ -3,7 +3,10 @@
 ## Yüksek öncelik
 0. **(6 Ara dış göz, `11_DIS_GOZ_ANALIZ.md`) Depo ve süreç:**
    - Kabuk **v8**, **sim v7** paketi (yay ön 8,5 / arka 11,2 kN/m) ve v8 STEP sitede var, bu depoda yok → depoya alınmalı.
-   - İki hesabın dal kuralı (main'e doğrudan push mu, PR mı) kaptan kararı bekliyor.
+   - Dal kuralı çözüldü: iki hesap doğrudan `main`'e push eder (CLAUDE.md).
+   - v8 kabuk diğer hesapta CAD'de; teslim gelince depoya eklenecek, ardından kabuk analizi (kütle, laminat, Madde 50/30/52).
+   - Yazılım ekibi: 2 günde bir rapor veriyor. Anlık durum için ayrı bir repo açıp oraya kaydetmeleri önerilecek.
+   - Mekanik tarafta kalan test ve kararlar kaptanla birlikte tek tek incelenecek.
    - Fren mekik valfi için organizatöre yazılı soru (51c, brake-by-wire) gönderilmedi.
    - Robotaksi video tarihinden geriye üretim takvimi yok.
    - Kabuk kütlesi ≈35 kg olabilir (tabloda 20) → laminat/sandviç kararı ve kütle hedefi.
