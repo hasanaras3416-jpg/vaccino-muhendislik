@@ -87,3 +87,6 @@
 - `vaccino-muhendislik` private GitHub deposu kuruldu. Üç devir zip'inin tamamı (devir paketi, kod ve hesaplar, belgeler/girdiler/görseller) depoya kondu. Çakışan dosya yoktu.
 - `CLAUDE.md` eklendi. İki Claude hesabı artık bu depo üzerinden dönüşümlü çalışacak.
 - Depoda olmayanlar: v7 tam STEP (212 MB), `fea/`, `teslim/`.
+- (Hesap B, ikinci oturum) Kaptan yeni ortak sohbeti başlattı: depoyu ve showcase'i baştan incele, dış gözle analiz yap. Bütün DEVIR belgeleri, şartname (Bölüm I ve IV metin taraması) ve showcase PR #9 incelendi.
+- **Bulgu:** Showcase'te kabuk **v8**, **sim v7** paketi ve yazılım ekibinin durumu var; bu depoda yok. Her Claude oturumu ayrı `claude/...` dalına yazdığı için iki hesabın birbirini görmesi için main'e birleştirme kuralı gerekiyor (kaptan kararı bekliyor).
+- `11_DIS_GOZ_ANALIZ.md` yazıldı; `08`, `00`, `06` güncellendi (`08`'deki silecek maddesi 46 → 52 düzeltildi).

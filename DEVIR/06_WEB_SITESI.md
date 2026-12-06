@@ -16,6 +16,8 @@
     - Sürücü ekipmanı için ürün önerileri (kask, tulum, eldiven) ve linkleri.
     - Spotify Wrapped tarzı yarışma/sezon kartları.
   - **#8:** Direksiyon yönü düzeltildi (iki teker ters dönüyordu). Yarışma logoları kartın tamamını kaplıyor.
+- **#9 (6 Ara):** Yazılım bölümü (mimari, sensör yerleşimi, dijital ikiz, durma mesafesi, güvenlik zinciri SVG'leri; durum listesi), v8 tasarım galerisi (`assets/design/v8_*.jpg`).
+- **Bilinen tutarsızlıklar:** README hâlâ hub motordan söz ediyor; `platform/data/geometry.js` rezervleri eski (iki motor sürücüsü, PC). Depo herkese açık.
 - **Araçlar:**
   - `araclar/site_glb.py`, `site_kinematik.py`, `site_hatlar.py`, `site_veri_guncelle.py`: Siteye veri ve GLB üretimi.
   - `export/site/`: Üretilen dosyalar.

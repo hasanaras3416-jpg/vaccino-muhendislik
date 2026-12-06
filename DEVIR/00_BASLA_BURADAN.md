@@ -26,6 +26,7 @@
 | `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |
 | `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |
 | `10_YENI_SOHBET_BASLANGIC_METINLERI.md` | Konu bazında yeni sohbete yapıştırılacak hazır başlangıç metinleri |
+| `11_DIS_GOZ_ANALIZ.md` | 6 Ara proje bütünü dış göz analizi: süreç, kural, takvim riskleri |
 | `KRONOLOJI.md` | Gün gün ne istendi, ne yapıldı, ne karar verildi |
 | `gorseller/` | Güncel tasarımın görselleri (render, eskiz, CAD) |
 | `belgeler/` | Mevcut teknik raporların md kopyaları (şase, süspansiyon, göbek, tahrik, oturma, fren/elektrik, simülasyon, dış göz incelemesi, B planı, kaynak/malzeme) |
@@ -36,11 +37,11 @@
 | Şase | Bitti; GT kabuğa uyduruldu, FEM geçti | **v4** (`out/v4_graph.json`) |
 | Süspansiyon / direksiyon | İz 1080'e göre yeniden çözüldü | **v5** (`out/susp_kinematik_v5.json`) |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
-| Dış kabuk | Tasarım onaylandı, CAD'e aktarıldı | **v7** (`export/vaccino_v7/`), stil modeli Blender **v6b** |
+| Dış kabuk | v7 CAD bu depoda. **Sitede v8 var (6 Ara), bu depoda yok** | **v7** (`export/vaccino_v7/`), stil modeli Blender **v6b**; v8 eksik |
 | Tam araç STEP | 478 parça | `export/vaccino_v7/Vaccino_v7_GT_tam.step` |
 | Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
 | Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
-| Web sitesi | Mekanik ve kinematik güncel; **GT kabuk henüz sitede değil** | GitHub `hasanaras3416-jpg/vaccino-showcase` |
+| Web sitesi | PR #9 (6 Ara): yazılım bölümü + v8 tasarım galerisi; 3B araç hâlâ v3.1 mekanik | GitHub `hasanaras3416-jpg/vaccino-showcase` |
 
 **v7 ana ölçüler:**
 
