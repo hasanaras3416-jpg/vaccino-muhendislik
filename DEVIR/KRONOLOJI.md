@@ -101,3 +101,4 @@
 - **sim_v7:** `govde.stl` 339k üçgen MuJoCo'nun 200k sınırını aşıyordu → seyreltildi; `sim_v7/test_mujoco.py` geçti (R≈5,45 m, 15 km/sa'dan 3,04 m'de duruş).
 - **Showcase PR #9:** yazılım bölümü (6 sekme + yol haritası), v8 galerisi, ölçüler. Birleştirme kaptanda (oturum izni yok).
 - Kalan: v8 çakışma kontrolü, sim kabuk meshi v8, kabuk kütle/laminat analizi.
+- (Hesap B, akşam) Hesap A'nın v8 teslimi incelendi (`d3c34f8`). Belgelerde eksik kalanlar tamamlandı: `04`'e v8 bölümü ve Madde 50 lamba işlev önerisi (band = konum+fren, pençeler = sıralı sinyal + dörtlü ikaz, önde farda sinyal; kaptan onayı bekliyor), `07`'ye STEP ve MuJoCo dersleri, `11`'de K1/K2 kapandı. Sıradaki: kabuk analizi (gerçek alan/kütle, laminat önerisi, Madde 50/30/52).

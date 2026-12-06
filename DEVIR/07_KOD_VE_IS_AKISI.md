@@ -67,3 +67,5 @@
 9. **Genişlik ölçümünde** aynaları, aks saplamalarını ve jant kapaklarını unutmayın. v4'te jant kapakları 1339 mm'ye çıkarmıştı.
 10. **Tasarım iterasyonu Blender'da yapılmalı:** Render başına ~1 dk ve az token. Onaydan sonra tek seferde CAD (kaptanın kararı).
 11. **Arka plan işlerinde** `pkill` cad sunucusunu da düşürebiliyor; tekrar `cad server start`.
+12. **STEP yazımı (v8, 6 Ara):** `thicken` OFFSET_SURFACE üretiyor, birçok CAD programı bu parçaları sessizce göstermiyor (v7 "kaput görünmüyor"). B-spline'a çevirmek (`nurbsla`) parça başına 1,4 GB'a varan STEP ve 16 GB'ı aşan bellek demek; `BSplineRestriction` geometriyi bozuyor. Çözüm: mekanik ayrı model (`cad run src/arac_v8.py --mekanik`) + kabuk `VACCINO_KABUK_YUZEY=1` ile dış yüzey + kenar şeridi. İki dosyada OFFSET_SURFACE = 0.
+13. **MuJoCo mesh sınırı:** 200k üçgen. `govde.stl` 339k idi → `araclar/stl_seyrelt.py` ile seyreltildi.

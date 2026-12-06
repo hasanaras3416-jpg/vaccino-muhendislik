@@ -8,7 +8,7 @@ Mekanik taraf, bir öğrenci takımı için çok iyi belgelenmiş: FEM doğrulam
 
 ## Bulgular (önem sırasıyla)
 
-### K1 — KRİTİK: "Tek kaynak" ilkesi daha ilk gün delinmiş
+### K1 — KRİTİK: "Tek kaynak" ilkesi daha ilk gün delinmiş — ✅ 6 Ara akşam kapandı (v8, sim_v7, sezon raporu depoda)
 [Ölçüm] `vaccino-showcase` PR #9 (6 Ara) şunları gösteriyor, bu depoda **hiçbiri yok**:
 - **Kabuk v8** (oval maske, "aslan pençesi" stoplar, VACCINO yazısı; `assets/design/v8_*.jpg`). Bu depoda en son sürüm v7.
 - **"sim v7" paketi:** Teker oranları ön 8,5 / arka 11,2 kN/m, direksiyon stoperi ±24,5°, kabuk meshi, sensör çerçeveleri. Bu depodaki `sim/` hâlâ v3.2 geometrisinde ve `08`'e göre yay seçimi "yapılacak".
@@ -17,7 +17,7 @@ Mekanik taraf, bir öğrenci takımı için çok iyi belgelenmiş: FEM doğrulam
 
 **Öneri:** v8 betikleri ve görselleri, sim v7 paketi ve yay kararı bu depoya alınmalı. Yazılım kodu ayrı depodaysa en azından adı ve durumu `03`'e yazılmalı. Aksi hâlde iki hesap birbirinin eski sürümü üzerinde çalışır.
 
-### K2 — KRİTİK: İki hesap aynı dalı görmüyor
+### K2 — KRİTİK: İki hesap aynı dalı görmüyor — ✅ kapandı (seçenek a, CLAUDE.md)
 [Ölçüm] Her Claude Code oturumu kendi `claude/...` dalında açılıyor ve yalnızca o dala push yapabiliyor. Diğer hesap `main`'den başlar; benim dalıma yazdığım şeyi **görmez**.
 **Öneri (kaptan seçecek):**
 - (a) İki hesaba da "`main`'e doğrudan push serbest" izni verilir, her oturum `git pull --rebase` + push ile biter. En basiti.

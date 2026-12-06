@@ -25,6 +25,19 @@
 | **Blender v6b (onaylı)** | Basamak kaldırıldı, tavandan kuyruğa tek sürekli yüzey; bant gövde siluetinin içine çekildi | **"Hadi CAD'e aktaralım"** → onaylandı |
 | **CAD v7 (5 Ara, GÜNCEL)** | v6b birebir CAD'e aktarıldı | "Eline sağlık, gayet güzel" |
 
+## v8 (6 Ara, GÜNCEL; Hesap A) — v7'den farkları
+- Blender **v8b** onaylı ("şuana kadarki en oturaklısı"). CAD: `src/gt_kabuk_cad.py` (arka blok yeniden yazıldı), montaj `src/arac_v8.py`, STEP `export/vaccino_v8/` (iki dosya: mekanik + kabuk). v7 kabuk yedeği: `src/gt_kabuk_cad_v7_yedek.py`.
+- Ölçü: 3250 × 1232 × 1210 (aynalar dahil); kabuk genişliği 1219.
+- **Ön ve yan v7 ile aynı.** Arka değişti:
+  - Ducktail altında **oval koyu maske**; maskenin üst kenarında tam genişlik **ışık bandı** (köşelerden yana döner).
+  - Bandın iki ucunda **4'er bıçaklı "aslan pençesi" stop** (toplam 8).
+  - Maskenin alt kenarında **altın çizgi**, ortada 1 mm kabartma **VACCINO** yazısı (altın).
+  - Maskenin altında dışarı taşan **ayrı arka tampon** (3 mm karbon, kuyruğa cıvatalı): gömme plaka (≈540×113), sağ omuzda acil durdurma butonu.
+  - Valans ve **4 kanatçıklı difüzör içeri çekildi** (v8a'da fazla dışarıdaydı).
+- STEP'te ofset yüzlü kabuk parçaları **dış yüzey + kenar şeridi** (3 mm et yok); et kalınlığı Konya'da verilecek.
+- v8 açıkları: tam montaj çakışma kontrolü yapılmadı; `sim_v7/meshes/kabuk.stl` hâlâ v7; Madde 50 işlev ataması (aşağıda) yok.
+- **Madde 50 önerisi (6 Ara, Hesap B, kaptan onayı bekliyor):** Işık bandı = arka konum + fren lambası (50i bütün yüzeyi kaplayan aydınlatmaya izin veriyor); pençe bıçakları = sıralı (kayan) arka yön göstergesi + dörtlü ikaz (50c, 50h). Önde pençe farların içine yön göstergesi segmenti (50b). Bütün lamba dış kenarları araç kenarından ≤300 mm (50g) ✓ görünüyor, CAD'de ölçülmeli.
+
 ## Onaylı tasarım dili (değiştirmeden önce kaptana sorun)
 - **Ön (A):**
   - Keskin uzun kaput.
@@ -35,7 +48,7 @@
   - Uzun kaput ve geride oturan kabin, fastback çatı çizgisi.
   - Kapı derzleri; aynalar kamera (A direği dibinde).
   - Altın "kılıç" çizgisi: Blender v6 eskizinde kapalı (referans sadeliği için), CAD'de yok. İstenirse geri eklenecek.
-- **Arka (v6b/v7, referans görselden):**
+- **Arka (v6b/v7, referans görselden; v8'de yukarıdaki gibi güncellendi):**
   - Cam evi B direğinden geriye doğru daralıyor (tumblehome). Kalçalar geniş ama **basamak yok**.
   - Fastback camı alçak, yatay bir **arka güverteye** (≈605 mm) iniyor; güverte **ducktail dudağıyla** bitiyor (≈620 mm).
   - Dudağın altında **koyu oyuk içinde tam genişlik kırmızı ışık bandı**. Uçları sivriliyor, köşelerden yana dönüyor. Bant gövde siluetinin dışına taşmıyor.
