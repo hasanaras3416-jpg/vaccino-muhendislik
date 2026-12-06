@@ -1,0 +1,47 @@
+[
+ {
+  "kremayer": -48.0,
+  "teker": -25.0,
+  "rot_teker_min_mm": 36.9
+ },
+ {
+  "kremayer": -48.0,
+  "teker": 0.0,
+  "rot_teker_min_mm": 36.7
+ },
+ {
+  "kremayer": -48.0,
+  "teker": 20.0,
+  "rot_teker_min_mm": 35.9
+ },
+ {
+  "kremayer": 0.0,
+  "teker": -25.0,
+  "rot_teker_min_mm": 36.9
+ },
+ {
+  "kremayer": 0.0,
+  "teker": 0.0,
+  "rot_teker_min_mm": 37.0
+ },
+ {
+  "kremayer": 0.0,
+  "teker": 20.0,
+  "rot_teker_min_mm": 37.2
+ },
+ {
+  "kremayer": 48.0,
+  "teker": -25.0,
+  "rot_teker_min_mm": 36.9
+ },
+ {
+  "kremayer": 48.0,
+  "teker": 0.0,
+  "rot_teker_min_mm": 37.1
+ },
+ {
+  "kremayer": 48.0,
+  "teker": 20.0,
+  "rot_teker_min_mm": 37.3
+ }
+]

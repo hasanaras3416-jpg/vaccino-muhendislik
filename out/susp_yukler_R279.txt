@@ -1,0 +1,94 @@
+on statik 1g                {'LBJ_N': 499.0, 'ust_on_N': -31.0, 'ust_arka_N': -23.0, 'rot_N': -10.0, 'amortisor_N': 1102.0, 'alt_pivot_N': [259.0, 676.0], 'alt_bacak_vm_MPa': 48.5, 'alt_SF': np.float64(7.31), 'ust_bacak_sig_MPa': np.float64(0.3), 'ust_burkulma_SF': np.float64(7884.8), 'rot_burkulma_SF': np.float64(22740.2)}
+on 3g çukur                 {'LBJ_N': 1497.0, 'ust_on_N': -93.0, 'ust_arka_N': -69.0, 'rot_N': -30.0, 'amortisor_N': 3307.0, 'alt_pivot_N': [776.0, 2027.0], 'alt_bacak_vm_MPa': 145.6, 'alt_SF': np.float64(2.44), 'ust_bacak_sig_MPa': np.float64(0.8), 'ust_burkulma_SF': np.float64(2628.3), 'rot_burkulma_SF': np.float64(7580.1)}
+on viraj 1.2g (dış teker)   {'LBJ_N': 2154.0, 'ust_on_N': 185.0, 'ust_arka_N': 494.0, 'rot_N': 141.0, 'amortisor_N': 1980.0, 'alt_pivot_N': [493.0, 459.0], 'alt_bacak_vm_MPa': 93.9, 'alt_SF': np.float64(3.78), 'ust_bacak_sig_MPa': np.float64(4.4), 'ust_burkulma_SF': None, 'rot_burkulma_SF': None}
+on fren 1g                  {'LBJ_N': 1383.0, 'ust_on_N': -773.0, 'ust_arka_N': 613.0, 'rot_N': 20.0, 'amortisor_N': 1573.0, 'alt_pivot_N': [2305.0, 1075.0], 'alt_bacak_vm_MPa': 78.4, 'alt_SF': np.float64(4.53), 'ust_bacak_sig_MPa': np.float64(6.8), 'ust_burkulma_SF': np.float64(318.0), 'rot_burkulma_SF': None}
+on fren 0.7g + viraj 0.7g   {'LBJ_N': 1758.0, 'ust_on_N': -599.0, 'ust_arka_N': 852.0, 'rot_N': 101.0, 'amortisor_N': 1952.0, 'alt_pivot_N': [1741.0, 1405.0], 'alt_bacak_vm_MPa': 98.0, 'alt_SF': np.float64(3.62), 'ust_bacak_sig_MPa': np.float64(7.5), 'ust_burkulma_SF': np.float64(410.4), 'rot_burkulma_SF': None}
+arka statik 1g                {'LBJ_N': 584.0, 'ust_on_N': -35.0, 'ust_arka_N': -35.0, 'rot_N': -0.0, 'amortisor_N': 1492.0, 'alt_pivot_N': [1552.0, 284.0], 'alt_bacak_vm_MPa': 59.8, 'alt_SF': np.float64(5.94), 'ust_bacak_sig_MPa': np.float64(0.3), 'ust_burkulma_SF': np.float64(7096.3), 'rot_burkulma_SF': np.float64(1.9905995510884647e+20)}
+arka 3g çukur                 {'LBJ_N': 1753.0, 'ust_on_N': -105.0, 'ust_arka_N': -105.0, 'rot_N': -0.0, 'amortisor_N': 4475.0, 'alt_pivot_N': [4655.0, 853.0], 'alt_bacak_vm_MPa': 179.3, 'alt_SF': np.float64(1.98), 'ust_bacak_sig_MPa': np.float64(0.9), 'ust_burkulma_SF': np.float64(2365.4), 'rot_burkulma_SF': np.float64(3.952446869737438e+20)}
+arka viraj 1.2g (dış teker)   {'LBJ_N': 2245.0, 'ust_on_N': 423.0, 'ust_arka_N': 423.0, 'rot_N': 0.0, 'amortisor_N': 2485.0, 'alt_pivot_N': [1453.0, 1629.0], 'alt_bacak_vm_MPa': 103.6, 'alt_SF': np.float64(3.43), 'ust_bacak_sig_MPa': np.float64(3.7), 'ust_burkulma_SF': None, 'rot_burkulma_SF': None}
+arka fren 1g                  {'LBJ_N': 717.0, 'ust_on_N': -291.0, 'ust_arka_N': 252.0, 'rot_N': -16.0, 'amortisor_N': 940.0, 'alt_pivot_N': [1733.0, 927.0], 'alt_bacak_vm_MPa': 41.7, 'alt_SF': np.float64(8.52), 'ust_bacak_sig_MPa': np.float64(2.6), 'ust_burkulma_SF': np.float64(856.6), 'rot_burkulma_SF': np.float64(16236.6)}
+arka fren 0.7g + viraj 0.7g   {'LBJ_N': 1315.0, 'ust_on_N': -223.0, 'ust_arka_N': 525.0, 'rot_N': -22.0, 'amortisor_N': 1737.0, 'alt_pivot_N': [2396.0, 1814.0], 'alt_bacak_vm_MPa': 72.4, 'alt_SF': np.float64(4.9), 'ust_bacak_sig_MPa': np.float64(4.6), 'ust_burkulma_SF': np.float64(1117.9), 'rot_burkulma_SF': np.float64(11788.3)}
+{
+ "on": [
+  {
+   "yay_lb_in": 300,
+   "yay_N_mm": 52.5,
+   "teker_rijitligi_N_mm": 9.28,
+   "fn_Hz": 2.28,
+   "statik_yay_kuvveti_N": 998,
+   "toplam_yay_basmasi_mm": 19.0,
+   "on_yukleme_mm": 8.0,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 4637,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 2140
+  },
+  {
+   "yay_lb_in": 350,
+   "yay_N_mm": 61.3,
+   "teker_rijitligi_N_mm": 10.82,
+   "fn_Hz": 2.45,
+   "statik_yay_kuvveti_N": 998,
+   "toplam_yay_basmasi_mm": 16.3,
+   "on_yukleme_mm": 5.3,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 5008,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 2311
+  },
+  {
+   "yay_lb_in": 400,
+   "yay_N_mm": 70.1,
+   "teker_rijitligi_N_mm": 12.37,
+   "fn_Hz": 2.6,
+   "statik_yay_kuvveti_N": 998,
+   "toplam_yay_basmasi_mm": 14.2,
+   "on_yukleme_mm": 3.2,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 5354,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 2471
+  }
+ ],
+ "arka": [
+  {
+   "yay_lb_in": 400,
+   "yay_N_mm": 70.1,
+   "teker_rijitligi_N_mm": 11.09,
+   "fn_Hz": 2.28,
+   "statik_yay_kuvveti_N": 1241,
+   "toplam_yay_basmasi_mm": 17.7,
+   "on_yukleme_mm": 6.7,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 6136,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 2832
+  },
+  {
+   "yay_lb_in": 450,
+   "yay_N_mm": 78.8,
+   "teker_rijitligi_N_mm": 12.48,
+   "fn_Hz": 2.41,
+   "statik_yay_kuvveti_N": 1241,
+   "toplam_yay_basmasi_mm": 15.8,
+   "on_yukleme_mm": 4.8,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 6508,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 3004
+  },
+  {
+   "yay_lb_in": 500,
+   "yay_N_mm": 87.6,
+   "teker_rijitligi_N_mm": 13.86,
+   "fn_Hz": 2.53,
+   "statik_yay_kuvveti_N": 1241,
+   "toplam_yay_basmasi_mm": 14.2,
+   "on_yukleme_mm": 3.2,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 6860,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 3166
+  },
+  {
+   "yay_lb_in": 550,
+   "yay_N_mm": 96.3,
+   "teker_rijitligi_N_mm": 15.25,
+   "fn_Hz": 2.64,
+   "statik_yay_kuvveti_N": 1241,
+   "toplam_yay_basmasi_mm": 12.9,
+   "on_yukleme_mm": 1.9,
+   "amortisor_sonum_dusuk_hiz_Ns_m": 7195,
+   "amortisor_sonum_yuksek_hiz_Ns_m": 3321
+  }
+ ]
+}
+roll rijitliği 220 N·m/°, roll gradyanı 3.41 °/g  şase/roll oranı 2.1 (asgari) 3.0 (B paketi)

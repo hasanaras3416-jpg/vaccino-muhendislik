@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- ÜRETİLDİ: src/sim_uret.py — elle düzenlemeyin.
+  Defter: çerçeve REP-103, base_link = arka aks ortası zemin izdüşümü. Kaynaklar: out/kutle_tablosu.json, out/susp_kinematik.json.
+  Yaylanan 181.6 kg (sürücü 70 kg dahil), yaysız 36.9 kg. Dingil mesafesi 2.0 m, iz 1.01 m.
+  Süspansiyon = düşey prismatic (yay/sönüm URDF'de yok: arac_parametreleri.json ya da MJCF). Direksiyon = düşey revolute, Ackermann kontrolcüde. -->
+<robot name="vaccino">
+  <material name="gri"><color rgba="0.6 0.65 0.7 1"/></material>
+  <material name="siyah"><color rgba="0.1 0.1 0.12 1"/></material>
+  <link name="base_link">
+    <inertial><origin xyz="0.8442 0.0028 0.4463" rpy="0 0 0"/><mass value="181.6"/><inertia ixx="21.2241" ixy="0.248397" ixz="-1.52028" iyy="83.5304" iyz="0.102758" izz="84.8712"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://vaccino_description/meshes/govde.stl" scale="0.001 0.001 0.001"/></geometry><material name="gri"/></visual>
+    <collision><origin xyz="1 0 0.62" rpy="0 0 0"/><geometry><box size="2.8 1.2 0.95"/></geometry></collision>
+  </link>
+  <link name="adc_sensor_mount"/>
+  <joint name="adc_sensor_mount_joint" type="fixed"><parent link="base_link"/><child link="adc_sensor_mount"/><origin xyz="1.175 0 1.179" rpy="0 0 0"/></joint>
+  <link name="cg_link"/>
+  <joint name="cg_link_joint" type="fixed"><parent link="base_link"/><child link="cg_link"/><origin xyz="0.8442 0.0028 0.4463" rpy="0 0 0"/></joint>
+  <link name="on_aks"/>
+  <joint name="on_aks_joint" type="fixed"><parent link="base_link"/><child link="on_aks"/><origin xyz="2 0 0.274" rpy="0 0 0"/></joint>
+  <joint name="fl_suspension" type="prismatic"><parent link="base_link"/><child link="fl_susp_link"/><origin xyz="2 0.505 0.274" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.025" upper="0.02" effort="5000" velocity="2"/></joint>
+  <link name="fl_susp_link"><inertial><mass value="0.05"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial></link>
+  <joint name="fl_steering" type="revolute"><parent link="fl_susp_link"/><child link="fl_knuckle"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.4276" upper="0.4276" effort="200" velocity="3"/></joint>
+  <link name="fl_knuckle"><inertial><origin xyz="0 -0.04 0"/><mass value="2.895"/><inertia ixx="0.020458" ixy="0" ixz="0" iyy="0.0243421" iyz="0" izz="0.00697213"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/dingil_on_sol.stl" scale="0.001 0.001 0.001"/></geometry><material name="gri"/></visual></link>
+  <joint name="fl_wheel" type="continuous"><parent link="fl_knuckle"/><child link="fl_wheel_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="150" velocity="56.5"/></joint>
+  <link name="fl_wheel_link"><inertial><mass value="5.53"/><inertia ixx="0.088458" ixy="0" ixz="0" iyy="0.168598" iyz="0" izz="0.088458"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/teker_on_sol.stl" scale="0.001 0.001 0.001"/></geometry><material name="siyah"/></visual><collision><origin xyz="0 0 0" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.274" length="0.095"/></geometry></collision></link>
+  <joint name="fr_suspension" type="prismatic"><parent link="base_link"/><child link="fr_susp_link"/><origin xyz="2 -0.505 0.274" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.025" upper="0.02" effort="5000" velocity="2"/></joint>
+  <link name="fr_susp_link"><inertial><mass value="0.05"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial></link>
+  <joint name="fr_steering" type="revolute"><parent link="fr_susp_link"/><child link="fr_knuckle"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.4276" upper="0.4276" effort="200" velocity="3"/></joint>
+  <link name="fr_knuckle"><inertial><origin xyz="0 0.04 0"/><mass value="2.895"/><inertia ixx="0.020458" ixy="0" ixz="0" iyy="0.0243421" iyz="0" izz="0.00697213"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/dingil_on_sag.stl" scale="0.001 0.001 0.001"/></geometry><material name="gri"/></visual></link>
+  <joint name="fr_wheel" type="continuous"><parent link="fr_knuckle"/><child link="fr_wheel_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="150" velocity="56.5"/></joint>
+  <link name="fr_wheel_link"><inertial><mass value="5.53"/><inertia ixx="0.088458" ixy="0" ixz="0" iyy="0.168598" iyz="0" izz="0.088458"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/teker_on_sag.stl" scale="0.001 0.001 0.001"/></geometry><material name="siyah"/></visual><collision><origin xyz="0 0 0" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.274" length="0.095"/></geometry></collision></link>
+  <joint name="rl_suspension" type="prismatic"><parent link="base_link"/><child link="rl_knuckle"/><origin xyz="0 0.505 0.274" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.025" upper="0.02" effort="5000" velocity="2"/></joint>
+  <link name="rl_knuckle"><inertial><origin xyz="0 -0.04 0"/><mass value="4.495"/><inertia ixx="0.0317647" ixy="0" ixz="0" iyy="0.0377955" iyz="0" izz="0.0108255"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/dingil_arka_sol.stl" scale="0.001 0.001 0.001"/></geometry><material name="gri"/></visual></link>
+  <joint name="rl_wheel" type="continuous"><parent link="rl_knuckle"/><child link="rl_wheel_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="150" velocity="56.5"/></joint>
+  <link name="rl_wheel_link"><inertial><mass value="5.53"/><inertia ixx="0.088458" ixy="0" ixz="0" iyy="0.168598" iyz="0" izz="0.088458"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/teker_arka_sol.stl" scale="0.001 0.001 0.001"/></geometry><material name="siyah"/></visual><collision><origin xyz="0 0 0" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.274" length="0.095"/></geometry></collision></link>
+  <joint name="rr_suspension" type="prismatic"><parent link="base_link"/><child link="rr_knuckle"/><origin xyz="0 -0.505 0.274" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.025" upper="0.02" effort="5000" velocity="2"/></joint>
+  <link name="rr_knuckle"><inertial><origin xyz="0 0.04 0"/><mass value="4.495"/><inertia ixx="0.0317647" ixy="0" ixz="0" iyy="0.0377955" iyz="0" izz="0.0108255"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/dingil_arka_sag.stl" scale="0.001 0.001 0.001"/></geometry><material name="gri"/></visual></link>
+  <joint name="rr_wheel" type="continuous"><parent link="rr_knuckle"/><child link="rr_wheel_link"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit effort="150" velocity="56.5"/></joint>
+  <link name="rr_wheel_link"><inertial><mass value="5.53"/><inertia ixx="0.088458" ixy="0" ixz="0" iyy="0.168598" iyz="0" izz="0.088458"/></inertial><visual><geometry><mesh filename="package://vaccino_description/meshes/teker_arka_sag.stl" scale="0.001 0.001 0.001"/></geometry><material name="siyah"/></visual><collision><origin xyz="0 0 0" rpy="1.5707963267948966 0 0"/><geometry><cylinder radius="0.274" length="0.095"/></geometry></collision></link>
+</robot>

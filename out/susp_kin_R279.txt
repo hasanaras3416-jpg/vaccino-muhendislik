@@ -1,0 +1,26 @@
+
+=== on: kingpin {'KPI': np.float64(7.15), 'kaster': np.float64(4.0), 'scrub_mm': np.float64(6.2), 'mekanik_iz_mm': np.float64(17.2)}  bump steer maks 0.0005°  MR {-20: np.float64(0.4041), 0: np.float64(0.4202), 20: np.float64(0.4386)}  salıncak {'alt': 205.0, 'ust': 174.7}
+   {'hareket': -25.0, 'kamber': np.float64(0.706), 'toe': np.float64(0.0005), 'iz_degisim': np.float64(-7.27), 'RC': np.float64(75.4), 'amortisor_boy': np.float64(189.25)}
+   {'hareket': -20.0, 'kamber': np.float64(0.572), 'toe': np.float64(-0.0002), 'iz_degisim': np.float64(-5.38), 'RC': np.float64(69.4), 'amortisor_boy': np.float64(187.24)}
+   {'hareket': -15.0, 'kamber': np.float64(0.434), 'toe': np.float64(-0.0005), 'iz_degisim': np.float64(-3.71), 'RC': np.float64(63.5), 'amortisor_boy': np.float64(185.21)}
+   {'hareket': -10.0, 'kamber': np.float64(0.294), 'toe': np.float64(-0.0005), 'iz_degisim': np.float64(-2.26), 'RC': np.float64(57.7), 'amortisor_boy': np.float64(183.16)}
+   {'hareket': -5.0, 'kamber': np.float64(0.149), 'toe': np.float64(-0.0003), 'iz_degisim': np.float64(-1.02), 'RC': np.float64(52.0), 'amortisor_boy': np.float64(181.09)}
+   {'hareket': 0.0, 'kamber': np.float64(0.0), 'toe': np.float64(0.0), 'iz_degisim': np.float64(-0.0), 'RC': np.float64(46.3), 'amortisor_boy': np.float64(179.0)}
+   {'hareket': 5.0, 'kamber': np.float64(-0.153), 'toe': np.float64(0.0003), 'iz_degisim': np.float64(0.81), 'RC': np.float64(40.7), 'amortisor_boy': np.float64(176.89)}
+   {'hareket': 10.0, 'kamber': np.float64(-0.311), 'toe': np.float64(0.0005), 'iz_degisim': np.float64(1.41), 'RC': np.float64(35.2), 'amortisor_boy': np.float64(174.75)}
+   {'hareket': 15.0, 'kamber': np.float64(-0.473), 'toe': np.float64(0.0005), 'iz_degisim': np.float64(1.81), 'RC': np.float64(29.7), 'amortisor_boy': np.float64(172.6)}
+   {'hareket': 20.0, 'kamber': np.float64(-0.641), 'toe': np.float64(0.0002), 'iz_degisim': np.float64(2.0), 'RC': np.float64(24.3), 'amortisor_boy': np.float64(170.42)}
+   {'hareket': 25.0, 'kamber': np.float64(-0.815), 'toe': np.float64(-0.0005), 'iz_degisim': np.float64(1.98), 'RC': np.float64(18.9), 'amortisor_boy': np.float64(168.21)}
+
+=== arka: kingpin {'KPI': np.float64(7.15), 'kaster': np.float64(0.0), 'scrub_mm': np.float64(6.2), 'mekanik_iz_mm': np.float64(0.0)}  bump steer maks 0.0002°  MR {-20: np.float64(0.3819), 0: np.float64(0.3979), 20: np.float64(0.4162)}  salıncak {'alt': 205.0, 'ust': 174.7}
+   {'hareket': -25.0, 'kamber': np.float64(0.706), 'toe': np.float64(0.0001), 'iz_degisim': np.float64(-7.27), 'RC': np.float64(75.4), 'amortisor_boy': np.float64(188.69)}
+   {'hareket': -20.0, 'kamber': np.float64(0.572), 'toe': np.float64(-0.0001), 'iz_degisim': np.float64(-5.38), 'RC': np.float64(69.4), 'amortisor_boy': np.float64(186.79)}
+   {'hareket': -15.0, 'kamber': np.float64(0.435), 'toe': np.float64(-0.0002), 'iz_degisim': np.float64(-3.71), 'RC': np.float64(63.5), 'amortisor_boy': np.float64(184.88)}
+   {'hareket': -10.0, 'kamber': np.float64(0.294), 'toe': np.float64(-0.0002), 'iz_degisim': np.float64(-2.26), 'RC': np.float64(57.7), 'amortisor_boy': np.float64(182.94)}
+   {'hareket': -5.0, 'kamber': np.float64(0.149), 'toe': np.float64(-0.0001), 'iz_degisim': np.float64(-1.02), 'RC': np.float64(52.0), 'amortisor_boy': np.float64(180.98)}
+   {'hareket': 0.0, 'kamber': np.float64(-0.0), 'toe': np.float64(-0.0), 'iz_degisim': np.float64(0.0), 'RC': np.float64(46.3), 'amortisor_boy': np.float64(179.0)}
+   {'hareket': 5.0, 'kamber': np.float64(-0.153), 'toe': np.float64(0.0001), 'iz_degisim': np.float64(0.81), 'RC': np.float64(40.7), 'amortisor_boy': np.float64(177.0)}
+   {'hareket': 10.0, 'kamber': np.float64(-0.311), 'toe': np.float64(0.0002), 'iz_degisim': np.float64(1.41), 'RC': np.float64(35.2), 'amortisor_boy': np.float64(174.98)}
+   {'hareket': 15.0, 'kamber': np.float64(-0.473), 'toe': np.float64(0.0002), 'iz_degisim': np.float64(1.81), 'RC': np.float64(29.7), 'amortisor_boy': np.float64(172.93)}
+   {'hareket': 20.0, 'kamber': np.float64(-0.641), 'toe': np.float64(0.0001), 'iz_degisim': np.float64(2.0), 'RC': np.float64(24.3), 'amortisor_boy': np.float64(170.86)}
+   {'hareket': 25.0, 'kamber': np.float64(-0.815), 'toe': np.float64(-0.0002), 'iz_degisim': np.float64(1.98), 'RC': np.float64(18.9), 'amortisor_boy': np.float64(168.77)}

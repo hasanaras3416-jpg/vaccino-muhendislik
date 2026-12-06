@@ -1,0 +1,89 @@
+# KRONOLOJİ — ana oturumda neler oldu (30 Kas – 5 Ara 2026)
+
+**30 Kasım:**
+- Proje bu oturuma taşındı. Girdiler:
+  - `Vaccino_TUM_Mekanik_Kararlar.md`
+  - İlk şase STEP'i
+  - Shell Eco-marathon 2027 Bölüm I ve IV şartnameleri (Türkçe)
+- **Profil düzeltmesi:** Ø30×2 boru, 6061-T6 (kare değil). Taban sacı 1 mm alüminyum. Koltuk alttan alüminyum desteklerle bağlanacak.
+- **Kaptanın isteği:** Bütün testler kesin olsun, şartname kesin uygulansın, bagaj hacmi ve arka dingil doğrulansın.
+- Şase analizi v3.1 yapıldı (FEM, PyNite doğrulaması, katı FEA ile düğüm kontrolü).
+
+**1 Aralık:**
+- Dingil (2000) ve iz (1010) onaylandı.
+- B paketi (+2 kg) "B planı" olarak tutuldu; TEMEL ve B karşılaştırma dokümanı hazırlandı.
+- **Süspansiyon v1:** Çift salıncak, kamber/kaster, coilover seçimi (DNM).
+- **Tahrik:** Motor alındı (48 V, 1 kW, Ø20 aks ağzı); ölçüler bekleniyor.
+- **Göbek öne alındı.** 16" teker, hafif jant istendi; lastik Michelin SEM. Önce telli jant düşünüldü; Ackermann sorunu yüzünden 5 kollu CNC merkeze geçildi. Göbek CNC'de işlenecek.
+
+**2 Aralık:**
+- **Motor ölçüleri** (a=12,2, b=6,8, c=12,5, e=9,8, f=11,4 cm) ve tahrik planı.
+- **SEM-G4 mekanik verisi** (MECHANICAL.md) geldi.
+- **Kapı:** Kabin yan destekleri kapıyı engelliyordu → D6 kaldırıldı, D16 eklendi, menteşe x=1150.
+- Alt takım animasyonu.
+- **Simülasyon modeli:** URDF ve MuJoCo.
+- Ekibin 174 cm sürücü modeli eklendi; oturma basıncı hesaplandı.
+- PDF mekanik rapor hazırlandı.
+- Koltuk modeli istendi; çakışmalar temizlendi; malzemeler netleştirildi.
+- Parça kütüphanesi zip (her parça ayrı).
+- Göbek CNC paketi.
+- Renksiz profesyonel STEP. Yönetim sunumu için "profesyonel otomotiv ekibi" kalitesi istendi.
+- **Diğer düzeltmeler:**
+  - Çeki kancası (46j).
+  - Ön darbe emici incelendi ve kaldırıldı (gerekmiyor).
+  - Direksiyon milinin boşta kalan ucu bağlandı; boşta parça taraması yapıldı.
+  - 5 noktalı kemer ve yarış koltuğu.
+- **Kinematik:** Direksiyon × süspansiyon kontrolü, dönüş animasyonu. RViz/ROS2 ve MuJoCo sürüş paketi. Arka aksın "titreme" sorunu düzeltildi.
+- Gece: Dış gözle (tasarımcı + mühendis) bütün mimari incelendi (`Dis_Goz_Inceleme.md`).
+
+**3 Aralık:**
+- **Fren:** Kaptanın "ABS pompası" fikri kurala aykırı bulundu. Pedal MC1 + motorlu MC2 + mekik valf mimarisine geçildi; kaptan beğendi.
+- **Akü:** 15s3p HDA 32700 (önce 60 V sınırı tartışıldı, LFP varsayımıyla uygun bulundu).
+- Elektrik mimarisi v0 → v1.
+- **Elektronik rapor:** Cilt 2, ekipten bilgi talebi.
+- **Yönetim yorumu:** "Şase köşeleri sert" → Plan B yuvarlatılmış şase alternatifi çizildi; mühendislik önceliği korundu.
+- **Şase üretimi:** Malzeme miktarı ve kaynak (MIG/TIG ya da dış atölye) değerlendirildi.
+- **Web sitesi yenilendi** (vaccino-showcase):
+  - Gerçek CAD aracı eklendi.
+  - Teker ekseni düzeltildi, hub motor kaldırıldı, Sürücü Stüdyosu yenilendi.
+  - Fren hattı taban altına alındı.
+  - Ekipman önerileri, elektrik akışı, kinematik animasyonlar.
+  - Wrapped tarzı yarışma kartları.
+- **3B baskı:** Şase minyatürü basıldı (ince borular koptu). Süspansiyon, teker, taban ve sürücülü yeni minyatür STL'leri hazırlandı.
+- SEM-G4 belgeleri, takım logosu geldi; kaptan adı rapora eklendi.
+
+**4 Aralık:**
+- **Site:** Direksiyon yönü düzeltildi; logolar kartı kaplıyor (PR #8).
+- **Robotaksi 2027 TYF + KTR**, yarışma şablonları ve takımın 2026 raporlarına dayanarak yazıldı.
+- **Görsellik gecesi:**
+  - Taban tam sac kaplandı.
+  - Bölme sacı boru çakışması giderildi.
+  - Gerçekçi koltuk arandı; kaptanın Drive'ındaki iki model incelendi, **PFD seçildi**.
+- **Dış kabuk:**
+  - K1/K2 "oyuncak, ön çirkin" bulundu.
+  - Referanslarla GT yönüne geçildi; çok kalıplı karbon kabuk hedefi konuldu.
+  - 2B eskizler: ön A + Jaguar XE ızgara, pençe farlar.
+  - Blender 3B v1–v4: Tekerler dışa alındı (minibüs görüntüsü kalktı).
+  - Şase v4: Kabin kafesi kabuğa uyduruldu, FEM geçti.
+- **Gece:** "Bütünleşik, bağlantı noktalı, çok parçalı kabuklu araç STEP'i tek seferde" istendi → **v4 STEP**.
+
+**5 Aralık:**
+- **"Arka düşünülmeli, genişlik sınırına çok yakınız"** → v5:
+  - İz 1080, salıncaklar yeniden çözüldü.
+  - Genişlik 1242.
+  - Şase–kabuk boşlukları ≥10 mm.
+  - Kalınlık yönü hatası ve taban şeridi hatası düzeltildi.
+  - CR-Z Kamm arka denendi.
+- **"CR-Z'den çık, spoiler çirkin, 147'den esinlen"** → v6 yuvarlak arka, genişlik 1222.
+- **Kaptanın kararı:** "Önce çizim, en son CAD" (token ve zaman).
+  - 2B arka varyantlar A/B/C.
+  - Blender v5 (B).
+  - Kaptanın referans görseli → Blender v6.
+  - Kalça basamağı düzeltildi → **v6b onaylandı**.
+- **"Hadi CAD'e aktaralım"** → **v7 STEP** (478 parça, 3232×1222×1210). "Eline sağlık, gayet güzel."
+- Kaptan görevleri ayrı sohbetlere bölmeye ve ikinci Pro hesap almaya karar verdi → bu devir paketi hazırlandı.
+
+## 6 Aralık 2026
+- `vaccino-muhendislik` private GitHub deposu kuruldu. Üç devir zip'inin tamamı (devir paketi, kod ve hesaplar, belgeler/girdiler/görseller) depoya kondu. Çakışan dosya yoktu.
+- `CLAUDE.md` eklendi. İki Claude hesabı artık bu depo üzerinden dönüşümlü çalışacak.
+- Depoda olmayanlar: v7 tam STEP (212 MB), `fea/`, `teslim/`.

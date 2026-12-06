@@ -1,0 +1,178 @@
+{
+ "V0 mevcut (D6: y=300 + V)": {
+  "boru_m": 60.24,
+  "kutle_fark_kg": 0.0,
+  "burulma": 669,
+  "roll_orani": 3.45,
+  "SF_1g": 3.47,
+  "SF_3g": 1.16,
+  "SF_fren": 3.42,
+  "SF_viraj": 3.28,
+  "SF_26d": 1.31,
+  "koltuk_1g": 2.97,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.14,
+    "sehim": 1.39
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.65,
+    "sehim": 1.83
+   }
+  }
+ },
+ "V1 D6 tamamen yok": {
+  "boru_m": 55.91,
+  "kutle_fark_kg": -2.06,
+  "burulma": 510,
+  "roll_orani": 2.63,
+  "SF_1g": 3.69,
+  "SF_3g": 1.23,
+  "SF_fren": 3.61,
+  "SF_viraj": 3.24,
+  "SF_26d": 1.28,
+  "koltuk_1g": 3.92,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.13,
+    "sehim": 1.4
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.54,
+    "sehim": 1.91
+   }
+  }
+ },
+ "V2 alçak eşik y=150 + V": {
+  "boru_m": 60.0,
+  "kutle_fark_kg": -0.11,
+  "burulma": 601,
+  "roll_orani": 3.1,
+  "SF_1g": 2.94,
+  "SF_3g": 0.98,
+  "SF_fren": 3.04,
+  "SF_viraj": 2.75,
+  "SF_26d": 1.3,
+  "koltuk_1g": 3.03,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.14,
+    "sehim": 1.39
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.58,
+    "sehim": 1.87
+   }
+  }
+ },
+ "V3 alçak eşik y=120 + V": {
+  "boru_m": 59.96,
+  "kutle_fark_kg": -0.13,
+  "burulma": 588,
+  "roll_orani": 3.03,
+  "SF_1g": 2.79,
+  "SF_3g": 0.93,
+  "SF_fren": 2.88,
+  "SF_viraj": 2.61,
+  "SF_26d": 1.29,
+  "koltuk_1g": 3.04,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.14,
+    "sehim": 1.39
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.57,
+    "sehim": 1.88
+   }
+  }
+ },
+ "V4 alçak eşik y=120, düz": {
+  "boru_m": 57.91,
+  "kutle_fark_kg": -1.11,
+  "burulma": 548,
+  "roll_orani": 2.82,
+  "SF_1g": 2.74,
+  "SF_3g": 0.91,
+  "SF_fren": 2.8,
+  "SF_viraj": 2.71,
+  "SF_26d": 1.29,
+  "koltuk_1g": 3.32,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.14,
+    "sehim": 1.4
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.56,
+    "sehim": 1.88
+   }
+  }
+ },
+ "V5 D6 yok + ayak bölgesi yan çaprazı A": {
+  "boru_m": 56.95,
+  "kutle_fark_kg": -1.56,
+  "burulma": 526,
+  "roll_orani": 2.71,
+  "SF_1g": 3.76,
+  "SF_3g": 1.25,
+  "SF_fren": 3.64,
+  "SF_viraj": 3.34,
+  "SF_26d": 1.29,
+  "koltuk_1g": 3.69,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.13,
+    "sehim": 1.4
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.54,
+    "sehim": 1.9
+   }
+  }
+ },
+ "V6 D6 yok + ayak bölgesi yan çaprazı B": {
+  "boru_m": 56.87,
+  "kutle_fark_kg": -1.6,
+  "burulma": 591,
+  "roll_orani": 3.05,
+  "SF_1g": 3.77,
+  "SF_3g": 1.26,
+  "SF_fren": 3.68,
+  "SF_viraj": 3.32,
+  "SF_26d": 1.29,
+  "koltuk_1g": 3.69,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.13,
+    "sehim": 1.4
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.57,
+    "sehim": 1.86
+   }
+  }
+ },
+ "V7 D6 yok + ayak yanı X": {
+  "boru_m": 58.56,
+  "kutle_fark_kg": -0.8,
+  "burulma": 580,
+  "roll_orani": 2.99,
+  "SF_1g": 3.8,
+  "SF_3g": 1.27,
+  "SF_fren": 3.74,
+  "SF_viraj": 3.26,
+  "SF_26d": 1.29,
+  "koltuk_1g": 3.5,
+  "yan": {
+   "yan 2 kN taban rayı ortası": {
+    "SF": 1.14,
+    "sehim": 1.4
+   },
+   "yan 700 N B direği y=550": {
+    "SF": 3.56,
+    "sehim": 1.87
+   }
+  }
+ }
+}

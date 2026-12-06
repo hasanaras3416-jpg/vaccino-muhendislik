@@ -1,0 +1,677 @@
+{
+ "not_": "Koordinat şase: X geri (0=burun), Y yukarı (0=taban borusu ekseni, zemin −159), Z sola. mm, kg, kg·mm². Eylemsizlik AM etrafında, şase eksenlerinde.",
+ "toplam": {
+  "kg": 224.4,
+  "surucusuz_kg": 154.4,
+  "AM_mm": [
+   1610.0,
+   256.4,
+   2.3
+  ],
+  "AM_zeminden_mm": 415.4,
+  "I_kgmm2": [
+   [
+    31956219.0,
+    728773.0,
+    -258920.0
+   ],
+   [
+    728773.0,
+    134469143.0,
+    87149.0
+   ],
+   [
+    -258920.0,
+    87149.0,
+    126412928.0
+   ]
+  ],
+  "on_aks_kg": 97.0,
+  "arka_aks_kg": 127.3,
+  "on_yuzde": 43.3
+ },
+ "yaylanan": {
+  "kg": 186.1,
+  "AM_mm": [
+   1618.9,
+   287.6,
+   2.7
+  ],
+  "I_kgmm2": [
+   [
+    21630039.0,
+    1047795.0,
+    -254403.0
+   ],
+   [
+    1047795.0,
+    87237275.0,
+    102908.0
+   ],
+   [
+    -254403.0,
+    102908.0,
+    86180478.0
+   ]
+  ]
+ },
+ "yaysiz_toplam_kg": 38.28,
+ "kalemler": [
+  {
+   "ad": "sase_v3.2_B_paketi",
+   "kg": 25.843,
+   "AM_mm": [
+    1512.0,
+    276.1,
+    -0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, balık ağzı kesimli boru)"
+  },
+  {
+   "ad": "surucu_kask_bas",
+   "kg": 6.5,
+   "AM_mm": [
+    1888.0,
+    702.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_govde",
+   "kg": 33.0,
+   "AM_mm": [
+    1710.1,
+    349.4,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_uyluk_sol",
+   "kg": 7.0,
+   "AM_mm": [
+    1338.0,
+    185.0,
+    100.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_bacak_sol",
+   "kg": 4.5,
+   "AM_mm": [
+    948.0,
+    175.0,
+    100.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_kol_sol",
+   "kg": 3.75,
+   "AM_mm": [
+    1563.0,
+    520.0,
+    180.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_uyluk_sag",
+   "kg": 7.0,
+   "AM_mm": [
+    1338.0,
+    185.0,
+    -100.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_bacak_sag",
+   "kg": 4.5,
+   "AM_mm": [
+    948.0,
+    175.0,
+    -100.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "surucu_kol_sag",
+   "kg": 3.75,
+   "AM_mm": [
+    1563.0,
+    520.0,
+    -180.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "koltuk_kabuk",
+   "kg": 5.6,
+   "AM_mm": [
+    1700.0,
+    260.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD hacmi, Rev B: kabuk 4,1 + köpük 0,45 + ray/plaka/dikme 1,0 kg)"
+  },
+  {
+   "ad": "direksiyon_simidi",
+   "kg": 0.8,
+   "AM_mm": [
+    1268.0,
+    530.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "direksiyon_kolonu",
+   "kg": 1.0,
+   "AM_mm": [
+    848.1,
+    328.9,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "kremayer_kutusu",
+   "kg": 2.0,
+   "AM_mm": [
+    350.4,
+    90.9,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM (katalog)"
+  },
+  {
+   "ad": "fren_pedal_kutusu_ana_silindir",
+   "kg": 1.8,
+   "AM_mm": [
+    572.0,
+    120.0,
+    -100.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "fren_hatlari_hidrolik",
+   "kg": 0.8,
+   "AM_mm": [
+    1320.0,
+    30.0,
+    -420.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "aku_48V_celik_tepsi",
+   "kg": 9.75,
+   "AM_mm": [
+    2687.5,
+    60.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (yer) / VARSAYIM (kütle)"
+  },
+  {
+   "ad": "BMS_kontaktor_sigorta_acil_durdurma",
+   "kg": 1.2,
+   "AM_mm": [
+    2560.0,
+    330.0,
+    130.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "joulemetre",
+   "kg": 0.3,
+   "AM_mm": [
+    2560.0,
+    330.0,
+    -130.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "semg4_motor_surucu_modulu",
+   "kg": 0.37,
+   "AM_mm": [
+    2190.0,
+    185.0,
+    -70.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Beyan (MECHANICAL.md)"
+  },
+  {
+   "ad": "kablolar",
+   "kg": 2.5,
+   "AM_mm": [
+    1620.0,
+    30.0,
+    420.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "gosterge_paneli_kutle",
+   "kg": 0.85,
+   "AM_mm": [
+    1135.0,
+    570.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "TAHMİN: Nextion 7\" 0,25 + muhafaza 0,25 + kiriş/kelepçe 0,25 + buton 0,10 kg"
+  },
+  {
+   "ad": "ADC_bilgisayar",
+   "kg": 1.5,
+   "AM_mm": [
+    2260.0,
+    240.0,
+    120.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "ADC_sensorler_catida",
+   "kg": 1.5,
+   "AM_mm": [
+    1300.0,
+    990.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "taban_saci_1mm_Al",
+   "kg": 6.22,
+   "AM_mm": [
+    1400.0,
+    -16.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, saclar.py Rev B: tam taban)"
+  },
+  {
+   "ad": "bolme_saci_alt",
+   "kg": 1.45,
+   "AM_mm": [
+    2150.0,
+    275.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, saclar.py Rev B hücre panelleri)"
+  },
+  {
+   "ad": "bolme_saci_ust",
+   "kg": 0.87,
+   "AM_mm": [
+    2150.0,
+    740.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, saclar.py Rev B hücre panelleri)"
+  },
+  {
+   "ad": "kapi_sol",
+   "kg": 3.8,
+   "AM_mm": [
+    1650.0,
+    480.0,
+    600.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "kapi_sag",
+   "kg": 3.8,
+   "AM_mm": [
+    1650.0,
+    480.0,
+    -600.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "isik_korna_silecek_ayna",
+   "kg": 2.0,
+   "AM_mm": [
+    60.0,
+    300.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "govde_kabugu",
+   "kg": 20.0,
+   "AM_mm": [
+    1450.0,
+    420.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "kemer_5_nokta",
+   "kg": 1.4,
+   "AM_mm": [
+    1650.0,
+    250.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Katalog (FIA 8853)"
+  },
+  {
+   "ad": "on_yapi_kanca_darbe_emici",
+   "kg": 0.4,
+   "AM_mm": [
+    -80.0,
+    130.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, Rev B on_yapi.py)"
+  },
+  {
+   "ad": "motor_diferansiyel",
+   "kg": 7.5,
+   "AM_mm": [
+    2440.0,
+    115.0,
+    -40.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (tartı)"
+  },
+  {
+   "ad": "motor_yuvasi_kelepce_muhafaza_kablo",
+   "kg": 1.07,
+   "AM_mm": [
+    2475.0,
+    170.0,
+    0.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, tahrik_kutle.py)"
+  },
+  {
+   "ad": "kose_on_sol (porya+rulman+flans+disk+kaliper+jant+lastik)",
+   "kg": 7.2,
+   "AM_mm": [
+    475.0,
+    115.0,
+    505.0
+   ],
+   "grup": "yaysiz",
+   "kaynak": "Ölçüm (CAD+katalog)"
+  },
+  {
+   "ad": "salincaklar_on_sol",
+   "kg": 1.74,
+   "AM_mm": [
+    465.0,
+    15.0,
+    379.5
+   ],
+   "grup": "yari",
+   "kaynak": "Ölçüm (CAD)"
+  },
+  {
+   "ad": "coilover_on_sol",
+   "kg": 0.95,
+   "AM_mm": [
+    491.9,
+    108.4,
+    316.5
+   ],
+   "grup": "yari",
+   "kaynak": "Katalog"
+  },
+  {
+   "ad": "susp_kulak_civata_on_sol",
+   "kg": 0.65,
+   "AM_mm": [
+    460.0,
+    130.5,
+    282.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, Rev B kulak + cıvata + braket)"
+  },
+  {
+   "ad": "rot_on_sol",
+   "kg": 0.25,
+   "AM_mm": [
+    350.4,
+    95.4,
+    430.6
+   ],
+   "grup": "yari",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "kose_on_sag (porya+rulman+flans+disk+kaliper+jant+lastik)",
+   "kg": 7.2,
+   "AM_mm": [
+    475.0,
+    115.0,
+    -505.0
+   ],
+   "grup": "yaysiz",
+   "kaynak": "Ölçüm (CAD+katalog)"
+  },
+  {
+   "ad": "salincaklar_on_sag",
+   "kg": 1.74,
+   "AM_mm": [
+    465.0,
+    15.0,
+    -379.5
+   ],
+   "grup": "yari",
+   "kaynak": "Ölçüm (CAD)"
+  },
+  {
+   "ad": "coilover_on_sag",
+   "kg": 0.95,
+   "AM_mm": [
+    491.9,
+    108.4,
+    -316.5
+   ],
+   "grup": "yari",
+   "kaynak": "Katalog"
+  },
+  {
+   "ad": "susp_kulak_civata_on_sag",
+   "kg": 0.65,
+   "AM_mm": [
+    460.0,
+    130.5,
+    -282.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, Rev B kulak + cıvata + braket)"
+  },
+  {
+   "ad": "rot_on_sag",
+   "kg": 0.25,
+   "AM_mm": [
+    350.4,
+    95.4,
+    -430.6
+   ],
+   "grup": "yari",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "kose_arka_sol (porya+rulman+flans+disk+kaliper+jant+lastik)",
+   "kg": 7.35,
+   "AM_mm": [
+    2475.0,
+    115.0,
+    505.0
+   ],
+   "grup": "yaysiz",
+   "kaynak": "Ölçüm (CAD+katalog)"
+  },
+  {
+   "ad": "salincaklar_arka_sol",
+   "kg": 1.84,
+   "AM_mm": [
+    2475.0,
+    15.0,
+    379.5
+   ],
+   "grup": "yari",
+   "kaynak": "Ölçüm (CAD)"
+  },
+  {
+   "ad": "coilover_arka_sol",
+   "kg": 0.95,
+   "AM_mm": [
+    2370.0,
+    92.9,
+    326.5
+   ],
+   "grup": "yari",
+   "kaynak": "Katalog"
+  },
+  {
+   "ad": "susp_kulak_civata_arka_sol",
+   "kg": 0.65,
+   "AM_mm": [
+    2475.0,
+    130.5,
+    282.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, Rev B kulak + cıvata + braket)"
+  },
+  {
+   "ad": "toe_kolu_arka_sol",
+   "kg": 0.25,
+   "AM_mm": [
+    2615.0,
+    95.6,
+    375.1
+   ],
+   "grup": "yari",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "aks_mili_arka_sol",
+   "kg": 3.2,
+   "AM_mm": [
+    2475.0,
+    115.0,
+    328.0
+   ],
+   "grup": "yari",
+   "kaynak": "Ölçüm (CAD) + katalog mafsal tahmini"
+  },
+  {
+   "ad": "kose_arka_sag (porya+rulman+flans+disk+kaliper+jant+lastik)",
+   "kg": 7.35,
+   "AM_mm": [
+    2475.0,
+    115.0,
+    -505.0
+   ],
+   "grup": "yaysiz",
+   "kaynak": "Ölçüm (CAD+katalog)"
+  },
+  {
+   "ad": "salincaklar_arka_sag",
+   "kg": 1.84,
+   "AM_mm": [
+    2475.0,
+    15.0,
+    -379.5
+   ],
+   "grup": "yari",
+   "kaynak": "Ölçüm (CAD)"
+  },
+  {
+   "ad": "coilover_arka_sag",
+   "kg": 0.95,
+   "AM_mm": [
+    2370.0,
+    92.9,
+    -326.5
+   ],
+   "grup": "yari",
+   "kaynak": "Katalog"
+  },
+  {
+   "ad": "susp_kulak_civata_arka_sag",
+   "kg": 0.65,
+   "AM_mm": [
+    2475.0,
+    130.5,
+    -282.0
+   ],
+   "grup": "yaylanan",
+   "kaynak": "Ölçüm (CAD, Rev B kulak + cıvata + braket)"
+  },
+  {
+   "ad": "toe_kolu_arka_sag",
+   "kg": 0.25,
+   "AM_mm": [
+    2615.0,
+    95.6,
+    -375.1
+   ],
+   "grup": "yari",
+   "kaynak": "VARSAYIM"
+  },
+  {
+   "ad": "aks_mili_arka_sag",
+   "kg": 3.2,
+   "AM_mm": [
+    2475.0,
+    115.0,
+    -328.0
+   ],
+   "grup": "yari",
+   "kaynak": "Ölçüm (CAD) + katalog mafsal tahmini"
+  }
+ ]
+}

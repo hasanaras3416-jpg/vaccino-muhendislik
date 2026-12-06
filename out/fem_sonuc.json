@@ -1,0 +1,683 @@
+{
+ "kare": {
+  "kesit": {
+   "tip": "kare",
+   "A": 224.0,
+   "Iy": 29418.666666666668,
+   "Iz": 29418.666666666668,
+   "J": 43904.0,
+   "c": 15.0,
+   "Am": 784.0,
+   "t": 2.0
+  },
+  "sonuc": [
+   {
+    "durum": "Koltuk 850 N — 1g statik",
+    "kesit": "kare",
+    "vm_maks_MPa": 30.5,
+    "cubuk": [
+     18,
+     39
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      2150.0,
+      400.0,
+      600.0
+     ]
+    ],
+    "SF_HAZ": 3.6,
+    "SF_ana": 9.04,
+    "u_maks_mm": 3.701,
+    "koltuk_cokme_mm": 3.537
+   },
+   {
+    "durum": "Koltuk 850 N — 3g dikey (çukur)",
+    "kesit": "kare",
+    "vm_maks_MPa": 91.6,
+    "cubuk": [
+     18,
+     39
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      2150.0,
+      400.0,
+      600.0
+     ]
+    ],
+    "SF_HAZ": 1.2,
+    "SF_ana": 3.01,
+    "u_maks_mm": 11.102,
+    "koltuk_cokme_mm": 10.61
+   },
+   {
+    "durum": "Koltuk 850 N — 1g + 1g fren",
+    "kesit": "kare",
+    "vm_maks_MPa": 35.0,
+    "cubuk": [
+     52,
+     36
+    ],
+    "cubuk_konum": [
+     [
+      1850.0,
+      0.0,
+      -240.0
+     ],
+     [
+      2150.0,
+      0.0,
+      -600.0
+     ]
+    ],
+    "SF_HAZ": 3.14,
+    "SF_ana": 7.89,
+    "u_maks_mm": 2.815,
+    "koltuk_cokme_mm": 2.656
+   },
+   {
+    "durum": "Koltuk 850 N — 1g + 1.2g yanal",
+    "kesit": "kare",
+    "vm_maks_MPa": 52.0,
+    "cubuk": [
+     17,
+     49
+    ],
+    "cubuk_konum": [
+     [
+      1150.0,
+      0.0,
+      600.0
+     ],
+     [
+      1450.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "SF_HAZ": 2.12,
+    "SF_ana": 5.31,
+    "u_maks_mm": 4.837,
+    "koltuk_cokme_mm": 4.744
+   },
+   {
+    "durum": "Burulma (500 N·m, ön düğümler x=475)",
+    "kesit": "kare",
+    "vm_maks_MPa": 65.3,
+    "cubuk": [
+     3,
+     10
+    ],
+    "cubuk_konum": [
+     [
+      770.0,
+      0.0,
+      250.0
+     ],
+     [
+      475.0,
+      0.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 1.68,
+    "SF_ana": 4.23,
+    "u_maks_mm": 10.028,
+    "tork_Nm": 500.0,
+    "aci_derece": 1.5581,
+    "K_burulma_Nm_derece": 321.0
+   },
+   {
+    "durum": "Eğilme (1000 N, koltuk bölgesi)",
+    "kesit": "kare",
+    "vm_maks_MPa": 35.9,
+    "cubuk": [
+     18,
+     39
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      2150.0,
+      400.0,
+      600.0
+     ]
+    ],
+    "SF_HAZ": 3.06,
+    "SF_ana": 7.69,
+    "u_maks_mm": 4.354,
+    "K_egilme_N_mm": 281.0
+   },
+   {
+    "durum": "Devrilme barı 700 N — arka halka tepe, dikey",
+    "kesit": "kare",
+    "vm_maks_MPa": 41.8,
+    "cubuk": [
+     29,
+     53
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      950.0,
+      -320.0
+     ],
+     [
+      2150.0,
+      950.0,
+      0.0
+     ]
+    ],
+    "SF_HAZ": 2.63,
+    "SF_ana": 6.61,
+    "u_maks_mm": 2.018,
+    "yuk_noktasi_sehim_mm": 2.018
+   },
+   {
+    "durum": "Devrilme barı 700 N — ön halka tepe, dikey",
+    "kesit": "kare",
+    "vm_maks_MPa": 40.4,
+    "cubuk": [
+     54,
+     23
+    ],
+    "cubuk_konum": [
+     [
+      1255.0,
+      945.0,
+      0.0
+     ],
+     [
+      1255.0,
+      945.0,
+      -315.0
+     ]
+    ],
+    "SF_HAZ": 2.72,
+    "SF_ana": 6.83,
+    "u_maks_mm": 2.744,
+    "yuk_noktasi_sehim_mm": 2.744
+   },
+   {
+    "durum": "Devrilme barı 700 N — çatı yan rayı ortası, dikey",
+    "kesit": "kare",
+    "vm_maks_MPa": 51.5,
+    "cubuk": [
+     55,
+     31
+    ],
+    "cubuk_konum": [
+     [
+      1702.0,
+      948.0,
+      318.0
+     ],
+     [
+      2150.0,
+      950.0,
+      320.0
+     ]
+    ],
+    "SF_HAZ": 2.14,
+    "SF_ana": 5.36,
+    "u_maks_mm": 3.235,
+    "yuk_noktasi_sehim_mm": 3.235
+   },
+   {
+    "durum": "Devrilme barı 700 N — arka halka köşe, yanal",
+    "kesit": "kare",
+    "vm_maks_MPa": 42.8,
+    "cubuk": [
+     25,
+     42
+    ],
+    "cubuk_konum": [
+     [
+      2300.0,
+      0.0,
+      -250.0
+     ],
+     [
+      2300.0,
+      300.0,
+      -250.0
+     ]
+    ],
+    "SF_HAZ": 2.57,
+    "SF_ana": 6.45,
+    "u_maks_mm": 4.733,
+    "yuk_noktasi_sehim_mm": 4.733
+   },
+   {
+    "durum": "Devrilme barı 700 N — arka halka köşe, boyuna",
+    "kesit": "kare",
+    "vm_maks_MPa": 29.1,
+    "cubuk": [
+     45,
+     46
+    ],
+    "cubuk_konum": [
+     [
+      2600.0,
+      0.0,
+      250.0
+     ],
+     [
+      2800.0,
+      0.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 3.79,
+    "SF_ana": 9.5,
+    "u_maks_mm": 2.299,
+    "yuk_noktasi_sehim_mm": 2.157
+   },
+   {
+    "durum": "Devrilme barı 700 N — ön halka köşe, yanal",
+    "kesit": "kare",
+    "vm_maks_MPa": 49.7,
+    "cubuk": [
+     21,
+     55
+    ],
+    "cubuk_konum": [
+     [
+      1255.0,
+      945.0,
+      315.0
+     ],
+     [
+      1702.0,
+      948.0,
+      318.0
+     ]
+    ],
+    "SF_HAZ": 2.21,
+    "SF_ana": 5.55,
+    "u_maks_mm": 10.195,
+    "yuk_noktasi_sehim_mm": 10.195
+   },
+   {
+    "durum": "Devrilme barı 700 N — ön halka köşe, boyuna (geri)",
+    "kesit": "kare",
+    "vm_maks_MPa": 28.9,
+    "cubuk": [
+     45,
+     46
+    ],
+    "cubuk_konum": [
+     [
+      2600.0,
+      0.0,
+      250.0
+     ],
+     [
+      2800.0,
+      0.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 3.81,
+    "SF_ana": 9.56,
+    "u_maks_mm": 2.337,
+    "yuk_noktasi_sehim_mm": 2.337
+   }
+  ]
+ },
+ "boru": {
+  "kesit": {
+   "tip": "boru",
+   "A": 175.92918860102841,
+   "Iy": 17329.0250772013,
+   "Iz": 17329.0250772013,
+   "J": 34658.0501544026,
+   "c": 15.0,
+   "t": 2.0
+  },
+  "sonuc": [
+   {
+    "durum": "Koltuk 850 N — 1g statik",
+    "kesit": "boru",
+    "vm_maks_MPa": 41.3,
+    "cubuk": [
+     18,
+     51
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      1850.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "SF_HAZ": 2.66,
+    "SF_ana": 6.68,
+    "u_maks_mm": 6.04,
+    "koltuk_cokme_mm": 5.793
+   },
+   {
+    "durum": "Koltuk 850 N — 3g dikey (çukur)",
+    "kesit": "boru",
+    "vm_maks_MPa": 124.0,
+    "cubuk": [
+     18,
+     51
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      1850.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "SF_HAZ": 0.89,
+    "SF_ana": 2.23,
+    "u_maks_mm": 18.121,
+    "koltuk_cokme_mm": 17.378
+   },
+   {
+    "durum": "Koltuk 850 N — 1g + 1g fren",
+    "kesit": "boru",
+    "vm_maks_MPa": 54.3,
+    "cubuk": [
+     18,
+     51
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      1850.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "SF_HAZ": 2.02,
+    "SF_ana": 5.08,
+    "u_maks_mm": 4.58,
+    "koltuk_cokme_mm": 4.281
+   },
+   {
+    "durum": "Koltuk 850 N — 1g + 1.2g yanal",
+    "kesit": "boru",
+    "vm_maks_MPa": 73.4,
+    "cubuk": [
+     17,
+     49
+    ],
+    "cubuk_konum": [
+     [
+      1150.0,
+      0.0,
+      600.0
+     ],
+     [
+      1450.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "SF_HAZ": 1.5,
+    "SF_ana": 3.76,
+    "u_maks_mm": 7.947,
+    "koltuk_cokme_mm": 7.791
+   },
+   {
+    "durum": "Burulma (500 N·m, ön düğümler x=475)",
+    "kesit": "boru",
+    "vm_maks_MPa": 95.4,
+    "cubuk": [
+     3,
+     10
+    ],
+    "cubuk_konum": [
+     [
+      770.0,
+      0.0,
+      250.0
+     ],
+     [
+      475.0,
+      0.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 1.15,
+    "SF_ana": 2.89,
+    "u_maks_mm": 16.598,
+    "tork_Nm": 500.0,
+    "aci_derece": 2.4854,
+    "K_burulma_Nm_derece": 201.0
+   },
+   {
+    "durum": "Eğilme (1000 N, koltuk bölgesi)",
+    "kesit": "boru",
+    "vm_maks_MPa": 48.6,
+    "cubuk": [
+     18,
+     51
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      0.0,
+      600.0
+     ],
+     [
+      1850.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "SF_HAZ": 2.26,
+    "SF_ana": 5.68,
+    "u_maks_mm": 7.106,
+    "K_egilme_N_mm": 172.0
+   },
+   {
+    "durum": "Devrilme barı 700 N — arka halka tepe, dikey",
+    "kesit": "boru",
+    "vm_maks_MPa": 66.4,
+    "cubuk": [
+     29,
+     53
+    ],
+    "cubuk_konum": [
+     [
+      2150.0,
+      950.0,
+      -320.0
+     ],
+     [
+      2150.0,
+      950.0,
+      0.0
+     ]
+    ],
+    "SF_HAZ": 1.66,
+    "SF_ana": 4.16,
+    "u_maks_mm": 3.307,
+    "yuk_noktasi_sehim_mm": 3.307
+   },
+   {
+    "durum": "Devrilme barı 700 N — ön halka tepe, dikey",
+    "kesit": "boru",
+    "vm_maks_MPa": 61.6,
+    "cubuk": [
+     54,
+     23
+    ],
+    "cubuk_konum": [
+     [
+      1255.0,
+      945.0,
+      0.0
+     ],
+     [
+      1255.0,
+      945.0,
+      -315.0
+     ]
+    ],
+    "SF_HAZ": 1.79,
+    "SF_ana": 4.48,
+    "u_maks_mm": 4.53,
+    "yuk_noktasi_sehim_mm": 4.53
+   },
+   {
+    "durum": "Devrilme barı 700 N — çatı yan rayı ortası, dikey",
+    "kesit": "boru",
+    "vm_maks_MPa": 83.7,
+    "cubuk": [
+     55,
+     31
+    ],
+    "cubuk_konum": [
+     [
+      1702.0,
+      948.0,
+      318.0
+     ],
+     [
+      2150.0,
+      950.0,
+      320.0
+     ]
+    ],
+    "SF_HAZ": 1.31,
+    "SF_ana": 3.3,
+    "u_maks_mm": 5.344,
+    "yuk_noktasi_sehim_mm": 5.344
+   },
+   {
+    "durum": "Devrilme barı 700 N — arka halka köşe, yanal",
+    "kesit": "boru",
+    "vm_maks_MPa": 65.6,
+    "cubuk": [
+     42,
+     43
+    ],
+    "cubuk_konum": [
+     [
+      2300.0,
+      300.0,
+      -250.0
+     ],
+     [
+      2300.0,
+      300.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 1.68,
+    "SF_ana": 4.21,
+    "u_maks_mm": 7.74,
+    "yuk_noktasi_sehim_mm": 7.74
+   },
+   {
+    "durum": "Devrilme barı 700 N — arka halka köşe, boyuna",
+    "kesit": "boru",
+    "vm_maks_MPa": 43.5,
+    "cubuk": [
+     45,
+     46
+    ],
+    "cubuk_konum": [
+     [
+      2600.0,
+      0.0,
+      250.0
+     ],
+     [
+      2800.0,
+      0.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 2.53,
+    "SF_ana": 6.34,
+    "u_maks_mm": 3.802,
+    "yuk_noktasi_sehim_mm": 3.576
+   },
+   {
+    "durum": "Devrilme barı 700 N — ön halka köşe, yanal",
+    "kesit": "boru",
+    "vm_maks_MPa": 62.8,
+    "cubuk": [
+     21,
+     55
+    ],
+    "cubuk_konum": [
+     [
+      1255.0,
+      945.0,
+      315.0
+     ],
+     [
+      1702.0,
+      948.0,
+      318.0
+     ]
+    ],
+    "SF_HAZ": 1.75,
+    "SF_ana": 4.4,
+    "u_maks_mm": 16.399,
+    "yuk_noktasi_sehim_mm": 16.399
+   },
+   {
+    "durum": "Devrilme barı 700 N — ön halka köşe, boyuna (geri)",
+    "kesit": "boru",
+    "vm_maks_MPa": 43.4,
+    "cubuk": [
+     45,
+     46
+    ],
+    "cubuk_konum": [
+     [
+      2600.0,
+      0.0,
+      250.0
+     ],
+     [
+      2800.0,
+      0.0,
+      250.0
+     ]
+    ],
+    "SF_HAZ": 2.54,
+    "SF_ana": 6.36,
+    "u_maks_mm": 3.854,
+    "yuk_noktasi_sehim_mm": 3.854
+   }
+  ]
+ }
+}

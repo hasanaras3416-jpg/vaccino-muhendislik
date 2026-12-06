@@ -1,0 +1,45 @@
+{
+ "Temel": {
+  "kutle_kg": 23.68,
+  "AM": [
+   1522,
+   270,
+   0
+  ],
+  "burulma_Nm_derece": 385,
+  "burulma_roll_orani": 2.12,
+  "egilme_N_mm": 290,
+  "koltuk_cokme_1g_mm": 3.75,
+  "SF_1g": 3.81,
+  "SF_3g": 1.27,
+  "SF_fren": 3.61,
+  "SF_viraj": 3.37,
+  "SF_700N_min": 1.73,
+  "SF_700N_durum": "Madde 26d 700 N çatı ortası (X yok) ↓",
+  "cekme_SF": 5.56,
+  "devrilme_sehim_maks_mm": 9.12,
+  "burulma_aci_500Nm": 1.297
+ },
+ "B paketi": {
+  "kutle_kg": 25.1,
+  "AM": [
+   1518,
+   281,
+   0
+  ],
+  "burulma_Nm_derece": 591,
+  "burulma_roll_orani": 3.25,
+  "egilme_N_mm": 295,
+  "koltuk_cokme_1g_mm": 3.69,
+  "SF_1g": 3.77,
+  "SF_3g": 1.26,
+  "SF_fren": 3.68,
+  "SF_viraj": 3.32,
+  "SF_700N_min": 1.29,
+  "SF_700N_durum": "Madde 26d 700 N çatı ortası (X yok) ↓",
+  "cekme_SF": 5.56,
+  "devrilme_sehim_maks_mm": 6.91,
+  "burulma_aci_500Nm": 0.845
+ },
+ "K_roll_yaylar_Nm_derece": 182
+}

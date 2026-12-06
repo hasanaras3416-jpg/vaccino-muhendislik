@@ -1,0 +1,129 @@
+{
+ "toplam_kg": 216.2,
+ "surucu_ve_balast_haric_kg": 146.2,
+ "xCG": 1555,
+ "yCG": 259,
+ "hCG_zeminden_mm": 394,
+ "on_aks_kg": 99.5,
+ "arka_aks_kg": 116.7,
+ "on_yuzde": 46.0,
+ "satirlar": [
+  {
+   "ad": "Şase v3 Ø30x2 (CAD mesh birleşimi 26.05 + kaynak/braket payı 1.5 kg)",
+   "kg": 27.55,
+   "x": 1534,
+   "y": 290,
+   "durum": "C"
+  },
+  {
+   "ad": "Koltuk (Monza)",
+   "kg": 14.7,
+   "x": 1650,
+   "y": 200,
+   "durum": "T kütle / V konum"
+  },
+  {
+   "ad": "Sürücü 60 kg",
+   "kg": 60.0,
+   "x": 1600,
+   "y": 380,
+   "durum": "T kütle / V konum (yatık oturuş)"
+  },
+  {
+   "ad": "Balast 10 kg (burun, Madde 20)",
+   "kg": 10.0,
+   "x": 200,
+   "y": 100,
+   "durum": "V"
+  },
+  {
+   "ad": "Direksiyon kutusu",
+   "kg": 6.1,
+   "x": 330,
+   "y": 100,
+   "durum": "T kütle / V konum"
+  },
+  {
+   "ad": "Motor + diferansiyel",
+   "kg": 7.5,
+   "x": 2475,
+   "y": 115,
+   "durum": "T kütle / V konum"
+  },
+  {
+   "ad": "Motor sürücü",
+   "kg": 0.9,
+   "x": 2300,
+   "y": 300,
+   "durum": "T kütle / V konum"
+  },
+  {
+   "ad": "Akü + BMS + kutu + çelik tepsi",
+   "kg": 11.0,
+   "x": 2685,
+   "y": 60,
+   "durum": "V (v3 yeri x2575-2795)"
+  },
+  {
+   "ad": "Tekerlek+lastik x4 — ön",
+   "kg": 7.0,
+   "x": 475.0,
+   "y": 115,
+   "durum": "V (yarısı önde)"
+  },
+  {
+   "ad": "Tekerlek+lastik x4 — arka",
+   "kg": 7.0,
+   "x": 2475.0,
+   "y": 115,
+   "durum": "V (yarısı önde)"
+  },
+  {
+   "ad": "Süspansiyon/fren köşe x4 — ön",
+   "kg": 8.0,
+   "x": 475.0,
+   "y": 115,
+   "durum": "V (yarısı önde)"
+  },
+  {
+   "ad": "Süspansiyon/fren köşe x4 — arka",
+   "kg": 8.0,
+   "x": 2475.0,
+   "y": 115,
+   "durum": "V (yarısı önde)"
+  },
+  {
+   "ad": "Aks milleri + pedal + kablo",
+   "kg": 10.0,
+   "x": 1800,
+   "y": 120,
+   "durum": "V"
+  },
+  {
+   "ad": "Elektronik/sensör (ADC)",
+   "kg": 8.0,
+   "x": 1500,
+   "y": 500,
+   "durum": "V"
+  },
+  {
+   "ad": "Gövde kabuk",
+   "kg": 20.0,
+   "x": 1500,
+   "y": 500,
+   "durum": "V"
+  },
+  {
+   "ad": "Taban 1 mm Al (≈2.3 m²) + bölme 1.5 mm",
+   "kg": 10.5,
+   "x": 1450,
+   "y": 15,
+   "durum": "V (1 mm taban ≈6.2 kg)"
+  }
+ ],
+ "hassasiyet_on_yuzde": {
+  "sürücü x-150 (1450)": 48.1,
+  "sürücü x+150 (1750)": 43.9,
+  "balast yok": 42.7
+ }
+}

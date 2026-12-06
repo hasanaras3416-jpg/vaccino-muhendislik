@@ -1,0 +1,75 @@
+# VACCINO 26/27 — DEVİR PAKETİ (yeni sohbetler için)
+
+> Hazırlanma: 5 Aralık 2026. Kaynak: 30 Kasım – 5 Aralık 2026 arasındaki tek ana Claude Code oturumu (mekanik + elektrik mimari + Robotaksi raporları + web sitesi + dış kabuk).
+> Bu klasör, yeni bir sohbetin hiçbir şeyi kaçırmadan devam etmesi için yazıldı. Önce bu dosyayı, sonra işin konusuna ait dosyayı okuyun.
+
+## 1. Proje tek paragrafta
+**Vaccino**, OİB VACCİNO takımının iki yarışmaya hazırladığı batarya-elektrikli bir şehir aracıdır:
+- **Shell Eco-marathon 2027:** Urban Concept sınıfı, Autonomous Driving Challenge (ADC) ve Mileage kategorileri.
+- **TEKNOFEST Robotaksi 2027:** Özgün Araç kategorisi.
+
+Şase 6061-T6 alüminyum boru (Ø30×2) uzay kafes olarak tasarlandı. Süspansiyon çift salıncaklı, tahrik arkadan (48 V 1 kW motor + diferansiyel). Dört disk hidrolik fren var; otonom frenleme ikinci bir ana silindir ve mekik valfle yapılıyor. Dış kabuk karbon fiber, çok parçalı ve GT tarzında; nihai kalıp ve üretim Konya'da yapılacak. Mekanik tasarım ve testler büyük ölçüde bitti; dış kabuk v7'de; elektronik mimari v1 düzeyinde.
+
+**Takım:** OİB VACCİNO. Kaptan: Hasan Aras Aslan. Raporlarda "danışman/kaptan" olarak bu isim kullanılıyor.
+
+## 2. Klasördeki dosyalar
+| Dosya | İçerik |
+|---|---|
+| `00_BASLA_BURADAN.md` | Bu dosya: özet, güncel durum, nasıl devam edilir |
+| `01_PROJE_VE_KURALLAR.md` | Yarışmalar, uyulan şartname maddeleri, ölçü sınırları |
+| `02_MEKANIK.md` | Şase (v3.1 → v4), süspansiyon (v1 → v5), direksiyon, göbek/teker, tahrik, fren, koltuk/sürücü, kütleler, malzeme ve üretim |
+| `03_ELEKTRIK_ELEKTRONIK_YAZILIM.md` | Akü, SEM-G4 motor sürücü, güç zinciri, otonom donanım, fren/direksiyon aktüatörleri, simülasyon modeli |
+| `04_DIS_KABUK_TASARIM.md` | Kabuk tasarımının bütün geçmişi, beğenilen/beğenilmeyen her şey, v7'nin tam tanımı |
+| `05_ROBOTAKSI_RAPORLARI.md` | 2027 TYF ve KTR raporları |
+| `06_WEB_SITESI.md` | vaccino-showcase deposu ve yapılanlar |
+| `07_KOD_VE_IS_AKISI.md` | Klasör ve dosya haritası, betiklerin nasıl çalıştırıldığı, araç kurulumu, öğrenilen dersler |
+| `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |
+| `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |
+| `10_YENI_SOHBET_BASLANGIC_METINLERI.md` | Konu bazında yeni sohbete yapıştırılacak hazır başlangıç metinleri |
+| `KRONOLOJI.md` | Gün gün ne istendi, ne yapıldı, ne karar verildi |
+| `gorseller/` | Güncel tasarımın görselleri (render, eskiz, CAD) |
+| `belgeler/` | Mevcut teknik raporların md kopyaları (şase, süspansiyon, göbek, tahrik, oturma, fren/elektrik, simülasyon, dış göz incelemesi, B planı, kaynak/malzeme) |
+
+## 3. Güncel durum (5 Aralık 2026 itibarıyla)
+| Konu | Durum | Son sürüm |
+|---|---|---|
+| Şase | Bitti; GT kabuğa uyduruldu, FEM geçti | **v4** (`out/v4_graph.json`) |
+| Süspansiyon / direksiyon | İz 1080'e göre yeniden çözüldü | **v5** (`out/susp_kinematik_v5.json`) |
+| Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
+| Dış kabuk | Tasarım onaylandı, CAD'e aktarıldı | **v7** (`export/vaccino_v7/`), stil modeli Blender **v6b** |
+| Tam araç STEP | 478 parça | `export/vaccino_v7/Vaccino_v7_GT_tam.step` |
+| Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
+| Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
+| Web sitesi | Mekanik ve kinematik güncel; **GT kabuk henüz sitede değil** | GitHub `hasanaras3416-jpg/vaccino-showcase` |
+
+**v7 ana ölçüler:**
+
+| Ölçü | Değer | Kural |
+|---|---|---|
+| Uzunluk | 3232 mm | 2200–3500 |
+| Genişlik | 1222 mm | ≤1300 |
+| Yükseklik (LiDAR dahil) | 1210 mm | ≤1300 |
+| İz | 1080 mm | ≥1000 |
+| Dingil | 2000 mm | — |
+| Dönüş yarıçapı | 5,65 m | ≤6 m |
+
+## 4. ÇOK ÖNEMLİ: dosyalar nerede?
+- **Bütün çalışma, bulut oturumunun geçici konteynerinde** `/home/user/vaccino` klasöründeydi. Bu klasör bir git deposu değil, yani konteyner kapanınca kaybolur.
+- Bu yüzden üç zip hazırlandı:
+  - `Vaccino_Devir_Paketi.zip` (12 MB): Bu md klasörü, görseller, belgelerin md kopyaları. **Her yeni sohbete bu yeter.**
+  - `Vaccino_Kod_ve_Hesaplar.zip` (22 MB): Bütün Python betikleri (`src/`, `araclar/`, eskiz/Blender, robotaksi üreticileri, elektrik hesapları), hesap çıktıları (`out/*.json`), simülasyon modeli. CAD ve hesap işine devam edecek oturuma yüklenir.
+  - `Vaccino_Belgeler_Girdiler_Gorseller.zip` (184 MB): PDF raporlar, Robotaksi docx/pdf, şartname PDF'leri (`kurallar/`), ekipten gelen girdiler (SEM-G4 belgeleri, ilk kararlar, 2026 Robotaksi raporları, göbek STL), sürücü ve PFD koltuk modelleri, Blender `.blend` dosyası, render'lar, sim meshleri, minyatür STL'leri. Arşiv ve gerektiğinde yükleme için.
+- **Büyük STEP dosyaları** (v7 tam araç 212 MB) bu zip'lere konmadı. Daha önce sohbette `Vaccino_v7_GT_STEP.zip` olarak gönderildi.
+- **Öneri:** Bu zip dosyalarını Google Drive'a ya da özel bir GitHub deposuna (ör. `vaccino-muhendislik`, private) koyun. Yeni bir Claude Code oturumu bu depoyla açılırsa bütün betikler doğrudan çalışır. Sohbet tabanlı (claude.ai) çalışmada ise ilgili md dosyasını ve gereken birkaç dosyayı yüklemek yeterli.
+
+## 5. Yeni sohbette nasıl başlanır
+1. `10_YENI_SOHBET_BASLANGIC_METINLERI.md` içinden konuya uygun metni kopyalayın.
+2. Sohbete şunları ekleyin: bu metin, `00_BASLA_BURADAN.md`, `09_CALISMA_TERCIHLERI.md` ve konunun md dosyası (ör. kabuk için `04_DIS_KABUK_TASARIM.md`).
+3. CAD/kod gerekiyorsa `Vaccino_Kod_ve_Hesaplar.zip` dosyasını yükleyin, ya da depoyla oturum açın.
+4. Önerilen sohbet bölümlemesi (her biri ayrı sohbet):
+   - **A. Dış kabuk ve görsel tasarım:** kabuk detayları, Konya için yüzey ve kalıp hazırlığı, render.
+   - **B. Mekanik üretim:** kesim listesi, kaynak, CNC, satın alma, yay seçimi.
+   - **C. Elektrik/elektronik:** kablo demeti, BMS, kontaktör, STM32 ve Jetson, PCB'ler.
+   - **D. Robotaksi raporları ve yazılım:** KTR/TYF güncelleme, simülasyon, ROS2.
+   - **E. Web sitesi:** GT kabuğu siteye taşıma vb.
+   - **F. Motor sürücü (SEM-G4):** zaten ayrı bir sohbette yürüyor.

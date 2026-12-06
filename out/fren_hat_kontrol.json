@@ -1,0 +1,56 @@
+[
+ {
+  "hat": "fren_hatlari_mc1_on",
+  "en_yakin_mm": 11.62,
+  "en_yakin": "pedal_kutusu_taban",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_mc1_arka",
+  "en_yakin_mm": 4.02,
+  "en_yakin": "pedal_kutusu_taban",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_mc2_on",
+  "en_yakin_mm": 11.12,
+  "en_yakin": "B016_mevcut",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_mc2_arka",
+  "en_yakin_mm": 11.12,
+  "en_yakin": "B089_D10a",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_on_sol",
+  "en_yakin_mm": 0.0,
+  "en_yakin": "kaliper_zarfi_on",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_on_sag",
+  "en_yakin_mm": 0.0,
+  "en_yakin": "kaliper_zarfi_on_sag",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_arka_ana",
+  "en_yakin_mm": 2.62,
+  "en_yakin": "B007_mevcut",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_arka_sol",
+  "en_yakin_mm": 0.0,
+  "en_yakin": "kaliper_zarfi_arka",
+  "cakisma": []
+ },
+ {
+  "hat": "fren_hatlari_arka_sag",
+  "en_yakin_mm": 0.0,
+  "en_yakin": "kaliper_zarfi_arka_sag",
+  "cakisma": []
+ }
+]

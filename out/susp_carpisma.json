@@ -1,0 +1,131 @@
+{
+ "on": {
+  "alt ön bacak ↔ şase": {
+   "bosluk_mm": 28.4,
+   "hareket": -25,
+   "kremayer": 50.5
+  },
+  "alt arka bacak ↔ şase": {
+   "bosluk_mm": 28.8,
+   "hareket": -25,
+   "kremayer": 0.0
+  },
+  "üst ön bacak ↔ şase": {
+   "bosluk_mm": 28.5,
+   "hareket": 20,
+   "kremayer": 50.5
+  },
+  "üst ön bacak ↔ lastik": {
+   "bosluk_mm": 20.2,
+   "hareket": 20,
+   "kremayer": -50.5
+  },
+  "üst arka bacak ↔ şase": {
+   "bosluk_mm": 31.1,
+   "hareket": 20,
+   "kremayer": 50.5
+  },
+  "üst arka bacak ↔ lastik": {
+   "bosluk_mm": 23.9,
+   "hareket": 20,
+   "kremayer": 50.5
+  },
+  "rot / toe kolu ↔ şase": {
+   "bosluk_mm": 46.7,
+   "hareket": -25,
+   "kremayer": -50.5
+  },
+  "rot / toe kolu ↔ lastik": {
+   "bosluk_mm": -7.4,
+   "hareket": -25,
+   "kremayer": -50.5
+  },
+  "amortisör gövde/göz ↔ şase": {
+   "bosluk_mm": 7.3,
+   "hareket": -25,
+   "kremayer": -50.5
+  },
+  "amortisör yayı ↔ şase": {
+   "bosluk_mm": 6.8,
+   "hareket": -25,
+   "kremayer": -50.5
+  },
+  "amortisör yayı ↔ lastik": {
+   "bosluk_mm": 61.4,
+   "hareket": -25,
+   "kremayer": 50.5
+  },
+  "amortisör ↔ üst salıncak": {
+   "bosluk_mm": 58.3,
+   "hareket": 20,
+   "kremayer": 50.5
+  }
+ },
+ "arka": {
+  "alt ön bacak ↔ şase": {
+   "bosluk_mm": 28.2,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "alt arka bacak ↔ şase": {
+   "bosluk_mm": 28.0,
+   "hareket": -25,
+   "kremayer": 0.0
+  },
+  "üst ön bacak ↔ şase": {
+   "bosluk_mm": 29.8,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "üst ön bacak ↔ lastik": {
+   "bosluk_mm": 26.2,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "üst arka bacak ↔ şase": {
+   "bosluk_mm": 29.6,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "üst arka bacak ↔ lastik": {
+   "bosluk_mm": 26.2,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "rot / toe kolu ↔ şase": {
+   "bosluk_mm": 33.1,
+   "hareket": -25,
+   "kremayer": 0.0
+  },
+  "rot / toe kolu ↔ lastik": {
+   "bosluk_mm": 5.5,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "amortisör gövde/göz ↔ şase": {
+   "bosluk_mm": 5.6,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "amortisör yayı ↔ şase": {
+   "bosluk_mm": 4.7,
+   "hareket": -25,
+   "kremayer": 0.0
+  },
+  "amortisör yayı ↔ lastik": {
+   "bosluk_mm": 66.1,
+   "hareket": -25,
+   "kremayer": 0.0
+  },
+  "amortisör ↔ üst salıncak": {
+   "bosluk_mm": 84.4,
+   "hareket": 20,
+   "kremayer": 0.0
+  },
+  "amortisör ↔ aks mili+körük": {
+   "bosluk_mm": 35.7,
+   "hareket": -25,
+   "kremayer": 0.0
+  }
+ }
+}

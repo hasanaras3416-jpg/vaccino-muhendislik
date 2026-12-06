@@ -1,0 +1,41 @@
+{
+ "Tam araç 3g": {
+  "vm_bizim": 90.8,
+  "vm_pynite": 90.8,
+  "fark_yuzde": 0.0,
+  "u_maks": 10.547,
+  "u_fark_maks": 0.0,
+  "denge_hatasi_N": 0.0,
+  "toplam_yuk_N": [
+   0.0,
+   -5628.3,
+   0.0
+  ]
+ },
+ "Burulma 500 N·m": {
+  "vm_bizim": 46.92,
+  "vm_pynite": 46.92,
+  "fark_yuzde": 0.0,
+  "u_maks": 5.579,
+  "u_fark_maks": 0.0,
+  "denge_hatasi_N": 0.0,
+  "toplam_yuk_N": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "700 N çatı yan rayı": {
+  "vm_bizim": 80.04,
+  "vm_pynite": 80.04,
+  "fark_yuzde": 0.0,
+  "u_maks": 3.834,
+  "u_fark_maks": 0.0,
+  "denge_hatasi_N": 0.0,
+  "toplam_yuk_N": [
+   0.0,
+   -700.0,
+   0.0
+  ]
+ }
+}

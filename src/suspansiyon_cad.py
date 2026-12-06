@@ -1,0 +1,216 @@
+"""Vaccino süspansiyon CAD: çift salıncak (E355 Ø25×2.5 alt bacak + Ø20×2 ara bağ, Ø20×2 üst), DNM RCP2S 190×51 temsili
+coilover, rot/toe kolları, merkez girişli kremayer, 16" teker (referans). Göbek/porya çizilmedi (sonraki adım).
+Hardpointler out/susp_kinematik.json'dan; sağ taraf z aynası."""
+import json
+from pathlib import Path
+import numpy as np
+import build123d as bd
+from cad import model
+
+ROOT = Path(__file__).parent.parent
+D = json.loads((ROOT / "out" / "susp_kinematik.json").read_text())
+
+def cyl(a, b, r, ri=0.0):
+    a, b = np.asarray(a, float), np.asarray(b, float); d = b - a; L = float(np.linalg.norm(d))
+    pl = bd.Plane(origin=tuple(a), z_dir=tuple(d / L)); s = bd.Solid.make_cylinder(r, L, pl)
+    return s - bd.Solid.make_cylinder(ri, L, pl) if ri > 0 else s
+
+def housing(p, axis, r=15, L=24):
+    p = np.asarray(p, float); axis = np.asarray(axis, float) / np.linalg.norm(axis)
+    return cyl(p - axis * L / 2, p + axis * L / 2, r)
+
+def mirror(p, side):
+    p = np.array(p, float); p[2] *= side; return p
+
+def catal(eye, arm_from, gap=13.0, tab_t=5.0, r=15.0):
+    """Salıncak ucu çatalı: porya gözünü (x ekseni) iki taraftan saran plakalar + M10 cıvata.
+    eye: göz merkezi; arm_from: kolların geldiği yön için referans nokta (sadece görsel bağ)."""
+    eye = np.asarray(eye, float); parts = None
+    for sx in (-1, 1):
+        x = eye[0] + sx * (gap / 2 + tab_t / 2)
+        tab = cyl([x - tab_t / 2, eye[1], eye[2]], [x + tab_t / 2, eye[1], eye[2]], r)
+        parts = tab if parts is None else parts + tab
+    bolt = cyl(eye - [gap / 2 + tab_t + 4, 0, 0], eye + [gap / 2 + tab_t + 4, 0, 0], 5.0)
+    # çatal gövdesi: gözden kollara doğru 28 mm'lik köprü
+    v = np.asarray(arm_from, float) - eye; v[0] = 0; v /= np.linalg.norm(v)
+    kopru = cyl(eye + v * 17, eye + v * 30, 10)            # göz (r16) dışından başlar
+    return parts + bolt + kopru
+
+# ---------------- bağlantı elemanları ve detay yardımcıları (v2, 2 Ara 2026)
+H_YUVA = 18.0        # salıncak iç mafsal yuvası yarı boyu (36 mm): bacak boruları yuva içinde biter
+X_KULAK = (22.0, 27.0)  # şase kulağı iç/dış yüzü (mafsal ekseninden); 4 mm ara burç + 5 mm 6061 kulak
+R_KULAK = 13.0
+
+def _pl(origin, z_dir, x_dir=None):
+    z = np.asarray(z_dir, float); z /= np.linalg.norm(z)
+    if x_dir is None:
+        x_dir = np.cross(z, [0, 0, 1]) if abs(z[2]) < 0.9 else np.cross(z, [1, 0, 0])
+    return bd.Plane(origin=tuple(np.asarray(origin, float)), x_dir=tuple(np.asarray(x_dir, float)), z_dir=tuple(z))
+
+def altigen(p, axis, s, h):
+    """Altıgen (anahtar ağzı s, yükseklik h), p'den axis yönünde."""
+    return bd.extrude(_pl(p, axis) * bd.RegularPolygon(s / np.sqrt(3), 6), h).solid()
+
+def civata_takimi(p, axis, x_bas, x_somun, ara=None, d=10.0):
+    """ISO 4017 Mx altıgen cıvata + ISO 10511 nyloc somun (+ ara burçlar). p: eksen üzerindeki merkez, axis birim,
+    x_bas/x_somun: baş ve somunun oturduğu yüzlerin p'den uzaklığı (baş −axis tarafında). ara: [(x0, x1)] burçlar."""
+    p = np.asarray(p, float); a = np.asarray(axis, float) / np.linalg.norm(axis)
+    s_, k_, m_ = {10: (16, 6.4, 10), 8: (13, 5.3, 8)}[int(d)]
+    sh = cyl(p - a * x_bas, p + a * (x_somun + m_ + 2), d / 2)
+    sh += altigen(p - a * (x_bas + k_), a, s_, k_) + altigen(p + a * x_somun, a, s_, m_)
+    for x0, x1 in (ara or []):
+        sh += cyl(p + a * x0, p + a * x1, 7.0, d / 2 + 0.1)
+    return sh
+
+def kulak_cifti(P, Qs, xs=(-1, 1), x_ic=X_KULAK[0], x_dis=X_KULAK[1], r=R_KULAK, delik=5.2):
+    """x ekseni mafsalı için iki kulak: x = P.x ± (x_ic..x_dis) düzlemlerinde P çevresi (r) ile Q (boru) arasında kapsül."""
+    P = np.asarray(P, float); out = None
+    for sx, Q in zip(xs, Qs):
+        x0, x1 = sorted([P[0] + sx * x_ic, P[0] + sx * x_dis])
+        Q3 = np.array([x0, Q[0], Q[1]]); P3 = np.array([x0, P[1], P[2]])
+        k = cyl(P3, P3 + [x1 - x0, 0, 0], r) + cyl(Q3, Q3 + [x1 - x0, 0, 0], r)
+        d = Q3 - P3; L = float(np.linalg.norm(d))
+        if L > 1:
+            k += bd.Box(L, 2 * r, x1 - x0, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)).moved(_pl(P3, [1, 0, 0], d / L).location).solid()
+        out = k if out is None else out + k
+    return out - cyl(P - [x_dis + 2, 0, 0], P + [x_dis + 2, 0, 0], delik)
+
+def _boru_kesisimi(P, xp, side):
+    """x = xp düzlemini kesen (|u_x| > 0,3) şase boruları içinde P'ye (y,z) en yakın kesişim noktası."""
+    import sase_v3 as S
+    best = None
+    for b in S.BORULAR:
+        a_, b_ = S.X[b["a"]].astype(float), S.X[b["b"]].astype(float); d = b_ - a_
+        if abs(d[0]) < 0.3 * np.linalg.norm(d) or not (min(a_[0], b_[0]) <= xp <= max(a_[0], b_[0])): continue
+        q = a_ + (xp - a_[0]) / d[0] * d
+        if q[2] * side < 0: continue
+        dd = np.hypot(q[1] - P[1], q[2] - P[2])
+        if best is None or dd < best[0]: best = (dd, (q[1], q[2]))
+    return best[1]
+
+def coilover(a, b, ayri=False):
+    """DNM Burner RCP2S 190×51 temsili: üst göz + gövde başlığı + Ø32 gövde + ön yük somunu (yay üst tablası), Ø12,7 mil,
+    alt göz başlığı + yay alt tablası; helis yay (tel Ø7, ortalama Ø48). Gözler x ekseninde, Ø22×22, M10."""
+    a, b = np.asarray(a, float), np.asarray(b, float); L = float(np.linalg.norm(b - a)); u = (b - a) / L
+    kap0, kap1, s0 = 24.0, 42.0, 0.62 * L                 # başlık, gövde sonu
+    gov = housing(a, [1, 0, 0], 11, 22) + cyl(a, a + u * kap0 + u, 7) + cyl(a + u * kap0, a + u * kap1, 19) + cyl(a + u * kap1, a + u * s0, 16)
+    gov += cyl(a + u * (kap1 + 2), a + u * (kap1 + 12), 27, 15.9)                          # ön yük somunu = üst tabla
+    gov += cyl(a + u * (s0 - 3), a + u * s0, 17.5)                                       # gövde alt keçe başlığı
+    mil = cyl(a + u * (s0 - 1), b - u * 20, 6.35) + cyl(a + u * (s0 + 1), a + u * (s0 + 9), 10, 6.3)  # mil + dip lastiği
+    mil += cyl(b - u * 20, b, 6) + cyl(b - u * 36, b - u * 19, 9) + cyl(b - u * 40, b - u * 36, 27, 6.3) + housing(b, [1, 0, 0], 11, 22)   # alt göz başlığı + alt tabla
+    gov -= cyl(a - [12, 0, 0], a + [12, 0, 0], 5.2); mil -= cyl(b - [12, 0, 0], b + [12, 0, 0], 5.2)
+    co = gov + mil
+    y0, y1 = kap1 + 12, L - 40                                                             # yay tablaları arası
+    tel = 3.5; hy = (y1 - y0) - 2 * tel; n = 5.5
+    yol = bd.Helix(pitch=hy / n, height=hy, radius=24.0)
+    yay = bd.sweep(bd.Plane(origin=yol @ 0, z_dir=yol % 0) * bd.Circle(tel), yol, is_frenet=True)
+    yay = yay.solid() if hasattr(yay, "solid") else yay
+    yay = yay.moved(_pl(a + u * (y0 + tel), u).location)
+    return (co, yay, gov, mil) if ayri else (co, yay)
+
+def corner(ad, side, teker=True):
+    h = {k: mirror(v, side) for k, v in D[ad]["hardpoint"].items()}
+    parts = []
+    def add(s, label, color):
+        s.label = label; s.color = color; parts.append(s)
+    tag = f"{ad}_{'sol' if side > 0 else 'sag'}"
+    # alt salıncak
+    zl = h["SH_L"][2]
+    tf = (zl - h["LF"][2]) / (h["LBJ"][2] - h["LF"][2]); Pf = h["LF"] + tf * (h["LBJ"] - h["LF"])
+    tr = (zl - h["LR"][2]) / (h["LBJ"][2] - h["LR"][2]); Pr = h["LR"] + tr * (h["LBJ"] - h["LR"])
+    def geri(p, q, d=30.0):
+        v = np.asarray(q, float) - np.asarray(p, float); v[0] = 0; return np.asarray(p, float) + v / np.linalg.norm(v) * d
+    LBJc = geri(h["LBJ"], (h["LF"] + h["LR"]) / 2); UBJc = geri(h["UBJ"], (h["UF"] + h["UR"]) / 2)
+    def takviye(apex, p1, p2, geri_=55.0, t=3.0):   # rotil ucunda iki bacak arası 3 mm üçgen takviye (bacak düzleminde)
+        u1 = (p1 - apex) / np.linalg.norm(p1 - apex); u2 = (p2 - apex) / np.linalg.norm(p2 - apex)
+        a_, b_, c_ = apex + (u1 + u2) * 4, apex + u1 * geri_, apex + u2 * geri_
+        n = np.cross(b_ - a_, c_ - a_); n /= np.linalg.norm(n)
+        pl = bd.Plane(origin=tuple(a_ - n * t / 2), x_dir=tuple((b_ - a_) / np.linalg.norm(b_ - a_)), z_dir=tuple(n))
+        loc = [pl.to_local_coords(bd.Vector(*q)) for q in (a_, b_, c_)]
+        return bd.extrude(pl * bd.Polygon(*[(v.X, v.Y) for v in loc], align=None), t).solid()
+    def yuva(p):    # iç mafsal yuvası: Ø30 × 36, M10 geçiş (yuvada pres GE10E küresel mafsal; ara burçlarla kulağa)
+        return housing(p, [1, 0, 0], 15, 2 * H_YUVA)
+    alt = cyl(h["LF"], LBJc, 12.5, 10) + cyl(h["LR"], LBJc, 12.5, 10) + cyl(Pf, Pr, 10, 8)
+    alt += yuva(h["LF"]) + yuva(h["LR"]) + catal(h["LBJ"], (h["LF"] + h["LR"]) / 2)
+    # amortisör alt kulakları: göz (x ekseni) iki yanında 4 mm S355 plaka, salıncağın en yakın borusuna kapsül profil
+    shl = h["SH_L"]
+    # taban plakası (6 mm, bacak borusunun üstüne kaynaklı) + iki dik kulak (4 mm); göz ekseni x
+    x_bacak = (Pr if ad == "on" else Pf)[0]                       # bacağın göz yüksekliğinde (z) geçtiği x
+    x0_, x1_ = min(shl[0] - 15.5, x_bacak - 14), max(shl[0] + 15.5, x_bacak + 14)
+    lug = bd.Box(x1_ - x0_, 6, 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2]))).solid()
+    for x0 in (shl[0] - 15.5, shl[0] + 11.5):
+        lug += cyl([x0, shl[1], shl[2]], [x0 + 4, shl[1], shl[2]], 13) + bd.Box(4, shl[1] - 22, 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0, 22, shl[2]))).solid()
+    lug -= cyl(shl - [17, 0, 0], shl + [17, 0, 0], 5.2) + cyl(shl - [11.5, 0, 0], shl + [11.5, 0, 0], 12.0)
+    alt += lug + takviye(LBJc, h["LF"], h["LR"])
+    add(alt, f"alt_salincak_{tag}", "#d97706")
+    ust = cyl(h["UF"], UBJc, 10, 8) + cyl(h["UR"], UBJc, 10, 8)
+    ust += yuva(h["UF"]) + yuva(h["UR"]) + catal(h["UBJ"], (h["UF"] + h["UR"]) / 2) + takviye(UBJc, h["UF"], h["UR"], 45.0)
+    for k in ("LF", "LR", "UF", "UR"):                              # yuvalarda M10 geçiş deliği
+        p = h[k]; c_ = cyl(p - [H_YUVA + 1, 0, 0], p + [H_YUVA + 1, 0, 0], 5.2)
+        if k[0] == "L": alt = alt - c_
+        else: ust = ust - c_
+    parts[-1] = alt; alt.label = f"alt_salincak_{tag}"; alt.color = "#d97706"
+    add(ust, f"ust_salincak_{tag}", "#f59e0b")
+    # coilover
+    a, b = h["SH_U"], h["SH_L"]
+    co, yay = coilover(a, b)
+    add(co, f"coilover_{tag}", "#dc2626"); add(yay, f"coilover_yay_{tag}", "#111827")
+    # amortisör üst braketi: kutu kesitli çatal (iki kulak + üst ve iç perde), arka kulak ve perdeler dikmeye kaynaklı
+    x_dikme = 525.0 if ad == "on" else 2385.0
+    ic = -side                                                     # araç içi z yönü
+    ub = None
+    for x0 in (a[0] - 16.5, a[0] + 11.5):
+        k = cyl([x0, a[1], a[2]], [x0 + 5, a[1], a[2]], 14)
+        # profil: üst (y +) ve iç (z ic) çeyrekler köşeli, dış-alt çeyrek yuvarlak (gövde salınımı)
+        k += bd.Box(5, 19, 33, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0, a[1], a[2] + ic * 2.5))).solid()
+        k += bd.Box(5, 33, 19, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0, a[1] - 14, a[2] + ic * 9.5))).solid()
+        ub = k if ub is None else ub + k
+    xs0 = a[0] - 16.5; Lx = x_dikme - xs0
+    ub += bd.Box(Lx, 5, 33, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((xs0, a[1] + 14, a[2] + ic * 2.5))).solid()    # üst perde
+    ub += bd.Box(Lx, 33, 5, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((xs0, a[1] - 14, a[2] + ic * 16.5))).solid()  # iç perde
+    ub = ub - cyl(a - [20, 0, 0], a + [20, 0, 0], 5.2) - cyl(a - [11.4, 0, 0], a + [11.4, 0, 0], 14.2)
+    add(ub, f"amortisor_ust_braketi_{tag}", "#94a3b8")
+    # şase kulakları (salıncak iç mafsalları; çift kesme, 5 mm 6061, şase borusuna kaynaklı) + cıvata takımları
+    for k in ("LF", "LR", "UF", "UR"):
+        P = h[k]
+        Qs = [_boru_kesisimi(P, P[0] + sx * (X_KULAK[0] + X_KULAK[1]) / 2, side) for sx in (-1, 1)]
+        add(kulak_cifti(P, Qs), f"salincak_kulagi_{ad}_{k}_{'sol' if side > 0 else 'sag'}", "#94a3b8")
+        add(civata_takimi(P, [1, 0, 0], X_KULAK[1], X_KULAK[1], ara=[(-X_KULAK[0], -H_YUVA), (H_YUVA, X_KULAK[0])]),
+            f"civata_M10x70_{ad}_{k}_{'sol' if side > 0 else 'sag'}", "#52525b")
+    add(civata_takimi(a, [-1, 0, 0], 16.5, 16.5), f"civata_M10x50_amortisor_ust_{tag}", "#52525b")
+    add(civata_takimi(b, [1, 0, 0], 15.5, 15.5), f"civata_M10x50_amortisor_alt_{tag}", "#52525b")
+    # rot / toe kolu
+    re = h["TRo"] - np.array([0, 13.0, 0])            # rot başı gözü porya kolunun altında
+    dr = (re - h["TRi"]) / np.linalg.norm(re - h["TRi"])
+    rot = cyl(h["TRi"] + dr * 4, re, 7) + housing(re, [0, 1, 0], 12, 13) + cyl(re - [0, 9, 0], h["TRo"] + [0, 10, 0], 5.0)
+    if ad == "arka":   # Rev B: toe kolu iç ucu — rot başı gözü (x ekseni) + şaseye çift kesmeli kulak (D5 borusu) + M10 cıvata
+        P = h["TRi"]
+        rot = rot + housing(P, [1, 0, 0], 11, 14) - cyl(P - [8, 0, 0], P + [8, 0, 0], 5.2)
+        Qs = [_boru_kesisimi(P, P[0] + sx * 10.5, side) for sx in (-1, 1)]
+        add(kulak_cifti(P, Qs, x_ic=8.0, x_dis=13.0, r=12.0), f"toe_kulagi_arka_{'sol' if side > 0 else 'sag'}", "#94a3b8")
+        add(civata_takimi(P, [1, 0, 0], 13.0, 13.0), f"civata_M10x45_toe_{tag}", "#52525b")
+    add(rot, f"{'rot' if ad == 'on' else 'toe_kolu'}_{tag}", "#64748b")
+    if teker:
+        wc = h["WC"]; t = cyl(wc - np.array([0, 0, 45]), wc + np.array([0, 0, 45]), 250, 185)
+        add(t, f"teker_{tag}", "#1f2937")
+    return parts
+
+def kremayer():
+    h = D["on"]["hardpoint"]; x, y, zi = h["TRi"][0], h["TRi"][1], h["TRi"][2]
+    s = cyl([x, y, -230], [x, y, 230], 22) + cyl([x, y, -zi], [x, y, zi], 10)
+    # Rev C: pinyon girişi direksiyon.py'de (kolon ekseninde)
+    s.label = "kremayer_merkez_girisli"; s.color = "#475569"
+    return s
+
+@model
+def suspansiyon():
+    parts = []
+    for ad in ("on", "arka"):
+        for side in (1, -1):
+            parts += corner(ad, side)
+    parts.append(kremayer())
+    return bd.Compound(parts, label="suspansiyon")
+
+if __name__ == "__main__":
+    s = suspansiyon()
+    print("parça:", len(s.shape.solids()))

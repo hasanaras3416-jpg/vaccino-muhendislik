@@ -1,0 +1,19 @@
+{
+ "yanal_kuvvet_N": 1318,
+ "yanal_moment_Nm": 361,
+ "fren_torku_Nm": 194,
+ "boyun_egilme_MPa": 49.2,
+ "boyun_burulma_MPa": 13.2,
+ "boyun_vm_MPa": 54.3,
+ "boyun_SF_akma": 12.0,
+ "boyun_SF_yorulma_1_2g": 6.2,
+ "rulman_P_normal_N": 2555,
+ "rulman_L10_milyon_devir": 2569,
+ "rulman_L10_km": "4.50e+06",
+ "rulman_statik_s0_viraj": 1.9,
+ "rulman_statik_s0_3g": 17.5,
+ "saplama_on_yukleme_N": 34348,
+ "saplama_ek_cekme_N": 4515,
+ "saplama_kesme_N": 1215,
+ "saplama_kayma_guvenligi": 4.2
+}

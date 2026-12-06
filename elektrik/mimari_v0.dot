@@ -1,0 +1,48 @@
+digraph V {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, label="Vaccino 26/27 — Elektrik / Elektronik Mimari v0 (3 Ara 2026)   ━ güç 48 V   ━ güç 12 V   ┅ CAN   ─ sinyal", labelloc=t, nodesep=0.35, ranksep=0.55, splines=spline];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#f8fafc", color="#475569"];
+  edge [fontname="DejaVu Sans", fontsize=8];
+  subgraph cluster_aku { label="TAHRİK AKÜSÜ — tek paket (57a-i)\nyalnız 1 (+) ve 1 (−) çıkış"; style="rounded,dashed"; color="#b91c1c"; fontsize=10;
+    hucre [label="14s3p Li-ion\n58,8 V maks (≤60 V, 57a)\n≈ 530–760 Wh (≤1000 Wh)", fillcolor="#fee2e2"];
+    bms [label="BMS (metal kasa)\nhücre aşırı/eksik gerilim,\naşırı akım → OTOMATİK ayırma\n(57d-i, 66c)", fillcolor="#fee2e2"];
+    hucre -> bms [dir=none]; }
+  sigorta [label="Ana sigorta\n(+) uçtan ≤300 mm\n(57e) — ör. 80 A ANL", shape=box, fillcolor="#fef3c7"];
+  kontaktor [label="Acil durdurma kontaktörü\nNORMALDE AÇIK (37e)\nhava aralığı ile fiziksel ayırma", fillcolor="#fef3c7"];
+  subgraph cluster_estop { label="Kontaktör bobin döngüsü — mantık devresi YOK (37e), açık devre = durdur (37b)"; style="rounded"; color="#b45309"; fontsize=9;
+    ic_ad [label="İç acil durdurma\n(sürücü erişir, 37g-i)"]; dis_ad [label="Dış acil durdurma\nkırmızı, kilitlenen, arkada (37g-h)"]; deadman [label="Dead-man anahtarı\n(37i; ADC'de muaf 402b-iii)"];
+    ic_ad -> dis_ad -> deadman [arrowhead=none]; }
+  joule [label="Shell joulemetresi\n(56) akü ile sistem arası", fillcolor="#e0f2fe"];
+  korna [label="Korna\nayrı sigorta, kontaktör öncesi\n(31d, 37j, 56c-iii)", fillcolor="#f1f5f9"];
+  bus48 [label="48 V dağıtım barası\nher çıkış sigortalı (57g)", shape=box, fillcolor="#fde68a"];
+  g4 [label="SEM-G4 motor sürücü\n(STM32G4, özel tasarım, 66a)\n+ giriş kondansatörü, ön şarj", fillcolor="#dcfce7"];
+  motor [label="3 faz BLDC\n48 V 1000 W\ndiferansiyelli", fillcolor="#dcfce7"];
+  dcdc12 [label="DC-DC 48→12 V\n≈300 W, izoleli", fillcolor="#ede9fe"];
+  dcdc19 [label="DC-DC 48→19 V\n≈100 W (Jetson)", fillcolor="#ede9fe"];
+  step [label="Direksiyon step sürücüsü\n(48 V) + NEMA 34\n+ EM kavrama (enerjisizde açık, 32d)", fillcolor="#f1f5f9"];
+  bus12 [label="12 V dağıtım\n(sigorta kutusu)", fillcolor="#ddd6fe"];
+  jetson [label="Jetson AGX Orin 64 GB\n(ICS, 411) — 30–60 W", fillcolor="#e0e7ff"];
+  zed [label="ZED 2i\n(USB 3)", fillcolor="#e0e7ff"]; lidar [label="Hesai JT128\n(Ethernet, 12 V)", fillcolor="#e0e7ff"];
+  stm_gaz [label="STM32 #1 GAZ\ngaz pedalı pot. → G4", fillcolor="#fff7ed"];
+  stm_fren [label="STM32 #2 FREN\npedal pot./basınç → aktüatör", fillcolor="#fff7ed"];
+  stm_dir [label="STM32 #3 DİREKSİYON\nenkoder + step komutu", fillcolor="#fff7ed"];
+  akt [label="Fren aktüatörü (12 V lineer)\npedalı çeker — pedal↔ana silindir\nrijit bağlantı korunur (51b)", fillcolor="#f1f5f9"];
+  lamba [label="Far/stop/sinyal (50)\n+ ADC turuncu lamba (412d)", fillcolor="#f1f5f9"];
+  emn [label="2× el emniyet düzeneği\n(412f) + otonom röle NO (412e)", fillcolor="#fff7ed"];
+  hucre:e -> sigorta [color="#b91c1c", penwidth=2.5, label="(+)"];
+  sigorta -> kontaktor [color="#b91c1c", penwidth=2.5];
+  sigorta -> korna [color="#b91c1c", penwidth=1.2, style=dashed];
+  deadman -> kontaktor [label="bobin", color="#b45309"];
+  kontaktor -> joule [color="#b91c1c", penwidth=2.5];
+  joule -> bus48 [color="#b91c1c", penwidth=2.5];
+  bus48 -> g4 [color="#b91c1c", penwidth=2.5]; g4 -> motor [color="#15803d", penwidth=2.5, label="3 faz"];
+  bus48 -> dcdc12 [color="#b91c1c", penwidth=1.5]; bus48 -> dcdc19 [color="#b91c1c", penwidth=1.5]; bus48 -> step [color="#b91c1c", penwidth=1.5];
+  dcdc19 -> jetson [color="#7c3aed", penwidth=1.5];
+  dcdc12 -> bus12 [color="#7c3aed", penwidth=1.5];
+  bus12 -> lidar [color="#7c3aed"]; bus12 -> akt [color="#7c3aed"]; bus12 -> lamba [color="#7c3aed"];
+  bus12 -> stm_gaz [color="#7c3aed"]; bus12 -> stm_fren [color="#7c3aed"]; bus12 -> stm_dir [color="#7c3aed"];
+  jetson -> zed [dir=both, label="USB"]; jetson -> lidar [dir=both, label="Eth"];
+  jetson -> stm_gaz [style=dashed, color="#0369a1", label="CAN"]; stm_gaz -> stm_fren [style=dashed, color="#0369a1", dir=both];
+  stm_fren -> stm_dir [style=dashed, color="#0369a1", dir=both]; stm_gaz -> g4 [style=dashed, color="#0369a1", label="CAN (FDCAN)"];
+  stm_fren -> akt [label="PWM / H-köprü"]; stm_dir -> step [label="STEP/DIR/EN"];
+  emn -> stm_fren; jetson -> lamba [label="ADC lambası\n(yalnız ICS)"];
+}

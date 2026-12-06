@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Vaccino Nextion 7" taslak</title>
+<style>
+:root{--bg:#090B0D;--pan:#14181B;--ln:#262C31;--tx:#F5F2ED;--mut:#8A9096;--au:#CBB98B;--ok:#4ADE80;--uy:#FBBF24;--hata:#F87171;--bl:#60A5FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:"DejaVu Sans","Arial",sans-serif;color:var(--tx)}
+.ekran{width:800px;height:480px;background:var(--bg);position:relative;overflow:hidden}
+.ust{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--ln);font-size:15px}
+.ust .mod{color:var(--au);letter-spacing:2px;font-weight:bold}
+.ust .dur{display:flex;gap:14px;color:var(--mut)}
+.nok{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px;vertical-align:middle}
+.alt{position:absolute;bottom:0;left:0;right:0;height:52px;display:flex;border-top:1px solid var(--ln)}
+.alt div{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--mut);letter-spacing:1px;border-right:1px solid var(--ln)}
+.alt div.aktif{color:var(--bg);background:var(--au);font-weight:bold}
+.govde{position:absolute;top:44px;bottom:52px;left:0;right:0;padding:14px 18px}
+.etk{font-size:13px;color:var(--mut);letter-spacing:1.5px}
+.buyuk{font-size:150px;font-weight:bold;line-height:1;letter-spacing:-4px}
+.orta{font-size:38px;font-weight:bold}
+.kucuk{font-size:22px;font-weight:bold}
+.kutu{background:var(--pan);border:1px solid var(--ln);border-radius:6px;padding:10px 12px}
+.bar{height:14px;background:#1d2327;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}
+.grid{display:grid;gap:10px}
+.uyari{position:absolute;left:18px;right:18px;bottom:62px;height:40px;border-radius:6px;display:flex;align-items:center;padding:0 14px;font-size:17px;font-weight:bold}
+.not{position:absolute;right:8px;top:48px;font-size:10px;color:#4b5258}
+table{border-collapse:collapse;width:100%;font-size:15px}td{padding:5px 4px;border-bottom:1px solid var(--ln)}td:last-child{text-align:right;font-weight:bold}
+</style></head><body>
+<div class="ekran" id="e"></div>
+<script>
+const V = {hiz:24.6, hedef:25, wh:118.4, whkm:6.9, kalan:745.6, soc:86, vbus:51.8, ibat:7.4, iq:9.1, rpm:842, tmos:34, tmot:41,
+  tur:"5/11", turSure:"03:41", toplam:"18:22", fark:"−0:07", fren:0, mod:"MANUEL", sayfa:0, link:true, adc:"HAZIR"};
+const sayfalar=["SÜRÜŞ","ENERJİ","SİSTEM","OTONOM"];
+function ust(){return `<div class="ust"><span class="mod">VACCINO · ${V.mod}</span><span class="dur">
+<span><i class="nok" style="background:var(--ok)"></i>SÜRÜCÜ</span><span><i class="nok" style="background:var(--ok)"></i>BMS</span>
+<span><i class="nok" style="background:${V.adc=="HAZIR"?"var(--ok)":"var(--uy)"}"></i>ADC</span><span style="color:var(--tx)">${V.toplam}</span></span></div>`}
+function alt(){return `<div class="alt">${sayfalar.map((s,i)=>`<div class="${i==V.sayfa?"aktif":""}">${s}</div>`).join("")}</div>`}
+const P=[
+()=>`<div class="govde" style="display:grid;grid-template-columns:330px 1fr;gap:16px">
+ <div><div class="etk">HIZ · km/sa</div><div class="buyuk">${V.hiz.toFixed(0)}</div>
+  <div style="margin-top:6px" class="bar"><i style="width:${V.hiz/40*100}%;background:var(--au)"></i></div>
+  <div class="etk" style="margin-top:6px">HEDEF ORTALAMA ${V.hedef} km/sa · FARK <b style="color:var(--ok)">${V.fark}</b></div></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;align-content:start">
+  <div class="kutu"><div class="etk">TUR</div><div class="orta">${V.tur}</div></div>
+  <div class="kutu"><div class="etk">TUR SÜRESİ</div><div class="orta">${V.turSure}</div></div>
+  <div class="kutu"><div class="etk">TÜKETİM Wh/km</div><div class="orta" style="color:var(--au)">${String(V.whkm).replace(".",",")}</div></div>
+  <div class="kutu"><div class="etk">BATARYA %</div><div class="orta">${V.soc}</div><div class="bar"><i style="width:${V.soc}%;background:var(--ok)"></i></div></div>
+  <div class="kutu" style="grid-column:span 2"><div class="etk">ANLIK GÜÇ · W</div><div style="display:flex;align-items:center;gap:12px">
+   <div class="kucuk" style="width:80px">${(V.vbus*V.ibat).toFixed(0)}</div><div class="bar" style="flex:1"><i style="width:${V.vbus*V.ibat/1000*100}%;background:var(--bl)"></i></div></div></div>
+ </div></div>`,
+()=>`<div class="govde grid" style="grid-template-columns:1fr 1fr 1fr">
+ <div class="kutu"><div class="etk">HARCANAN</div><div class="orta">${String(V.wh).replace(".",",")} <span class="etk">Wh</span></div><div class="etk">joulemetre karşılaştırması: ±%2</div></div>
+ <div class="kutu"><div class="etk">KALAN (864 Wh)</div><div class="orta">${V.kalan.toFixed(0)} <span class="etk">Wh</span></div></div>
+ <div class="kutu"><div class="etk">ORTALAMA</div><div class="orta" style="color:var(--au)">${String(V.whkm).replace(".",",")} <span class="etk">Wh/km</span></div></div>
+ <div class="kutu" style="grid-column:span 3"><table>
+  <tr><td>Paket gerilimi (15s LFP)</td><td>${String(V.vbus).replace(".",",")} V</td></tr><tr><td>Batarya akımı</td><td>${String(V.ibat).replace(".",",")} A</td></tr>
+  <tr><td>Hücre min / maks</td><td>3,44 / 3,47 V</td></tr><tr><td>Hücre sıcaklığı maks</td><td>29 °C</td></tr>
+  <tr><td>Şarj (bu sürüş)</td><td>2 213 mAh</td></tr></table></div></div>`,
+()=>`<div class="govde grid" style="grid-template-columns:1fr 1fr">
+ <div class="kutu"><table><tr><td>Motor sürücü SEM-G4</td><td style="color:var(--ok)">ÇALIŞIYOR</td></tr>
+  <tr><td>Faz akımı Iq / ref</td><td>${String(V.iq).replace(".",",")} / 9,5 A</td></tr><tr><td>Motor devri</td><td>${V.rpm} d/dk</td></tr>
+  <tr><td>MOSFET sıcaklığı</td><td>${V.tmos} °C</td></tr><tr><td>Motor sıcaklığı</td><td>${V.tmot} °C</td></tr><tr><td>UART bağlantısı</td><td style="color:var(--ok)">50 Hz</td></tr></table></div>
+ <div class="kutu"><table><tr><td>Fren basıncı ön / arka</td><td>${V.fren} / ${V.fren} bar</td></tr>
+  <tr><td>Fren motoru (MC2)</td><td>BEKLEMEDE</td></tr><tr><td>Direksiyon step</td><td style="color:var(--ok)">KAVRAMA AÇIK</td></tr>
+  <tr><td>12 V hat</td><td>12,1 V</td></tr><tr><td>Acil durdurma zinciri</td><td style="color:var(--ok)">KAPALI DEVRE</td></tr><tr><td>Hata kodu</td><td>—</td></tr></table></div></div>`,
+()=>`<div class="govde grid" style="grid-template-columns:1fr 1fr">
+ <div class="kutu"><div class="etk">OTONOM DURUM (Bölüm IV)</div><div class="orta" style="color:var(--au)">${V.adc}</div>
+  <div class="etk" style="margin-top:8px">Mod geçişi yalnız araç dururken · sürücü pedalı her zaman önceliklidir</div></div>
+ <div class="kutu"><table><tr><td>Jetson AGX Orin</td><td style="color:var(--ok)">HOST_CMD 20 Hz</td></tr>
+  <tr><td>LiDAR Hesai JT128</td><td style="color:var(--ok)">10 Hz</td></tr><tr><td>Kamera ZED 2i</td><td style="color:var(--ok)">15 Hz</td></tr>
+  <tr><td>Organizatör kutusu</td><td style="color:var(--ok)">BAĞLI</td></tr><tr><td>Uzaktan acil stop</td><td style="color:var(--ok)">HAZIR</td></tr></table></div></div>`
+];
+function ciz(uyari){document.getElementById("e").innerHTML=ust()+P[V.sayfa]()+alt()+(uyari?`<div class="uyari" style="background:${uyari[0]};color:#090B0D">${uyari[1]}</div>`:"")+'<div class="not">TASLAK · örnek veri</div>'}
+const q=new URLSearchParams(location.search); V.sayfa=+(q.get("s")||0);
+if(q.get("u")=="1"){V.mod="MANUEL";ciz(["var(--uy)","⚠ MOSFET 92 °C · AKIM SINIRI DÜŞÜRÜLDÜ"])} else if(q.get("u")=="2"){ciz(["var(--hata)","■ ACİL DURDURMA · MOTOR KESİLDİ"])} else ciz();
+</script></body></html>

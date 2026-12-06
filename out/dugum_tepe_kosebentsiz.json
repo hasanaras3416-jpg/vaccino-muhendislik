@@ -1,0 +1,139 @@
+{
+ "tepe_konum": [
+  1160.5,
+  13.3,
+  588.1
+ ],
+ "tepe_disinda_0mm": 284.1,
+ "tepe_disinda_1mm": 284.1,
+ "tepe_disinda_2mm": 284.1,
+ "tepe_disinda_3mm": 284.1,
+ "tepe_disinda_4mm": 221.8,
+ "tepe_disinda_6mm": 221.8,
+ "tepe_disinda_10mm": 221.8,
+ "akma_ustu_hacim_mm3": 434.5,
+ "akma_ustu_bolge_yaricap_mm": 45.7,
+ "akma_ustu_eleman": 582,
+ "akma_ustu_kumeler": [
+  {
+   "merkez": [
+    1180.2,
+    8.3,
+    611.2
+   ],
+   "eleman": 57
+  },
+  {
+   "merkez": [
+    1159.4,
+    15.7,
+    587.0
+   ],
+   "eleman": 257
+  },
+  {
+   "merkez": [
+    1166.7,
+    14.0,
+    581.9
+   ],
+   "eleman": 78
+  },
+  {
+   "merkez": [
+    1164.6,
+    -12.4,
+    590.6
+   ],
+   "eleman": 42
+  },
+  {
+   "merkez": [
+    1187.4,
+    10.3,
+    609.4
+   ],
+   "eleman": 37
+  },
+  {
+   "merkez": [
+    1159.1,
+    14.5,
+    610.5
+   ],
+   "eleman": 10
+  },
+  {
+   "merkez": [
+    1163.3,
+    24.0,
+    593.4
+   ],
+   "eleman": 29
+  },
+  {
+   "merkez": [
+    1158.7,
+    23.9,
+    588.5
+   ],
+   "eleman": 2
+  },
+  {
+   "merkez": [
+    1167.6,
+    -14.4,
+    582.7
+   ],
+   "eleman": 26
+  },
+  {
+   "merkez": [
+    1165.0,
+    4.2,
+    612.2
+   ],
+   "eleman": 8
+  },
+  {
+   "merkez": [
+    1156.9,
+    -12.9,
+    586.1
+   ],
+   "eleman": 2
+  },
+  {
+   "merkez": [
+    1200.0,
+    13.7,
+    596.6
+   ],
+   "eleman": 15
+  },
+  {
+   "merkez": [
+    1187.8,
+    11.2,
+    589.1
+   ],
+   "eleman": 5
+  },
+  {
+   "merkez": [
+    1176.2,
+    -5.0,
+    587.7
+   ],
+   "eleman": 13
+  },
+  {
+   "merkez": [
+    1193.2,
+    12.0,
+    606.2
+   ],
+   "eleman": 1
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "STEP (mevcut)": {
+  "kg_kuresiz": 17.34,
+  "kg_kureli": 17.37,
+  "eksen_m": 38.15,
+  "AM": [
+   1592.0,
+   306.0,
+   -0.0
+  ]
+ },
+ "v3 tam": {
+  "kg_kuresiz": 26.3,
+  "kg_kureli": 26.33,
+  "eksen_m": 59.5,
+  "AM": [
+   1535.0,
+   296.0,
+   -0.0
+  ]
+ },
+ "v3 koltuk rayı hariç": {
+  "kg_kuresiz": 25.34,
+  "kg_kureli": 25.36,
+  "eksen_m": 57.1,
+  "AM": [
+   1531.0,
+   308.0,
+   -0.0
+  ]
+ }
+}

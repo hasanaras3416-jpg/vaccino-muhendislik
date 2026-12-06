@@ -1,0 +1,308 @@
+{
+ "yukler": {
+  "on": {
+   "statik 1g": {
+    "teker_kuvveti_N": [
+     0.0,
+     488.0,
+     0.0
+    ],
+    "LBJ_N": 499.0,
+    "ust_on_N": -31.0,
+    "ust_arka_N": -24.0,
+    "rot_N": -10.0,
+    "amortisor_N": 1079.0,
+    "alt_pivot_N": [
+     248.0,
+     652.0
+    ],
+    "alt_bacak_vm_MPa": 50.3,
+    "alt_SF": 7.06,
+    "ust_bacak_sig_MPa": 0.3,
+    "ust_burkulma_SF": 8740.1,
+    "rot_burkulma_SF": 25126.0
+   },
+   "3g çukur": {
+    "teker_kuvveti_N": [
+     0.0,
+     1464.0,
+     0.0
+    ],
+    "LBJ_N": 1498.0,
+    "ust_on_N": -92.0,
+    "ust_arka_N": -71.0,
+    "rot_N": -30.0,
+    "amortisor_N": 3237.0,
+    "alt_pivot_N": [
+     743.0,
+     1956.0
+    ],
+    "alt_bacak_vm_MPa": 150.9,
+    "alt_SF": 2.35,
+    "ust_bacak_sig_MPa": 0.8,
+    "ust_burkulma_SF": 2913.4,
+    "rot_burkulma_SF": 8375.3
+   },
+   "viraj 1.2g (dış teker)": {
+    "teker_kuvveti_N": [
+     0.0,
+     984.0,
+     -1181.0
+    ],
+    "LBJ_N": 2151.0,
+    "ust_on_N": 190.0,
+    "ust_arka_N": 494.0,
+    "rot_N": 141.0,
+    "amortisor_N": 1923.0,
+    "alt_pivot_N": [
+     516.0,
+     520.0
+    ],
+    "alt_bacak_vm_MPa": 96.4,
+    "alt_SF": 3.68,
+    "ust_bacak_sig_MPa": 4.4,
+    "ust_burkulma_SF": null,
+    "rot_burkulma_SF": null
+   },
+   "fren 1g": {
+    "teker_kuvveti_N": [
+     697.0,
+     697.0,
+     0.0
+    ],
+    "LBJ_N": 1384.0,
+    "ust_on_N": -740.0,
+    "ust_arka_N": 577.0,
+    "rot_N": 20.0,
+    "amortisor_N": 1539.0,
+    "alt_pivot_N": [
+     2210.0,
+     1059.0
+    ],
+    "alt_bacak_vm_MPa": 80.7,
+    "alt_SF": 4.4,
+    "ust_bacak_sig_MPa": 6.5,
+    "ust_burkulma_SF": 363.1,
+    "rot_burkulma_SF": null
+   },
+   "fren 0.7g + viraj 0.7g": {
+    "teker_kuvveti_N": [
+     646.0,
+     923.0,
+     -646.0
+    ],
+    "LBJ_N": 1756.0,
+    "ust_on_N": -567.0,
+    "ust_arka_N": 818.0,
+    "rot_N": 101.0,
+    "amortisor_N": 1902.0,
+    "alt_pivot_N": [
+     1644.0,
+     1413.0
+    ],
+    "alt_bacak_vm_MPa": 100.6,
+    "alt_SF": 3.53,
+    "ust_bacak_sig_MPa": 7.2,
+    "ust_burkulma_SF": 474.4,
+    "rot_burkulma_SF": null
+   }
+  },
+  "arka": {
+   "statik 1g": {
+    "teker_kuvveti_N": [
+     0.0,
+     572.0,
+     0.0
+    ],
+    "LBJ_N": 585.0,
+    "ust_on_N": -36.0,
+    "ust_arka_N": -36.0,
+    "rot_N": -0.0,
+    "amortisor_N": 1392.0,
+    "alt_pivot_N": [
+     1394.0,
+     225.0
+    ],
+    "alt_bacak_vm_MPa": 58.8,
+    "alt_SF": 6.04,
+    "ust_bacak_sig_MPa": 0.3,
+    "ust_burkulma_SF": 7672.7,
+    "rot_burkulma_SF": 6.493162922445886e+20
+   },
+   "3g çukur": {
+    "teker_kuvveti_N": [
+     0.0,
+     1717.0,
+     0.0
+    ],
+    "LBJ_N": 1754.0,
+    "ust_on_N": -107.0,
+    "ust_arka_N": -107.0,
+    "rot_N": 0.0,
+    "amortisor_N": 4177.0,
+    "alt_pivot_N": [
+     4181.0,
+     674.0
+    ],
+    "alt_bacak_vm_MPa": 176.4,
+    "alt_SF": 2.01,
+    "ust_bacak_sig_MPa": 0.9,
+    "ust_burkulma_SF": 2557.6,
+    "rot_burkulma_SF": null
+   },
+   "viraj 1.2g (dış teker)": {
+    "teker_kuvveti_N": [
+     0.0,
+     1068.0,
+     -1282.0
+    ],
+    "LBJ_N": 2241.0,
+    "ust_on_N": 428.0,
+    "ust_arka_N": 428.0,
+    "rot_N": -0.0,
+    "amortisor_N": 2301.0,
+    "alt_pivot_N": [
+     1167.0,
+     1535.0
+    ],
+    "alt_bacak_vm_MPa": 101.6,
+    "alt_SF": 3.49,
+    "ust_bacak_sig_MPa": 3.8,
+    "ust_burkulma_SF": null,
+    "rot_burkulma_SF": 1.0229041151695779e+20
+   },
+   "fren 1g": {
+    "teker_kuvveti_N": [
+     364.0,
+     364.0,
+     0.0
+    ],
+    "LBJ_N": 717.0,
+    "ust_on_N": -279.0,
+    "ust_arka_N": 240.0,
+    "rot_N": -16.0,
+    "amortisor_N": 879.0,
+    "alt_pivot_N": [
+     1606.0,
+     859.0
+    ],
+    "alt_bacak_vm_MPa": 41.0,
+    "alt_SF": 8.66,
+    "ust_bacak_sig_MPa": 2.5,
+    "ust_burkulma_SF": 977.9,
+    "rot_burkulma_SF": 18083.6
+   },
+   "fren 0.7g + viraj 0.7g": {
+    "teker_kuvveti_N": [
+     501.0,
+     716.0,
+     -501.0
+    ],
+    "LBJ_N": 1313.0,
+    "ust_on_N": -204.0,
+    "ust_arka_N": 510.0,
+    "rot_N": -22.0,
+    "amortisor_N": 1617.0,
+    "alt_pivot_N": [
+     2164.0,
+     1705.0
+    ],
+    "alt_bacak_vm_MPa": 70.9,
+    "alt_SF": 5.0,
+    "ust_bacak_sig_MPa": 4.5,
+    "ust_burkulma_SF": 1335.9,
+    "rot_burkulma_SF": 13129.3
+   }
+  }
+ },
+ "yay": {
+  "on": [
+   {
+    "yay_lb_in": 250,
+    "yay_N_mm": 43.8,
+    "teker_rijitligi_N_mm": 8.45,
+    "fn_Hz": 2.18,
+    "statik_yay_kuvveti_N": 955,
+    "toplam_yay_basmasi_mm": 21.8,
+    "on_yukleme_mm": 10.8,
+    "amortisor_sonum_dusuk_hiz_Ns_m": 4049,
+    "amortisor_sonum_yuksek_hiz_Ns_m": 1869
+   },
+   {
+    "yay_lb_in": 300,
+    "yay_N_mm": 52.5,
+    "teker_rijitligi_N_mm": 10.14,
+    "fn_Hz": 2.37,
+    "statik_yay_kuvveti_N": 955,
+    "toplam_yay_basmasi_mm": 18.2,
+    "on_yukleme_mm": 7.2,
+    "amortisor_sonum_dusuk_hiz_Ns_m": 4435,
+    "amortisor_sonum_yuksek_hiz_Ns_m": 2047
+   },
+   {
+    "yay_lb_in": 350,
+    "yay_N_mm": 61.3,
+    "teker_rijitligi_N_mm": 11.83,
+    "fn_Hz": 2.55,
+    "statik_yay_kuvveti_N": 955,
+    "toplam_yay_basmasi_mm": 15.6,
+    "on_yukleme_mm": 4.6,
+    "amortisor_sonum_dusuk_hiz_Ns_m": 4790,
+    "amortisor_sonum_yuksek_hiz_Ns_m": 2211
+   }
+  ],
+  "arka": [
+   {
+    "yay_lb_in": 350,
+    "yay_N_mm": 61.3,
+    "teker_rijitligi_N_mm": 11.4,
+    "fn_Hz": 2.31,
+    "statik_yay_kuvveti_N": 1145,
+    "toplam_yay_basmasi_mm": 18.7,
+    "on_yukleme_mm": 7.7,
+    "amortisor_sonum_dusuk_hiz_Ns_m": 5296,
+    "amortisor_sonum_yuksek_hiz_Ns_m": 2444
+   },
+   {
+    "yay_lb_in": 400,
+    "yay_N_mm": 70.1,
+    "teker_rijitligi_N_mm": 13.03,
+    "fn_Hz": 2.46,
+    "statik_yay_kuvveti_N": 1145,
+    "toplam_yay_basmasi_mm": 16.4,
+    "on_yukleme_mm": 5.4,
+    "amortisor_sonum_dusuk_hiz_Ns_m": 5662,
+    "amortisor_sonum_yuksek_hiz_Ns_m": 2613
+   },
+   {
+    "yay_lb_in": 450,
+    "yay_N_mm": 78.8,
+    "teker_rijitligi_N_mm": 14.65,
+    "fn_Hz": 2.59,
+    "statik_yay_kuvveti_N": 1145,
+    "toplam_yay_basmasi_mm": 14.5,
+    "on_yukleme_mm": 3.5,
+    "amortisor_sonum_dusuk_hiz_Ns_m": 6006,
+    "amortisor_sonum_yuksek_hiz_Ns_m": 2772
+   }
+  ],
+  "roll": {
+   "K_roll_Nm_derece": 177,
+   "gradyan_derece_g": 4.25,
+   "sase_orani_temel": 2.2,
+   "sase_orani_B": 3.3,
+   "secilen_yaylar_lb_in": [
+    250,
+    350
+   ]
+  }
+ },
+ "boru": {
+  "cap": 20,
+  "et": 2,
+  "A": 113.1,
+  "I": 4637,
+  "malzeme": "E355+N",
+  "SY": 355.0
+ }
+}

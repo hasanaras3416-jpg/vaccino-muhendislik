@@ -1,0 +1,22 @@
+digraph F {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, label="Vaccino — Fren Sistemi v1: pedal hattı + elektrikli hat, her devrede MEKİK VALF (shuttle) ile birleşir — yüksek basınçlı kaynak kazanır", labelloc=t, nodesep=0.45, ranksep=0.7];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#f8fafc", color="#475569"];
+  edge [fontname="DejaVu Sans", fontsize=8];
+  pedal [label="Fren pedalı (tek)\n+ potansiyometre + stop anahtarı", fillcolor="#fff7ed"];
+  mc1 [label="ANA SİLİNDİR #1 (pedal)\ntandem 5/8\", rijit itme (51b)", fillcolor="#e0f2fe"];
+  subgraph cluster_e { label="Elektrikli basınç kaynağı (STM32 #2)"; style="rounded,dashed"; color="#7c3aed"; fontsize=9;
+    mot [label="DC motor + vidalı mil\n(≈0,4 N·m, 12 V)", fillcolor="#ede9fe"];
+    mc2 [label="ANA SİLİNDİR #2 (motorlu)\ntandem 5/8\" — 51e: en fazla 2 ✓", fillcolor="#ede9fe"];
+    mot -> mc2 [label="itme ≈1 kN"]; }
+  sv1 [label="Mekik valf ÖN\n(shuttle, fren sınıfı)", shape=diamond, fillcolor="#fef3c7"];
+  sv2 [label="Mekik valf ARKA", shape=diamond, fillcolor="#fef3c7"];
+  ps [label="Basınç sensörleri\npedal hattı + çıkış\n→ sürücü basarsa otonom KAPANIR (412c)", fillcolor="#fff7ed"];
+  on1 [label="Ön sol kaliper", fillcolor="#fee2e2"]; on2 [label="Ön sağ kaliper", fillcolor="#fee2e2"];
+  ar1 [label="Arka sol kaliper", fillcolor="#dcfce7"]; ar2 [label="Arka sağ kaliper", fillcolor="#dcfce7"];
+  pedal -> mc1 [penwidth=2.5, label="rijit"];
+  mc1 -> sv1 [color="#b91c1c", penwidth=2, label="pedal ön"]; mc1 -> sv2 [color="#15803d", penwidth=2, label="pedal arka"];
+  mc2 -> sv1 [color="#b91c1c", style=dashed, penwidth=2, label="motor ön"]; mc2 -> sv2 [color="#15803d", style=dashed, penwidth=2, label="motor arka"];
+  sv1 -> on1 [color="#b91c1c", penwidth=2]; sv1 -> on2 [color="#b91c1c", penwidth=2];
+  sv2 -> ar1 [color="#15803d", penwidth=2]; sv2 -> ar2 [color="#15803d", penwidth=2];
+  sv1 -> ps [style=dotted]; mc1 -> ps [style=dotted];
+}

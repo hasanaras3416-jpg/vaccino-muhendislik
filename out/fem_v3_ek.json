@@ -1,0 +1,38 @@
+[
+ {
+  "durum": "Çeki kancası 2.9 kN düz (Madde 46j, araç+sürücü)",
+  "vm_maks": 18.5,
+  "SF_min": 5.56,
+  "kritik": "kaynak @ [285.0, 0.0, 0.0] ([395.0, 0.0, 250.0]→[285.0, 0.0, 0.0])",
+  "kritik_grup": "D10 burun taban X",
+  "vm_kritik": 18.5,
+  "u_maks": 0.17
+ },
+ {
+  "durum": "Çeki kancası 2.9 kN 30° yana",
+  "vm_maks": 56.7,
+  "SF_min": 1.82,
+  "kritik": "kaynak @ [175.0, 0.0, -250.0] ([0.0, 0.0, -250.0]→[175.0, 0.0, -250.0])",
+  "kritik_grup": "mevcut",
+  "vm_kritik": 56.7,
+  "u_maks": 0.54
+ },
+ {
+  "durum": "Omuz kemeri 2×200 N ileri (Madde 29d)",
+  "vm_maks": 44.5,
+  "SF_min": 2.32,
+  "kritik": "kaynak @ [2150.0, 550.0, 600.0] ([2150.0, 550.0, 100.0]→[2150.0, 550.0, 600.0])",
+  "kritik_grup": "D8 omuz kemeri enine",
+  "vm_kritik": 44.5,
+  "u_maks": 3.94
+ },
+ {
+  "durum": "Omuz kemeri 2×400 N (×2 pay)",
+  "vm_maks": 88.9,
+  "SF_min": 1.16,
+  "kritik": "kaynak @ [2150.0, 550.0, 600.0] ([2150.0, 550.0, 100.0]→[2150.0, 550.0, 600.0])",
+  "kritik_grup": "D8 omuz kemeri enine",
+  "vm_kritik": 88.9,
+  "u_maks": 7.88
+ }
+]

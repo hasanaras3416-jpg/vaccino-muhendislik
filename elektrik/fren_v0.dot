@@ -1,0 +1,15 @@
+digraph F {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=11, label="Vaccino — Fren Sistemi v0 (Madde 51): pedal → tandem ana silindir RİJİT; otonom fren = pedalı çeken elektrikli aktüatör", labelloc=t, nodesep=0.4];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#f8fafc", color="#475569"];
+  edge [fontname="DejaVu Sans", fontsize=8];
+  pedal [label="Fren pedalı (tek, ≥2500 mm²)\noran ≈4:1, ayak ≈260 N @0,8 g\n+ pedal potansiyometresi\n+ fren lambası anahtarı", fillcolor="#fff7ed"];
+  akt [label="Lineer aktüatör 12 V\n≈300 N, 50 mm, ≥40 mm/s\npedalı ÇEKER (bağımsız, enerjisizde serbest)\n— STM32 #2 kumanda eder", fillcolor="#ede9fe"];
+  park [label="Park freni: pedal kilit\nmandalı (kemerli erişim, 51f)\n%20 eğim: 116 N·m toplam", fillcolor="#f1f5f9"];
+  mc [label="Tandem ana silindir 5/8\"\n(tek, çift devreli — 51e)\nrezervuar + basınç sensörü 0–100 bar", fillcolor="#e0f2fe"];
+  on1 [label="Ön sol kaliper\n2 piston Ø25 · Ø160×3,5 disk", fillcolor="#fee2e2"]; on2 [label="Ön sağ kaliper", fillcolor="#fee2e2"];
+  ar1 [label="Arka sol kaliper", fillcolor="#dcfce7"]; ar2 [label="Arka sağ kaliper", fillcolor="#dcfce7"];
+  pedal -> mc [label="rijit itme çubuğu (51b)", penwidth=2.5];
+  akt -> pedal [label="çekme bağlantısı"]; park -> pedal [style=dashed];
+  mc -> on1 [label="DEVRE 1 (ön) ≈53 bar", color="#b91c1c", penwidth=2]; mc -> on2 [color="#b91c1c", penwidth=2];
+  mc -> ar1 [label="DEVRE 2 (arka) ≈36 bar", color="#15803d", penwidth=2]; mc -> ar2 [color="#15803d", penwidth=2];
+}

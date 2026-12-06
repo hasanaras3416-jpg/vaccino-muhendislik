@@ -1,0 +1,177 @@
+{
+ "diferansiyel_ortada": {
+  "sol": {
+   "ic_mafsal_z": 96.0,
+   "mafsal_merkezleri_arasi_mm": 329.0,
+   "satirlar": [
+    {
+     "hareket": -25,
+     "boy_mm": 329.6,
+     "ic_aci": 4.18,
+     "dis_aci": 3.47,
+     "dalma_mm": 0.6
+    },
+    {
+     "hareket": -10,
+     "boy_mm": 329.4,
+     "ic_aci": 1.67,
+     "dis_aci": 1.37,
+     "dalma_mm": 0.4
+    },
+    {
+     "hareket": 0,
+     "boy_mm": 329.0,
+     "ic_aci": 0.0,
+     "dis_aci": 0.0,
+     "dalma_mm": 0.0
+    },
+    {
+     "hareket": 10,
+     "boy_mm": 328.4,
+     "ic_aci": 1.67,
+     "dis_aci": 1.36,
+     "dalma_mm": -0.6
+    },
+    {
+     "hareket": 20,
+     "boy_mm": 327.5,
+     "ic_aci": 3.34,
+     "dis_aci": 2.7,
+     "dalma_mm": -1.5
+    }
+   ]
+  },
+  "sag": {
+   "ic_mafsal_z": -96.0,
+   "mafsal_merkezleri_arasi_mm": 329.0,
+   "satirlar": [
+    {
+     "hareket": -25,
+     "boy_mm": 329.6,
+     "ic_aci": 4.18,
+     "dis_aci": 3.47,
+     "dalma_mm": 0.6
+    },
+    {
+     "hareket": -10,
+     "boy_mm": 329.4,
+     "ic_aci": 1.67,
+     "dis_aci": 1.37,
+     "dalma_mm": 0.4
+    },
+    {
+     "hareket": 0,
+     "boy_mm": 329.0,
+     "ic_aci": 0.0,
+     "dis_aci": 0.0,
+     "dalma_mm": 0.0
+    },
+    {
+     "hareket": 10,
+     "boy_mm": 328.4,
+     "ic_aci": 1.67,
+     "dis_aci": 1.36,
+     "dalma_mm": -0.6
+    },
+    {
+     "hareket": 20,
+     "boy_mm": 327.5,
+     "ic_aci": 3.34,
+     "dis_aci": 2.7,
+     "dalma_mm": -1.5
+    }
+   ]
+  }
+ },
+ "diferansiyel_30mm_sola": {
+  "sol": {
+   "ic_mafsal_z": 126.0,
+   "mafsal_merkezleri_arasi_mm": 299.0,
+   "satirlar": [
+    {
+     "hareket": -25,
+     "boy_mm": 299.7,
+     "ic_aci": 4.6,
+     "dis_aci": 3.89,
+     "dalma_mm": 0.7
+    },
+    {
+     "hareket": -10,
+     "boy_mm": 299.4,
+     "ic_aci": 1.84,
+     "dis_aci": 1.54,
+     "dalma_mm": 0.4
+    },
+    {
+     "hareket": 0,
+     "boy_mm": 299.0,
+     "ic_aci": 0.0,
+     "dis_aci": 0.0,
+     "dalma_mm": 0.0
+    },
+    {
+     "hareket": 10,
+     "boy_mm": 298.4,
+     "ic_aci": 1.84,
+     "dis_aci": 1.53,
+     "dalma_mm": -0.6
+    },
+    {
+     "hareket": 20,
+     "boy_mm": 297.5,
+     "ic_aci": 3.68,
+     "dis_aci": 3.04,
+     "dalma_mm": -1.5
+    }
+   ]
+  },
+  "sag": {
+   "ic_mafsal_z": -66.0,
+   "mafsal_merkezleri_arasi_mm": 359.0,
+   "satirlar": [
+    {
+     "hareket": -25,
+     "boy_mm": 359.6,
+     "ic_aci": 3.83,
+     "dis_aci": 3.12,
+     "dalma_mm": 0.6
+    },
+    {
+     "hareket": -10,
+     "boy_mm": 359.4,
+     "ic_aci": 1.53,
+     "dis_aci": 1.24,
+     "dalma_mm": 0.4
+    },
+    {
+     "hareket": 0,
+     "boy_mm": 359.0,
+     "ic_aci": 0.0,
+     "dis_aci": 0.0,
+     "dalma_mm": 0.0
+    },
+    {
+     "hareket": 10,
+     "boy_mm": 358.3,
+     "ic_aci": 1.53,
+     "dis_aci": 1.22,
+     "dalma_mm": -0.7
+    },
+    {
+     "hareket": 20,
+     "boy_mm": 357.4,
+     "ic_aci": 3.06,
+     "dis_aci": 2.42,
+     "dalma_mm": -1.6
+    }
+   ]
+  }
+ },
+ "tork": {
+  "cikis_nominal_Nm": 21.2,
+  "mil_basina_nominal_Nm": 10.6,
+  "teker_kayma_siniri_Nm": 143.1,
+  "kayma_torkunda_mil_kayma_gerilmesi_MPa": 148.3,
+  "hiz_kmh_450rpm": 42.4
+ }
+}

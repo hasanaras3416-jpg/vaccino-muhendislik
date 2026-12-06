@@ -1,0 +1,22 @@
+# 06 — Web sitesi (vaccino-showcase)
+
+- **Depo:** https://github.com/hasanaras3416-jpg/vaccino-showcase. Kaptanın hesabı; GitHub Pages üzerinden yayında.
+  - Deponun kendi `CLAUDE.md` ve `AGENTS.md` dosyaları var. Yeni sohbette önce onları okuyun.
+- **Çalışma kuralları:**
+  - Yeni dal açılıp PR ile `main`'e birleştiriliyor. Kaptan birleştirmeye izin verdi.
+  - Dallar `git push -u` ile gönderiliyor.
+  - Commit kimliği: `-c user.name="Vaccino" -c user.email="noreply@anthropic.com"`.
+- **Yapılanlar (birleştirilen PR'lar):**
+  - **#5 civarı:** Gerçek CAD aracı (GLB) siteye kondu. Eski site şaseden önce yapılmıştı; güncel mühendislikle değiştirildi.
+  - **#6:** Teker dönüş ekseni düzeltildi, hub motor seçeneği tamamen kaldırıldı. Sürücü Stüdyosu'na ekibin sürücü modeli (Blender) kondu.
+  - **#7:**
+    - Süspansiyon yaylanma ve direksiyon dönüş animasyonları.
+    - Elektrik akışı: 2B animasyonlu şema + 3B hat akışı (akü (+) → sürücü/dönüştürücü → bilgisayar/motor).
+    - Fren hattı taban altında.
+    - Sürücü ekipmanı için ürün önerileri (kask, tulum, eldiven) ve linkleri.
+    - Spotify Wrapped tarzı yarışma/sezon kartları.
+  - **#8:** Direksiyon yönü düzeltildi (iki teker ters dönüyordu). Yarışma logoları kartın tamamını kaplıyor.
+- **Araçlar:**
+  - `araclar/site_glb.py`, `site_kinematik.py`, `site_hatlar.py`, `site_veri_guncelle.py`: Siteye veri ve GLB üretimi.
+  - `export/site/`: Üretilen dosyalar.
+- **AÇIK:** Site, GT kabuktan önceki şase/mekanik aracı gösteriyor. v7 kabuklu aracın GLB'si, render'lar ve güncel ölçüler siteye taşınmalı.

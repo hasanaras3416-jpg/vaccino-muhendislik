@@ -1,0 +1,67 @@
+{
+ "tepe_konum": [
+  1160.5,
+  13.3,
+  588.1
+ ],
+ "tepe_disinda_0mm": 268.7,
+ "tepe_disinda_1mm": 213.2,
+ "tepe_disinda_2mm": 211.4,
+ "tepe_disinda_3mm": 211.4,
+ "tepe_disinda_4mm": 180.5,
+ "tepe_disinda_6mm": 180.5,
+ "tepe_disinda_10mm": 180.5,
+ "akma_ustu_hacim_mm3": 144.9,
+ "akma_ustu_bolge_yaricap_mm": 38.3,
+ "akma_ustu_eleman": 201,
+ "akma_ustu_kumeler": [
+  {
+   "merkez": [
+    1162.9,
+    13.9,
+    583.9
+   ],
+   "eleman": 151
+  },
+  {
+   "merkez": [
+    1157.7,
+    13.9,
+    588.8
+   ],
+   "eleman": 20
+  },
+  {
+   "merkez": [
+    1164.1,
+    -11.8,
+    591.9
+   ],
+   "eleman": 15
+  },
+  {
+   "merkez": [
+    1174.9,
+    11.4,
+    585.2
+   ],
+   "eleman": 10
+  },
+  {
+   "merkez": [
+    1165.5,
+    4.4,
+    612.7
+   ],
+   "eleman": 4
+  },
+  {
+   "merkez": [
+    1197.4,
+    13.1,
+    598.0
+   ],
+   "eleman": 1
+  }
+ ]
+}

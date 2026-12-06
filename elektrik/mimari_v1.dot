@@ -1,0 +1,31 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=10, bgcolor="white", nodesep=0.35, ranksep=0.55, label="Vaccino v3.1 · güç ve kontrol mimarisi (v1, 3 Ara 2026) · kalın: 48 V, ince: 12/5 V, kesik: veri", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9, fillcolor="#f5f6f8", color="#14213d"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#14213d"];
+  subgraph cluster_aku { label="Akü paketi (çelik tepsi, saydam PC kutu)"; style="rounded"; color="#b8962e";
+    aku [label="15s3p LiFePO₄\n48 V nom · 54,75 V maks\n18 Ah · 864 Wh", fillcolor="#fbf3dc"]; bms [label="BMS 15s\n(paket içinde)"]; }
+  sig [label="Ana sigorta F1 40 A\n(+ kutbuna ≤ 300 mm)", fillcolor="#fde8e8"];
+  kont [label="Acil durdurma kontaktörü K1\nnormalde açık, mantıksız bobin\n(Madde 37e)", fillcolor="#fde8e8"];
+  zincir [label="Bobin zinciri (seri NC):\niç acil stop (panel) · dış acil stop (arka)\nana anahtar · BMS izin kontağı", shape=note, fillcolor="white"];
+  joule [label="Joulemetre\n(Madde 56)"];
+  korna [label="Korna (doğrudan aküden,\nMadde 31d / 56c-iii)"];
+  sem [label="SEM-G4 motor sürücü\nSTM32G474 · FOC · 6×100 V MOSFET", fillcolor="#e8eef8"];
+  motor [label="48 V 1 kW\ndiferansiyelli motor\n5 telli hall + NTC"];
+  dcdc [label="DC-DC 48→12 V\n≥ 200 W (öneri)"];
+  dcdc5 [label="12→5 V\n(kart üstü)"];
+  ark [label="STM32F103 #1\naraç kartı (gaz)\npedal pot · dead-man · 412f"];
+  frk [label="STM32F103 #2\nfren kartı\n2 basınç sensörü · H-köprü"];
+  drk [label="STM32F103 #3\ndireksiyon kartı\nenkoder · STEP/DIR · kavrama"];
+  mc2 [label="Fren motoru\n(MC2 vidalı mil)"]; step [label="Step motor\n+ kavrama"];
+  jet [label="Jetson AGX Orin 64 GB\n(ICS, Madde 411)", fillcolor="#e8eef8"];
+  lid [label="Hesai JT128"]; zed [label="ZED 2i"]; nex [label="Nextion 7\"\n800×480"];
+  lamba [label="Turuncu otonom lamba\n(yalnız ICS, 412d)"]; role [label="Org. rölesi NO\n(412e)"];
+  aku -> bms [penwidth=2.2]; bms -> sig [penwidth=2.2]; sig -> kont [penwidth=2.2]; kont -> joule [penwidth=2.2];
+  joule -> sem [penwidth=2.2, label="4 mm²"]; joule -> dcdc [penwidth=1.6, label="1 mm²"]; sem -> motor [penwidth=2.2, label="3 faz 4 mm²"];
+  zincir -> kont [style=dotted, arrowhead=tee, label="bobin"]; aku -> korna [color="#999999"];
+  dcdc -> ark; dcdc -> frk; dcdc -> drk; dcdc -> jet; dcdc -> lid; dcdc -> dcdc5; dcdc5 -> nex; frk -> mc2; drk -> step;
+  ark -> sem [style=dashed, label="UART 230400\nDRIVE/TLM"]; ark -> nex [style=dashed, label="UART"];
+  jet -> ark [style=dashed, label="CAN 500k\nHOST_CMD"]; ark -> frk [style=dashed, label="CAN"]; ark -> drk [style=dashed, label="CAN"];
+  lid -> jet [style=dashed, label="Ethernet"]; zed -> jet [style=dashed, label="USB 3"]; jet -> lamba [style=dashed]; jet -> role [style=dashed];
+  ark -> sem [style=dotted, label="ESTOP_IN (donanım)"];
+}

@@ -1,0 +1,82 @@
+{
+ "yerlesim": {
+  "ic_mafsal_z": 136.0,
+  "dis_mafsal_z": 385.0,
+  "mafsal_merkezleri_arasi_mm": 249.0,
+  "mafsal": {
+   "delik": 20,
+   "govde_cap": 40.0,
+   "boy": 104.0
+  }
+ },
+ "kinematik": [
+  {
+   "hareket": -25,
+   "mafsal_arasi_mm": 249.85,
+   "ic_aci": 5.38,
+   "dis_aci": 4.64,
+   "dalma_mm": 0.85
+  },
+  {
+   "hareket": -20,
+   "mafsal_arasi_mm": 249.77,
+   "ic_aci": 4.3,
+   "dis_aci": 3.7,
+   "dalma_mm": 0.77
+  },
+  {
+   "hareket": -10,
+   "mafsal_arasi_mm": 249.47,
+   "ic_aci": 2.15,
+   "dis_aci": 1.84,
+   "dalma_mm": 0.47
+  },
+  {
+   "hareket": 0,
+   "mafsal_arasi_mm": 249.0,
+   "ic_aci": 0.0,
+   "dis_aci": 0.0,
+   "dalma_mm": 0.0
+  },
+  {
+   "hareket": 10,
+   "mafsal_arasi_mm": 248.35,
+   "ic_aci": 2.15,
+   "dis_aci": 1.82,
+   "dalma_mm": -0.65
+  },
+  {
+   "hareket": 20,
+   "mafsal_arasi_mm": 247.52,
+   "ic_aci": 4.3,
+   "dis_aci": 3.62,
+   "dalma_mm": -1.48
+  }
+ ],
+ "maks_aci_derece": 5.38,
+ "dalma_araligi_mm": [
+  -1.48,
+  0.85
+ ],
+ "hiz_dalgalanmasi_tek_mafsal_yuzde": 0.44,
+ "tork": {
+  "motor_tepe_teker_Nm": 32.0,
+  "kayma_siniri_teker_Nm": 149.4
+ },
+ "gerilmeler_MPa": {
+  "ara mil Ø20 gövde, kayma sınırında": 95.1,
+  "ara mil kama kökü Ø16 (6×16×20), kayma sınırında": 185.8,
+  "ara mil kama kökü Ø16, motor tepe torkunda": 39.8,
+  "dış saplama kama kökü Ø23 (6×23×28), kayma sınırında": 62.6
+ },
+ "akma_kayma_MPa": 375.0,
+ "SF_akma_kayma_siniri": 2.02,
+ "kama_yuzey_basinci_MPa": {
+  "kayar kama 6×16×20, temas 60 mm, kayma sınırında": 30.8,
+  "kayar kama, motor tepe torkunda (kayarken sınır ≈20)": 6.6,
+  "flanş kaması 6×23×28, temas 30 mm, kayma sınırında (sınır ≈100)": 34.7
+ },
+ "kritik_devir_rpm": 39311,
+ "calisma_devri_rpm": 450,
+ "yorulma_notu": "Burulma yorulması: motor tepe torkunda kama kökü 40 MPa; 42CrMo4 QT burulma yorulma sınırı ≈ 270 MPa / Kt(≈2) ≈ 135 MPa → SF ≈ 3,4"
+}

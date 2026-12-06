@@ -1,0 +1,227 @@
+{
+ "durumlar": [
+  {
+   "kremayer_mm": -48.0,
+   "yaylanma_mm": -25.0,
+   "direksiyon_derece": 20.96,
+   "kamber_derece": 0.24,
+   "en_kucuk_mm": 33.7,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.5,
+    "don<->ust": 33.7,
+    "don<->rot": 37.6,
+    "don<->yay_govde": 187.5,
+    "don<->yay_mil": 152.2,
+    "don<->sabit": 69.6,
+    "dik<->yay_govde": 70.9,
+    "rot<->alt": 59.1,
+    "rot<->yay_mil": 111.9,
+    "rot<->sabit": 39.6
+   }
+  },
+  {
+   "kremayer_mm": -48.0,
+   "yaylanma_mm": 0.0,
+   "direksiyon_derece": 20.74,
+   "kamber_derece": 0.93,
+   "en_kucuk_mm": 33.7,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.5,
+    "don<->ust": 33.7,
+    "don<->rot": 36.7,
+    "don<->yay_govde": 181.4,
+    "don<->yay_mil": 146.5,
+    "don<->sabit": 70.8,
+    "dik<->yay_govde": 66.7,
+    "rot<->alt": 59.7,
+    "rot<->yay_mil": 111.7,
+    "rot<->sabit": 39.7
+   }
+  },
+  {
+   "kremayer_mm": -48.0,
+   "yaylanma_mm": 20.0,
+   "direksiyon_derece": 20.52,
+   "kamber_derece": 1.56,
+   "en_kucuk_mm": 33.7,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.5,
+    "don<->ust": 33.7,
+    "don<->rot": 35.9,
+    "don<->yay_govde": 172.9,
+    "don<->yay_mil": 141.8,
+    "don<->sabit": 64.5,
+    "dik<->yay_govde": 61.0,
+    "rot<->alt": 60.2,
+    "rot<->yay_mil": 111.5,
+    "rot<->sabit": 39.7
+   }
+  },
+  {
+   "kremayer_mm": 0.0,
+   "yaylanma_mm": -25.0,
+   "direksiyon_derece": 0.0,
+   "kamber_derece": -0.75,
+   "en_kucuk_mm": 35.6,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.4,
+    "don<->ust": 35.6,
+    "don<->rot": 44.2,
+    "don<->yay_govde": 95.2,
+    "don<->yay_mil": 65.5,
+    "don<->sabit": 99.9,
+    "dik<->yay_govde": 71.9,
+    "rot<->alt": 76.4,
+    "rot<->yay_mil": 106.6,
+    "rot<->sabit": 70.9
+   }
+  },
+  {
+   "kremayer_mm": 0.0,
+   "yaylanma_mm": 0.0,
+   "direksiyon_derece": -0.0,
+   "kamber_derece": -0.0,
+   "en_kucuk_mm": 35.6,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.4,
+    "don<->ust": 35.6,
+    "don<->rot": 44.4,
+    "don<->yay_govde": 96.2,
+    "don<->yay_mil": 71.5,
+    "don<->sabit": 90.5,
+    "dik<->yay_govde": 67.7,
+    "rot<->alt": 77.2,
+    "rot<->yay_mil": 106.4,
+    "rot<->sabit": 71.9
+   }
+  },
+  {
+   "kremayer_mm": 0.0,
+   "yaylanma_mm": 20.0,
+   "direksiyon_derece": -0.0,
+   "kamber_derece": 0.68,
+   "en_kucuk_mm": 35.6,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.4,
+    "don<->ust": 35.6,
+    "don<->rot": 44.5,
+    "don<->yay_govde": 89.4,
+    "don<->yay_mil": 69.5,
+    "don<->sabit": 81.3,
+    "dik<->yay_govde": 61.9,
+    "rot<->alt": 77.5,
+    "rot<->yay_mil": 106.2,
+    "rot<->sabit": 60.0
+   }
+  },
+  {
+   "kremayer_mm": 48.0,
+   "yaylanma_mm": -25.0,
+   "direksiyon_derece": -23.46,
+   "kamber_derece": -2.84,
+   "en_kucuk_mm": 32.9,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.5,
+    "don<->ust": 32.9,
+    "don<->rot": 45.4,
+    "don<->yay_govde": 144.6,
+    "don<->yay_mil": 118.0,
+    "don<->sabit": 60.1,
+    "dik<->yay_govde": 60.0,
+    "rot<->alt": 97.9,
+    "rot<->yay_mil": 71.5,
+    "rot<->sabit": 88.4
+   }
+  },
+  {
+   "kremayer_mm": 48.0,
+   "yaylanma_mm": 0.0,
+   "direksiyon_derece": -23.27,
+   "kamber_derece": -2.13,
+   "en_kucuk_mm": 32.9,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.5,
+    "don<->ust": 32.9,
+    "don<->rot": 44.9,
+    "don<->yay_govde": 137.8,
+    "don<->yay_mil": 113.2,
+    "don<->sabit": 50.4,
+    "dik<->yay_govde": 57.1,
+    "rot<->alt": 92.4,
+    "rot<->yay_mil": 71.6,
+    "rot<->sabit": 88.7
+   }
+  },
+  {
+   "kremayer_mm": 48.0,
+   "yaylanma_mm": 20.0,
+   "direksiyon_derece": -23.04,
+   "kamber_derece": -1.47,
+   "en_kucuk_mm": 33.0,
+   "en_yakin": "don<->ust",
+   "mesafeler": {
+    "don<->alt": 69.5,
+    "don<->ust": 33.0,
+    "don<->rot": 44.7,
+    "don<->yay_govde": 130.0,
+    "don<->yay_mil": 109.2,
+    "don<->sabit": 36.2,
+    "dik<->yay_govde": 53.6,
+    "rot<->alt": 88.1,
+    "rot<->yay_mil": 71.7,
+    "rot<->sabit": 88.5
+   }
+  }
+ ],
+ "bump_steer": [
+  [
+   -25.0,
+   0.0
+  ],
+  [
+   -20.0,
+   0.001
+  ],
+  [
+   -15.0,
+   0.001
+  ],
+  [
+   -10.0,
+   0.001
+  ],
+  [
+   -5.0,
+   0.001
+  ],
+  [
+   0.0,
+   -0.0
+  ],
+  [
+   5.0,
+   -0.001
+  ],
+  [
+   10.0,
+   -0.001
+  ],
+  [
+   15.0,
+   -0.001
+  ],
+  [
+   20.0,
+   -0.001
+  ]
+ ],
+ "bump_steer_aralik_derece": 0.002
+}

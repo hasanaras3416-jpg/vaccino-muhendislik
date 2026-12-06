@@ -1,0 +1,177 @@
+[
+ {
+  "kod": "VAC-GBK-PO-F",
+  "ad": "Porya ön (sol; sağ ayna)",
+  "adet": "1 sol + 1 sağ",
+  "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
+  "stok": "Levha/blok EN AW-7075-T651, 120 × 250 × 300 mm",
+  "Rp02_min": "≥ 360 (t 100–120 mm, EN 485-2 sınırında; sertifika ile teyit)",
+  "Rm_min": "≥ 460",
+  "islem": "5 eksen",
+  "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
+  "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 0.827,
+  "olcu_mm": [
+   236.6,
+   287.0,
+   112.8
+  ],
+  "kritik": [
+   "Rulman yuvası Ø72 M7, derinlik 37 (iç omuz Ø66)",
+   "DIN 472 72×2,5 segman kanalı: Ø75,5 H12 × 2,65 H13",
+   "Rotil gözleri Ø19 K7 (SKF GE 10 E pres), göz boyu 12 −0,1",
+   "Rot başı deliği Ø10,2 (SIKAC 10 M, M10 cıvata)",
+   "Kaliper kulağı 2× M8 (kaliper seçilince teyit)",
+   "Yuva ekseni ↔ rotil gözleri konumu ±0,05"
+  ]
+ },
+ {
+  "kod": "VAC-GBK-PO-R",
+  "ad": "Porya arka (sol; sağ ayna)",
+  "adet": "1 sol + 1 sağ",
+  "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
+  "stok": "Levha EN AW-7075-T651, 90 × 265 × 300 mm",
+  "Rp02_min": "≥ 390 (t 80–90 mm)",
+  "Rm_min": "≥ 490",
+  "islem": "5 eksen",
+  "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
+  "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 0.841,
+  "olcu_mm": [
+   252.0,
+   287.0,
+   85.0
+  ],
+  "kritik": [
+   "Ön porya ile aynı yuva/segman/göz toleransları",
+   "Toe kolu deliği Ø10,2"
+  ]
+ },
+ {
+  "kod": "VAC-GBK-FL-F",
+  "ad": "Göbek flanşı ön (dönen)",
+  "adet": "2",
+  "malzeme": "42CrMo4 +QT (1.7225) — EN 10083-3",
+  "stok": "Çubuk 42CrMo4 +QT, Ø105 × 130 mm",
+  "Rp02_min": "≥ 550 (Ø100–160); sertifikada ≥ 650 istenir",
+  "Rm_min": "800–950",
+  "islem": "Torna + freze (kama kanalı), mil taşlama",
+  "isil_islem": "+QT 28–34 HRC, EN 10204 3.1 sertifikalı; KAYNAK YOK",
+  "yuzey": "Çinko-nikel 8 µm; rulman mili, kama ve diş yüzeyleri kaplamasız (koruyucu yağ)",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 1.231,
+  "olcu_mm": [
+   94.5,
+   94.5,
+   122.0
+  ],
+  "kritik": [
+   "Rulman mili Ø35 k5, Ra 0,4 (taşlama)",
+   "Kilit somunu dişi M30×1,5-6g, boy 14 (SKF KM 6 + MB 6)",
+   "Kama kanalı 10 P9 × t1 5,0 +0,2, boy 22 (DIN 6885 A 10×8×20)",
+   "Merkezleme çıkıntısı Ø40 g6 (kollu merkez Ø40 H7)",
+   "4× Ø10 H8 PCD 80 ±0,05 (M10×1,25 tırtıllı teker saplaması pres)",
+   "Flanş 9 mm (Rev B), boyun–flanş R6, rulman omzu R0,8 (zorunlu; FEA)"
+  ]
+ },
+ {
+  "kod": "VAC-GBK-FL-R",
+  "ad": "Göbek flanşı arka (dönen, aks geçişli)",
+  "adet": "2",
+  "malzeme": "42CrMo4 +QT (1.7225) — EN 10083-3",
+  "stok": "Çubuk 42CrMo4 +QT, Ø105 × 116 mm",
+  "Rp02_min": "≥ 550 (Ø100–160); sertifikada ≥ 650 istenir",
+  "Rm_min": "800–950",
+  "islem": "Torna + kama açma (6×23×28, 25 mm), mil taşlama",
+  "isil_islem": "+QT 28–34 HRC, EN 10204 3.1 sertifikalı; KAYNAK YOK",
+  "yuzey": "Çinko-nikel 8 µm; rulman mili, kama ve diş yüzeyleri kaplamasız (koruyucu yağ)",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 0.974,
+  "olcu_mm": [
+   94.5,
+   94.5,
+   108.0
+  ],
+  "kritik": [
+   "Rulman mili Ø35 k5, Ra 0,4",
+   "İç kama DIN ISO 14 6×23×28 H7, yalnız iç uçta 25 mm (vargel/kama açma) — aks dış saplaması (VAC-TAH-P8); devamı Ø22,5 H11",
+   "Ø40 g6 merkezleme, 4× Ø10 H8 PCD 80",
+   "Flanş 9 mm, R6 / R0,8 zorunlu (Rev B)"
+  ]
+ },
+ {
+  "kod": "VAC-GBK-KM",
+  "ad": "Kollu merkez (spider), 4 köşe aynı",
+  "adet": "4",
+  "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
+  "stok": "Levha EN AW-7075-T651, 65 × 360 × 370 mm",
+  "Rp02_min": "≥ 420 (t 60–80 mm)",
+  "Rm_min": "≥ 495",
+  "islem": "3 eksen (iki bağlama)",
+  "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
+  "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 1.176,
+  "olcu_mm": [
+   356.2,
+   339.1,
+   57.0
+  ],
+  "kritik": [
+   "Göbek deliği Ø40 H7",
+   "4× Ø10,5 PCD 80 ±0,05 (saplama geçişi)",
+   "Ayak dış yarıçapı R184 −0,2 (jant iç yüzü R185)",
+   "Her ayakta radyal M6 × 12 (janta vida)"
+  ]
+ },
+ {
+  "kod": "VAC-GBK-DT-F",
+  "ad": "Disk taşıyıcı ön",
+  "adet": "2",
+  "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
+  "stok": "Çekme çubuk EN AW-7075-T6511, Ø70 × 32 mm",
+  "Rp02_min": "≥ 470 (EN 755-2; sertifika ile teyit)",
+  "Rm_min": "≥ 540",
+  "islem": "Torna + kanal erozyon/broş",
+  "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
+  "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 0.087,
+  "olcu_mm": [
+   66.0,
+   66.0,
+   25.5
+  ],
+  "kritik": [
+   "Delik Ø35 H7",
+   "Kama kanalı 10 JS9 × t2 3,3 +0,2",
+   "4× M5 × 5 PCD 60 (disk)"
+  ]
+ },
+ {
+  "kod": "VAC-GBK-DT-R",
+  "ad": "Disk taşıyıcı arka",
+  "adet": "2",
+  "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
+  "stok": "Çekme çubuk EN AW-7075-T6511, Ø70 × 32 mm",
+  "Rp02_min": "≥ 470 (EN 755-2; sertifika ile teyit)",
+  "Rm_min": "≥ 540",
+  "islem": "Torna + delik",
+  "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
+  "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
+  "genel_tolerans": "ISO 2768-mK",
+  "kutle_kg": 0.088,
+  "olcu_mm": [
+   66.0,
+   66.0,
+   25.5
+  ],
+  "kritik": [
+   "Delik Ø35 H7",
+   "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)",
+   "4× M5 × 5 PCD 60 (disk)"
+  ]
+ }
+]

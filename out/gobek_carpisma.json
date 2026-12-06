@@ -1,0 +1,246 @@
+{
+ "on": {
+  "alt ön bacak ↔ porya": [
+   6.9,
+   0,
+   0.0
+  ],
+  "alt ön bacak ↔ disk": [
+   6.7,
+   -25,
+   -50.5
+  ],
+  "alt ön bacak ↔ kaliper": [
+   74.0,
+   -25,
+   50.5
+  ],
+  "alt ön bacak ↔ kollu merkez": [
+   88.9,
+   -25,
+   -50.5
+  ],
+  "alt arka bacak ↔ porya": [
+   7.0,
+   0,
+   0.0
+  ],
+  "alt arka bacak ↔ disk": [
+   6.3,
+   -25,
+   50.5
+  ],
+  "alt arka bacak ↔ kaliper": [
+   52.6,
+   -25,
+   50.5
+  ],
+  "alt arka bacak ↔ kollu merkez": [
+   90.1,
+   20,
+   50.5
+  ],
+  "üst ön bacak ↔ porya": [
+   9.9,
+   -25,
+   0.0
+  ],
+  "üst ön bacak ↔ disk": [
+   66.6,
+   20,
+   -50.5
+  ],
+  "üst ön bacak ↔ kaliper": [
+   115.5,
+   20,
+   50.5
+  ],
+  "üst ön bacak ↔ kollu merkez": [
+   119.3,
+   20,
+   -50.5
+  ],
+  "üst arka bacak ↔ porya": [
+   9.8,
+   -25,
+   0.0
+  ],
+  "üst arka bacak ↔ disk": [
+   69.0,
+   20,
+   50.5
+  ],
+  "üst arka bacak ↔ kaliper": [
+   105.6,
+   20,
+   50.5
+  ],
+  "üst arka bacak ↔ kollu merkez": [
+   124.7,
+   20,
+   50.5
+  ],
+  "rot/toe kolu ↔ porya": [
+   10.3,
+   -25,
+   -50.5
+  ],
+  "rot/toe kolu ↔ disk": [
+   18.9,
+   -25,
+   50.5
+  ],
+  "rot/toe kolu ↔ kaliper": [
+   141.4,
+   0,
+   50.5
+  ],
+  "rot/toe kolu ↔ kollu merkez": [
+   44.6,
+   -25,
+   -50.5
+  ],
+  "amortisör ↔ porya": [
+   58.8,
+   -25,
+   50.5
+  ],
+  "amortisör ↔ disk": [
+   29.5,
+   -25,
+   50.5
+  ],
+  "amortisör ↔ kaliper": [
+   28.3,
+   -25,
+   50.5
+  ],
+  "amortisör ↔ kollu merkez": [
+   124.6,
+   -25,
+   50.5
+  ]
+ },
+ "arka": {
+  "alt ön bacak ↔ porya": [
+   7.2,
+   20,
+   0.0
+  ],
+  "alt ön bacak ↔ disk": [
+   7.8,
+   -25,
+   0.0
+  ],
+  "alt ön bacak ↔ kaliper": [
+   57.8,
+   -25,
+   0.0
+  ],
+  "alt ön bacak ↔ kollu merkez": [
+   95.4,
+   -25,
+   0.0
+  ],
+  "alt arka bacak ↔ porya": [
+   7.0,
+   0,
+   0.0
+  ],
+  "alt arka bacak ↔ disk": [
+   7.8,
+   -25,
+   0.0
+  ],
+  "alt arka bacak ↔ kaliper": [
+   81.9,
+   -25,
+   0.0
+  ],
+  "alt arka bacak ↔ kollu merkez": [
+   95.4,
+   -25,
+   0.0
+  ],
+  "üst ön bacak ↔ porya": [
+   10.0,
+   20,
+   0.0
+  ],
+  "üst ön bacak ↔ disk": [
+   69.2,
+   20,
+   0.0
+  ],
+  "üst ön bacak ↔ kaliper": [
+   111.7,
+   20,
+   0.0
+  ],
+  "üst ön bacak ↔ kollu merkez": [
+   128.2,
+   20,
+   0.0
+  ],
+  "üst arka bacak ↔ porya": [
+   10.0,
+   -25,
+   0.0
+  ],
+  "üst arka bacak ↔ disk": [
+   69.2,
+   20,
+   0.0
+  ],
+  "üst arka bacak ↔ kaliper": [
+   127.9,
+   20,
+   0.0
+  ],
+  "üst arka bacak ↔ kollu merkez": [
+   128.2,
+   20,
+   0.0
+  ],
+  "rot/toe kolu ↔ porya": [
+   10.2,
+   20,
+   0.0
+  ],
+  "rot/toe kolu ↔ disk": [
+   55.4,
+   -25,
+   0.0
+  ],
+  "rot/toe kolu ↔ kaliper": [
+   184.0,
+   -25,
+   0.0
+  ],
+  "rot/toe kolu ↔ kollu merkez": [
+   107.8,
+   20,
+   0.0
+  ],
+  "amortisör ↔ porya": [
+   61.5,
+   -25,
+   0.0
+  ],
+  "amortisör ↔ disk": [
+   34.7,
+   -25,
+   0.0
+  ],
+  "amortisör ↔ kaliper": [
+   30.2,
+   -25,
+   0.0
+  ],
+  "amortisör ↔ kollu merkez": [
+   124.8,
+   -25,
+   0.0
+  ]
+ }
+}

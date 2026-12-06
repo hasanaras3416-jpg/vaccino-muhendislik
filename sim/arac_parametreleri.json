@@ -1,0 +1,129 @@
+{
+ "_not": "ÜRETİLDİ: src/sim_uret.py. REP-103 (x ileri, y sol, z yukarı), SI. base_link = arka aks ortası, zemin. VARSAYIM etiketliler ölçümle güncellenmeli.",
+ "geometri": {
+  "dingil_mesafesi_m": 2.0,
+  "iz_on_m": 1.01,
+  "iz_arka_m": 1.01,
+  "teker_yaricapi_yuklu_m": 0.274,
+  "teker_yaricapi_serbest_m": 0.279,
+  "lastik_genislik_m": 0.095,
+  "on_aks_x_m": 2.0,
+  "arka_aks_x_m": 0.0,
+  "arac_boyu_m": 2.83,
+  "arac_genisligi_sase_m": 1.23,
+  "yukseklik_sase_m": 1.14,
+  "govde_tasmasi_on_m": 2.475,
+  "govde_tasmasi_arka_m": 0.355,
+  "adc_sensor_yeri_m": [
+   1.175,
+   0.0,
+   1.179
+  ]
+ },
+ "kutle": {
+  "toplam_kg": 219.8,
+  "surucu_kg": 70.0,
+  "surucusuz_kg": 149.8,
+  "AM_m": [
+   0.8554,
+   0.0023,
+   0.4145
+  ],
+  "AM_yerden_m": 0.414,
+  "I_AM_kgm2": [
+   [
+    31.542,
+    0.254,
+    -1.134
+   ],
+   [
+    0.254,
+    123.798,
+    0.087
+   ],
+   [
+    -1.134,
+    0.087,
+    132.147
+   ]
+  ],
+  "on_aks_kg": 94.0,
+  "arka_aks_kg": 125.8,
+  "yaylanan_kg": 181.6,
+  "yaysiz_kose_kg": {
+   "on": 8.43,
+   "arka": 10.03
+  },
+  "teker_donme_eylemsizligi_kgm2": 0.1686,
+  "kaynak": "out/kutle_tablosu.json (kalem kalem, VARSAYIM/Ölçüm etiketli)"
+ },
+ "direksiyon": {
+  "tip": "kremayer, tek kardan mafsallı kolon",
+  "ic_teker_maks_derece": 24.5,
+  "dis_teker_maks_derece": 21.6,
+  "kremayer_strok_mm": [
+   -48,
+   48
+  ],
+  "simit_kilit_kilit_tur_VARSAYIM": 1.0,
+  "ackermann": "tan(δ_iç)=L/(R−t/2), tan(δ_dış)=L/(R+t/2); kinematik ölçüm: tam kilitte iç 24,3°/dış 21,6°",
+  "en_kucuk_donus_yaricapi_dis_teker_m": 5.43
+ },
+ "suspansiyon": {
+  "tip": "çift salıncak (simülasyonda düşey kayar mafsal)",
+  "strok_m": [
+   -0.025,
+   0.02
+  ],
+  "teker_orani_N_per_m": {
+   "on": 8449,
+   "arka": 11397
+  },
+  "sonum_N_s_per_m_VARSAYIM_zeta_0_3": {
+   "on": 343,
+   "arka": 466
+  },
+  "roll_merkezi_m": 0.049,
+  "hareket_orani": {
+   "on": 0.4393,
+   "arka": 0.4312
+  },
+  "yay_lb_in": {
+   "on": 250,
+   "arka": 350
+  }
+ },
+ "lastik": {
+  "model": "Michelin 95/80 R16 (Shell Eco-marathon)",
+  "basinc_kPa": 500,
+  "yuvarlanma_direnci_Crr": 0.0013,
+  "surtunme_mu_VARSAYIM": 0.9,
+  "viraj_rijitligi": "BİLİNMİYOR — üretici verisi ya da test gerekli; Michelin'den Fz–Cα eğrisi istenmeli"
+ },
+ "tahrik": {
+  "nominal_guc_W": 1000,
+  "gerilim_V": 48,
+  "cikis_devri_rpm": 450,
+  "nominal_tork_toplam_Nm": 21.2,
+  "tepe_tork_toplam_Nm_VARSAYIM": 64.0,
+  "redüksiyon": "motor içinde, çıkış devri 450 rpm [VARSAYIM: etiket çıkış devri]",
+  "diferansiyel": "açık",
+  "maks_hiz_kmh": 46.5,
+  "devir_siniri_rad_s": 47.12,
+  "devir_siniri_notu": "MJCF/URDF motoru devir sınırlamaz; kontrolcü 47 rad/s üstünde torku kesmeli",
+  "cekis": "arka",
+  "teker_basina_tork_ust_siniri_Nm_kayma": 143
+ },
+ "fren": {
+  "tip": "4 diskli hidrolik (Madde 51), Ø160 disk",
+  "teker_basina_fren_torku_maks_Nm_VARSAYIM": 150,
+  "hedef_yavaslama_g": 0.8
+ },
+ "aero": {
+  "CdA_m2_VARSAYIM": 0.25,
+  "kaynak": "gövde tasarlanmadı; UC araçlarında tipik 0,2–0,3"
+ },
+ "cerceve_donusumu": {
+  "sase_mm_to_ros_m": "x=(2475−X)/1000, y=Z/1000, z=(Y+159)/1000"
+ }
+}

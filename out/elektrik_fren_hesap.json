@@ -1,0 +1,214 @@
+{
+ "fren": {
+  "hedef_yavaslama_g": 0.8,
+  "on_aks_dinamik_pay": 0.594,
+  "toplam_tork_Nm": 472.6,
+  "on_teker_tork_Nm": 140.3,
+  "arka_teker_tork_Nm": 96.0,
+  "hat_basinci_on_bar": 52.5,
+  "hat_basinci_arka_bar": 36.0,
+  "ana_silindir_itme_N": 1039,
+  "pedal_ayak_kuvveti_N": 260,
+  "park_egim20_tork_toplam_Nm": 115.9,
+  "otonom_aktuator_pedal_kuvveti_03g_N": 97,
+  "otonom_aktuator_pedal_kuvveti_08g_N": 260,
+  "disk": "Ø160 × ≥3 mm (Madde 51c), 4 adet"
+ },
+ "aku": [
+  {
+   "dizilim": "15s3p",
+   "hucre": "18650 3,5 Ah (≈48 g)",
+   "V_max": 63.0,
+   "V_nom": 54.0,
+   "Wh": 567,
+   "surekli_akim_A": 30.0,
+   "paket_kg": 3.75,
+   "kural": "✗ 60 V aşılıyor (57a)"
+  },
+  {
+   "dizilim": "15s3p",
+   "hucre": "21700 5,0 Ah (≈70 g)",
+   "V_max": 63.0,
+   "V_nom": 54.0,
+   "Wh": 810,
+   "surekli_akim_A": 30.0,
+   "paket_kg": 4.99,
+   "kural": "✗ 60 V aşılıyor (57a)"
+  },
+  {
+   "dizilim": "15s3p",
+   "hucre": "21700 4,0 Ah yüksek akım (≈69 g)",
+   "V_max": 63.0,
+   "V_nom": 54.0,
+   "Wh": 648,
+   "surekli_akim_A": 105.0,
+   "paket_kg": 4.93,
+   "kural": "✗ 60 V aşılıyor (57a)"
+  },
+  {
+   "dizilim": "15s4p",
+   "hucre": "18650 3,5 Ah (≈48 g)",
+   "V_max": 63.0,
+   "V_nom": 54.0,
+   "Wh": 756,
+   "surekli_akim_A": 40.0,
+   "paket_kg": 4.65,
+   "kural": "✗ 60 V aşılıyor (57a)"
+  },
+  {
+   "dizilim": "15s4p",
+   "hucre": "21700 5,0 Ah (≈70 g)",
+   "V_max": 63.0,
+   "V_nom": 54.0,
+   "Wh": 1080,
+   "surekli_akim_A": 40.0,
+   "paket_kg": 6.3,
+   "kural": "✗ 60 V aşılıyor (57a)"
+  },
+  {
+   "dizilim": "15s4p",
+   "hucre": "21700 4,0 Ah yüksek akım (≈69 g)",
+   "V_max": 63.0,
+   "V_nom": 54.0,
+   "Wh": 864,
+   "surekli_akim_A": 140.0,
+   "paket_kg": 6.22,
+   "kural": "✗ 60 V aşılıyor (57a)"
+  },
+  {
+   "dizilim": "14s3p",
+   "hucre": "18650 3,5 Ah (≈48 g)",
+   "V_max": 58.8,
+   "V_nom": 50.4,
+   "Wh": 529,
+   "surekli_akim_A": 30.0,
+   "paket_kg": 3.57,
+   "kural": "✓"
+  },
+  {
+   "dizilim": "14s3p",
+   "hucre": "21700 5,0 Ah (≈70 g)",
+   "V_max": 58.8,
+   "V_nom": 50.4,
+   "Wh": 756,
+   "surekli_akim_A": 30.0,
+   "paket_kg": 4.72,
+   "kural": "✓"
+  },
+  {
+   "dizilim": "14s3p",
+   "hucre": "21700 4,0 Ah yüksek akım (≈69 g)",
+   "V_max": 58.8,
+   "V_nom": 50.4,
+   "Wh": 605,
+   "surekli_akim_A": 105.0,
+   "paket_kg": 4.67,
+   "kural": "✓"
+  },
+  {
+   "dizilim": "14s4p",
+   "hucre": "18650 3,5 Ah (≈48 g)",
+   "V_max": 58.8,
+   "V_nom": 50.4,
+   "Wh": 706,
+   "surekli_akim_A": 40.0,
+   "paket_kg": 4.41,
+   "kural": "✓"
+  },
+  {
+   "dizilim": "14s4p",
+   "hucre": "21700 5,0 Ah (≈70 g)",
+   "V_max": 58.8,
+   "V_nom": 50.4,
+   "Wh": 1008,
+   "surekli_akim_A": 40.0,
+   "paket_kg": 5.95,
+   "kural": "✗ 1000 Wh aşılıyor (57d-iv)"
+  },
+  {
+   "dizilim": "14s4p",
+   "hucre": "21700 4,0 Ah yüksek akım (≈69 g)",
+   "V_max": 58.8,
+   "V_nom": 50.4,
+   "Wh": 806,
+   "surekli_akim_A": 140.0,
+   "paket_kg": 5.88,
+   "kural": "✓"
+  }
+ ],
+ "guc_butcesi": [
+  {
+   "yuk": "SEM-G4 motor sürücü + motor (seyir 25 km/sa)",
+   "ort_W": 230,
+   "tepe_W": 1500,
+   "besleme": "48 V",
+   "not_": "[VARSAYIM] seyir; tepe = motor anma"
+  },
+  {
+   "yuk": "Jetson AGX Orin 64 GB",
+   "ort_W": 40,
+   "tepe_W": 60,
+   "besleme": "12–20 V (48→19 V DC-DC)",
+   "not_": "MAXN 60 W; 30–50 W tipik"
+  },
+  {
+   "yuk": "i7 + RTX 5060 (alternatif)",
+   "ort_W": 220,
+   "tepe_W": 400,
+   "besleme": "48→12/19 V ATX",
+   "not_": "ÖNERİLMEZ: Orin'in ≈5 katı"
+  },
+  {
+   "yuk": "Hesai JT128 LiDAR",
+   "ort_W": 12,
+   "tepe_W": 15,
+   "besleme": "12 V",
+   "not_": "[VARSAYIM] datasheet ile teyit"
+  },
+  {
+   "yuk": "ZED 2i kamera",
+   "ort_W": 2,
+   "tepe_W": 2,
+   "besleme": "USB (Jetson)",
+   "not_": "üretici ≈1,9 W"
+  },
+  {
+   "yuk": "3× STM32 kart (gaz/fren/direksiyon)",
+   "ort_W": 1.5,
+   "tepe_W": 3,
+   "besleme": "12→5→3,3 V",
+   "not_": ""
+  },
+  {
+   "yuk": "Direksiyon step + sürücü (NEMA 34)",
+   "ort_W": 10,
+   "tepe_W": 150,
+   "besleme": "48 V",
+   "not_": "[VARSAYIM] tutma + manevra"
+  },
+  {
+   "yuk": "Fren aktüatörü (lineer, 12 V)",
+   "ort_W": 2,
+   "tepe_W": 120,
+   "besleme": "12 V",
+   "not_": "[VARSAYIM] yalnız frenlemede"
+  },
+  {
+   "yuk": "Lambalar + ADC turuncu lamba",
+   "ort_W": 12,
+   "tepe_W": 20,
+   "besleme": "12 V",
+   "not_": "Madde 50, IV-412d"
+  },
+  {
+   "yuk": "Korna",
+   "ort_W": 0,
+   "tepe_W": 30,
+   "besleme": "akü + (ayrı sigorta)",
+   "not_": "Madde 31d / 56c-iii: ölçülmeyebilir"
+  }
+ ],
+ "toplam_ort_W_orin": 309.5,
+ "toplam_ort_W_pc": 489.5,
+ "not_": "ADC denemesinde tahrik dışı tüketim de enerji ölçerden geçer (56d); Orin ile ≈80 W, PC ile ≈260 W sürekli ek yük."
+}

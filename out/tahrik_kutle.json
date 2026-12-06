@@ -1,0 +1,167 @@
+{
+ "parcalar": [
+  {
+   "parca": "P3_motor_kelepcesi_aski",
+   "kg": 0.109,
+   "not_": ""
+  },
+  {
+   "parca": "P12_faz_kablosu_A",
+   "kg": 0.009,
+   "not_": "4 mm² bakır+yalıtım ≈ 45 g/m"
+  },
+  {
+   "parca": "P12_faz_kablosu_B",
+   "kg": 0.009,
+   "not_": "4 mm² bakır+yalıtım ≈ 45 g/m"
+  },
+  {
+   "parca": "P12_faz_kablosu_C",
+   "kg": 0.009,
+   "not_": "4 mm² bakır+yalıtım ≈ 45 g/m"
+  },
+  {
+   "parca": "P12_aku_kablosu_arti",
+   "kg": 0.026,
+   "not_": "4 mm² bakır+yalıtım ≈ 45 g/m"
+  },
+  {
+   "parca": "P12_aku_kablosu_eksi",
+   "kg": 0.026,
+   "not_": "4 mm² bakır+yalıtım ≈ 45 g/m"
+  },
+  {
+   "parca": "P1_asma_plaka_sol",
+   "kg": 0.199,
+   "not_": ""
+  },
+  {
+   "parca": "P2_kulak_sol_2385",
+   "kg": 0.021,
+   "not_": ""
+  },
+  {
+   "parca": "P2_kulak_sol_2565",
+   "kg": 0.021,
+   "not_": ""
+  },
+  {
+   "parca": "P4_ic_saplama_sol",
+   "kg": 0.143,
+   "not_": ""
+  },
+  {
+   "parca": "P5_kardan_ic_sol",
+   "kg": 0.751,
+   "not_": "katalog parçası, dolu temsil ×0,7 [tahmin]"
+  },
+  {
+   "parca": "P5_kardan_dis_sol",
+   "kg": 0.751,
+   "not_": "katalog parçası, dolu temsil ×0,7 [tahmin]"
+  },
+  {
+   "parca": "P6_kayar_ara_mil_sol",
+   "kg": 0.377,
+   "not_": ""
+  },
+  {
+   "parca": "P7_kayar_kovan_sol",
+   "kg": 0.413,
+   "not_": ""
+  },
+  {
+   "parca": "P8_dis_saplama_sol",
+   "kg": 0.708,
+   "not_": ""
+  },
+  {
+   "parca": "P9_tacli_somun_M20x1.5_sol",
+   "kg": 0.049,
+   "not_": ""
+  },
+  {
+   "parca": "P10_kardan_korugu_ic_sol",
+   "kg": 0.005,
+   "not_": "neopren körük ince cidar [tahmin]"
+  },
+  {
+   "parca": "P10_kardan_korugu_dis_sol",
+   "kg": 0.005,
+   "not_": "neopren körük ince cidar [tahmin]"
+  },
+  {
+   "parca": "P11_mil_muhafazasi_sol",
+   "kg": 0.204,
+   "not_": ""
+  },
+  {
+   "parca": "P1_asma_plaka_sag",
+   "kg": 0.191,
+   "not_": ""
+  },
+  {
+   "parca": "P2_kulak_sag_2385",
+   "kg": 0.021,
+   "not_": ""
+  },
+  {
+   "parca": "P2_kulak_sag_2565",
+   "kg": 0.021,
+   "not_": ""
+  },
+  {
+   "parca": "P4_ic_saplama_sag",
+   "kg": 0.143,
+   "not_": ""
+  },
+  {
+   "parca": "P5_kardan_ic_sag",
+   "kg": 0.751,
+   "not_": "katalog parçası, dolu temsil ×0,7 [tahmin]"
+  },
+  {
+   "parca": "P5_kardan_dis_sag",
+   "kg": 0.751,
+   "not_": "katalog parçası, dolu temsil ×0,7 [tahmin]"
+  },
+  {
+   "parca": "P6_kayar_ara_mil_sag",
+   "kg": 0.377,
+   "not_": ""
+  },
+  {
+   "parca": "P7_kayar_kovan_sag",
+   "kg": 0.413,
+   "not_": ""
+  },
+  {
+   "parca": "P8_dis_saplama_sag",
+   "kg": 0.708,
+   "not_": ""
+  },
+  {
+   "parca": "P9_tacli_somun_M20x1.5_sag",
+   "kg": 0.049,
+   "not_": ""
+  },
+  {
+   "parca": "P10_kardan_korugu_ic_sag",
+   "kg": 0.005,
+   "not_": "neopren körük ince cidar [tahmin]"
+  },
+  {
+   "parca": "P10_kardan_korugu_dis_sag",
+   "kg": 0.005,
+   "not_": "neopren körük ince cidar [tahmin]"
+  },
+  {
+   "parca": "P11_mil_muhafazasi_sag",
+   "kg": 0.204,
+   "not_": ""
+  }
+ ],
+ "toplam_kg": 7.47,
+ "yuva_muhafaza_kablo_kg": 1.07,
+ "mil_zinciri_iki_taraf_kg": 6.4
+}

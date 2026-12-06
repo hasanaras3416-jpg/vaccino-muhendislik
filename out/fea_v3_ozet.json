@@ -1,0 +1,97 @@
+{
+ "tarih": "2 Aralık 2026",
+ "not": "Rev B göbek (flanş 9 mm + R6, arka kamalı delik yalnız iç uçta 25 mm + Ø22,5, porya kol kesiti 16×28). Arka yükler = ön × 1,35 (aks yükü oranı 57,4/42,6). SF, ham parçanın standart EN KÜÇÜK akma değerine göre; mesnet (rulman yüzeyi) tekilliği 4 mm dışlanarak okunur.",
+ "satirlar": [
+  [
+   "Porya ön (7075-T651, 120 mm blok)",
+   "viraj",
+   125.8,
+   360,
+   2.86
+  ],
+  [
+   "Porya ön",
+   "fren",
+   94.7,
+   360,
+   3.8
+  ],
+  [
+   "Porya ön",
+   "3g çukur",
+   23.9,
+   360,
+   15.1
+  ],
+  [
+   "Porya arka (7075-T651, 90 mm)",
+   "viraj ×1,35",
+   174.5,
+   390,
+   2.23
+  ],
+  [
+   "Porya arka",
+   "3g ×1,35",
+   32.4,
+   390,
+   12.0
+  ],
+  [
+   "Göbek flanşı ön (42CrMo4 +QT, Ø105)",
+   "viraj",
+   154.5,
+   550,
+   3.56
+  ],
+  [
+   "Göbek flanşı ön",
+   "fren",
+   35.9,
+   550,
+   15.3
+  ],
+  [
+   "Göbek flanşı ön",
+   "3g",
+   27.5,
+   550,
+   20.0
+  ],
+  [
+   "Göbek flanşı arka",
+   "viraj ×1,35",
+   198.5,
+   550,
+   2.77
+  ],
+  [
+   "Göbek flanşı arka — rulman omzu, KÖTÜMSER mesnet (yalnız iç yarı)",
+   "viraj ×1,35",
+   283.4,
+   550,
+   1.94
+  ],
+  [
+   "Kollu merkez (7075-T651, 65 mm)",
+   "viraj (kol altta)",
+   94.1,
+   420,
+   4.46
+  ],
+  [
+   "Kollu merkez",
+   "3g",
+   74.1,
+   420,
+   5.67
+  ],
+  [
+   "Kollu merkez",
+   "fren",
+   57.1,
+   420,
+   7.35
+  ]
+ ]
+}

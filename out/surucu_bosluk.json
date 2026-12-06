@@ -1,0 +1,78 @@
+{
+ "adc": {
+  "kask_boru_mm": [
+   131.2,
+   [
+    2150.0,
+    550.0,
+    -600.0
+   ],
+   [
+    2150.0,
+    550.0,
+    600.0
+   ]
+  ],
+  "kask_cati_mm": 125.8,
+  "kask_bolme_mm": 115.3,
+  "kask_kapi_ic_mm": 465.3,
+  "vucut_boru_mm": [
+   22.4,
+   [
+    770.0,
+    0.0,
+    -250.0
+   ],
+   [
+    648.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "vucut_cati_mm": 160.2,
+  "vucut_bolme_mm": 186.6,
+  "vucut_kapi_ic_mm": 249.8,
+  "direksiyon_kolonu_mm": 34.6,
+  "simit_halkasi_govde_mm (eller hariç)": 81.2,
+  "simit_halkasi_eller_mm": 226.0,
+  "pedal_kutusu_mm": 19.5
+ },
+ "mileage": {
+  "kask_boru_mm": [
+   131.3,
+   [
+    2150.0,
+    550.0,
+    -600.0
+   ],
+   [
+    2150.0,
+    550.0,
+    600.0
+   ]
+  ],
+  "kask_cati_mm": 125.7,
+  "kask_bolme_mm": 115.3,
+  "kask_kapi_ic_mm": 465.3,
+  "vucut_boru_mm": [
+   22.4,
+   [
+    770.0,
+    0.0,
+    -250.0
+   ],
+   [
+    648.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "vucut_cati_mm": 160.2,
+  "vucut_bolme_mm": 186.6,
+  "vucut_kapi_ic_mm": 297.2,
+  "direksiyon_kolonu_mm": 34.6,
+  "simit_halkasi_govde_mm (eller hariç)": -5.7,
+  "simit_halkasi_eller_mm": -6.6,
+  "pedal_kutusu_mm": 19.5
+ }
+}
