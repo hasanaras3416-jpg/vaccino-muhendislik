@@ -219,8 +219,46 @@ KARBON, ALT, CAM_, IZG, LENS, STOP, ALTIN = "#2b2f35", "#121315", "#1b2633", "#0
 
 CAM = bd.Color(0.10, 0.15, 0.20, 0.55)        # füme cam (yarı saydam)
 
-@memo
+def nurbsla(p):
+    """STEP uyumluluğu: thicken'ın ürettiği OFFSET_SURFACE yüzleri birçok CAD programında okunamıyor, parça sessizce kayboluyordu
+    (v7'de ön kaput). Önce ShapeCustom.ConvertToBSpline (+ShapeFix), olmazsa BRepBuilderAPI_NurbsConvert denenir; geçerli ve hacmi
+    %5'ten az değişen (3 mm kabukta <0,15 mm) sonuç kabul edilir, yoksa parça olduğu gibi kalır ve raporlanır."""
+    from OCP.ShapeCustom import ShapeCustom
+    from OCP.ShapeFix import ShapeFix_Shape
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_NurbsConvert
+    if not any(f.geom_type == bd.GeomType.OFFSET for f in p.faces()): return p
+    import os
+    if os.environ.get("VACCINO_KABUK_YUZEY"):
+        # STEP için hafif ve her programda açılan yol: ofset (iç) yüzler atılır, parça dış yüzey + kenar şeritleri olarak kalır
+        # (B-spline dönüşümü bazı parçalarda 1,4 GB'lık STEP üretiyordu). 3 mm et kalınlığı Konya A-yüzey çalışmasında verilecek.
+        fs = [f for f in p.faces() if f.geom_type != bd.GeomType.OFFSET]
+        q = bd.Compound(fs) if len(fs) > 1 else fs[0]
+        q.label, q.color = p.label, p.color; return q
+    def dene(fn):
+        try:
+            q = bd.Shape.cast(fn())
+            # ölçüt: alan %2 ve sınır kutusu 0,5 mm içinde (ince kabukta OCC hacim hesabı ofset yüzlerde güvenilmez: v8 arka panelde
+            # alan %0,07 ve kutu bire bir aynıyken hacim %30 "değişmiş" görünüyordu)
+            a, b = p.bounding_box(), q.bounding_box()
+            kutu_ok = max(abs(a.min.X - b.min.X), abs(a.max.X - b.max.X), abs(a.min.Y - b.min.Y), abs(a.max.Y - b.max.Y),
+                          abs(a.min.Z - b.min.Z), abs(a.max.Z - b.max.Z)) < 0.5
+            if q.is_valid and not any(f.geom_type == bd.GeomType.OFFSET for f in q.faces()) and kutu_ok and abs(q.area - p.area) < 0.02 * p.area:
+                return q
+        except Exception: pass
+        return None
+    def c1():
+        fx = ShapeFix_Shape(ShapeCustom.ConvertToBSpline_s(p.wrapped, False, False, True, False)); fx.Perform(); return fx.Shape()
+    for fn in (c1, lambda: BRepBuilderAPI_NurbsConvert(p.wrapped, True).Shape()):
+        q = dene(fn)
+        if q is not None: q.label, q.color = p.label, p.color; return q
+    print("B-spline dönüşümü başarısız, ofset yüzlü kaldı:", p.label)
+    return p
+
 def parcalar_ham():
+    return [nurbsla(p) for p in _parcalar_ham()]
+
+@memo
+def _parcalar_ham():
     out = []
     yk = yuva_kesici(); tk = taban_kesici()
     # ---- ön tampon: kapak + ön yüz; ızgara, far yuvaları, hava girişleri delik; içeride yuva çeperi + insert
@@ -297,80 +335,102 @@ def parcalar_ham():
             s.label = ad; s.color = CAM; out.append(s); f = yuz_kes(f, [reg])
         except Exception as e: print("arka cam atlandı", ad, e)
     out.append(_parca(f, "kabuk_arka_clamshell", KARBON))
-    # ---- arka tampon (v7, ekibin referansı): ducktail dudağı altında koyu oyuk + tam genişlik ışık bandı (köşelerden yana döner),
-    #      gömme plaka, plakanın sağ üstünde acil durdurma butonu, koyu valans + 4 kanatçıklı difüzör
+    # ---- arka (v8, Blender v8b onaylı): ducktail altında oval koyu MASKE + üst kenarında ışık bandı (köşelerden yana döner) + iki
+    #      ucunda 4'er bıçaklı aslan pençesi + alt kenarında altın çizgi + VACCINO yazısı; maskenin altında dışarı taşan ayrı TAMPON
+    #      (3 mm karbon kabuk, kuyruğa cıvatalı), tamponda gömme plaka ve acil durdurma butonu, altında içeri çekilmiş valans + 4 kanatçık.
     f = bd.Compound([yuzey(*BOLUM["arka_tampon"])[0], kuyruk_yama()])
-    BY = 596.0; Y_VALANS = 112.0
-    oyuk_k = kutu(3020, 3300, BY - 14, BY + 13, -1200, 1200)
-    bant_k = kutu(3020, 3300, BY - 6, BY + 6, -1200, 1200)
-    PANEL = [(-278, 268), (278, 268), (278, 412), (-278, 412)]; PL = [(-255, 285), (255, 285), (255, 395), (-255, 395)]
-    valans_k = kutu(2700, 3300, -600, Y_VALANS, -1200, 1200)
-    panel_k = prizma_on(PANEL, 2700, 3300)
-    tampon = _parca(yuz_kes(f, [tk, yk, oyuk_k, valans_k, panel_k]), "kabuk_arka_tampon", KARBON); out.append(tampon)
-    v = None
-    try:
-        v = _parca(yuz_kes(f & valans_k, [tk, yk]), "arka_valans", ALT)
-        v2 = v - tampon
-        if v2._wrapped and v2.volume > 0.5 * v.volume: v2.label, v2.color = v.label, v.color; v = v2
-        out.append(v)
-    except Exception as e: print("valans atlandı", e)
-    try:                                                              # oyuk tabanı (koyu, 9 mm içeride) + ışık bandı (kırmızı, 4 mm içeride)
-        of = bd.Compound([q for q in (f & oyuk_k).faces() if q.area > 300])
-        oy = _parca(of, "isik_bandi_oyugu", IZG).moved(bd.Location((-9.0, 0, 0))); oy.label, oy.color = "isik_bandi_oyugu", IZG
-        bf = bd.Compound([q for q in (f & bant_k).faces() if q.area > 200])
-        bn = _parca(bf, "isik_bandi", STOP).moved(bd.Location((-4.0, 0, 0))); bn.label, bn.color = "isik_bandi", STOP
-        try:
-            oy2 = oy - bn
-            if oy2._wrapped and oy2.volume > 0.3 * oy.volume: oy2.label, oy2.color = oy.label, oy.color; oy = oy2
-        except Exception: pass
-        out += [oy, bn]
-    except Exception as e: print("ışık bandı atlandı", e)
-    def x_yuzey(y, z):
+    out.append(_parca(yuz_kes(f, [tk, yk]), "kabuk_arka_panel", KARBON))
+    BY = 596.0
+    def x_yuzey(y, z, F=None):
         xs = []
-        for q in f.faces():
+        for q in (F or f).faces():
             for h in q.find_intersection_points(bd.Axis((3400, y, z), (-1, 0, 0))):
                 xs.append((h[0] if isinstance(h, tuple) else h).X)
-        return max(xs) if xs else 3080.0
-    Gk = govde_kati()
-    xm = x_yuzey(340, 0); X_NIS = xm - 16.0
-    pan = prizma_on(PANEL, X_NIS - 3, X_NIS); pan.label = "plaka_nisi_tabani"; pan.color = IZG; out.append(pan)
+        return max(xs) if xs else None
+    def cikartma(bolge, ad, renk, kal, dx):
+        """Kabuk yüzeyinin bölgeyle kesişen yamasını kal mm kalınlaştırıp dx mm dışarı (≈+X) taşır: yüzeye oturan ince panel."""
+        yama = bd.Compound([q for q in (f & bolge).faces() if q.area > 150])
+        fs = yama.faces()
+        ss = [_kalin_yon(q, kal) for q in fs]
+        s = (ss[0] if len(ss) == 1 else bd.Compound(ss)).moved(bd.Location((dx, 0, 0))); s.label, s.color = ad, renk; return s
+    MASKE = [(float(522 * np.sign(np.cos(t)) * abs(np.cos(t)) ** 0.45), float(512 + 88 * np.sign(np.sin(t)) * abs(np.sin(t)) ** 0.3))
+             for t in np.linspace(0, 2 * np.pi, 72)[:-1]]
+    try: out.append(cikartma(prizma_on(MASKE, 2900, 3300), "arka_maske", IZG, 1.5, 1.5))
+    except Exception as e: print("maske atlandı", e)
+    try: out.append(cikartma(kutu(3000, 3300, BY - 5, BY + 6, -1200, 1200), "isik_bandi", STOP, 1.5, 3.0))
+    except Exception as e: print("ışık bandı atlandı", e)
+    for sz in (1, -1):
+        for k in range(4):
+            u0 = 470 - 30 * k; boy = 120 - 14 * k
+            P = [(sz * u0, BY - 5), (sz * (u0 - 11), BY - 5), (sz * (u0 - 26), BY - 10 - boy), (sz * (u0 - 15), BY - 10 - boy)]
+            if sz < 0: P = P[::-1]
+            try: out.append(cikartma(prizma_on(P, 2900, 3300), f"stop_pence_{'sol' if sz > 0 else 'sag'}_{k + 1}", STOP, 1.5, 3.0))
+            except Exception as e: print("pençe atlandı", e)
+    try: out.append(cikartma(kutu(2900, 3300, 426, 431, -430, 430), "maske_altin_cizgi", ALTIN, 1.5, 3.0))
+    except Exception as e: print("altın çizgi atlandı", e)
+    try:                                                              # VACCINO: maske üstünde 1 mm kabartma, altın
+        xt = x_yuzey(520, 0) + 3.0
+        tx = bd.Text("V A C C I N O", font_size=30, align=(bd.Align.CENTER, bd.Align.CENTER))
+        yazi = bd.extrude(tx, 1.0).rotate(bd.Axis.Z, 0)
+        yazi = bd.Plane(origin=(xt, 520, 0), x_dir=(0, 0, -1), z_dir=(1, 0, 0)) * yazi
+        yazi = bd.Compound(list(yazi.solids())) if hasattr(yazi, "solids") else yazi
+        yazi.label, yazi.color = "arka_yazi_vaccino", ALTIN; out.append(yazi)
+    except Exception as e: print("yazı atlandı", e)
+    # ---- ayrı tampon: X–Y profili Z boyunca loft, gövdenin dışında kalan kısım 3 mm kabuk
+    PROF = [(2990, 398), (3070, 396), (3106, 384), (3120, 345), (3122, 230), (3114, 130), (3092, 60), (3050, 28), (2990, 20)]
+    ZS = [-530, -515, -490, -450, -360, -180, 0, 180, 360, 450, 490, 515, 530]
+    def dxz(z):
+        a = abs(z); return -12 * (a / 360) ** 2 if a <= 360 else (-28 if a <= 450 else (-55 if a <= 490 else (-95 if a <= 515 else -150)))
+    kes = []
+    for z in ZS:
+        pts = [bd.Vector(x + dxz(z) * min(1.0, max(0.0, (x - 2990) / 80)), y - (20 if abs(z) > 500 and y > 300 else 0), z) for x, y in PROF]
+        kes.append(bd.Wire.make_polygon(pts, close=True))
+    G = govde_kati(); tampon = None
     try:
-        cep = (prizma_on(PANEL, X_NIS, 3300) - prizma_on([(-276, 270), (276, 270), (276, 410), (-276, 410)], X_NIS - 5, 3305)) & Gk
-        c2 = cep - tampon
-        if c2._wrapped and c2.volume > 0.3 * cep.volume: cep = c2
-        cep.label = "plaka_nisi_ceperi"; cep.color = IZG; out.append(cep)
-    except Exception as e: print("niş çeperi atlandı", e)
-    pl = prizma_on(PL, X_NIS, X_NIS + 2); pl.label = "plaka"; pl.color = "#4b4f56"; out.append(pl)
-    try:                                                              # acil durdurma butonu (Robotaksi): plakanın sağ üstü
-        zb_, yb_ = -300.0, 440.0; xb = x_yuzey(yb_, zb_)
-        tab = bd.Solid.make_cylinder(28.0, 6.0, bd.Plane(origin=(xb - 1.0, yb_, zb_), z_dir=(1, 0, 0))); tab.label = "acil_durdurma_tabani"; tab.color = IZG
-        bas = bd.Solid.make_cylinder(21.0, 14.0, bd.Plane(origin=(xb + 5.0, yb_, zb_), z_dir=(1, 0, 0))); bas.label = "acil_durdurma_butonu"; bas.color = STOP
+        L = bd.Solid.make_loft(kes, ruled=False)
+        if L.volume < 0: L = bd.Solid(L.wrapped.Reversed())
+        T = L - G
+        T = max(T.solids(), key=lambda s: s.volume) if len(T.solids()) > 1 else T.solids()[0]
+        try:                                                          # 3 mm kabuk: gövdeye değmeyen dış yüzler, tamponun içine doğru kalınlaştırılır
+            ss = []
+            for q in T.faces():
+                if G.distance_to(q.center()) < 0.5 or q.area < 50: continue
+                c = q.center(); n = q.normal_at(c)
+                yon = -1.0 if T.is_inside(c - n * 1.5) else 1.0
+                k = bd.Solid.thicken(q, yon * KAL)
+                if k.volume < 0: k = bd.Solid(k.wrapped.Reversed())
+                ss.append(k)
+            Tk = bd.Compound(ss)
+            if ss and all(k.is_valid for k in ss): T = Tk
+            else: print("tampon kabuklama geçersiz, dolu kaldı")
+        except Exception as e: print("tampon kabuklama atlandı", e)
+        PN = kutu(3108, 3200, 175, 300, -270, 270)                   # plaka nişi (11 mm)
         try:
-            t2 = tab - tampon
-            if t2._wrapped and t2.volume > 0.3 * tab.volume: t2.label, t2.color = tab.label, tab.color; tab = t2
+            T2 = T - PN
+            if T2.is_valid and T2.volume > 0.5 * T.volume: T = T2
+        except Exception as e: print("plaka nişi atlandı", e)
+        T.label, T.color = "kabuk_arka_tampon", KARBON; tampon = T; out.append(T)
+        xn = 3108.0
+        nis = kutu(xn - 3, xn, 175, 300, -270, 270) & L; nis.label, nis.color = "plaka_nisi_tabani", IZG; out.append(nis)
+        pl = kutu(xn, xn + 2.5, 187, 288, -255, 255); pl.label, pl.color = "plaka", "#4b4f56"; out.append(pl)
+        xb = x_yuzey(352, -330, T) or 3117.0                          # acil durdurma: tampon omzu, sağ (Robotaksi)
+        tab = bd.Solid.make_cylinder(28.0, 6.0, bd.Plane(origin=(xb - 2.0, 352, -330), z_dir=(1, 0, 0))); tab.label, tab.color = "acil_durdurma_tabani", IZG
+        bas = bd.Solid.make_cylinder(21.0, 14.0, bd.Plane(origin=(xb + 4.0, 352, -330), z_dir=(1, 0, 0))); bas.label, bas.color = "acil_durdurma_butonu", STOP
+        try:
+            t2 = tab - T
+            if t2.is_valid and t2.volume > 0.3 * tab.volume: t2.label, t2.color = tab.label, tab.color; tab = t2
         except Exception: pass
         out += [tab, bas]
-    except Exception as e: print("buton atlandı", e)
-    # ---- difüzör: tampon altında yukarı kalkan rampa + 5 dikey kanatçık (karbon)
+    except Exception as e: print("tampon atlandı", e)
+    # ---- valans + difüzör: tampon altında, içeri çekilmiş (Blender v8b)
     try:
-        G = govde_kati()
-        X0, X1, Y0, Y1 = 2965.0, 3095.0, 6.0, 100.0
-        def plaka_xy(pts, z0, z1):
-            w = bd.Wire.make_polygon([bd.Vector(x, y, z0) for x, y in pts], close=True)
-            return bd.extrude(bd.Face(w), z1 - z0, dir=(0, 0, 1))
-        r0 = plaka_xy([(X0, Y0), (X1, Y1), (X1, Y1 + 3), (X0, Y0 + 3)], -440, 440) & G
-        try:
-            rampa = r0 - tampon - v
-            if not rampa._wrapped or rampa.volume > r0.volume or rampa.bounding_box().size.X > r0.bounding_box().size.X + 1: rampa = r0
-        except Exception: rampa = r0
-        rampa.label = "difuzor"; rampa.color = KARBON; out.append(rampa)
+        v = kutu(3010, 3060, 8, 40, -440, 440)
+        if tampon is not None:
+            v2 = v - L
+            if v2.is_valid and v2.volume > 0.2 * v.volume: v = v2
+        v.label, v.color = "arka_valans", KARBON; out.append(v)
         for j, zf in enumerate((-315, -105, 105, 315)):
-            k0 = plaka_xy([(X0 + 20, Y0), (X1, Y1), (X1, Y0)], zf - 2, zf + 2) & G
-            try:
-                k = k0 - tampon - v
-                if not k._wrapped or k.volume > k0.volume or k.bounding_box().size.X > k0.bounding_box().size.X + 1: k = k0
-            except Exception: k = k0
-            if k._wrapped and k.volume > 50: k.label = f"difuzor_kanatcigi_{j + 1}"; k.color = KARBON; out.append(k)
+            k = kutu(3000, 3055, -20, 8, zf - 3, zf + 3); k.label, k.color = f"difuzor_kanatcigi_{j + 1}", ALT; out.append(k)
     except Exception as e: print("difüzör atlandı", e)
     return out
 

@@ -153,13 +153,16 @@ def trim_ve_donanim():
                                 ("lidar_hesai_jt128_pencere", 48.5, 66, 30, "#111827"), ("lidar_hesai_jt128_kapak", 50, 96, 12, "#2b2e33")):
         c = bd.Solid.make_cylinder(r, h, pl(yt + y0)); c.label = ad; c.color = renk; out.append(c)
     k.label = "kamera_zed2i"; k.color = "#111827"; out.append(k)
-    # ayna kameraları (A direği dibinde)
+    # ayna kameraları (A direği dibinde): gövde yüzeyi ışınla bulunur, ayak yüzeyden dışarı çıkar, kafa yüzeyin dışında
+    G = GK.govde_kati()
     for sz in (1, -1):
-        x = 1080; r = GK.ara(x); zc = r[5] - 5
-        g = bd.Solid.make_loft([bd.Wire.make_polygon([bd.Vector(x + dx, r[6] - 10 + dy, sz * (zc - 30)) for dx, dy in ((0, -8), (55, -8), (55, 8), (0, 8))], close=True),
-                                bd.Wire.make_polygon([bd.Vector(x + 10 + dx, r[6] + 10 + dy, sz * (zc + 18)) for dx, dy in ((0, -6), (40, -6), (40, 6), (0, 6))], close=True)], ruled=True)
-        g = g + bd.Box(70, 36, 42).moved(bd.Location((x + 30, r[6] + 12, sz * (zc + 26))))
-        g = g - GK.govde_kati()
+        x, y = 1095.0, GK.ara(1095.0)[6] + 4.0
+        hs = G.find_intersection_points(bd.Axis((x, y, sz * 2000.0), (0, 0, -sz)))
+        zs = max(abs((h[0] if isinstance(h, tuple) else h).Z) for h in hs) if hs else GK.ara(x)[5]
+        ayak = bd.Solid.make_loft([bd.Wire.make_polygon([bd.Vector(x + dx, y + dy, sz * (zs - 6)) for dx, dy in ((0, -9), (50, -9), (50, 9), (0, 9))], close=True),
+                                   bd.Wire.make_polygon([bd.Vector(x + 12 + dx, y + 14 + dy, sz * (zs + 22)) for dx, dy in ((0, -6), (34, -6), (34, 6), (0, 6))], close=True)], ruled=True)
+        kafa = bd.Box(64, 34, 40).moved(bd.Location((x + 32, y + 18, sz * (zs + 38))))
+        g = (ayak + kafa) - G
         g.label = f"ayna_kamerasi_{'sol' if sz > 0 else 'sag'}"; g.color = "#0b0c0d"; out.append(g)
     # (jant kapakları çıkarıldı: genişlik ≤1300 mm kuralı — tekerlekler çamurluk içinde kalır)
     return out

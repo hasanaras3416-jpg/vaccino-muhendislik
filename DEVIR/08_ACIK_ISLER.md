@@ -2,9 +2,11 @@
 
 ## Yüksek öncelik
 0. **(6 Ara dış göz, `11_DIS_GOZ_ANALIZ.md`) Depo ve süreç:**
-   - Kabuk **v8**, **sim v7** paketi (yay ön 8,5 / arka 11,2 kN/m) ve v8 STEP sitede var, bu depoda yok → depoya alınmalı.
+   - ✅ (6 Ara, Hesap A) Kabuk **v8** CAD + STEP (`export/vaccino_v8/`), **sim v7** paketi (`sim_v7/`), minyatür ve sezon raporu depoya eklendi.
    - Dal kuralı çözüldü: iki hesap doğrudan `main`'e push eder (CLAUDE.md).
-   - v8 kabuk diğer hesapta CAD'de; teslim gelince depoya eklenecek, ardından kabuk analizi (kütle, laminat, Madde 50/30/52).
+   - v8 kabuk depoda (`src/gt_kabuk_cad.py`, `src/arac_v8.py`). Sıradaki: kabuk analizi (kütle, laminat, Madde 50/30/52).
+   - **v8 açıkları:** (a) v8 tam montaj çakışma kontrolü yapılmadı. (b) STEP'te ofset yüzlü kabuk parçaları dış yüzey + kenar şeridi olarak yazıldı (3 mm et yok; `export/vaccino_v8/OKU_BENI.md`). (c) `sim_v7/meshes/kabuk.stl` hâlâ v7 kabuğu. (d) Genişlik aynalarla 1232 mm (kabuk 1219).
+   - Showcase PR #9 (yazılım bölümü + v8 galerisi + ölçüler) kaptanın birleştirmesini bekliyor.
    - Yazılım ekibi: 2 günde bir rapor veriyor. Anlık durum için ayrı bir repo açıp oraya kaydetmeleri önerilecek.
    - Mekanik tarafta kalan test ve kararlar kaptanla birlikte tek tek incelenecek.
    - Fren mekik valfi için organizatöre yazılı soru (51c, brake-by-wire) gönderilmedi.
@@ -39,7 +41,7 @@
    - Kemer–koltuk: gerçekte delikten geçiyor, sorun değil.
    - Ön fren hatları ortak kesim: v3'ten kalan modelleme.
    - Direksiyon kolonu–gösterge kirişi 0,19 cm³.
-7. **Simülasyon modelini güncelle:** İz 1080, v5 hardpointleri, kabuk kütlesi ve şekli (`sim/`).
+7. ~~Simülasyon modelini güncelle~~ → `sim_v7/` yapıldı (iz 1080, v5, sensör çerçeveleri, aktüatör gecikmeleri; MuJoCo testi geçti). Kalan: kabuk meshini v8'e yenilemek, kütle tablosu.
 8. **Web sitesi:** v7 GT kabuklu araç GLB, render'lar ve güncel ölçüler.
 9. **Robotaksi KTR/TYF:** Araç özellikleri v7'ye güncellenmeli. Şubat 2027 şablonlarıyla biçim güncellemesi.
 10. **Dönüşte teker–kabuk açıklığı:** ±24,5° direksiyon ve ±25 mm yaylanmada ön tekerin iç çamurluk / davlumbaz ile açıklığı kontrol edilmeli. v7'de iç çamurluk (liner) modeli yok.
@@ -49,7 +51,7 @@
 12. Altın kılıç çizgisi kabukta geri istenirse eklenecek (eskizde kapatıldı).
 13. Kalçaları genişliğin sınırına yaklaştırmak: Daha "referans" duruş verir ama genişlik payını azaltır. Kaptan pay istiyor, şimdilik yok.
 14. Tavanı alçaltmak: Şase ve sürücü duruşu değişikliği gerektirir; şimdilik yok.
-15. Minyatür baskı: Yeni araç (kabuklu) minyatürü (`export/minyatur/` şase minyatürü var).
+15. ~~Minyatür baskı~~ → `export/minyatur_v8/` (1:10 ve 1:13, şase+alt takım, 4 teker, içi boş v8 kabuk).
 
 ## Kararı bekleyen sorular
 - Hücre kimyası ve son akü dizilimi (15s3p LFP kabul edildi; ölçümle teyit).

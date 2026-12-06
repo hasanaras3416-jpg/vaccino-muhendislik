@@ -37,8 +37,8 @@
 | Şase | Bitti; GT kabuğa uyduruldu, FEM geçti | **v4** (`out/v4_graph.json`) |
 | Süspansiyon / direksiyon | İz 1080'e göre yeniden çözüldü | **v5** (`out/susp_kinematik_v5.json`) |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
-| Dış kabuk | v7 CAD bu depoda. **Sitede v8 var (6 Ara), bu depoda yok** | **v7** (`export/vaccino_v7/`), stil modeli Blender **v6b**; v8 eksik |
-| Tam araç STEP | 478 parça | `export/vaccino_v7/Vaccino_v7_GT_tam.step` |
+| Dış kabuk | **v8** CAD + STEP bu depoda (6 Ara): oval maske, ışık bandı, pençe stoplar, ayrı tampon, içeri çekilmiş difüzör | **v8** (`export/vaccino_v8/`), stil modeli Blender **v8** (`tasarim/gt3d/gt_kabuk_v8.py`) |
+| Tam araç STEP | v8: 487 parça, 3250 × 1232 × 1210 (aynalar dahil); iki dosya (mekanik + kabuk) | `export/vaccino_v8/Vaccino_v8_STEP.zip` |
 | Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
 | Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
 | Web sitesi | PR #9 (6 Ara): yazılım bölümü + v8 tasarım galerisi; 3B araç hâlâ v3.1 mekanik | GitHub `hasanaras3416-jpg/vaccino-showcase` |

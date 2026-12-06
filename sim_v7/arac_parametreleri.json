@@ -1,0 +1,165 @@
+{
+ "_not": "ÜRETİLDİ: src/sim_uret.py. REP-103 (x ileri, y sol, z yukarı), SI. base_link = arka aks ortası, zemin. VARSAYIM etiketliler ölçümle güncellenmeli.",
+ "geometri": {
+  "dingil_mesafesi_m": 2.0,
+  "iz_on_m": 1.08,
+  "iz_arka_m": 1.08,
+  "teker_yaricapi_yuklu_m": 0.274,
+  "teker_yaricapi_serbest_m": 0.279,
+  "lastik_genislik_m": 0.095,
+  "on_aks_x_m": 2.0,
+  "arka_aks_x_m": 0.0,
+  "arac_boyu_m": 3.232,
+  "arac_genisligi_m": 1.222,
+  "yukseklik_lidar_dahil_m": 1.21,
+  "govde_on_ucu_x_m": 2.599,
+  "govde_arka_ucu_x_m": -0.63,
+  "sensorler_m": {
+   "lidar_link": [
+    0.705,
+    0.0,
+    1.178
+   ],
+   "zed2i_link": [
+    0.872,
+    0.0,
+    1.103
+   ],
+   "ayna_kamera_sol_link": [
+    1.348,
+    0.584,
+    0.719
+   ],
+   "ayna_kamera_sag_link": [
+    1.348,
+    -0.584,
+    0.719
+   ],
+   "gps_anten_link": [
+    0.475,
+    0.0,
+    1.099
+   ],
+   "imu_link": [
+    0.775,
+    0.0,
+    0.199
+   ]
+  },
+  "sensor_notu": "LiDAR Hesai JT128 tavan sensör tacında (pencere merkezi), ZED 2i tavanın önünde ileri bakar, ayna kameraları A direği dibinde. GPS/IMU yeri VARSAYIM."
+ },
+ "kutle": {
+  "toplam_kg": 224.4,
+  "surucu_kg": 70.0,
+  "surucusuz_kg": 154.4,
+  "AM_m": [
+   0.865,
+   0.0023,
+   0.4154
+  ],
+  "AM_yerden_m": 0.415,
+  "I_AM_kgm2": [
+   [
+    31.956,
+    0.259,
+    -0.729
+   ],
+   [
+    0.259,
+    126.413,
+    0.087
+   ],
+   [
+    -0.729,
+    0.087,
+    134.469
+   ]
+  ],
+  "on_aks_kg": 97.0,
+  "arka_aks_kg": 127.3,
+  "yaylanan_kg": 186.1,
+  "yaysiz_kose_kg": {
+   "on": 8.43,
+   "arka": 10.03
+  },
+  "teker_donme_eylemsizligi_kgm2": 0.1686,
+  "kaynak": "out/kutle_tablosu.json (kalem kalem, VARSAYIM/Ölçüm etiketli)"
+ },
+ "aktuator_dinamigi": {
+  "direksiyon_zaman_sabiti_s": 0.1,
+  "direksiyon_maks_hiz_derece_s_VARSAYIM": 60.0,
+  "fren_olu_zaman_s": 0.15,
+  "fren_zaman_sabiti_s": 0.2,
+  "motor_tork_zaman_sabiti_s": 0.03,
+  "not_": "Direksiyon: NEMA 34 step motor, kolona kayış + elektromanyetik kavrama (enerjisizken açık). Fren: otonom hat motorlu ana silindir MC2 + mekik valf; pedal MC1 her zaman öncelikli. MJCF'de zaman sabitleri filtre dinamiğiyle uygulanır; ölü zaman ve hız sınırı kontrolcü/köprü düğümünde uygulanmalı."
+ },
+ "direksiyon": {
+  "tip": "kremayer, tek kardan mafsallı kolon (v5 kinematik)",
+  "ic_teker_maks_derece": 24.5,
+  "dis_teker_maks_derece": 21.6,
+  "kremayer_strok_mm": [
+   -48,
+   48
+  ],
+  "simit_kilit_kilit_tur_VARSAYIM": 1.0,
+  "ackermann": "tan(δ_iç)=L/(R−t/2), tan(δ_dış)=L/(R+t/2); v5 kinematik ölçüm: kremayer ±48 mm'de iç 23,6°/dış 20,7° (R_dış 5,65 m)",
+  "en_kucuk_donus_yaricapi_dis_teker_m": 5.43
+ },
+ "suspansiyon": {
+  "tip": "çift salıncak (simülasyonda düşey kayar mafsal)",
+  "strok_m": [
+   -0.025,
+   0.02
+  ],
+  "teker_orani_N_per_m": {
+   "on": 8501,
+   "arka": 11180
+  },
+  "sonum_N_s_per_m_VARSAYIM_zeta_0_3": {
+   "on": 350,
+   "arka": 465
+  },
+  "roll_merkezi_m": 0.049,
+  "hareket_orani": {
+   "on": 0.3724,
+   "arka": 0.3666
+  },
+  "yay_lb_in": {
+   "on": 350,
+   "arka": 475
+  }
+ },
+ "lastik": {
+  "model": "Michelin 95/80 R16 (Shell Eco-marathon)",
+  "basinc_kPa": 500,
+  "yuvarlanma_direnci_Crr": 0.0013,
+  "surtunme_mu_VARSAYIM": 0.9,
+  "viraj_rijitligi": "BİLİNMİYOR — üretici verisi ya da test gerekli; Michelin'den Fz–Cα eğrisi istenmeli"
+ },
+ "tahrik": {
+  "nominal_guc_W": 1000,
+  "gerilim_V": 48,
+  "cikis_devri_rpm": 450,
+  "nominal_tork_toplam_Nm": 21.2,
+  "tepe_tork_toplam_Nm_VARSAYIM": 64.0,
+  "redüksiyon": "motor içinde, çıkış devri 450 rpm [VARSAYIM: etiket çıkış devri]",
+  "diferansiyel": "açık",
+  "maks_hiz_kmh": 46.5,
+  "devir_siniri_rad_s": 47.12,
+  "devir_siniri_notu": "MJCF/URDF motoru devir sınırlamaz; kontrolcü 47 rad/s üstünde torku kesmeli",
+  "cekis": "arka",
+  "teker_basina_tork_ust_siniri_Nm_kayma": 143
+ },
+ "fren": {
+  "tip": "4 diskli hidrolik (Madde 51), Ø160 disk",
+  "teker_basina_fren_torku_maks_Nm_VARSAYIM": 150,
+  "hedef_yavaslama_g": 0.8
+ },
+ "aero": {
+  "CdA_m2_VARSAYIM": 0.3,
+  "kaynak": "v7 GT kabuk: ön alan ≈1,0 m² × Cd ≈0,30 [VARSAYIM, CFD/rüzgâr tüneli yok]"
+ },
+ "cerceve_donusumu": {
+  "sase_mm_to_ros_m": "x=(2475−X)/1000, y=Z/1000, z=(Y+159)/1000"
+ }
+}

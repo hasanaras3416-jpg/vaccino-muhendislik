@@ -1,0 +1,110 @@
+<!-- ÜRETİLDİ: src/sim_uret.py — elle düzenlemeyin. Kaynak ve basitleştirmeler betiğin başında. -->
+<mujoco model="vaccino">
+  <compiler angle="radian" meshdir="meshes"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <asset>
+    <mesh name="govde" file="govde.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="kabuk" file="kabuk.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="teker_on_sol" file="teker_on_sol.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="teker_on_sag" file="teker_on_sag.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="teker_arka_sol" file="teker_arka_sol.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="teker_arka_sag" file="teker_arka_sag.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dingil_on_sol" file="dingil_on_sol.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dingil_on_sag" file="dingil_on_sag.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dingil_arka_sol" file="dingil_arka_sol.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="dingil_arka_sag" file="dingil_arka_sag.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <default>
+    <geom contype="0" conaffinity="0" solref="0.005 1"/>
+    <default class="lastik"><geom contype="1" conaffinity="1" condim="6" friction="0.9 0.005 0.000356"/></default>
+  </default>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.002">
+      <freejoint name="root"/>
+      <inertial pos="0.8561 0.0027 0.4466" mass="186.1" fullinertia="21.63 86.1805 87.2373 0.254403 -1.0478 0.102908"/>
+      <geom type="mesh" mesh="govde" rgba="0.6 0.65 0.7 1" mass="0"/>
+      <geom type="mesh" mesh="kabuk" rgba="0.12 0.13 0.15 0.85" mass="0"/>
+      <site name="imu" pos="0.775 0 0.199"/>
+      <site name="lidar_link" pos="0.705 0 1.178" size="0.02"/>
+      <site name="zed2i_link" pos="0.872 0 1.103" size="0.02"/>
+      <site name="ayna_kamera_sol_link" pos="1.348 0.5838 0.7189" size="0.02"/>
+      <site name="ayna_kamera_sag_link" pos="1.348 -0.5838 0.7189" size="0.02"/>
+      <site name="gps_anten_link" pos="0.475 0 1.099" size="0.02"/>
+      <site name="imu_link" pos="0.775 0 0.199" size="0.02"/>
+      <camera name="zed2i_sol" pos="0.872 0.06 1.103" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+      <body name="fl_knuckle" pos="2 0.54 0.274">
+        <joint name="fl_suspension" type="slide" axis="0 0 1" range="-0.025 0.02" limited="true" stiffness="8500.6" springref="-0.04625" damping="350.2"/>
+        <joint name="fl_steering" type="hinge" axis="0 0 1" range="-0.4276 0.4276" limited="true" damping="2" armature="0.01"/>
+        <inertial pos="0 -0.04 0" mass="2.895" diaginertia="0.020458 0.0243421 0.00697213"/>
+        <geom type="mesh" mesh="dingil_on_sol" rgba="0.6 0.65 0.7 1" mass="0"/>
+        <body name="fl_wheel_link">
+          <joint name="fl_wheel" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="5.53" diaginertia="0.088458 0.1686 0.088458"/>
+          <geom class="lastik" type="cylinder" size="0.274 0.0475" euler="1.5707963267948966 0 0" rgba="0.1 0.1 0.12 0" mass="0"/>
+          <geom type="mesh" mesh="teker_on_sol" rgba="0.15 0.15 0.18 1" mass="0"/>
+        </body>
+      </body>
+      <body name="fr_knuckle" pos="2 -0.54 0.274">
+        <joint name="fr_suspension" type="slide" axis="0 0 1" range="-0.025 0.02" limited="true" stiffness="8500.6" springref="-0.04625" damping="350.2"/>
+        <joint name="fr_steering" type="hinge" axis="0 0 1" range="-0.4276 0.4276" limited="true" damping="2" armature="0.01"/>
+        <inertial pos="0 0.04 0" mass="2.895" diaginertia="0.020458 0.0243421 0.00697213"/>
+        <geom type="mesh" mesh="dingil_on_sag" rgba="0.6 0.65 0.7 1" mass="0"/>
+        <body name="fr_wheel_link">
+          <joint name="fr_wheel" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="5.53" diaginertia="0.088458 0.1686 0.088458"/>
+          <geom class="lastik" type="cylinder" size="0.274 0.0475" euler="1.5707963267948966 0 0" rgba="0.1 0.1 0.12 0" mass="0"/>
+          <geom type="mesh" mesh="teker_on_sag" rgba="0.15 0.15 0.18 1" mass="0"/>
+        </body>
+      </body>
+      <body name="rl_knuckle" pos="0 0.54 0.274">
+        <joint name="rl_suspension" type="slide" axis="0 0 1" range="-0.025 0.02" limited="true" stiffness="11179.9" springref="-0.04705" damping="464.6"/>
+        <inertial pos="0 -0.04 0" mass="4.495" diaginertia="0.0317647 0.0377955 0.0108255"/>
+        <geom type="mesh" mesh="dingil_arka_sol" rgba="0.6 0.65 0.7 1" mass="0"/>
+        <body name="rl_wheel_link">
+          <joint name="rl_wheel" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="5.53" diaginertia="0.088458 0.1686 0.088458"/>
+          <geom class="lastik" type="cylinder" size="0.274 0.0475" euler="1.5707963267948966 0 0" rgba="0.1 0.1 0.12 0" mass="0"/>
+          <geom type="mesh" mesh="teker_arka_sol" rgba="0.15 0.15 0.18 1" mass="0"/>
+        </body>
+      </body>
+      <body name="rr_knuckle" pos="0 -0.54 0.274">
+        <joint name="rr_suspension" type="slide" axis="0 0 1" range="-0.025 0.02" limited="true" stiffness="11179.9" springref="-0.04705" damping="464.6"/>
+        <inertial pos="0 0.04 0" mass="4.495" diaginertia="0.0317647 0.0377955 0.0108255"/>
+        <geom type="mesh" mesh="dingil_arka_sag" rgba="0.6 0.65 0.7 1" mass="0"/>
+        <body name="rr_wheel_link">
+          <joint name="rr_wheel" type="hinge" axis="0 1 0" damping="0.002"/>
+          <inertial pos="0 0 0" mass="5.53" diaginertia="0.088458 0.1686 0.088458"/>
+          <geom class="lastik" type="cylinder" size="0.274 0.0475" euler="1.5707963267948966 0 0" rgba="0.1 0.1 0.12 0" mass="0"/>
+          <geom type="mesh" mesh="teker_arka_sag" rgba="0.15 0.15 0.18 1" mass="0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <fixed name="diferansiyel">
+      <joint joint="rl_wheel" coef="1"/>
+      <joint joint="rr_wheel" coef="1"/>
+    </fixed>
+  </tendon>
+  <actuator>
+    <motor name="motor" tendon="diferansiyel" gear="1" ctrllimited="true" ctrlrange="-32.0 32.0"/>  <!-- teker başına tork, N·m (toplam = 2×) -->
+    <position name="fl_steer" joint="fl_steering" kp="400" kv="20" timeconst="0.1" ctrllimited="true" ctrlrange="-0.4276 0.4276"/>
+    <position name="fr_steer" joint="fr_steering" kp="400" kv="20" timeconst="0.1" ctrllimited="true" ctrlrange="-0.4276 0.4276"/>
+    <general name="fl_fren" joint="fl_wheel" dyntype="filter" dynprm="0.2" gaintype="fixed" gainprm="1" biastype="none" ctrllimited="true" ctrlrange="-150 0"/>  <!-- fren torku (gecikmeli): kontrolcü teker dönüş yönüne ters uygular; ölü zaman kontrolcüde -->
+    <general name="fr_fren" joint="fr_wheel" dyntype="filter" dynprm="0.2" gaintype="fixed" gainprm="1" biastype="none" ctrllimited="true" ctrlrange="-150 0"/>  <!-- fren torku (gecikmeli): kontrolcü teker dönüş yönüne ters uygular; ölü zaman kontrolcüde -->
+    <general name="rl_fren" joint="rl_wheel" dyntype="filter" dynprm="0.2" gaintype="fixed" gainprm="1" biastype="none" ctrllimited="true" ctrlrange="-150 0"/>  <!-- fren torku (gecikmeli): kontrolcü teker dönüş yönüne ters uygular; ölü zaman kontrolcüde -->
+    <general name="rr_fren" joint="rr_wheel" dyntype="filter" dynprm="0.2" gaintype="fixed" gainprm="1" biastype="none" ctrllimited="true" ctrlrange="-150 0"/>  <!-- fren torku (gecikmeli): kontrolcü teker dönüş yönüne ters uygular; ölü zaman kontrolcüde -->
+  </actuator>
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+    <jointvel name="fl_teker_hizi" joint="fl_wheel"/>
+    <jointvel name="fr_teker_hizi" joint="fr_wheel"/>
+    <jointvel name="rl_teker_hizi" joint="rl_wheel"/>
+    <jointvel name="rr_teker_hizi" joint="rr_wheel"/>
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 0 0.002 1 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

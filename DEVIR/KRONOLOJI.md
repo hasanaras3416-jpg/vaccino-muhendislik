@@ -91,3 +91,13 @@
 - **Bulgu:** Showcase'te kabuk **v8**, **sim v7** paketi ve yazılım ekibinin durumu var; bu depoda yok. Her Claude oturumu ayrı `claude/...` dalına yazdığı için iki hesabın birbirini görmesi için main'e birleştirme kuralı gerekiyor (kaptan kararı bekliyor).
 - `11_DIS_GOZ_ANALIZ.md` yazıldı; `08`, `00`, `06` güncellendi (`08`'deki silecek maddesi 46 → 52 düzeltildi).
 - Kaptan kararları: (1) İki hesap doğrudan `main`'e push eder. (2) Tek kaynak bu depo; sitedeki eski kararlar esas alınmaz. (3) v8 kabuk diğer hesapta CAD'de, teslimden sonra depoya eklenip analiz edilecek. (4) Yazılım ekibi 2 günde bir rapor veriyor; anlık durum için ayrı repo önerilecek. (5) Mekanikte kalan testler ve kararlar birlikte incelenecek.
+
+## 6 Aralık 2026 (Hesap A, ana oturum: "6 Aralık görevleri")
+- **v8 tasarım** (Blender v8b, kaptan: "şuana kadarki en oturaklısı"; yalnız difüzör fazla dışarıdaydı → içeri çekildi, maske oval) CAD'e aktarıldı: `src/gt_kabuk_cad.py` arka blok yeniden yazıldı, `src/arac_v8.py`. Ölçü 3250 × 1232 × 1210 mm (aynalar dahil; kabuk 1219).
+- **STEP dersi:** B-spline dönüşümü (`nurbsla`) motor önbelleğine alınamıyor → `cad model export` reddediyor; build123d `export_step` ise 16 GB'ı aşıyor, dönüştürülmüş bazı parçalar 1,4 GB tutuyor; `BSplineRestriction` geometriyi bozuyor. Çözüm: mekanik ayrı model (`--mekanik`, 105 MB) + kabuk `VACCINO_KABUK_YUZEY=1` ile (ofset yüzlü parçalar dış yüzey olarak, 74 MB). İkisinde de OFFSET_SURFACE = 0. `export/vaccino_v8/Vaccino_v8_STEP.zip`.
+- **Minyatür:** `src/minyatur_v8.py` → `export/minyatur_v8/` (1:13 tek parça, 1:10 bölünmüş; kabuk–şase–teker çakışması 0).
+- **Sezon durum raporu** (idareye): `araclar/rapor_sezon.py` → `rapor/sezon/` (18 sayfa).
+- **PR/sponsorluk** taslakları + firma araştırması: `pr/` (gönderilmedi).
+- **sim_v7:** `govde.stl` 339k üçgen MuJoCo'nun 200k sınırını aşıyordu → seyreltildi; `sim_v7/test_mujoco.py` geçti (R≈5,45 m, 15 km/sa'dan 3,04 m'de duruş).
+- **Showcase PR #9:** yazılım bölümü (6 sekme + yol haritası), v8 galerisi, ölçüler. Birleştirme kaptanda (oturum izni yok).
+- Kalan: v8 çakışma kontrolü, sim kabuk meshi v8, kabuk kütle/laminat analizi.

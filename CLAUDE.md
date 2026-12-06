@@ -36,10 +36,10 @@ Devir belgelerinde geçen `vaccino/` yolu bu deponun köküdür.
 | Klasör | İçerik |
 |---|---|
 | `DEVIR/` | Devir paketi (00–10, KRONOLOJI), `belgeler/` md kopyaları, `gorseller/` |
-| `src/` | CAD, FEM ve kinematik betikleri. Güncel tam araç: `src/arac_v7.py`, kabuk: `src/gt_kabuk_cad.py` |
+| `src/` | CAD, FEM ve kinematik betikleri. Güncel tam araç: `src/arac_v8.py` (STEP: `cad run src/arac_v8.py --mekanik` + kabuk için `VACCINO_KABUK_YUZEY=1`, bkz. KRONOLOJİ 6 Ara), kabuk: `src/gt_kabuk_cad.py` |
 | `out/` | Hesap çıktıları (json/txt) |
-| `export/` | `vaccino_v7/`, `minyatur/`, kesim listesi |
-| `tasarim/` | 2B eskizler ve Blender stil modeli (`gt3d/gt_kabuk_v6.py`, render'lar) |
+| `export/` | `vaccino_v8/` (güncel STEP zip), `vaccino_v7/`, `minyatur_v8/`, `minyatur/`, kesim listesi |
+| `tasarim/` | 2B eskizler ve Blender stil modeli (güncel: `gt3d/gt_kabuk_v8.py`, render'lar `gt3d/render/v8/`) |
 | `robotaksi/` | TYF ve KTR üreticileri ile çıktıları |
 | `elektrik/` | Mimari, fren şemaları, hesaplar, Nextion |
 | `rapor/` | PDF raporlar ve şekiller |
