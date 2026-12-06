@@ -6,7 +6,7 @@
    - Dal kuralı çözüldü: iki hesap doğrudan `main`'e push eder (CLAUDE.md).
    - v8 kabuk depoda (`src/gt_kabuk_cad.py`, `src/arac_v8.py`). Sıradaki: kabuk analizi (kütle, laminat, Madde 50/30/52).
    - **v8 açıkları:** (a) v8 tam montaj çakışma kontrolü yapılmadı. (b) STEP'te ofset yüzlü kabuk parçaları dış yüzey + kenar şeridi olarak yazıldı (3 mm et yok; `export/vaccino_v8/OKU_BENI.md`). (c) `sim_v7/meshes/kabuk.stl` hâlâ v7 kabuğu. (d) Genişlik aynalarla 1232 mm (kabuk 1219).
-   - Showcase PR #9 (yazılım bölümü + v8 galerisi + ölçüler) kaptanın birleştirmesini bekliyor.
+   - Showcase PR #9 (yazılım bölümü + v8 galerisi + ölçüler) birleştirildi (main f31dd54, 6 Ara).
    - Yazılım ekibi: 2 günde bir rapor veriyor. Anlık durum için ayrı bir repo açıp oraya kaydetmeleri önerilecek.
    - Mekanik tarafta kalan test ve kararlar kaptanla birlikte tek tek incelenecek.
    - Fren mekik valfi için organizatöre yazılı soru (51c, brake-by-wire) gönderilmedi.
