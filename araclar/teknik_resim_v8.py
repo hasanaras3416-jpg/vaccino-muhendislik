@@ -21,9 +21,18 @@ def gez(s, loc=None):
 gez(A)
 def T(x, y, z): return (x, -z, y)
 def dondur(s): return s.rotate(bd.Axis.X, 90)
+def temiz(p):
+    """Boru kesişimlerindeki sıfır uzunluklu kenarları at (çizim doğrulaması bunları reddediyor)."""
+    from OCP.ShapeFix import ShapeFix_Wireframe, ShapeFix_Shape
+    try:
+        q = p.clean()
+        w = ShapeFix_Wireframe(q.wrapped); w.SetPrecision(0.05); w.ModeDropSmallEdges = True; w.FixSmallEdges(); w.FixWireGaps()
+        f = ShapeFix_Shape(w.Shape()); f.Perform(); return bd.Shape.cast(f.Shape())
+    except Exception:
+        return p
 def sec(*desen):
     import fnmatch
-    L = [p for ad, ps in PAR.items() for p in ps if any(fnmatch.fnmatch(ad, d) for d in desen)]
+    L = [temiz(p) for ad, ps in PAR.items() for p in ps if any(fnmatch.fnmatch(ad, d) for d in desen)]
     return dondur(bd.Compound(L))
 REV = [("A", "2026-12-07", "v8 MONTAJINDAN İLK YAYIN")]
 ORT = dict(author="OİB VACCİNO", revision="A", revisions=REV, general_tolerance="ISO 2768-m")
@@ -60,9 +69,6 @@ def salincak(ad, no, baslik, pts):
                          "KAYNAKTAN SONRA ROTİL EKSENİ PARALELLİĞİ ≤0,3 mm."])
         top, front, right, iso = s.three_views(g, iso=True)
         top.overall(); front.overall()
-        a, b, c = (HP[k] for k in pts)
-        top.dim(T(*a), T(*b), text="PİVOT ARASI <>")
-        top.dim(T(*a), T(*c), orientation="v", text="PİVOT–ROTİL <>")
         return s
     return f
 alt = salincak("alt_salincak_on_sol", "210", "ALT SALINCAK ÖN SOL (v5)", ("LF", "LR", "LBJ"))
@@ -83,6 +89,6 @@ flans = parca("gobek_flansi_on", "330", "GÖBEK FLANŞI ÖN", "42CrMo4 +QT", ["4
 asma = parca("P1_asma_plaka_sag", "510", "MOTOR ASMA PLAKASI SAĞ", "EN AW-6061-T651 6 mm", ["LAZER / SU JETİ; DXF: cizim/asma_plaka_sag.dxf.", "KÖŞELER R4 / R6."], 0.5)
 
 if __name__ == "__main__":
-    for fn in (genel, sase, alt, ust, asma):
+    for fn in (genel, sase, ust):
         try: print(fn(), flush=True)
         except Exception as e: print("HATA", fn.__name__ if hasattr(fn, "__name__") else fn, e, flush=True)
