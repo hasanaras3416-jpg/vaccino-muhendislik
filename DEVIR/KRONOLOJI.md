@@ -121,3 +121,9 @@
     - 50g ✓ (lambalar kenara 9–139 mm), 46j ✓, 28a: A direkleri göz noktasından her yanda ~12° gölge (36°–48°), ön ±34° ve yanlar açık.
     - Kabuk kütlesi [Ölçüm alan, VARSAYIM laminat]: 3 mm monolitik 47,0 kg; sandviç senaryosu 33,9 kg. Toplam alan ≈8,9 m² → 18 kg hedefi bu yüzeyle gerçekçi değil (~22 kg alt sınır). `arka_valans` dolu kutu (1,4 kg, düzeltilecek).
   - **Kaptan kararları:** 46b → arka teker arkasına gövde rengi kanatçık (önce Blender); 46d → kapı eşiği y 150 → 100.
+- (7 Ara akşam, Hesap B) **v9 tamamlandı.** Kaptan: "bu gece bitmeli, sabah çizimi alacağım". Kanatçık onaylı kabul edildi.
+  - CAD düzeltmeleri: arka teker kanatçığı (46b), kapı eşiği 150→100 (46d), kabuk alt sınırı y −50 (45g → 114 mm), valans 3 mm kabuk.
+  - Tam zincir `araclar/v9_zincir.sh` (adım işaretli, yeniden başlamaya dayanıklı; her adım kendi commit'ini atar). Bellek: tavan 14,5 GB, tek işçi; çakışma ölçümü işçinin içinde (`src/cakisma_v9.py` → model `cakisma_v9_hesap`).
+  - Teslim: `export/vaccino_v9/Vaccino_v9_STEP.zip` (48 MB; 01 mekanik 110 MB + 02 kabuk 98 MB, OFFSET_SURFACE 0), `export/vaccino_v9/goruntu/` (6 açı), `export/vaccino_v9/OKU_BENI.md`.
+  - Kural sonuçları (`out/kural_kontrol_v9.json`): 45 ✓ (3252 × 1222 × 1210), 45g 114 mm ✓, 46b arka ✓ / ön yalnız dingil hizasında 1 örnek nokta (sınırda), 46d yatay ✓, 46j ✓, 50g ✓, 28a A direği gölgesi ~12°/yan.
+  - Kütle (`out/kabuk_kutle_v9.json`): 3 mm monolitik 46,2 kg, sandviç ≈33 kg → kütle tablosunun 20 kg'ı geçersiz; laminat kararı kaptanla konuşulacak.
