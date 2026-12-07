@@ -53,7 +53,18 @@
 4. Kabuk kütle tablosu [Ölçüm] ve hedefle karşılaştırması.
 5. STEP + görseller `export/vaccino_v9/`, `04` ve `00` güncellenmiş.
 
-## 5. Kaptana açık sorular
+## 5. Kaptan kararları (7 Ara)
+- **Blender v9 onaylandı** (gövde rengi A direği: "gayet gerçekçi").
+- **A direği:** gövdeyle aynı mat karbon.
+- **Bagaj (46h):** menteşeli kapak yok ("ince kabukta oynayan kapak amatörce"). **Aletsiz sökülen bagaj paneli:** arka cam (5 mm PC) panel olarak çıkar; 4 çeyrek tur kelebek mandal, yuvaları şasenin üst arka borularına (2150,885,±250)→(2680,722,±225) kelepçeli (`src/arac_v9.py`).
+- **Pençe sinyalleri amber** yanar (sıralı sinyal + dörtlü ikaz); ışık bandı kırmızı konum + fren.
+
+## 6. CAD v9'da yapılmayanlar (bilerek, Konya A-yüzey işine bırakıldı)
+- Ayrım çizgisi **flanşları** ve kapı/kaput iç takviye kabukları (derzler 2,5 mm olarak modellendi).
+- Kapı kolu → kilit bağlantı çubuğu/teli (kol ve kilit modelde var).
+- Lamba iç gövdeleri / LED modül cepleri (lens parçaları var).
+
+## 7. (eski) Kaptana açık sorular — cevaplandı, yukarıda
 - A direği rengi: gövdeyle aynı mat karbon mu, parlak siyah (tavanla bütün, "yüzen tavan" etkisi) mi?
 - Bagaj erişimi: ayrı bagaj kapağı mı, arka clamshell'i hızlı mandallı yapmak mı?
 - Pençe bıçakları sinyalde amber mi yansın, kırmızı mı kalsın? (Şartname metni rengi belirtmiyor [Beyan: Bölüm I 50b–c metni]; teknik muayeneye sorulabilir.)

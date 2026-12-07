@@ -1,4 +1,6 @@
-"""Vaccino GT kabuk — üretim parçalı CAD (Rev A, 5 Ara 2026). Blender stil modeli (tasarim/gt3d/gt_kabuk.py) ile aynı
+"""Vaccino GT kabuk — v9 (7 Ara 2026, DEVIR/12): v8 + A direği (ön cam yandan sınırlı, x≥1040 cowl şeridi karbon), 2,5 mm derzler,
+silecek (mil, kol, süpürge, motor + braket), ön sinyal, amber pençe sinyalleri, gömme kapı kolları, 4 iç çamurluk. v8: gt_kabuk_cad_v8_yedek.py.
+Eski başlık: Vaccino GT kabuk — üretim parçalı CAD (Rev A, 5 Ara 2026). Blender stil modeli (tasarim/gt3d/gt_kabuk.py) ile aynı
 istasyon tablosundan NURBS loft; 3 mm karbon sandviç kabuk; kalıp parçalarına ayrılmış; camlar, lambalar, ızgara,
 trim ve bağlantı elemanları ayrı gövdeler. Koordinat: şase (X geri, Y yukarı, zemin −164, Z sola), mm.
 Parçalar: ön tampon (ızgara, far yuvaları, hava girişleri) · ön clamshell (kaput + ön çamurluklar, öne devrilir) ·
@@ -13,6 +15,10 @@ from cad.build123d import memo
 sys.path.insert(0, str(Path(__file__).parent))
 
 KAL = 3.0
+DERZ = 2.5                      # v9: kalıp parçaları ve kapılar arası derz boşluğu (mm)
+ON_CAM_X0 = 1040.0              # v9: ön cam tabanı; 1000–1040 kabin üstüne ait sabit cowl şeridi (silecek mili burada)
+# v9: ön camın önden görünüş sınırı (u=Z, v=Y); dışında kalan yan bölge A direği (karbon, kabin üstü)
+ON_CAM_ON = [(-497, 400), (497, 400), (497, 522), (374, 905), (345, 1100), (-345, 1100), (-374, 905), (-497, 522)]
 X_SON = 3100.0                  # v6: kuyruk bombeli kubbe ile kapanır (Kamm kesimi kaldırıldı)
 W_TAVAN = 600.0                 # Wmax tavanı (dış yüzey ≈ ±622 → genişlik ≈1245, kurala ~55 mm pay)
 IZ_YARI = 540.0                 # teker merkezi yarı iz (v5: iz 1080)
@@ -118,8 +124,9 @@ KAPI = [(1165, 150), (1165, 545), (1235, 660), (1890, 925), (1905, 612), (2080, 
 def kapi_prizma(sz):
     return prizma_yan(KAPI, 300 if sz > 0 else -800, 800 if sz > 0 else -300)
 def on_cam_bolge():
-    xs = np.linspace(1005, 1645, 20)
-    return prizma_yan([(x, belt(x) + 8) for x in xs] + [(1645, 1200), (1005, 1200)])
+    xs = np.linspace(ON_CAM_X0, 1645, 20)
+    yan = prizma_yan([(x, belt(x) + 8) for x in xs] + [(1645, 1200), (ON_CAM_X0, 1200)])
+    return yan & prizma_on(ON_CAM_ON, 900, 1800)                 # v9: cam yanlara sarılmaz → A direği
 def yan_cam_bolge(x0, x1, ust_pay=14):
     xs = np.linspace(x0, x1, 24)
     return prizma_yan([(x, belt(x) + 10) for x in xs] + [(x, zre(x) - ust_pay) for x in xs[::-1]])
@@ -130,6 +137,9 @@ def arka_cam_bolge():
 
 IZ = [(-300, 330), (300, 330), (380, 270), (400, 140), (330, 60), (-330, 60), (-400, 140), (-380, 270)]
 def far_poly(sz): return [(sz * 330, 360), (sz * 470, 375), (sz * 610, 420), (sz * 640, 400), (sz * 600, 350), (sz * 420, 335)]
+def sinyal_on_poly(sz):
+    P = [(sz * 548, 342), (sz * 622, 384), (sz * 614, 397), (sz * 540, 355)]
+    return P if sz > 0 else P[::-1]
 def giris_poly(sz): return [(sz * 440, 40), (sz * 600, 50), (sz * 620, 200), (sz * 470, 150)]
 def stop_poly(sz): return [(sz * 250, 440), (sz * 430, 446), (sz * 458, 476), (sz * 430, 506), (sz * 255, 500)]
 ISIK_BANDI = [(-252, 465), (252, 465), (252, 475), (-252, 475)]
@@ -160,7 +170,9 @@ def yuzey(x0, x1, uzat=True):
     sh = bd.Solid.make_loft(teller, ruled=False)
     fs = sorted(sh.faces(), key=lambda f: (f.geom_type == bd.GeomType.PLANE, -f.area))   # yan (NURBS) yüz her zaman ilk
     if xs[0] < x0 - 1e-6 or xs[-1] > x1 + 1e-6:
-        k = fs[0] & kutu(x0, x1, -1000, 2000, -1500, 1500)
+        g0 = DERZ / 2 if x0 > IST[0, 0] + 1e-6 else 0.0            # v9: bölüm sınırlarında derz
+        g1 = DERZ / 2 if x1 < IST[-1, 0] - 1e-6 else 0.0
+        k = fs[0] & kutu(x0 + g0, x1 - g1, -1000, 2000, -1500, 1500)
         lat = max(k.faces(), key=lambda q: q.area)
         fs = [lat] + [q for q in fs[1:] if q.geom_type == bd.GeomType.PLANE and q.area < 100000]
     return fs
@@ -216,6 +228,7 @@ def _parca(f, ad, renk, kal=KAL):
     s.label = ad; s.color = renk; return s
 
 KARBON, ALT, CAM_, IZG, LENS, STOP, ALTIN = "#2b2f35", "#121315", "#1b2633", "#0d0e10", "#0a0b0d", "#c1121f", "#cbb98b"
+AMBER, METAL, KAUCUK = "#d97706", "#6b7280", "#111111"
 
 CAM = bd.Color(0.10, 0.15, 0.20, 0.55)        # füme cam (yarı saydam)
 
@@ -276,6 +289,13 @@ def _parcalar_ham():
             else:
                 s = kalin(ins, 3.0).moved(bd.Location((derin, 0, 0)))
             s.label = f"{ad}_insert"; s.color = renk; out.append(s)
+            if ad.startswith("far_"):                                     # v9: ön sinyal, far yuvasının dış ucunda amber şerit (Madde 50b)
+                sz_ = 1 if ad == "far_sol" else -1
+                try:
+                    sg = s.moved(bd.Location((-3.0, 0, 0))) & prizma_on(sinyal_on_poly(sz_), -400, 400)
+                    if sg._wrapped and sg.volume > 50: sg.label, sg.color = f"sinyal_on_{ad[4:]}", AMBER; out.append(sg)
+                    else: print("ön sinyal boş", ad)
+                except Exception as e: print("ön sinyal atlandı", ad, e)
             # yuva çeperi: delik kenarından insert'e uzanan 2 mm duvar
             w = bd.Wire.make_polygon([bd.Vector(-400, v, u) for u, v in poly], close=True)
             dis = bd.extrude(bd.Face(w), 800, dir=(1, 0, 0)); icp = bd.offset(dis, -2.0)
@@ -309,17 +329,17 @@ def _parcalar_ham():
     f = yuz_kes(yuzey(*BOLUM["kabin"])[0], [tk, yk])
     bolgeler = [("cam_on", on_cam_bolge(), CAM, 5.0)]
     for sz, t in ((1, "sol"), (-1, "sag")):
-        kp = kapi_prizma(sz)
+        kp0 = kapi_prizma(sz); kp = bd.offset(kp0, -DERZ / 2); kp_dis = bd.offset(kp0, DERZ / 2)   # v9: kapı derzi
         kcam = yan_cam_bolge(1250, 1880) & kp
-        bolgeler += [(f"cam_kapi_{t}", kcam, CAM, 4.0), (f"kabuk_kapi_{t}", kp - kcam, KARBON, KAL),
+        bolgeler += [(f"cam_kapi_{t}", kcam, CAM, 4.0), (f"kabuk_kapi_{t}", kp - kcam, KARBON, KAL), (f"_derz_kapi_{t}", kp_dis, None, 0),
                      (f"cam_arka_yan_{t}", yan_cam_bolge(1960, 2240, 18) & kutu(1900, 2260, 0, 1200, 300 if sz > 0 else -900, 900 if sz > 0 else -300), CAM, 4.0),
-                     (f"kabuk_marspiyel_{t}", kutu(1000, 2250, -400, 150, 300 if sz > 0 else -900, 900 if sz > 0 else -300) - kp, ALT, KAL)]
+                     (f"kabuk_marspiyel_{t}", kutu(1000, 2250, -400, 150, 300 if sz > 0 else -900, 900 if sz > 0 else -300) - kp_dis, ALT, KAL)]
     kalan = f
     for ad, reg, renk, k in bolgeler:
         try:
             p = kalan & reg
             fs = p.faces() if hasattr(p, "faces") else [p]
-            for i, q in enumerate([q for q in fs if q.area > 500]):
+            for i, q in enumerate([q for q in fs if q.area > 500] if renk is not None else []):   # renk None: derz bandı, parça üretmez
                 s = kalin(q, k); s.label = ad + (f"_{i}" if i else ""); s.color = renk; out.append(s)
             kalan = yuz_kes(kalan, [reg])
         except Exception as e:
@@ -364,7 +384,7 @@ def _parcalar_ham():
             u0 = 470 - 30 * k; boy = 120 - 14 * k
             P = [(sz * u0, BY - 5), (sz * (u0 - 11), BY - 5), (sz * (u0 - 26), BY - 10 - boy), (sz * (u0 - 15), BY - 10 - boy)]
             if sz < 0: P = P[::-1]
-            try: out.append(cikartma(prizma_on(P, 2900, 3300), f"stop_pence_{'sol' if sz > 0 else 'sag'}_{k + 1}", STOP, 1.5, 3.0))
+            try: out.append(cikartma(prizma_on(P, 2900, 3300), f"sinyal_pence_{'sol' if sz > 0 else 'sag'}_{k + 1}", AMBER, 1.5, 3.0))   # v9: sıralı arka sinyal + dörtlü ikaz (Madde 50c, 50h)
             except Exception as e: print("pençe atlandı", e)
     try: out.append(cikartma(kutu(2900, 3300, 426, 431, -430, 430), "maske_altin_cizgi", ALTIN, 1.5, 3.0))
     except Exception as e: print("altın çizgi atlandı", e)
@@ -432,7 +452,90 @@ def _parcalar_ham():
         for j, zf in enumerate((-315, -105, 105, 315)):
             k = kutu(3000, 3055, -20, 8, zf - 3, zf + 3); k.label, k.color = f"difuzor_kanatcigi_{j + 1}", ALT; out.append(k)
     except Exception as e: print("difüzör atlandı", e)
+    out += v9_ekler(out)
     return out
+
+# ---------------------------------------------------------------- v9 ekleri (DEVIR/12 T2–T5)
+def _silindir(a, b, r):
+    a, b = bd.Vector(*a), bd.Vector(*b)
+    return bd.Solid.make_cylinder(r, (b - a).length, bd.Plane(origin=a, z_dir=b - a))
+def y_ust(x, z, F=None):
+    """Gövde dış yüzeyinin (x, z) üstündeki en yüksek noktası (düşey ışın)."""
+    G = F or govde_kati(); ys = []
+    for h in G.find_intersection_points(bd.Axis((x, 3000, z), (0, -1, 0))):
+        ys.append((h[0] if isinstance(h, tuple) else h).Y)
+    return max(ys) if ys else None
+def z_yan(x, y, sz=1, F=None):
+    G = F or govde_kati(); zs = []
+    for h in G.find_intersection_points(bd.Axis((x, y, sz * 2000.0), (0, 0, -sz))):
+        zs.append(abs((h[0] if isinstance(h, tuple) else h).Z))
+    return max(zs) if zs else None
+
+SILECEK_MIL = (1020.0, -150.0)        # cowl şeridinde (x, z); kol sola doğru cam tabanında park eder
+def silecek():
+    """Madde 46g/52b: tek kollu elektrikli silecek. Mil cowl'dan geçer; motor + braket cowl iç yüzüne yapıştırılır."""
+    out = []; xm, zm = SILECEK_MIL; ym = y_ust(xm, zm)
+    mil = _silindir((xm, ym - 3 - 22, zm), (xm, ym + 14, zm), 6.0); mil.label, mil.color = "silecek_mili", METAL
+    kol_n = [(xm, zm)] + [(1058.0, z) for z in (-90.0, 40.0, 170.0, 300.0, 410.0)]
+    pk = [(x, y_ust(x, z) + 12.0, z) for x, z in kol_n]; pk[0] = (xm, ym + 14.0, zm)
+    kol = None
+    for a, b in zip(pk[:-1], pk[1:]):
+        c = _silindir(a, b, 4.5) + bd.Solid.make_sphere(4.5).moved(bd.Location(b))
+        kol = c if kol is None else kol + c
+    pb = [(x, y_ust(x, z) + 4.0, z) for x, z in kol_n[1:]]
+    for a, b in zip(pb[:-1], pb[1:]): kol = kol + _silindir(a, b, 2.5) + bd.Solid.make_sphere(2.5).moved(bd.Location(b))
+    for a, b in zip(pk[1:], pb): kol = kol + _silindir(a, b, 1.6)          # kol–süpürge bağlantı kıskaçları
+    kol.label, kol.color = "silecek_kolu_ve_supurgesi", KAUCUK
+    mot = _silindir((xm, ym - 3 - 22 - 55, zm), (xm, ym - 3 - 22, zm), 22.0); mot.label, mot.color = "silecek_motoru", "#374151"
+    br = kutu(xm - 14, xm + 14, ym - 3 - 22, ym - 3 - 14, zm - 40, zm + 40)
+    try:
+        ust = y_ust(xm - 14, zm - 40); br = kutu(xm - 14, xm + 14, ym - 3 - 22, min(ym, ust) - 3.6, zm - 40, zm + 40)
+    except Exception: pass
+    br.label, br.color = "silecek_motor_braketi", METAL
+    return [mil, kol, mot, br]
+
+def kapi_kollari():
+    """Madde 30c: dıştan tek hareketle açılan gömme kol (cep + altın kol), içte çekme kolu; ikisi de kapı kabuğuna yapışık."""
+    out = []
+    def kz(a, b, sz): return (a, b) if sz > 0 else (-b, -a)
+    for sz, t in ((1, "sol"), (-1, "sag")):
+        zs = [z_yan(x, 505.0, sz) for x in (1675.0, 1735.0, 1795.0)]; z0, zmin = max(zs), min(zs)
+        for ad, (x0, x1, y0, y1), (za, zb_), renk in (
+                (f"kapi_kolu_cebi_{t}", (1675, 1795, 492, 518), (z0 + 0.3, z0 + 1.5), IZG),
+                (f"kapi_kolu_dis_{t}", (1690, 1780, 501, 509), (z0 + 1.5, z0 + 5.0), ALTIN),
+                (f"kapi_kolu_ic_{t}", (1700, 1780, 495, 515), (zmin - KAL - 12.3, zmin - KAL - 0.3), METAL)):
+            q = kutu(x0, x1, y0, y1, *kz(za, zb_, sz)); q.label, q.color = ad, renk; out.append(q)
+    return out
+
+def ic_camurluklar():
+    """4 iç çamurluk (liner): teker yuvası silindiri r 312–314,5; kabuğun iç yüzünde biter (yapıştırma)."""
+    out = []; Gi = govde_kati(KAL)
+    for x, ad in ((AKSLAR[0], "on"), (AKSLAR[1], "arka")):
+        for sz, t in ((1, "sol"), (-1, "sag")):
+            pl = bd.Plane(origin=(x, 115.0, sz * 430.0), z_dir=(0, 0, sz))
+            h = bd.Solid.make_cylinder(YUVA_R + 2.5, 400, pl) - bd.Solid.make_cylinder(YUVA_R, 400, pl)
+            try:
+                L = h & Gi & kutu(-500, 3500, -40, 2000, -900, 900)
+                if L._wrapped and L.volume > 1000: L.label, L.color = f"ic_camurluk_{ad}_{t}", ALT; out.append(L)
+            except Exception as e: print("iç çamurluk atlandı", ad, t, e)
+    return out
+
+def v9_ekler(parcalar):
+    ek = []
+    for fn in (silecek, kapi_kollari, ic_camurluklar):
+        try: ek += fn()
+        except Exception as e: print("v9 eki atlandı", fn.__name__, e)
+    mil = next((q for q in ek if q.label == "silecek_mili"), None)
+    if mil is not None:                                                # cowl'da mil deliği (Ø16)
+        xm, zm = SILECEK_MIL; dl = _silindir((xm, 0, zm), (xm, 1500, zm), 8.0)
+        for i, p in enumerate(parcalar):
+            if p.label == "kabuk_kabin_ust":
+                try:
+                    q = p - dl
+                    if q._wrapped and abs(q.volume - p.volume) < 0.05 * p.volume: q.label, q.color = p.label, p.color; parcalar[i] = q
+                    else: print("silecek deliği geçersiz")
+                except Exception as e: print("silecek deliği atlandı", e)
+    return ek
 
 @model
 def gt_kabuk():
