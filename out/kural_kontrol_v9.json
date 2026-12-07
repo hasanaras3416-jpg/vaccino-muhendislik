@@ -1,0 +1,206 @@
+{
+ "45_boyut": {
+  "uzunluk": 3252.5,
+  "genislik_aynalar_haric": 1301.8,
+  "genislik_aynalar_dahil": 1306.6,
+  "yukseklik": 1210.0,
+  "kabuk_genislik": 1218.8,
+  "sinirlar": "uzunluk 2200–3500, genişlik 1200–1300 (aynalar hariç), yükseklik 1000–1300",
+  "gecti": false
+ },
+ "45_yerden_yukseklik": {
+  "en_alcak_parca": "Document.2",
+  "yukseklik_mm": -103.7,
+  "sinir": "≥100 (statik)",
+  "gecti": false,
+  "not_": "Statik konumda; yaylanma (−25 mm) ile ayrıca değerlendirilmeli"
+ },
+ "46b_ortme": {
+  "lastikler": {
+   "lastik_on": {
+    "ustten_acik_nokta": 0,
+    "ornek": [],
+    "onden_arkadan_acik_nokta": 1,
+    "ornek2": [
+     [
+      115,
+      582
+     ]
+    ]
+   },
+   "lastik_on_sag": {
+    "ustten_acik_nokta": 0,
+    "ornek": [],
+    "onden_arkadan_acik_nokta": 1,
+    "ornek2": [
+     [
+      115,
+      -582
+     ]
+    ]
+   },
+   "lastik_arka": {
+    "ustten_acik_nokta": 0,
+    "ornek": [],
+    "onden_arkadan_acik_nokta": 4,
+    "ornek2": [
+     [
+      115,
+      582
+     ],
+     [
+      184,
+      582
+     ],
+     [
+      252,
+      582
+     ],
+     [
+      320,
+      582
+     ]
+    ]
+   },
+   "lastik_arka_sag": {
+    "ustten_acik_nokta": 0,
+    "ornek": [],
+    "onden_arkadan_acik_nokta": 4,
+    "ornek2": [
+     [
+      115,
+      -582
+     ],
+     [
+      184,
+      -582
+     ],
+     [
+      252,
+      -582
+     ],
+     [
+      320,
+      -582
+     ]
+    ]
+   }
+  },
+  "gecti": false,
+  "not_": "Süspansiyon kolları üstten lastikle aynı ışın taramasına alınmadı; lastik örtüsü ölçüldü"
+ },
+ "46d_kapi_sablonu": {
+  "sonuc": null,
+  "gecti": false,
+  "not_": "Yan görünüşte kabuk kapı çizgisi; şase borularının açıklığa girmesi ayrıca kontrol edilmeli (v3.2'de D6→D16 ile açıldı)"
+ },
+ "50g_lamba_dis_kenar": {
+  "arac_yari_genislik": 609.4,
+  "kenara_uzaklik_mm": {
+   "far_sol": 9.2,
+   "far_sag": 9.2,
+   "isik_bandi": 91.3,
+   "sinyal_on_sol": 12.6,
+   "sinyal_on_sag": 12.6,
+   "sinyal_pence_sol": 139.4,
+   "sinyal_pence_sag": 139.4
+  },
+  "gecti": true
+ },
+ "46j_ceki_kancasi": {
+  "kutu_min": [
+   -65,
+   -25,
+   -30
+  ],
+  "kutu_max": [
+   120,
+   12,
+   30
+  ],
+  "ustunde_kabuk": "kabuk_on_tampon",
+  "gecti": true,
+  "not_": "Kanca önde kabuğun ön ucunun gerisinde ve üstünde kabuk varsa 'gövde altında' sayıldı"
+ },
+ "28a_gorus": {
+  "goz": [
+   1831,
+   734,
+   0
+  ],
+  "kapali_acilar": [
+   [
+    -48,
+    "kabuk_kabin_ust",
+    652
+   ],
+   [
+    -46,
+    "kabuk_kabin_ust",
+    670
+   ],
+   [
+    -44,
+    "kabuk_kabin_ust",
+    688
+   ],
+   [
+    -42,
+    "kabuk_kabin_ust",
+    703
+   ],
+   [
+    -40,
+    "kabuk_kabin_ust",
+    716
+   ],
+   [
+    -38,
+    "kabuk_kabin_ust",
+    725
+   ],
+   [
+    -36,
+    "kabuk_kabin_ust",
+    728
+   ],
+   [
+    36,
+    "kabuk_kabin_ust",
+    728
+   ],
+   [
+    38,
+    "kabuk_kabin_ust",
+    725
+   ],
+   [
+    40,
+    "kabuk_kabin_ust",
+    716
+   ],
+   [
+    42,
+    "kabuk_kabin_ust",
+    703
+   ],
+   [
+    44,
+    "kabuk_kabin_ust",
+    688
+   ],
+   [
+    46,
+    "kabuk_kabin_ust",
+    670
+   ],
+   [
+    48,
+    "kabuk_kabin_ust",
+    652
+   ]
+  ],
+  "toplam_kapali_derece": 28,
+  "not_": "Tek göz noktası, göz hizasında yatay tarama (2° adım). Madde 28a baş hareketine izin verir; A direği gölgesi beklenen. Göz noktası [VARSAYIM]: kafa kutusu tepesinden 115 mm aşağı, merkezden 60 mm önde"
+ }
+}

@@ -12,15 +12,8 @@ ROOT = Path(__file__).parent.parent
 ZEMIN = -164.0
 
 def parcalar():
-    S = A9.vaccino_v9().shape
-    out = []
-    def gez(s):
-        ch = list(getattr(s, "children", []) or [])
-        if ch and not s.label.startswith(("kabuk_", "cam_", "bagaj_paneli")):
-            for c in ch: gez(c)
-        else: out.append(s)
-    for c in S.children: gez(c)
-    return out
+    """Üst düzey parçalar: sınır kutuları dünya koordinatında (alt parçalara inilmez — PFD koltuğun alt gövdeleri yerel koordinatta)."""
+    return list(A9.vaccino_v9().shape.children)
 
 P = parcalar()
 def L(p): return p.label or ""

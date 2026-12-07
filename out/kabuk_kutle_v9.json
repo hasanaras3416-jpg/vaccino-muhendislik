@@ -1,0 +1,368 @@
+{
+ "not_": "[Ölçüm] hacim CAD'den. mono3mm: model olduğu gibi (3 mm karbon 1,55 g/cm³, camlar PC 4–5 mm). sandvic [VARSAYIM]: büyük paneller 2,5 kg/m² (2×0,6 mm karbon + 4 mm köpük + reçine), diğer kabuk 4,65 kg/m² (3 mm monolitik), camlar 3 mm PC. Trim/lamba parçaları dolu karbon yoğunluğuyla (üst sınır).",
+ "toplam_mono3mm_kg": 47.0,
+ "toplam_sandvic_kg": 33.9,
+ "hedef_kg": 18.0,
+ "parcalar": [
+  {
+   "parca": "kabuk_on_clamshell",
+   "alan_m2": 1.37,
+   "mono3mm_kg": 6.37,
+   "sandvic_kg": 3.43
+  },
+  {
+   "parca": "kabuk_kabin_ust",
+   "alan_m2": 1.096,
+   "mono3mm_kg": 5.1,
+   "sandvic_kg": 2.74
+  },
+  {
+   "parca": "kabuk_arka_clamshell",
+   "alan_m2": 0.882,
+   "mono3mm_kg": 4.1,
+   "sandvic_kg": 2.2
+  },
+  {
+   "parca": "cam_on",
+   "alan_m2": 0.562,
+   "mono3mm_kg": 3.37,
+   "sandvic_kg": 2.02
+  },
+  {
+   "parca": "kabuk_on_tampon",
+   "alan_m2": 0.696,
+   "mono3mm_kg": 3.24,
+   "sandvic_kg": 3.24
+  },
+  {
+   "parca": "kabuk_arka_panel",
+   "alan_m2": 0.64,
+   "mono3mm_kg": 2.97,
+   "sandvic_kg": 1.6
+  },
+  {
+   "parca": "bagaj_paneli_cam_arka",
+   "alan_m2": 0.494,
+   "mono3mm_kg": 2.96,
+   "sandvic_kg": 1.78
+  },
+  {
+   "parca": "kabuk_kapi_sol",
+   "alan_m2": 0.443,
+   "mono3mm_kg": 2.06,
+   "sandvic_kg": 1.11
+  },
+  {
+   "parca": "kabuk_kapi_sag",
+   "alan_m2": 0.443,
+   "mono3mm_kg": 2.06,
+   "sandvic_kg": 1.11
+  },
+  {
+   "parca": "kabuk_marspiyel_sol",
+   "alan_m2": 0.292,
+   "mono3mm_kg": 1.36,
+   "sandvic_kg": 1.36
+  },
+  {
+   "parca": "arka_valans",
+   "alan_m2": 0.293,
+   "mono3mm_kg": 1.36,
+   "sandvic_kg": 1.36
+  },
+  {
+   "parca": "kabuk_marspiyel_sag",
+   "alan_m2": 0.289,
+   "mono3mm_kg": 1.35,
+   "sandvic_kg": 1.35
+  },
+  {
+   "parca": "izgara_insert",
+   "hacim_cm3": 601.8,
+   "mono3mm_kg": 0.93,
+   "sandvic_kg": 0.93
+  },
+  {
+   "parca": "ic_camurluk_on_sag",
+   "alan_m2": 0.197,
+   "mono3mm_kg": 0.76,
+   "sandvic_kg": 0.91
+  },
+  {
+   "parca": "ic_camurluk_on_sol",
+   "alan_m2": 0.192,
+   "mono3mm_kg": 0.74,
+   "sandvic_kg": 0.89
+  },
+  {
+   "parca": "ic_camurluk_arka_sag",
+   "alan_m2": 0.186,
+   "mono3mm_kg": 0.72,
+   "sandvic_kg": 0.87
+  },
+  {
+   "parca": "ic_camurluk_arka_sol",
+   "alan_m2": 0.184,
+   "mono3mm_kg": 0.71,
+   "sandvic_kg": 0.86
+  },
+  {
+   "parca": "cam_kapi_sol",
+   "alan_m2": 0.13,
+   "mono3mm_kg": 0.63,
+   "sandvic_kg": 0.47
+  },
+  {
+   "parca": "cam_kapi_sag",
+   "alan_m2": 0.13,
+   "mono3mm_kg": 0.63,
+   "sandvic_kg": 0.47
+  },
+  {
+   "parca": "arka_maske",
+   "hacim_cm3": 270.2,
+   "mono3mm_kg": 0.42,
+   "sandvic_kg": 0.42
+  },
+  {
+   "parca": "cam_arka_yan_sol",
+   "alan_m2": 0.077,
+   "mono3mm_kg": 0.37,
+   "sandvic_kg": 0.28
+  },
+  {
+   "parca": "cam_arka_yan_sag",
+   "alan_m2": 0.077,
+   "mono3mm_kg": 0.37,
+   "sandvic_kg": 0.28
+  },
+  {
+   "parca": "cam_arka_yan_sol_2",
+   "alan_m2": 0.07,
+   "mono3mm_kg": 0.34,
+   "sandvic_kg": 0.25
+  },
+  {
+   "parca": "cam_arka_yan_sag_2",
+   "alan_m2": 0.07,
+   "mono3mm_kg": 0.34,
+   "sandvic_kg": 0.25
+  },
+  {
+   "parca": "izgara_yuva_ceperi",
+   "hacim_cm3": 206.8,
+   "mono3mm_kg": 0.32,
+   "sandvic_kg": 0.32
+  },
+  {
+   "parca": "plaka_nisi_tabani",
+   "hacim_cm3": 201.3,
+   "mono3mm_kg": 0.31,
+   "sandvic_kg": 0.31
+  },
+  {
+   "parca": "hava_girisi_sol_yuva_ceperi",
+   "hacim_cm3": 155.1,
+   "mono3mm_kg": 0.24,
+   "sandvic_kg": 0.24
+  },
+  {
+   "parca": "hava_girisi_sag_yuva_ceperi",
+   "hacim_cm3": 155.1,
+   "mono3mm_kg": 0.24,
+   "sandvic_kg": 0.24
+  },
+  {
+   "parca": "izgara_citasi_2",
+   "hacim_cm3": 145.9,
+   "mono3mm_kg": 0.23,
+   "sandvic_kg": 0.23
+  },
+  {
+   "parca": "izgara_citasi_3",
+   "hacim_cm3": 143.3,
+   "mono3mm_kg": 0.22,
+   "sandvic_kg": 0.22
+  },
+  {
+   "parca": "izgara_citasi_4",
+   "hacim_cm3": 140.8,
+   "mono3mm_kg": 0.22,
+   "sandvic_kg": 0.22
+  },
+  {
+   "parca": "izgara_citasi_1",
+   "hacim_cm3": 135.0,
+   "mono3mm_kg": 0.21,
+   "sandvic_kg": 0.21
+  },
+  {
+   "parca": "far_sol_yuva_ceperi",
+   "hacim_cm3": 138.5,
+   "mono3mm_kg": 0.21,
+   "sandvic_kg": 0.21
+  },
+  {
+   "parca": "far_sag_yuva_ceperi",
+   "hacim_cm3": 138.5,
+   "mono3mm_kg": 0.21,
+   "sandvic_kg": 0.21
+  },
+  {
+   "parca": "izgara_citasi_5",
+   "hacim_cm3": 131.3,
+   "mono3mm_kg": 0.2,
+   "sandvic_kg": 0.2
+  },
+  {
+   "parca": "plaka",
+   "hacim_cm3": 128.8,
+   "mono3mm_kg": 0.2,
+   "sandvic_kg": 0.2
+  },
+  {
+   "parca": "hava_girisi_sol_insert",
+   "hacim_cm3": 108.2,
+   "mono3mm_kg": 0.17,
+   "sandvic_kg": 0.17
+  },
+  {
+   "parca": "hava_girisi_sag_insert",
+   "hacim_cm3": 108.2,
+   "mono3mm_kg": 0.17,
+   "sandvic_kg": 0.17
+  },
+  {
+   "parca": "far_sol_insert",
+   "hacim_cm3": 79.4,
+   "mono3mm_kg": 0.12,
+   "sandvic_kg": 0.12
+  },
+  {
+   "parca": "far_sag_insert",
+   "hacim_cm3": 79.4,
+   "mono3mm_kg": 0.12,
+   "sandvic_kg": 0.12
+  },
+  {
+   "parca": "kabuk_arka_tampon",
+   "alan_m2": 0.024,
+   "mono3mm_kg": 0.11,
+   "sandvic_kg": 0.11
+  },
+  {
+   "parca": "isik_bandi",
+   "hacim_cm3": 32.1,
+   "mono3mm_kg": 0.05,
+   "sandvic_kg": 0.05
+  },
+  {
+   "parca": "acil_durdurma_butonu",
+   "hacim_cm3": 19.4,
+   "mono3mm_kg": 0.03,
+   "sandvic_kg": 0.03
+  },
+  {
+   "parca": "acil_durdurma_tabani",
+   "hacim_cm3": 14.8,
+   "mono3mm_kg": 0.02,
+   "sandvic_kg": 0.02
+  },
+  {
+   "parca": "sinyal_on_sol",
+   "hacim_cm3": 7.8,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "sinyal_on_sag",
+   "hacim_cm3": 7.8,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "maske_altin_cizgi",
+   "hacim_cm3": 6.5,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "difuzor_kanatcigi_1",
+   "hacim_cm3": 9.2,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "difuzor_kanatcigi_2",
+   "hacim_cm3": 9.2,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "difuzor_kanatcigi_3",
+   "hacim_cm3": 9.2,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "difuzor_kanatcigi_4",
+   "hacim_cm3": 9.2,
+   "mono3mm_kg": 0.01,
+   "sandvic_kg": 0.01
+  },
+  {
+   "parca": "sinyal_pence_sol_1",
+   "hacim_cm3": 2.1,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sol_2",
+   "hacim_cm3": 1.8,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sol_3",
+   "hacim_cm3": 1.6,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sol_4",
+   "hacim_cm3": 1.4,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sag_1",
+   "hacim_cm3": 2.1,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sag_2",
+   "hacim_cm3": 1.8,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sag_3",
+   "hacim_cm3": 1.6,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "sinyal_pence_sag_4",
+   "hacim_cm3": 1.4,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  },
+  {
+   "parca": "arka_yazi_vaccino",
+   "hacim_cm3": 0.9,
+   "mono3mm_kg": 0.0,
+   "sandvic_kg": 0.0
+  }
+ ]
+}
