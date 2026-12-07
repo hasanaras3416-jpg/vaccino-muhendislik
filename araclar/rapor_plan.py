@@ -425,9 +425,10 @@ def hikaye():
                 "yalnızca konumu 35 mm dışa alındı.",
                 "Bütün resimler ISO 2768-m genel toleransla, üçüncü açı izdüşümle; ölçüler mm. Tam boy PDF'ler depoda: rapor/plan/cizim/ ve cizim/."),
           PageBreak()]
-    for pdf, cap in ((CZ / "VCN-v8-000_genel_gorunus.pdf", "VCN-v8-000 — Genel görünüş (kabuksuz), en son STEP"),
-                     (CZ / "VCN-v8-100_sase.pdf", "VCN-v8-100 — Kaynaklı şase v4"),
-                     (CZ / "VCN-v8-210_alt_salincak_on_sol.pdf", "VCN-v8-210 — Alt salıncak ön sol (v5)"),
+    for png, cap in ((CZ / "VCN-v8-000_genel_dikey.png", "VCN-v8-000 — Genel görünüş (kabuksuz), en son STEP, 1:15"),
+                     (CZ / "VCN-v8-100_sase_dikey.png", "VCN-v8-100 — Kaynaklı şase v4, 1:15")):
+        if Path(png).exists(): h += [img(png, 172, cap, 236), PageBreak()]
+    for pdf, cap in ((CZ / "VCN-v8-210_alt_salincak_on_sol.pdf", "VCN-v8-210 — Alt salıncak ön sol (v5)"),
                      (CZ / "VCN-v8-220_ust_salincak_on_sol.pdf", "VCN-v8-220 — Üst salıncak ön sol (v5)"),
                      (CZ / "VCN-v8-510_P1_asma_plaka_sag.pdf", "VCN-v8-510 — Motor asma plakası sağ")):
         if Path(pdf).exists(): h += cizim(pdf, None, cap) + [PageBreak()]

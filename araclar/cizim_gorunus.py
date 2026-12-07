@@ -29,7 +29,9 @@ for set_ad, (dahil, haric) in SETLER.items():
     e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (1, 1, 1, 1); o_ = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], o_.inputs[0])
     vl = sc.view_layers[0]; fs = vl.freestyle_settings; ls = fs.linesets[0] if fs.linesets else fs.linesets.new("ls")
     ls.select_by_visibility = True; ls.visibility = "VISIBLE"; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = True
-    fs.crease_angle = math.radians(140); ls.linestyle.color = (0, 0, 0); ls.linestyle.thickness = 1.6
+    fs.crease_angle = math.radians(140)
+    if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new("cizgi")
+    ls.linestyle.color = (0, 0, 0); ls.linestyle.thickness = 1.6
     n = 0
     for p in P:
         if not any(fnmatch.fnmatch(p["ad"], d) for d in dahil) or any(fnmatch.fnmatch(p["ad"], d) for d in haric): continue
