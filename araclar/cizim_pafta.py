@@ -50,7 +50,7 @@ def pafta(set_ad, baslik, no, desen, notlar, ek_olculer):
     olcu(on(mx[2], mn[1]), on(mx[2], mx[1]), 8, f"{H:.0f}", yatay=False)
     for f_ in ek_olculer: f_(yan, ust, on, olcu)
     for g, t in (("yan", "YAN GÖRÜNÜŞ"), ("ust", "ÜST GÖRÜNÜŞ"), ("on", "ÖN GÖRÜNÜŞ")):
-        x0, y0, rx, ry = yer[g]; ax.text(x0 + rx / OL / 2, y0 - 3 if g != "ust" else y0 - 3, t, ha="center", va="top", fontsize=8, fontweight="bold")
+        x0, y0, rx, ry = yer[g]; ax.text(x0 + 4, y0 + ry / OL - 4, t, ha="left", va="top", fontsize=8, fontweight="bold")
     # başlık bloğu
     bx, by, bw, bh = 250, 10, 160, 36
     ax.add_patch(plt.Rectangle((bx, by), bw, bh, fill=False, lw=1.0))

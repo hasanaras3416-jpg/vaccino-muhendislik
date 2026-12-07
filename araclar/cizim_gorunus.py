@@ -21,7 +21,7 @@ GORUNUS = {  # ad: (kamera konumu, dönüş (derece), çözünürlük)
 }
 for set_ad, (dahil, haric) in SETLER.items():
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-    sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"
+    sc.render.engine = "CYCLES"; sc.cycles.samples = 1; sc.cycles.use_denoising = False   # EEVEE bu sunucuda EGL istiyor
     sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"; sc.render.line_thickness = 1.6
     sc.view_settings.view_transform = "Standard"
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
