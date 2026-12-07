@@ -17,7 +17,7 @@ def parcalar():
 
 P = parcalar()
 def L(p): return p.label or ""
-KABUK_ON = ("kabuk_", "cam_", "bagaj_paneli", "arka_", "izgara", "far_", "hava_girisi", "burun", "plaka", "isik_bandi", "sinyal_", "maske", "difuzor", "acil_durdurma", "ic_camurluk")
+KABUK_ON = ("kabuk_", "cam_", "bagaj_paneli", "arka_", "izgara", "far_", "hava_girisi", "burun", "plaka", "isik_bandi", "sinyal_", "maske", "difuzor", "acil_durdurma", "ic_camurluk", "teker_arkasi")
 kabuk = [p for p in P if L(p).startswith(KABUK_ON)]
 opak = [p for p in kabuk if not L(p).startswith(("cam_", "bagaj_paneli"))]
 def bb(ps):

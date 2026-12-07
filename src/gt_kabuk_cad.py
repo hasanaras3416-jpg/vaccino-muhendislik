@@ -120,7 +120,7 @@ def prizma_on(poly, x0=-400, x1=400):
 def kutu(x0, x1, y0, y1, z0, z1):
     return bd.Box(x1 - x0, y1 - y0, z1 - z0, align=bd.Align.MIN).moved(bd.Location((x0, y0, z0)))
 
-KAPI = [(1165, 150), (1165, 545), (1235, 660), (1890, 925), (1905, 612), (2080, 600), (2095, 150)]
+KAPI = [(1165, 100), (1165, 545), (1235, 660), (1890, 925), (1905, 612), (2080, 600), (2095, 100)]   # v9: eşik 150→100 (Madde 46d, 500×800 R50 şablonu)
 def kapi_prizma(sz):
     return prizma_yan(KAPI, 300 if sz > 0 else -800, 800 if sz > 0 else -300)
 def on_cam_bolge():
@@ -201,7 +201,8 @@ def yuz_kes(f, aletler, min_alan=2000.0):
             print("kesim atlandı", e)
     return f
 
-def taban_kesici(): return kutu(-300, 3300, -400, 6, -TABAN_ACIK, TABAN_ACIK)   # v5: kesit tabanındaki dalga şeritleri de açıklıkta kalsın
+ALT_SINIR = -50.0          # v9: Madde 45g — kabuk alt kenarı zeminden ≥114 mm (kesit spline taban dalgası −67'ye iniyordu)
+def taban_kesici(): return kutu(-300, 3300, -400, 6, -TABAN_ACIK, TABAN_ACIK) + kutu(-300, 3300, -400, ALT_SINIR, -900, 900)   # v5: kesit tabanındaki dalga şeritleri de açıklıkta kalsın
 
 def _kalin_yon(q, kal):
     """Et kalınlığı her zaman gövdenin İÇİNE: yüzün bir kenar noktasında normalin yönü gövde katısına göre sınanır."""
@@ -232,6 +233,7 @@ AMBER, METAL, KAUCUK = "#d97706", "#6b7280", "#111111"
 
 CAM = bd.Color(0.10, 0.15, 0.20, 0.55)        # füme cam (yarı saydam)
 
+YUZEY_MODU = False          # STEP modeli (step_v9.py) işçide True yapar: ortam değişkeni sunucu işçisine geçmiyor
 def nurbsla(p):
     """STEP uyumluluğu: thicken'ın ürettiği OFFSET_SURFACE yüzleri birçok CAD programında okunamıyor, parça sessizce kayboluyordu
     (v7'de ön kaput). Önce ShapeCustom.ConvertToBSpline (+ShapeFix), olmazsa BRepBuilderAPI_NurbsConvert denenir; geçerli ve hacmi
@@ -241,7 +243,7 @@ def nurbsla(p):
     from OCP.BRepBuilderAPI import BRepBuilderAPI_NurbsConvert
     if not any(f.geom_type == bd.GeomType.OFFSET for f in p.faces()): return p
     import os
-    if os.environ.get("VACCINO_KABUK_YUZEY"):
+    if os.environ.get("VACCINO_KABUK_YUZEY") or YUZEY_MODU:
         # STEP için hafif ve her programda açılan yol: ofset (iç) yüzler atılır, parça dış yüzey + kenar şeritleri olarak kalır
         # (B-spline dönüşümü bazı parçalarda 1,4 GB'lık STEP üretiyordu). 3 mm et kalınlığı Konya A-yüzey çalışmasında verilecek.
         fs = [f for f in p.faces() if f.geom_type != bd.GeomType.OFFSET]
@@ -444,7 +446,7 @@ def _parcalar_ham():
     except Exception as e: print("tampon atlandı", e)
     # ---- valans + difüzör: tampon altında, içeri çekilmiş (Blender v8b)
     try:
-        v = kutu(3010, 3060, 8, 40, -440, 440)
+        v = kutu(3010, 3060, 8, 40, -440, 440) - kutu(3013, 3057, 0, 37, -437, 437)     # v9: 3 mm kabuk (alttan açık), dolu kutu değil
         if tampon is not None:
             v2 = v - L
             if v2.is_valid and v2.volume > 0.2 * v.volume: v = v2
@@ -522,9 +524,33 @@ def ic_camurluklar():
             except Exception as e: print("iç çamurluk atlandı", ad, t, e)
     return out
 
+def kanatciklar():
+    """Madde 46b: arkadan bakınca arka lastik omzu (z≈±587) dingil ortasından yukarı örtülü olsun. Arka davlumbazın arkasında, gövde
+    dışında ±597'ye uzanan ince dikey kanat (Blender v9b); gövde katısından çıkarılır → dış yüzeye oturur, arka clamshell'e yapışık.
+    Köpük çekirdekli karbon (CAD'de dolu)."""
+    out = []; Z_DIS = 597.0
+    for sz, t in ((1, "sol"), (-1, "sag")):
+        ys = np.linspace(95, 395, 11); tel = []
+        for y in ys:
+            zin = (z_yan(2805.0, y, sz) or 560.0) - 6.0
+            k = max(0.18, np.sin(np.pi * (y - ys[0]) / (ys[-1] - ys[0])) ** 0.35)
+            zo = zin + (Z_DIS - zin) * k
+            pts = [(2778, y, zin), (2794, y, zo), (2826, y, zo), (2840, y, zin)]
+            tel.append(bd.Wire.make_polygon([bd.Vector(x, yy, sz * z) for x, yy, z in pts], close=True))
+        try:
+            K = bd.Solid.make_loft(tel, ruled=False)
+            if K.volume < 0: K = bd.Solid(K.wrapped.Reversed())
+            K2 = K - govde_kati()
+            if K2._wrapped and K2.volume > 0.3 * K.volume:
+                K2 = max(K2.solids(), key=lambda q: q.volume) if len(K2.solids()) > 1 else K2.solids()[0]
+                K2.label, K2.color = f"teker_arkasi_kanatcik_{t}", KARBON; out.append(K2)
+            else: print("kanatçık geçersiz", t)
+        except Exception as e: print("kanatçık atlandı", t, e)
+    return out
+
 def v9_ekler(parcalar):
     ek = []
-    for fn in (silecek, kapi_kollari, ic_camurluklar):
+    for fn in (silecek, kapi_kollari, ic_camurluklar, kanatciklar):
         try: ek += fn()
         except Exception as e: print("v9 eki atlandı", fn.__name__, e)
     mil = next((q for q in ek if q.label == "silecek_mili"), None)

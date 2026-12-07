@@ -8,7 +8,7 @@ import arac_v9 as A9
 ROOT = Path(__file__).parent.parent
 P = list(A9.vaccino_v9().shape.children)               # üst düzey parçalar (dünya koordinatında)
 HEDEF = ("kabuk_", "cam_", "bagaj_", "silecek", "kapi_kolu", "ic_camurluk", "sinyal_", "baglanti_ayagi_kabin_ust_on", "baglanti_pedi_kabin_ust_on",
-         "dzus_kabin_ust_on", "ayna_kamerasi", "far_", "izgara", "hava_girisi", "arka_", "isik_bandi", "maske", "difuzor", "plaka", "acil_durdurma", "sensor_taci")
+         "dzus_kabin_ust_on", "ayna_kamerasi", "far_", "izgara", "hava_girisi", "arka_", "isik_bandi", "maske", "difuzor", "plaka", "acil_durdurma", "sensor_taci", "teker_arkasi")
 def L(p): return p.label or "?"
 kut = [p.bounding_box() for p in P]
 def kes(a, b, pay=0.5):

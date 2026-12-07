@@ -68,7 +68,8 @@ def mandal_delikleri(parcalar):
             for sz in (1, -1):
                 p, _ = _boru(x, sz)
                 q = q - GK._silindir((x, p[1], p[2]), (x, p[1] + 400, p[2]), 4.5)
-        if q._wrapped and abs(q.volume - c.volume) < 0.05 * c.volume:
+        ok = q._wrapped and (abs(q.volume - c.volume) < 0.05 * c.volume if c.volume > 1 else abs(q.area - c.area) < 0.05 * c.area)   # STEP yüzey modunda cam yüzeydir
+        if ok:
             q.label, q.color = "bagaj_paneli_cam_arka", c.color; parcalar[j] = q
         else: print("mandal deliği geçersiz, cam olduğu gibi kaldı")
     return parcalar
