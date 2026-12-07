@@ -25,7 +25,20 @@
 | **Blender v6b (onaylı)** | Basamak kaldırıldı, tavandan kuyruğa tek sürekli yüzey; bant gövde siluetinin içine çekildi | **"Hadi CAD'e aktaralım"** → onaylandı |
 | **CAD v7 (5 Ara, GÜNCEL)** | v6b birebir CAD'e aktarıldı | "Eline sağlık, gayet güzel" |
 
-## v8 (6 Ara, GÜNCEL; Hesap A) — v7'den farkları
+## v9 (7 Ara, GÜNCEL; Hesap B) — v8'den farkları
+Kapsam ve kararlar: `DEVIR/12_V9_KABUK_TASARIM_NOTU.md`. Blender: `tasarim/gt3d/gt_kabuk_v9.py` (render `render/v9/`). CAD: `src/gt_kabuk_cad.py` (v8 yedeği `gt_kabuk_cad_v8_yedek.py`), montaj `src/arac_v9.py`, STEP `src/step_v9.py`, tam zincir `araclar/v9_zincir.sh`.
+- **A direği** (gövde rengi mat karbon): ön cam önden `ON_CAM_ON` çokgeniyle sınırlı (taban ±497 → tepe ±345), x 1000–1040 sabit **cowl şeridi**; kapı üst ön kenarı direğe oturur. v7/v8'de cam tam genişlikteydi (kapı sabit camla çakışıyordu).
+- **Derz** 2,5 mm: kalıp bölümleri arası ve kapı çevresi.
+- **Silecek** (46g/52b): tek kol, mil cowl'da (x 1020, z −150), motor + braket cowl altında.
+- **Sinyaller** (50b–c, 50h): ön amber şerit far yuvasının dış ucunda; arka 8 pençe bıçağı amber (sıralı sinyal + dörtlü ikaz); ışık bandı kırmızı konum + fren.
+- **Kapı kolu** (30c): gömme cep + altın kol dışta, çekme kolu içte.
+- **İç çamurluk ×4**: r 312–314,5, kabuk iç yüzünde biter.
+- **Arka teker kanatçığı** (46b): davlumbaz arkasında, gövde dışında ±597'ye uzanan ince dikey kanat (y 95–395).
+- **Kapı eşiği** 150 → 100 (46d şablonu), **kabuk alt sınırı** y −50 (45g: yerden 114 mm), valans 3 mm kabuk.
+- **Bagaj paneli** (46h): arka cam aletsiz sökülür; 4 çeyrek tur kelebek mandal, yuvaları şasenin üst arka borularına kelepçeli.
+- Tavan ön Dzus bağlantısı ön camdan A direğine alındı.
+
+## v8 (6 Ara; Hesap A) — v7'den farkları
 - Blender **v8b** onaylı ("şuana kadarki en oturaklısı"). CAD: `src/gt_kabuk_cad.py` (arka blok yeniden yazıldı), montaj `src/arac_v8.py`, STEP `export/vaccino_v8/` (iki dosya: mekanik + kabuk). v7 kabuk yedeği: `src/gt_kabuk_cad_v7_yedek.py`.
 - Ölçü: 3250 × 1232 × 1210 (aynalar dahil); kabuk genişliği 1219.
 - **Ön ve yan v7 ile aynı.** Arka değişti:

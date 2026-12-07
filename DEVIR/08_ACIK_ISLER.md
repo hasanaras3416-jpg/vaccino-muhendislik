@@ -1,6 +1,11 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
+**v9 sonrası durum (7 Ara gece, Hesap B):** v9 CAD + STEP tamam (`export/vaccino_v9/`). Kural ölçümleri `out/kural_kontrol_v9.json`: 45 ✓, 45g 114 mm ✓, 46b arka ✓ / ön dingil hizasında sınırda (bkz. `out/cakisma_v9.json` → `on_lastik_46b_acik_noktalar`), 46d ✓, 46j ✓, 50g ✓, 28a A direği gölgesi her yanda ~12°.
+- **Kabuk kütlesi** [Ölçüm alan 8,9 m²]: 3 mm monolitik 46,2 kg, sandviç senaryosu ≈33 kg (`out/kabuk_kutle_v9.json`); kütle tablosundaki 20 kg geçersiz. Laminat kararı ve kütle tablosu/ağırlık merkezi güncellemesi gerekiyor (aşağıdaki madde 3).
+- Konya'ya bırakılanlar: flanşlar, iç takviyeler, kapı kolu–kilit bağlantısı, LED cepleri, A-yüzey.
+- Tam montaj `cad model interference` 16 GB'a sığmıyor; hedefli tarama `src/cakisma_v9.py` (mekanik–mekanik çiftleri kapsamıyor).
+
 0. **(6 Ara dış göz, `11_DIS_GOZ_ANALIZ.md`) Depo ve süreç:**
    - ✅ (6 Ara, Hesap A) Kabuk **v8** CAD + STEP (`export/vaccino_v8/`), **sim v7** paketi (`sim_v7/`), minyatür ve sezon raporu depoya eklendi.
    - Dal kuralı çözüldü: iki hesap doğrudan `main`'e push eder (CLAUDE.md).
