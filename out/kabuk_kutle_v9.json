@@ -1,38 +1,38 @@
 {
  "not_": "[Ölçüm] hacim CAD'den. mono3mm: model olduğu gibi (3 mm karbon 1,55 g/cm³, camlar PC 4–5 mm). sandvic [VARSAYIM]: büyük paneller 2,5 kg/m² (2×0,6 mm karbon + 4 mm köpük + reçine), diğer kabuk 4,65 kg/m² (3 mm monolitik), camlar 3 mm PC. Trim/lamba parçaları dolu karbon yoğunluğuyla (üst sınır).",
- "toplam_mono3mm_kg": 47.0,
- "toplam_sandvic_kg": 33.9,
+ "toplam_mono3mm_kg": 46.2,
+ "toplam_sandvic_kg": 33.0,
  "hedef_kg": 18.0,
  "parcalar": [
   {
    "parca": "kabuk_on_clamshell",
-   "alan_m2": 1.37,
-   "mono3mm_kg": 6.37,
-   "sandvic_kg": 3.43
+   "alan_m2": 1.345,
+   "mono3mm_kg": 6.25,
+   "sandvic_kg": 3.36
   },
   {
    "parca": "kabuk_kabin_ust",
-   "alan_m2": 1.096,
-   "mono3mm_kg": 5.1,
-   "sandvic_kg": 2.74
+   "alan_m2": 1.115,
+   "mono3mm_kg": 5.18,
+   "sandvic_kg": 2.79
   },
   {
    "parca": "kabuk_arka_clamshell",
-   "alan_m2": 0.882,
-   "mono3mm_kg": 4.1,
-   "sandvic_kg": 2.2
+   "alan_m2": 0.857,
+   "mono3mm_kg": 3.99,
+   "sandvic_kg": 2.14
   },
   {
    "parca": "cam_on",
-   "alan_m2": 0.562,
-   "mono3mm_kg": 3.37,
-   "sandvic_kg": 2.02
+   "alan_m2": 0.564,
+   "mono3mm_kg": 3.38,
+   "sandvic_kg": 2.03
   },
   {
    "parca": "kabuk_on_tampon",
-   "alan_m2": 0.696,
-   "mono3mm_kg": 3.24,
-   "sandvic_kg": 3.24
+   "alan_m2": 0.717,
+   "mono3mm_kg": 3.33,
+   "sandvic_kg": 3.33
   },
   {
    "parca": "kabuk_arka_panel",
@@ -48,33 +48,27 @@
   },
   {
    "parca": "kabuk_kapi_sol",
-   "alan_m2": 0.443,
-   "mono3mm_kg": 2.06,
-   "sandvic_kg": 1.11
+   "alan_m2": 0.492,
+   "mono3mm_kg": 2.29,
+   "sandvic_kg": 1.23
   },
   {
    "parca": "kabuk_kapi_sag",
-   "alan_m2": 0.443,
-   "mono3mm_kg": 2.06,
-   "sandvic_kg": 1.11
-  },
-  {
-   "parca": "kabuk_marspiyel_sol",
-   "alan_m2": 0.292,
-   "mono3mm_kg": 1.36,
-   "sandvic_kg": 1.36
-  },
-  {
-   "parca": "arka_valans",
-   "alan_m2": 0.293,
-   "mono3mm_kg": 1.36,
-   "sandvic_kg": 1.36
+   "alan_m2": 0.489,
+   "mono3mm_kg": 2.28,
+   "sandvic_kg": 1.22
   },
   {
    "parca": "kabuk_marspiyel_sag",
-   "alan_m2": 0.289,
-   "mono3mm_kg": 1.35,
-   "sandvic_kg": 1.35
+   "alan_m2": 0.214,
+   "mono3mm_kg": 1.0,
+   "sandvic_kg": 1.0
+  },
+  {
+   "parca": "kabuk_marspiyel_sol",
+   "alan_m2": 0.211,
+   "mono3mm_kg": 0.98,
+   "sandvic_kg": 0.98
   },
   {
    "parca": "izgara_insert",
@@ -135,6 +129,18 @@
    "alan_m2": 0.077,
    "mono3mm_kg": 0.37,
    "sandvic_kg": 0.28
+  },
+  {
+   "parca": "teker_arkasi_kanatcik_sol",
+   "hacim_cm3": 237.0,
+   "mono3mm_kg": 0.37,
+   "sandvic_kg": 0.37
+  },
+  {
+   "parca": "teker_arkasi_kanatcik_sag",
+   "hacim_cm3": 236.9,
+   "mono3mm_kg": 0.37,
+   "sandvic_kg": 0.37
   },
   {
    "parca": "cam_arka_yan_sol_2",
@@ -217,6 +223,12 @@
   {
    "parca": "plaka",
    "hacim_cm3": 128.8,
+   "mono3mm_kg": 0.2,
+   "sandvic_kg": 0.2
+  },
+  {
+   "parca": "arka_valans",
+   "alan_m2": 0.043,
    "mono3mm_kg": 0.2,
    "sandvic_kg": 0.2
   },

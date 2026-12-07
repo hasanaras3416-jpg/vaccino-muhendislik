@@ -1,18 +1,18 @@
 {
  "45_boyut": {
   "uzunluk": 3252.5,
-  "genislik_aynalar_haric": 1301.8,
-  "genislik_aynalar_dahil": 1306.6,
+  "genislik_aynalar_haric": 1222.0,
+  "genislik_aynalar_dahil": 1231.6,
   "yukseklik": 1210.0,
   "kabuk_genislik": 1218.8,
   "sinirlar": "uzunluk 2200–3500, genişlik 1200–1300 (aynalar hariç), yükseklik 1000–1300",
-  "gecti": false
+  "gecti": true
  },
  "45_yerden_yukseklik": {
-  "en_alcak_parca": "Document.2",
-  "yukseklik_mm": -103.7,
+  "en_alcak_parca": "kabuk_marspiyel_sag",
+  "yukseklik_mm": 114.0,
   "sinir": "≥100 (statik)",
-  "gecti": false,
+  "gecti": true,
   "not_": "Statik konumda; yaylanma (−25 mm) ile ayrıca değerlendirilmeli"
  },
  "46b_ortme": {
@@ -42,56 +42,28 @@
    "lastik_arka": {
     "ustten_acik_nokta": 0,
     "ornek": [],
-    "onden_arkadan_acik_nokta": 4,
-    "ornek2": [
-     [
-      115,
-      582
-     ],
-     [
-      184,
-      582
-     ],
-     [
-      252,
-      582
-     ],
-     [
-      320,
-      582
-     ]
-    ]
+    "onden_arkadan_acik_nokta": 0,
+    "ornek2": []
    },
    "lastik_arka_sag": {
     "ustten_acik_nokta": 0,
     "ornek": [],
-    "onden_arkadan_acik_nokta": 4,
-    "ornek2": [
-     [
-      115,
-      -582
-     ],
-     [
-      184,
-      -582
-     ],
-     [
-      252,
-      -582
-     ],
-     [
-      320,
-      -582
-     ]
-    ]
+    "onden_arkadan_acik_nokta": 0,
+    "ornek2": []
    }
   },
   "gecti": false,
   "not_": "Süspansiyon kolları üstten lastikle aynı ışın taramasına alınmadı; lastik örtüsü ölçüldü"
  },
  "46d_kapi_sablonu": {
-  "sonuc": null,
-  "gecti": false,
+  "sonuc": {
+   "yon": "yatay",
+   "merkez": [
+    1580.0,
+    350.0
+   ]
+  },
+  "gecti": true,
   "not_": "Yan görünüşte kabuk kapı çizgisi; şase borularının açıklığa girmesi ayrıca kontrol edilmeli (v3.2'de D6→D16 ile açıldı)"
  },
  "50g_lamba_dis_kenar": {
