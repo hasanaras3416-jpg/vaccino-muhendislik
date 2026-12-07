@@ -5,10 +5,10 @@
 set -u
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:$PATH"
-export CAD_ENGINE_MEMORY_MB=13000 CAD_ENGINE_WORKER_RSS_MB=12000 CAD_ENGINE_WORKER_CEILING_MB=12500 CAD_ENGINE_CHECK_RSS_MB=12000 CAD_ENGINE_CHECK_SECONDS=7200 CAD_ENGINE_WORKERS=1
+export CAD_ENGINE_MEMORY_MB=14500 CAD_ENGINE_WORKER_RSS_MB=14000 CAD_ENGINE_WORKER_CEILING_MB=14500 CAD_ENGINE_CHECK_RSS_MB=12000 CAD_ENGINE_CHECK_SECONDS=7200 CAD_ENGINE_WORKERS=1
 ISARET=${ISARET:-/tmp/claude-0/s/511783456372/scratchpad/v9_isaret}; LOG=$ISARET/log; mkdir -p "$ISARET" "$LOG"
 command -v cad >/dev/null || uv tool install --force cad
-cad server start >/dev/null 2>&1 || true
+cad server stop >/dev/null 2>&1; cad server start >/dev/null 2>&1 || true
 gonder() {
   git add -A "$@" && git -c user.name="Vaccino" -c user.email="noreply@anthropic.com" commit -q -m "v9 zinciri: $ADIM
 
@@ -28,7 +28,7 @@ adim 2_kontrol cad run src/kontrol_v9.py && { ADIM="kural ve kütle kontrolü"; 
 goruntuler() {
   local G=export/vaccino_v9/goruntu; mkdir -p $G
   cad run src/arac_v9.py > "$LOG/4_yeniden_derleme.log" 2>&1 || return 1        # işçi kapanmışsa model yeniden yüklensin
-  for v in 'on34:[-2700,1500,3000]' 'arka34:[6000,1500,3000]' 'yan:[1550,450,6500]' 'on:[-5200,700,0]' 'arka:[8200,700,0]' 'ust34:[-1500,4200,2800]'; do
+  for v in 'yan:[1550,450,6500]' 'on:[-5200,700,0]' 'arka:[8200,700,0]' 'ust34:[-1500,4200,2800]'; do
     n=${v%%:*}; p=${v#*:}
     cad model snapshot "$ID" $G/v9_$n.png --preview --camera "{\"position\":$p,\"target\":[1550,350,0],\"up\":[0,1,0]}" || return 1
   done
