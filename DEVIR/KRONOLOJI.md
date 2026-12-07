@@ -102,3 +102,4 @@
 - **Showcase PR #9:** yazılım bölümü (6 sekme + yol haritası), v8 galerisi, ölçüler. Birleştirme kaptanda (oturum izni yok).
 - Kalan: v8 çakışma kontrolü, sim kabuk meshi v8, kabuk kütle/laminat analizi.
 - (Hesap B, akşam) Hesap A'nın v8 teslimi incelendi (`d3c34f8`). Belgelerde eksik kalanlar tamamlandı: `04`'e v8 bölümü ve Madde 50 lamba işlev önerisi (band = konum+fren, pençeler = sıralı sinyal + dörtlü ikaz, önde farda sinyal; kaptan onayı bekliyor), `07`'ye STEP ve MuJoCo dersleri, `11`'de K1/K2 kapandı. Sıradaki: kabuk analizi (gerçek alan/kütle, laminat önerisi, Madde 50/30/52).
+- (7 Ara, Hesap B) Kaptan v8 CAD görsellerinde A direği olmadığını fark etti. Neden: ön cam bölgesi tam genişlikte tanımlı (Blender ve CAD), v7'den beri. `08`'e yazıldı; Blender'da A direği denemesi önerildi, kaptan onayı bekleniyor.
