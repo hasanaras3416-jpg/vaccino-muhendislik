@@ -7,6 +7,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 import arac_v9 as A9
 ROOT = Path(__file__).parent.parent
 P = list(A9.vaccino_v9().shape.children)               # üst düzey parçalar (dünya koordinatında)
+import subprocess, os
+if os.environ.get("VACCINO_SUNUCU_KAPAT", "1") == "1":     # bellek: modelin işçideki kopyası bırakılsın (16 GB'a iki kopya sığmıyor)
+    subprocess.run(["cad", "server", "stop"], capture_output=True)
 HEDEF = ("kabuk_", "cam_", "bagaj_", "silecek", "kapi_kolu", "ic_camurluk", "sinyal_", "baglanti_ayagi_kabin_ust_on", "baglanti_pedi_kabin_ust_on",
          "dzus_kabin_ust_on", "ayna_kamerasi", "far_", "izgara", "hava_girisi", "arka_", "isik_bandi", "maske", "difuzor", "plaka", "acil_durdurma", "sensor_taci", "teker_arkasi")
 def L(p): return p.label or "?"
@@ -25,7 +28,21 @@ for i, p in enumerate(P):
         except Exception as e: hata.append(dict(a=L(p), b=L(q), hata=str(e)[:80]))
         gc.collect()
 sonuc.sort(key=lambda r: -r["hacim_mm3"])
+# Madde 46b ön: dingil ortası (y115) ve üstünde, önden bakınca ön lastik dış omzunun görünen bandı
+ON = {}
+for t in [p for p in P if L(p) in ("lastik_on", "lastik_on_sag")]:
+    bt = t.bounding_box(); sz = 1 if bt.center().Z > 0 else -1; on_k = [p for p in P if L(p).startswith(("kabuk_on", "hava_girisi", "far_", "izgara", "sinyal_on"))]
+    acik = []
+    for y in (115, 118, 121, 125, 130, 140, 160):
+        for zz in (570, 576, 580, 584, 587):
+            z = sz * zz; isabet = None
+            for p in on_k:
+                for h in p.find_intersection_points(bd.Axis((-2000, y, z), (1, 0, 0))):
+                    v = h[0] if isinstance(h, tuple) else h
+                    if isabet is None or v.X < isabet: isabet = v.X
+            if isabet is None or isabet > bt.min.X + 30: acik.append((y, zz))
+    ON[L(t)] = acik
 (ROOT / "out/cakisma_v9.json").write_text(json.dumps(dict(not_="Hedefli: kabuk + v9 parçaları × sınır kutusu kesişen tüm parçalar; >1 mm³ ortak hacim listelenir. Mekanik–mekanik çiftler (v8'den) bu taramada yok.",
-    cift_sayisi=n, cakisma_sayisi=len(sonuc), cakismalar=sonuc, olculemeyen=hata), ensure_ascii=False, indent=1))
+    on_lastik_46b_acik_noktalar=ON, cift_sayisi=n, cakisma_sayisi=len(sonuc), cakismalar=sonuc, olculemeyen=hata), ensure_ascii=False, indent=1))
 print("çift", n, "çakışma", len(sonuc), "ölçülemeyen", len(hata))
 for r in sonuc[:40]: print(r)

@@ -25,9 +25,9 @@ adim() {  # adim AD KOMUT...
 adim 1_derleme cad run src/arac_v9.py || exit 1
 ID=$(grep -oE "^vaccino_v9 [0-9a-f-]+" "$LOG/1_derleme.log" | cut -d' ' -f2); echo "model: $ID"
 adim 2_kontrol cad run src/kontrol_v9.py && { ADIM="kural ve kütle kontrolü"; gonder out/kural_kontrol_v9.json out/kabuk_kutle_v9.json; }
-adim 3_cakisma cad run src/cakisma_v9.py && { ADIM="hedefli çakışma"; gonder out/cakisma_v9.json; }
 goruntuler() {
   local G=export/vaccino_v9/goruntu; mkdir -p $G
+  cad run src/arac_v9.py > "$LOG/4_yeniden_derleme.log" 2>&1 || return 1        # işçi kapanmışsa model yeniden yüklensin
   for v in 'on34:[-2700,1500,3000]' 'arka34:[6000,1500,3000]' 'yan:[1550,450,6500]' 'on:[-5200,700,0]' 'arka:[8200,700,0]' 'ust34:[-1500,4200,2800]'; do
     n=${v%%:*}; p=${v#*:}
     cad model snapshot "$ID" $G/v9_$n.png --preview --camera "{\"position\":$p,\"target\":[1550,350,0],\"up\":[0,1,0]}" || return 1
@@ -35,4 +35,6 @@ goruntuler() {
 }
 adim 4_goruntu goruntuler && { ADIM="CAD görüntüleri"; gonder export/vaccino_v9/goruntu; }
 adim 5_step cad run src/step_v9.py && { ADIM="STEP paketi"; gonder export/vaccino_v9; }
+adim 6_cakisma cad run src/cakisma_v9.py && { ADIM="hedefli çakışma"; gonder out/cakisma_v9.json; }
+cad server start >/dev/null 2>&1 || true
 echo "== ZİNCİR BİTTİ $(date +%T)"; ls "$ISARET"
