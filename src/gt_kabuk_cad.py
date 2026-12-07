@@ -475,7 +475,7 @@ SILECEK_MIL = (1020.0, -150.0)        # cowl şeridinde (x, z); kol sola doğru 
 def silecek():
     """Madde 46g/52b: tek kollu elektrikli silecek. Mil cowl'dan geçer; motor + braket cowl iç yüzüne yapıştırılır."""
     out = []; xm, zm = SILECEK_MIL; ym = y_ust(xm, zm)
-    mil = _silindir((xm, ym - 3 - 22, zm), (xm, ym + 14, zm), 6.0); mil.label, mil.color = "silecek_mili", METAL
+    mil_alt = ym - 3 - 14.0                                                  # braketin üst yüzü (mil gövdesi braketin üstüne oturur)
     kol_n = [(xm, zm)] + [(1058.0, z) for z in (-90.0, 40.0, 170.0, 300.0, 410.0)]
     pk = [(x, y_ust(x, z) + 12.0, z) for x, z in kol_n]; pk[0] = (xm, ym + 14.0, zm)
     kol = None
@@ -492,6 +492,8 @@ def silecek():
         ust = y_ust(xm - 14, zm - 40); br = kutu(xm - 14, xm + 14, ym - 3 - 22, min(ym, ust) - 3.6, zm - 40, zm + 40)
     except Exception: pass
     br.label, br.color = "silecek_motor_braketi", METAL
+    mil_alt = br.bounding_box().max.Y                                       # mil gövdesi braket üstünden başlar; somunla cowl'a sıkılır
+    mil = _silindir((xm, mil_alt, zm), (xm, ym + 14, zm), 6.0); mil.label, mil.color = "silecek_mili", METAL
     return [mil, kol, mot, br]
 
 def kapi_kollari():
