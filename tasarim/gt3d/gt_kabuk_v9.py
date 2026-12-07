@@ -328,6 +328,26 @@ for sz in (1, -1):
 # silecek: tek kol, ön cam tabanında park (Madde 46g, 52b)
 cizgi("silecek_kol", "on", [(-430, 548), (60, 543)], M["derz"], kalin=5.0, ofset=6.0, n=30)
 cizgi("silecek_lastik", "on", [(-400, 552), (30, 547)], M["karbon"], kalin=2.5, ofset=3.0, n=30)
+
+# v9b: arka teker arkası kanatçık (Madde 46b: arkadan bakınca lastik omzu z≈±587 dingil ortasına kadar örtülsün)
+KANAT_ZOUT = 597.0
+def kanatcik(sz):
+    ys = np.linspace(95, 395, 12); satir = []                                  # kural: dingil ortasından (y115) yukarısı
+    for y in ys:
+        loc, nrm = isin("yan", 2805, y, sz)
+        zin = abs(loc.y) * 1000 - 4 if loc is not None else 560.0
+        t = math.sin(math.pi * (y - ys[0]) / (ys[-1] - ys[0])) ** 0.35          # uçlarda gövdeye inen profil
+        zo = zin + (KANAT_ZOUT - zin) * t
+        satir.append([(2778, y, zin), (2794, y, zo), (2826, y, zo), (2840, y, zin)])
+    bm = bmesh.new(); V = [[bm.verts.new(B(x, y, sz * z)) for x, y, z in r] for r in satir]
+    for i in range(len(V) - 1):
+        for j in range(4):
+            bm.faces.new((V[i][j], V[i][(j + 1) % 4], V[i + 1][(j + 1) % 4], V[i + 1][j]))
+    bm.faces.new(V[0]); bm.faces.new(list(reversed(V[-1])))
+    me = bpy.data.meshes.new(f"kanatcik_{sz}"); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(f"teker_arkasi_kanatcik_{sz}", me); sc.collection.objects.link(ob); ob.data.materials.append(M["boya"])
+    sub = ob.modifiers.new("sub", "SUBSURF"); sub.levels = 2; sub.render_levels = 2
+for sz in (1, -1): kanatcik(sz)
 # ------------------------------------------------------------------ arka (v5 · B): ducktail altında tam genişlik ışık bandı + pençe uçları,
 #                                                                     VACCINO yazısı, gömme plaka, acil durdurma butonu, koyu valans + difüzör
 # ---- v8 eskiz: arka = (1) ducktail altında öndeki ızgara gibi koyu "maske" + üst kenarında ışık bandı + iki ucunda aslan pençesi
