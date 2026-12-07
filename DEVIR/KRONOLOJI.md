@@ -103,3 +103,9 @@
 - Kalan: v8 çakışma kontrolü, sim kabuk meshi v8, kabuk kütle/laminat analizi.
 - (Hesap B, akşam) Hesap A'nın v8 teslimi incelendi (`d3c34f8`). Belgelerde eksik kalanlar tamamlandı: `04`'e v8 bölümü ve Madde 50 lamba işlev önerisi (band = konum+fren, pençeler = sıralı sinyal + dörtlü ikaz, önde farda sinyal; kaptan onayı bekliyor), `07`'ye STEP ve MuJoCo dersleri, `11`'de K1/K2 kapandı. Sıradaki: kabuk analizi (gerçek alan/kütle, laminat önerisi, Madde 50/30/52).
 - (7 Ara, Hesap B) Kaptan v8 CAD görsellerinde A direği olmadığını fark etti. Neden: ön cam bölgesi tam genişlikte tanımlı (Blender ve CAD), v7'den beri. `08`'e yazıldı; Blender'da A direği denemesi önerildi, kaptan onayı bekleniyor.
+
+## 7 Aralık 2026
+- (Hesap B) Kaptan: "kabuk tasarımı hakkında not çıkar, Blender'da yeni kabuk, sonra CAD; v9 çok daha kapsamlı olsun."
+- `DEVIR/12_V9_KABUK_TASARIM_NOTU.md` yazıldı (T1–T5 tasarım değişiklikleri; kural: 28a, 30c, 45, 46b/d/h/i/j, 50, 52, IV-412d; üretim: derz/flanş, iç takviye, liner, LED cepleri; kütle hedefi kabuk+cam ≤18 kg; kabul ölçütleri).
+- Bu oturumda `cad` kurulu değildi → `uv tool install --force cad` (0.11.23). Blender render ~20 s (hızlı) / ~1 dk (tam).
+- Blender v9 eskizi: `tasarim/gt3d/gt_kabuk_v9.py`. A direği yan + ön izdüşüm çıkartmasıyla yapıldı (ders: yan izdüşümün üst sınırı x<1660'ta tavan kenarının altında kalmalı, yoksa ön camın tepesini kaplıyor). Argümanlar: `siyahdirek`, `sinyal`. Render'lar `render/v9/`. Kaptan onayı bekleniyor.

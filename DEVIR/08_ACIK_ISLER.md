@@ -5,6 +5,7 @@
    - ✅ (6 Ara, Hesap A) Kabuk **v8** CAD + STEP (`export/vaccino_v8/`), **sim v7** paketi (`sim_v7/`), minyatür ve sezon raporu depoya eklendi.
    - Dal kuralı çözüldü: iki hesap doğrudan `main`'e push eder (CLAUDE.md).
    - v8 kabuk depoda (`src/gt_kabuk_cad.py`, `src/arac_v8.py`). Sıradaki: kabuk analizi (kütle, laminat, Madde 50/30/52).
+   - **v9 kabuk (7 Ara, Hesap B):** Tasarım notu `DEVIR/12_V9_KABUK_TASARIM_NOTU.md`. Blender v9 eskizi `tasarim/gt3d/gt_kabuk_v9.py` → `render/v9/` (A direği, silecek, ön sinyal, sıralı arka sinyal, gömme kapı kolu). **Kaptan onayı bekleniyor**, ardından CAD v9 (`12` §3 kapsamı).
    - **A direği yok (7 Ara, Hesap B tespiti; kaptan "kötü duruyor"):** Blender'da (`gt_kabuk_v8.py` satır 100) ve CAD'de (`gt_kabuk_cad.py` `on_cam_bolge`, z −900…900 tam genişlik) ön cam x 1005–1645 arasında bel çizgisinin üstündeki her yeri kaplıyor: cam yanlara sarılıyor, A direği oluşmuyor. v7'den beri böyle. Sonuçları: kapı üst ön kenarı sabit ön camla çakışıyor, kabin üstü ile cowl arasında karbon bağ yok, çift eğrili büyük cam pahalı. Öneri: ≈70 mm karbon A direği şeridi, ön cam yandan sınırlanacak; önce Blender'da denenip onaydan sonra CAD.
    - **v8 açıkları:** (a) v8 tam montaj çakışma kontrolü yapılmadı. (b) STEP'te ofset yüzlü kabuk parçaları dış yüzey + kenar şeridi olarak yazıldı (3 mm et yok; `export/vaccino_v8/OKU_BENI.md`). (c) `sim_v7/meshes/kabuk.stl` hâlâ v7 kabuğu. (d) Genişlik aynalarla 1232 mm (kabuk 1219).
    - Showcase PR #9 (yazılım bölümü + v8 galerisi + ölçüler) birleştirildi (main f31dd54, 6 Ara).
