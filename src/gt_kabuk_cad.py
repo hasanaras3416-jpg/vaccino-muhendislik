@@ -545,7 +545,7 @@ def _kanat(ad, xs, ys, z_dis=597.0, sz=1):
     for y in ys:
         zin = (z_yan(0.5 * (x0 + x3), y, sz) or 560.0) - 6.0
         u = (y - ys[0]) / (ys[-1] - ys[0])
-        k = 1.0 if u < 0.6 else max(0.15, np.cos(0.5 * np.pi * (u - 0.6) / 0.4) ** 0.6)
+        k = 1.0 if u < 0.8 else max(0.15, np.cos(0.5 * np.pi * (u - 0.8) / 0.2) ** 0.6)     # v10b: tam genişlik y≈360'a kadar
         zo = zin + (z_dis - zin) * k
         tel.append(bd.Wire.make_polygon([bd.Vector(x, y, sz * z) for x, z in ((x0, zin), (x1, zo), (x2, zo), (x3, zin))], close=True))
     K = bd.Solid.make_loft(tel, ruled=False)
@@ -561,7 +561,7 @@ def kanatciklar():
     out = []
     for sz, t in ((1, "sol"), (-1, "sag")):
         for ad, xs in ((f"teker_arkasi_kanatcik_{t}", (2778, 2794, 2826, 2840)), (f"teker_onu_kanatcik_{t}", (94, 104, 118, 126))):
-            try: out.append(_kanat(ad, xs, np.linspace(98, 380, 11), sz=sz))
+            try: out.append(_kanat(ad, xs, np.linspace(98, 420, 13), sz=sz))        # v10b: lastik tepesine (y 394) kadar örtsün
             except Exception as e: print("kanatçık atlandı", ad, e)
     return out
 

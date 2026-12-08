@@ -1,7 +1,8 @@
 """v10 kabuk profili (8 Ara 2026, kaptan: "kaput–ön cam birleşimindeki çukur çirkin, ön camdaki keskin iniş yuvarlak olsun").
 Ham istasyon tablosuna (düzeltmelerden önce) uygulanır; CAD (gt_kabuk_cad) ve Blender (gt_kabuk_v10) aynı fonksiyonu kullanır.
-- Orta tavan çizgisi (ztop) x 700 → 1700 tek kübik Hermite: kaput eğimi 0,11 ile başlar, tavan eğimi 0,12 ile biter (teğet sürekli).
-- Tavan kenarı (zre) = ztop − ofset; ofset 8 → 30 doğrusal (v9 tablosundaki uç değerler).
+- Orta tavan çizgisi (ztop) x 700 → 1450 tek kübik Hermite: kaput eğimi 0,11 ile başlar, x 1450'de v9 tavanına eğim 0,264 ile teğet
+  biter (v10b; ilk sürüm ön camı 15 mm alçaltıp gösterge muhafazasına çarptırıyordu). Ön cam hiçbir noktada v9'dan alçak değil.
+- Tavan kenarı (zre) = ztop − ofset; ofset 8 → 24 doğrusal.
 - Bel çizgisi (zbelt) x 700 → 1450 Hermite (0,10 → 0,06).
 - x 800–1600 arasına her 100 mm'de bir istasyon eklenir; diğer sütunlar eski tablodan doğrusal.
 Kısıtlar (ölçüldü, kontrol: __main__): direksiyon simidi tepesi (x≈1268, y≈690) ≥40 mm, A direği boruları ve tavan düğümleri (1560, 850, ±300) altta kalır."""
@@ -18,9 +19,9 @@ def v10(ham):
     out = np.array([[np.interp(x, ham[:, 0], ham[:, j]) for j in range(ham.shape[1])] for x in xs])
     for r in out:
         x = r[0]
-        if 700 <= x <= 1700:
-            r[9] = _hermite(x, 700, 468, 0.11, 1700, 932, 0.12)
-            r[8] = r[9] - (8 + 22 * (x - 700) / 1000)
+        if 700 <= x <= 1450:                                    # v10b: x 1450'de eski tavana teğet (eğim 0,264) → ön cam hiçbir yerde
+            r[9] = _hermite(x, 700, 468, 0.11, 1450, 866, 0.264)  #   eskisinden alçak değil (gösterge muhafazası çakışması giderildi)
+            r[8] = r[9] - (8 + 16 * (x - 700) / 750)
         if 700 <= x <= 1450:
             r[6] = _hermite(x, 700, 470, 0.10, 1450, 576, 0.06)
     return out
