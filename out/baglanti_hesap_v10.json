@@ -1,0 +1,34 @@
+{
+ "not_": "Bağlantı kulakları el hesabı (v10 üretim öncesi; Dış Göz 2 Ara madde 5 ve 7). → out/baglanti_hesap_v10.json",
+ "kemer_kural_200N": {
+  "yuk_N": 200,
+  "net_kesit_N": 10042,
+  "yirtilma_N": 6026,
+  "ezilme_N": 8111,
+  "civata_N": 27840,
+  "kapasite_N": 6026,
+  "SF": 30.13,
+  "gecti": true
+ },
+ "kemer_10kN": {
+  "yuk_N": 10000,
+  "net_kesit_N": 10042,
+  "yirtilma_N": 6026,
+  "ezilme_N": 8111,
+  "civata_N": 27840,
+  "kapasite_N": 6026,
+  "SF": 0.6,
+  "gecti": false
+ },
+ "salincak_kulagi_3g_08g": {
+  "yuk_N": 3552,
+  "net_kesit_N": 15965,
+  "yirtilma_N": 9579,
+  "ezilme_N": 16222,
+  "civata_N": 27840,
+  "kapasite_N": 9579,
+  "SF": 2.7,
+  "gecti": true
+ },
+ "varsayimlar": "Kulak ölçüleri ve kaldıraç oranı varsayımdır; kaynak dikişi yorulması (6061 HAZ) bu hesapta yok — sürekli yük döngüsü için ayrıca değerlendirilmeli."
+}
