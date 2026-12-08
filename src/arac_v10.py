@@ -15,6 +15,9 @@ from cad import model
 sys.path.insert(0, str(Path(__file__).parent))
 import arac_v9 as A9
 A8, GK, TD = A9.A8, A9.GK, A9.A8.TD
+# Montajda B-spline dönüşümü (nurbsla, ShapeFix: önbelleğe alınamıyor, iki kez çalışıp belleği taşırıyordu) yapılmaz; yalnız STEP'te
+# (src/step_v10.py → _donustur). Görüntü, GLB ve kontroller ofset yüzlü katılarla aynı geometriyi kullanır.
+GK.parcalar_ham = GK._parcalar_ham
 
 def L(p): return p.label or ""
 def kutu_kes(a, b, pay=1.0):
