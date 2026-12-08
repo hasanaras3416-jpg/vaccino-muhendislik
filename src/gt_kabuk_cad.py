@@ -1,4 +1,5 @@
-"""Vaccino GT kabuk — v9 (7 Ara 2026, DEVIR/12): v8 + A direği (ön cam yandan sınırlı, x≥1040 cowl şeridi karbon), 2,5 mm derzler,
+"""Vaccino GT kabuk — v10 (8 Ara 2026): v9 + yumuşak kaput–ön cam–tavan profili (src/kabuk_profil.py), silecek/sinyal/acil durdurma oturma düzeltmeleri.
+v9 (7 Ara 2026, DEVIR/12): v8 + A direği (ön cam yandan sınırlı, x≥1040 cowl şeridi karbon), 2,5 mm derzler,
 silecek (mil, kol, süpürge, motor + braket), ön sinyal, amber pençe sinyalleri, gömme kapı kolları, 4 iç çamurluk. v8: gt_kabuk_cad_v8_yedek.py.
 Eski başlık: Vaccino GT kabuk — üretim parçalı CAD (Rev A, 5 Ara 2026). Blender stil modeli (tasarim/gt3d/gt_kabuk.py) ile aynı
 istasyon tablosundan NURBS loft; 3 mm karbon sandviç kabuk; kalıp parçalarına ayrılmış; camlar, lambalar, ızgara,
@@ -45,6 +46,9 @@ IST = np.array([
     [3050,   20,  530, 580, 500,  495,  598,  410,  618,  622],   # ducktail dudağı
     [3090,   80,  500, 550, 450,  470,  560,  340,  575,  582],   # dudak altı: geniş, yuvarlak kuyruk yüzü
 ], float)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kabuk_profil as KP
+IST = KP.v10(IST)                                   # v10: yumuşak kaput–ön cam–tavan profili (8 Ara, kaptan)
 IST[:, [5, 7]] *= 0.973
 _k = (IST[:, 0] >= 1300) & (IST[:, 0] <= 2800)
 IST[_k, 5] = np.minimum(IST[_k, 5], 530.0)          # v7: bel hattı hafif içe (Blender v6b ile aynı)
@@ -294,7 +298,7 @@ def _parcalar_ham():
             if ad.startswith("far_"):                                     # v9: ön sinyal, far yuvasının dış ucunda amber şerit (Madde 50b)
                 sz_ = 1 if ad == "far_sol" else -1
                 try:
-                    sg = s.moved(bd.Location((-3.0, 0, 0))) & prizma_on(sinyal_on_poly(sz_), -400, 400)
+                    sg = (s.moved(bd.Location((-3.0, 0, 0))) & prizma_on(sinyal_on_poly(sz_), -400, 400)) - s     # v10: insert'in önünde
                     if sg._wrapped and sg.volume > 50: sg.label, sg.color = f"sinyal_on_{ad[4:]}", AMBER; out.append(sg)
                     else: print("ön sinyal boş", ad)
                 except Exception as e: print("ön sinyal atlandı", ad, e)
@@ -435,7 +439,7 @@ def _parcalar_ham():
         xn = 3108.0
         nis = kutu(xn - 3, xn, 175, 300, -270, 270) & L; nis.label, nis.color = "plaka_nisi_tabani", IZG; out.append(nis)
         pl = kutu(xn, xn + 2.5, 187, 288, -255, 255); pl.label, pl.color = "plaka", "#4b4f56"; out.append(pl)
-        xb = x_yuzey(352, -330, T) or 3117.0                          # acil durdurma: tampon omzu, sağ (Robotaksi)
+        xb = x_yuzey(352, -330, L) or x_yuzey(352, -330, T) or 3117.0      # v10: dış yüzey dolu loft'tan (T kabuğu boşluk bırakıyordu)                          # acil durdurma: tampon omzu, sağ (Robotaksi)
         tab = bd.Solid.make_cylinder(28.0, 6.0, bd.Plane(origin=(xb - 2.0, 352, -330), z_dir=(1, 0, 0))); tab.label, tab.color = "acil_durdurma_tabani", IZG
         bas = bd.Solid.make_cylinder(21.0, 14.0, bd.Plane(origin=(xb + 4.0, 352, -330), z_dir=(1, 0, 0))); bas.label, bas.color = "acil_durdurma_butonu", STOP
         try:
@@ -478,7 +482,7 @@ def silecek():
     """Madde 46g/52b: tek kollu elektrikli silecek. Mil cowl'dan geçer; motor + braket cowl iç yüzüne yapıştırılır."""
     out = []; xm, zm = SILECEK_MIL; ym = y_ust(xm, zm)
     mil_alt = ym - 3 - 14.0                                                  # braketin üst yüzü (mil gövdesi braketin üstüne oturur)
-    kol_n = [(xm, zm)] + [(1058.0, z) for z in (-90.0, 40.0, 170.0, 300.0, 410.0)]
+    kol_n = [(xm, zm)] + [(1058.0, float(z)) for z in np.arange(-110.0, 411.0, 40.0)]       # v10: 40 mm aralık, camın bombesini izler
     pk = [(x, y_ust(x, z) + 12.0, z) for x, z in kol_n]; pk[0] = (xm, ym + 14.0, zm)
     kol = None
     for a, b in zip(pk[:-1], pk[1:]):
@@ -488,14 +492,19 @@ def silecek():
     for a, b in zip(pb[:-1], pb[1:]): kol = kol + _silindir(a, b, 2.5) + bd.Solid.make_sphere(2.5).moved(bd.Location(b))
     for a, b in zip(pk[1:], pb): kol = kol + _silindir(a, b, 1.6)          # kol–süpürge bağlantı kıskaçları
     kol.label, kol.color = "silecek_kolu_ve_supurgesi", KAUCUK
-    mot = _silindir((xm, ym - 3 - 22 - 55, zm), (xm, ym - 3 - 22, zm), 22.0); mot.label, mot.color = "silecek_motoru", "#374151"
-    br = kutu(xm - 14, xm + 14, ym - 3 - 22, ym - 3 - 14, zm - 40, zm + 40)
+    xmo = xm + 16.0                                                          # v10: motor kaputun (x<1000) dışında kalsın
+    mot = _silindir((xmo, ym - 3 - 22 - 55, zm), (xmo, ym - 3 - 22, zm), 22.0); mot.label, mot.color = "silecek_motoru", "#374151"
+    br = kutu(xm - 14, xmo + 22, ym - 3 - 22, ym - 3 - 14, zm - 40, zm + 40)
     try:
-        ust = y_ust(xm - 14, zm - 40); br = kutu(xm - 14, xm + 14, ym - 3 - 22, min(ym, ust) - 3.6, zm - 40, zm + 40)
+        ust = y_ust(xm - 14, zm - 40); br = kutu(xm - 14, xmo + 22, ym - 3 - 22, min(ym, ust) - 3.6, zm - 40, zm + 40)
     except Exception: pass
     br.label, br.color = "silecek_motor_braketi", METAL
     mil_alt = br.bounding_box().max.Y                                       # mil gövdesi braket üstünden başlar; somunla cowl'a sıkılır
     mil = _silindir((xm, mil_alt, zm), (xm, ym + 14, zm), 6.0); mil.label, mil.color = "silecek_mili", METAL
+    try:
+        k2 = kol - mil
+        if k2._wrapped and k2.volume > 0.8 * kol.volume: k2.label, k2.color = kol.label, kol.color; kol = k2
+    except Exception as e: print("silecek kol–mil", e)
     return [mil, kol, mot, br]
 
 def kapi_kollari():

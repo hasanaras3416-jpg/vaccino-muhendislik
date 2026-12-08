@@ -1,0 +1,2160 @@
+{
+ "not_": "Mesh tabanlı (yaklaşık). Çakışma: manifold kesişim hacmi >50 mm³; 0,5–50 mm³ arası 'temas' (yapıştırma/cıvata yüzleri ve mesh yuvarlaması). Boşta: yüzey örnekleri arası en küçük uzaklık ≤1.5+2 mm olan parçalar bağlı; ana bileşen dışında kalanlar listelenir.",
+ "parca_sayisi": 521,
+ "kapali_olmayan_mesh": [
+  "far_sag_yuva_ceperi",
+  "far_sol_yuva_ceperi",
+  "hava_girisi_sag_yuva_ceperi",
+  "hava_girisi_sol_yuva_ceperi",
+  "izgara_yuva_ceperi",
+  "kabuk_marspiyel_sag",
+  "kabuk_marspiyel_sol",
+  "koltuk_pfd/Document.2_0017c9",
+  "koltuk_pfd/Document.2_820271",
+  "sase/B097_D15",
+  "sase/B098_D15",
+  "surucu_Emblem",
+  "surucu_HelmetSeal",
+  "surucu_HelmetShell",
+  "surucu_HelmetShell_001",
+  "surucu_HelmetStripe",
+  "surucu_ShoulderStrap1",
+  "surucu_SuitPanels",
+  "surucu_base",
+  "surucu_base_001",
+  "surucu_base_002",
+  "surucu_shoes06"
+ ],
+ "cakisma_sayisi": 75,
+ "cakismalar": [
+  {
+   "a": "koltuk_pfd/Document.1_37b296",
+   "b": "koltuk_pfd/Document.2_9e4d5f",
+   "hacim_mm3": 124551.5
+  },
+  {
+   "a": "koltuk_pfd/Document.1_37b296",
+   "b": "koltuk_pfd/Document.1_c6e46f",
+   "hacim_mm3": 40221.9
+  },
+  {
+   "a": "arka_maske",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 33071.2
+  },
+  {
+   "a": "kabuk_arka_panel",
+   "b": "kabuk_arka_tampon",
+   "hacim_mm3": 9407.8
+  },
+  {
+   "a": "cam_on",
+   "b": "silecek_kolu_ve_supurgesi",
+   "hacim_mm3": 7645.7
+  },
+  {
+   "a": "isik_bandi",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 5991.1
+  },
+  {
+   "a": "arka_valans",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 5962.2
+  },
+  {
+   "a": "kabuk_kabin_ust",
+   "b": "sensor_taci",
+   "hacim_mm3": 5262.2
+  },
+  {
+   "a": "kemer_bacak_arasi",
+   "b": "koltuk_pfd/Document.1_37b296",
+   "hacim_mm3": 5015.2
+  },
+  {
+   "a": "far_sol_insert",
+   "b": "sinyal_on_sol",
+   "hacim_mm3": 4766.7
+  },
+  {
+   "a": "jant_arka",
+   "b": "lastik_arka",
+   "hacim_mm3": 3281.3
+  },
+  {
+   "a": "jant_arka_sag",
+   "b": "lastik_arka_sag",
+   "hacim_mm3": 3281.3
+  },
+  {
+   "a": "jant_on",
+   "b": "lastik_on",
+   "hacim_mm3": 3280.9
+  },
+  {
+   "a": "jant_on_sag",
+   "b": "lastik_on_sag",
+   "hacim_mm3": 3280.9
+  },
+  {
+   "a": "far_sag_insert",
+   "b": "sinyal_on_sag",
+   "hacim_mm3": 2692.0
+  },
+  {
+   "a": "ic_camurluk_on_sol",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 2629.5
+  },
+  {
+   "a": "ic_camurluk_on_sag",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 2623.4
+  },
+  {
+   "a": "kemer_toka_doner_kilit",
+   "b": "koltuk_pfd/Document.1_37b296",
+   "hacim_mm3": 2040.0
+  },
+  {
+   "a": "ic_camurluk_arka_sol",
+   "b": "sase/B039_mevcut",
+   "hacim_mm3": 2026.3
+  },
+  {
+   "a": "ic_camurluk_arka_sag",
+   "b": "sase/B061_mevcut",
+   "hacim_mm3": 2021.5
+  },
+  {
+   "a": "arka_maske",
+   "b": "maske_altin_cizgi",
+   "hacim_mm3": 1890.1
+  },
+  {
+   "a": "kemer_omuz_sag",
+   "b": "koltuk_pfd/Document.1_37b296",
+   "hacim_mm3": 1664.1
+  },
+  {
+   "a": "fren_hatlari_on_sag",
+   "b": "fren_hatlari_on_sol",
+   "hacim_mm3": 1363.7
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "koltuk_pfd/Document.1_37b296",
+   "hacim_mm3": 1331.7
+  },
+  {
+   "a": "hava_girisi_sag_insert",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 1181.1
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_orta_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 1114.9
+  },
+  {
+   "a": "porya_on",
+   "b": "rulman_DAC35720033_on",
+   "hacim_mm3": 970.4
+  },
+  {
+   "a": "porya_on_sag",
+   "b": "rulman_DAC35720033_on_sag",
+   "hacim_mm3": 970.4
+  },
+  {
+   "a": "porya_arka",
+   "b": "rulman_DAC35720033_arka",
+   "hacim_mm3": 877.5
+  },
+  {
+   "a": "porya_arka_sag",
+   "b": "rulman_DAC35720033_arka_sag",
+   "hacim_mm3": 877.5
+  },
+  {
+   "a": "hava_girisi_sol_insert",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 855.3
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "kapi_kolu_ic_sol",
+   "hacim_mm3": 826.1
+  },
+  {
+   "a": "cam_on",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 607.7
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "koltuk_pfd/Document.1_08732a",
+   "hacim_mm3": 547.3
+  },
+  {
+   "a": "kemer_omuz_sag",
+   "b": "koltuk_pfd/Document.1_08732a",
+   "hacim_mm3": 547.1
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_orta_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 519.8
+  },
+  {
+   "a": "kemer_kulagi_bacak",
+   "b": "koltuk_pfd/Document.1_37b296",
+   "hacim_mm3": 448.6
+  },
+  {
+   "a": "koltuk_pfd/Document.1_37b296",
+   "b": "koltuk_pfd/Document.1_5f86df",
+   "hacim_mm3": 419.7
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 390.4
+  },
+  {
+   "a": "kemer_bacak_arasi",
+   "b": "koltuk_pfd/Document.2_9e4d5f",
+   "hacim_mm3": 369.8
+  },
+  {
+   "a": "ic_camurluk_arka_sol",
+   "b": "sase/B099_D15",
+   "hacim_mm3": 357.2
+  },
+  {
+   "a": "ic_camurluk_arka_sag",
+   "b": "sase/B100_D15",
+   "hacim_mm3": 340.7
+  },
+  {
+   "a": "cam_arka_yan_sol_2",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 297.1
+  },
+  {
+   "a": "cam_arka_yan_sag_2",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 270.0
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sol_2",
+   "hacim_mm3": 215.9
+  },
+  {
+   "a": "kabuk_arka_clamshell",
+   "b": "teker_arkasi_kanatcik_sag",
+   "hacim_mm3": 210.6
+  },
+  {
+   "a": "arka_maske",
+   "b": "isik_bandi",
+   "hacim_mm3": 210.4
+  },
+  {
+   "a": "kabuk_arka_clamshell",
+   "b": "teker_arkasi_kanatcik_sol",
+   "hacim_mm3": 208.6
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sag_2",
+   "hacim_mm3": 204.6
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_on_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 190.7
+  },
+  {
+   "a": "direksiyon_kolonu",
+   "b": "gosterge_kirisi_D20x1_5",
+   "hacim_mm3": 186.8
+  },
+  {
+   "a": "baglanti_pedi_arka_tampon_ust_sol",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 176.9
+  },
+  {
+   "a": "kemer_omuz_sag",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 168.2
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 168.2
+  },
+  {
+   "a": "baglanti_pedi_arka_tampon_ust_sag",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 166.3
+  },
+  {
+   "a": "dzus_on_clamshell_orta_sag",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 159.8
+  },
+  {
+   "a": "cam_arka_yan_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 156.5
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_on_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 154.3
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sol_1",
+   "hacim_mm3": 149.0
+  },
+  {
+   "a": "bagaj_paneli_cam_arka",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 148.0
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sag_1",
+   "hacim_mm3": 145.3
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "kapi_kolu_cebi_sol",
+   "hacim_mm3": 141.5
+  },
+  {
+   "a": "ic_camurluk_arka_sag",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 137.2
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "silecek_motoru",
+   "hacim_mm3": 129.6
+  },
+  {
+   "a": "cam_arka_yan_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 126.8
+  },
+  {
+   "a": "P3_motor_kelepcesi_aski",
+   "b": "motor_diferansiyel",
+   "hacim_mm3": 125.2
+  },
+  {
+   "a": "ic_camurluk_arka_sol",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 119.9
+  },
+  {
+   "a": "koltuk_pfd/Document.1_5f86df",
+   "b": "koltuk_pfd/Document.1_c6e46f",
+   "hacim_mm3": 114.9
+  },
+  {
+   "a": "silecek_kolu_ve_supurgesi",
+   "b": "silecek_mili",
+   "hacim_mm3": 96.5
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sol_3",
+   "hacim_mm3": 88.0
+  },
+  {
+   "a": "koltuk_pfd/Document.1_08732a",
+   "b": "koltuk_pfd/Document.1_c6e46f",
+   "hacim_mm3": 72.7
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sag_3",
+   "hacim_mm3": 71.6
+  },
+  {
+   "a": "dzus_kabin_ust_on_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 64.6
+  },
+  {
+   "a": "far_sag_insert",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 59.0
+  },
+  {
+   "a": "dzus_kabin_ust_on_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 54.2
+  }
+ ],
+ "temas_sayisi": 312,
+ "temaslar": [
+  {
+   "a": "KM6_MB6_kilit_somunu_on",
+   "b": "gobek_flansi_on",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "KM6_MB6_kilit_somunu_on_sag",
+   "b": "gobek_flansi_on_sag",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "P10_kardan_korugu_dis_sag",
+   "b": "P5_kardan_dis_sag",
+   "hacim_mm3": 28.0
+  },
+  {
+   "a": "P10_kardan_korugu_dis_sol",
+   "b": "P5_kardan_dis_sol",
+   "hacim_mm3": 28.0
+  },
+  {
+   "a": "P10_kardan_korugu_ic_sag",
+   "b": "P5_kardan_ic_sag",
+   "hacim_mm3": 28.0
+  },
+  {
+   "a": "P10_kardan_korugu_ic_sol",
+   "b": "P5_kardan_ic_sol",
+   "hacim_mm3": 28.0
+  },
+  {
+   "a": "P3_motor_kelepcesi_aski",
+   "b": "sase/B085_D4",
+   "hacim_mm3": 5.1
+  },
+  {
+   "a": "P4_ic_saplama_sag",
+   "b": "P5_kardan_ic_sag",
+   "hacim_mm3": 4.0
+  },
+  {
+   "a": "P4_ic_saplama_sag",
+   "b": "motor_diferansiyel",
+   "hacim_mm3": 2.1
+  },
+  {
+   "a": "P4_ic_saplama_sol",
+   "b": "P5_kardan_ic_sol",
+   "hacim_mm3": 4.1
+  },
+  {
+   "a": "P4_ic_saplama_sol",
+   "b": "motor_diferansiyel",
+   "hacim_mm3": 2.1
+  },
+  {
+   "a": "amortisor_ust_braketi_arka_sag",
+   "b": "sase/B084_D4",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "amortisor_ust_braketi_arka_sol",
+   "b": "sase/B083_D4",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "amortisor_ust_braketi_on_sag",
+   "b": "sase/B081_D3",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "amortisor_ust_braketi_on_sol",
+   "b": "sase/B080_D3",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sag_4",
+   "hacim_mm3": 25.6
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sol_4",
+   "hacim_mm3": 29.4
+  },
+  {
+   "a": "ayna_kamerasi_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 12.5
+  },
+  {
+   "a": "ayna_kamerasi_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 26.7
+  },
+  {
+   "a": "bagaj_mandal_yuvasi_1",
+   "b": "sase/B063_mevcut",
+   "hacim_mm3": 5.5
+  },
+  {
+   "a": "bagaj_mandal_yuvasi_2",
+   "b": "sase/B059_mevcut",
+   "hacim_mm3": 6.2
+  },
+  {
+   "a": "bagaj_mandal_yuvasi_3",
+   "b": "sase/B063_mevcut",
+   "hacim_mm3": 8.8
+  },
+  {
+   "a": "bagaj_mandal_yuvasi_4",
+   "b": "sase/B059_mevcut",
+   "hacim_mm3": 9.7
+  },
+  {
+   "a": "bagaj_mandali_1",
+   "b": "bagaj_paneli_cam_arka",
+   "hacim_mm3": 10.2
+  },
+  {
+   "a": "bagaj_mandali_2",
+   "b": "bagaj_paneli_cam_arka",
+   "hacim_mm3": 9.5
+  },
+  {
+   "a": "bagaj_paneli_cam_arka",
+   "b": "baglanti_pedi_arka_clamshell_arka_sag",
+   "hacim_mm3": 7.5
+  },
+  {
+   "a": "bagaj_paneli_cam_arka",
+   "b": "baglanti_pedi_arka_clamshell_arka_sol",
+   "hacim_mm3": 7.4
+  },
+  {
+   "a": "bagaj_paneli_cam_arka",
+   "b": "dzus_arka_clamshell_arka_sag",
+   "hacim_mm3": 29.9
+  },
+  {
+   "a": "bagaj_paneli_cam_arka",
+   "b": "dzus_arka_clamshell_arka_sol",
+   "hacim_mm3": 29.8
+  },
+  {
+   "a": "baglanti_ayagi_kabin_ust_on_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 31.9
+  },
+  {
+   "a": "baglanti_ayagi_kabin_ust_on_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 33.8
+  },
+  {
+   "a": "baglanti_ayagi_kabin_ust_orta_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 14.2
+  },
+  {
+   "a": "baglanti_ayagi_kabin_ust_orta_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 17.1
+  },
+  {
+   "a": "baglanti_ayagi_on_clamshell_kilit_sag",
+   "b": "sase/B018_mevcut",
+   "hacim_mm3": 3.6
+  },
+  {
+   "a": "baglanti_ayagi_on_clamshell_kilit_sol",
+   "b": "sase/B026_mevcut",
+   "hacim_mm3": 3.4
+  },
+  {
+   "a": "cam_kapi_sag",
+   "b": "kabuk_kapi_sag",
+   "hacim_mm3": 44.8
+  },
+  {
+   "a": "cam_kapi_sol",
+   "b": "kabuk_kapi_sol",
+   "hacim_mm3": 41.1
+  },
+  {
+   "a": "cekme_kancasi_on",
+   "b": "sase/B001_mevcut",
+   "hacim_mm3": 8.0
+  },
+  {
+   "a": "difuzor_kanatcigi_1",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 42.7
+  },
+  {
+   "a": "difuzor_kanatcigi_4",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 25.4
+  },
+  {
+   "a": "direksiyon_kolon_yatagi",
+   "b": "sase/B017_mevcut",
+   "hacim_mm3": 5.5
+  },
+  {
+   "a": "disk_tasiyici_arka",
+   "b": "gobek_flansi_arka",
+   "hacim_mm3": 13.7
+  },
+  {
+   "a": "disk_tasiyici_arka_sag",
+   "b": "gobek_flansi_arka_sag",
+   "hacim_mm3": 13.7
+  },
+  {
+   "a": "disk_tasiyici_on",
+   "b": "gobek_flansi_on",
+   "hacim_mm3": 11.2
+  },
+  {
+   "a": "disk_tasiyici_on_sag",
+   "b": "gobek_flansi_on_sag",
+   "hacim_mm3": 11.2
+  },
+  {
+   "a": "dzus_arka_clamshell_on_sag",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 19.3
+  },
+  {
+   "a": "dzus_arka_clamshell_on_sol",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 19.3
+  },
+  {
+   "a": "far_sag_insert",
+   "b": "kabuk_on_tampon",
+   "hacim_mm3": 16.2
+  },
+  {
+   "a": "far_sol_insert",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 24.6
+  },
+  {
+   "a": "far_sol_insert",
+   "b": "kabuk_on_tampon",
+   "hacim_mm3": 9.5
+  },
+  {
+   "a": "fren_ana_silindir_2_motorlu",
+   "b": "fren_motorlu_mc_braketi",
+   "hacim_mm3": 8.0
+  },
+  {
+   "a": "fren_hatlari_arka_ana",
+   "b": "fren_hatlari_arka_sag",
+   "hacim_mm3": 17.7
+  },
+  {
+   "a": "fren_hatlari_arka_ana",
+   "b": "fren_hatlari_arka_sol",
+   "hacim_mm3": 17.7
+  },
+  {
+   "a": "gobek_flansi_arka",
+   "b": "kollu_merkez_arka",
+   "hacim_mm3": 25.3
+  },
+  {
+   "a": "gobek_flansi_arka",
+   "b": "rulman_DAC35720033_arka",
+   "hacim_mm3": 22.4
+  },
+  {
+   "a": "gobek_flansi_arka_sag",
+   "b": "kollu_merkez_arka_sag",
+   "hacim_mm3": 25.3
+  },
+  {
+   "a": "gobek_flansi_arka_sag",
+   "b": "rulman_DAC35720033_arka_sag",
+   "hacim_mm3": 22.4
+  },
+  {
+   "a": "gobek_flansi_on",
+   "b": "kollu_merkez_on",
+   "hacim_mm3": 22.9
+  },
+  {
+   "a": "gobek_flansi_on",
+   "b": "rulman_DAC35720033_on",
+   "hacim_mm3": 24.1
+  },
+  {
+   "a": "gobek_flansi_on_sag",
+   "b": "kollu_merkez_on_sag",
+   "hacim_mm3": 22.9
+  },
+  {
+   "a": "gobek_flansi_on_sag",
+   "b": "rulman_DAC35720033_on_sag",
+   "hacim_mm3": 24.1
+  },
+  {
+   "a": "gosterge_kelepcesi_sag",
+   "b": "gosterge_kirisi_D20x1_5",
+   "hacim_mm3": 3.4
+  },
+  {
+   "a": "gosterge_kelepcesi_sag",
+   "b": "sase/B041_mevcut",
+   "hacim_mm3": 27.9
+  },
+  {
+   "a": "gosterge_kelepcesi_sol",
+   "b": "gosterge_kirisi_D20x1_5",
+   "hacim_mm3": 3.4
+  },
+  {
+   "a": "gosterge_kelepcesi_sol",
+   "b": "sase/B028_mevcut",
+   "hacim_mm3": 17.1
+  },
+  {
+   "a": "hava_girisi_sag_insert",
+   "b": "ic_camurluk_on_sag",
+   "hacim_mm3": 2.5
+  },
+  {
+   "a": "hava_girisi_sag_insert",
+   "b": "kabuk_on_tampon",
+   "hacim_mm3": 29.7
+  },
+  {
+   "a": "hava_girisi_sol_insert",
+   "b": "ic_camurluk_on_sol",
+   "hacim_mm3": 11.7
+  },
+  {
+   "a": "hava_girisi_sol_insert",
+   "b": "kabuk_on_tampon",
+   "hacim_mm3": 39.8
+  },
+  {
+   "a": "ic_camurluk_arka_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 3.8
+  },
+  {
+   "a": "ic_camurluk_arka_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 7.6
+  },
+  {
+   "a": "isik_bandi",
+   "b": "sinyal_pence_sol_1",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "kabuk_kabin_ust",
+   "b": "silecek_kolu_ve_supurgesi",
+   "hacim_mm3": 44.6
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_cebi_sag",
+   "hacim_mm3": 10.7
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "kilit_on_clamshell_kilit_sol",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "sinyal_on_sag",
+   "hacim_mm3": 10.5
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "sinyal_on_sol",
+   "hacim_mm3": 14.3
+  },
+  {
+   "a": "kemer_kulagi_bel_sag",
+   "b": "sase/B037_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "koltuk_pfd/Document.1_08732a",
+   "b": "koltuk_pfd/Document.1_f4e5d8",
+   "hacim_mm3": 3.9
+  },
+  {
+   "a": "koltuk_pfd/Document.1_08732a",
+   "b": "koltuk_pfd/Document.2_9e4d5f",
+   "hacim_mm3": 1.8
+  },
+  {
+   "a": "kremayer_braketi_sag",
+   "b": "kremayer_merkez_girisli",
+   "hacim_mm3": 13.9
+  },
+  {
+   "a": "kremayer_braketi_sag",
+   "b": "sase/B104_D10a",
+   "hacim_mm3": 5.2
+  },
+  {
+   "a": "kremayer_braketi_sol",
+   "b": "kremayer_merkez_girisli",
+   "hacim_mm3": 13.9
+  },
+  {
+   "a": "kremayer_braketi_sol",
+   "b": "sase/B103_D10a",
+   "hacim_mm3": 7.6
+  },
+  {
+   "a": "salincak_kulagi_arka_LF_sag",
+   "b": "sase/B052_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "salincak_kulagi_arka_LF_sol",
+   "b": "sase/B055_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "salincak_kulagi_arka_LR_sag",
+   "b": "sase/B052_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "salincak_kulagi_arka_LR_sol",
+   "b": "sase/B055_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "salincak_kulagi_arka_UF_sag",
+   "b": "sase/B068_mevcut",
+   "hacim_mm3": 2.4
+  },
+  {
+   "a": "salincak_kulagi_arka_UF_sol",
+   "b": "sase/B072_mevcut",
+   "hacim_mm3": 2.8
+  },
+  {
+   "a": "salincak_kulagi_arka_UR_sag",
+   "b": "sase/B068_mevcut",
+   "hacim_mm3": 2.4
+  },
+  {
+   "a": "salincak_kulagi_arka_UR_sol",
+   "b": "sase/B072_mevcut",
+   "hacim_mm3": 3.1
+  },
+  {
+   "a": "salincak_kulagi_on_LF_sag",
+   "b": "sase/B003_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "salincak_kulagi_on_LF_sol",
+   "b": "sase/B008_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "salincak_kulagi_on_LR_sag",
+   "b": "sase/B003_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "salincak_kulagi_on_LR_sol",
+   "b": "sase/B008_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "salincak_kulagi_on_UF_sag",
+   "b": "sase/B112_D12",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "salincak_kulagi_on_UF_sol",
+   "b": "sase/B110_D12",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "salincak_kulagi_on_UR_sag",
+   "b": "sase/B112_D12",
+   "hacim_mm3": 2.1
+  },
+  {
+   "a": "salincak_kulagi_on_UR_sag",
+   "b": "sase/B114_D12",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "salincak_kulagi_on_UR_sol",
+   "b": "sase/B110_D12",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B001_mevcut",
+   "b": "sase/B002_mevcut",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B001_mevcut",
+   "b": "sase/B003_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B001_mevcut",
+   "b": "sase/B008_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B001_mevcut",
+   "b": "sase/B121_D14",
+   "hacim_mm3": 2.2
+  },
+  {
+   "a": "sase/B002_mevcut",
+   "b": "sase/B014_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B004_mevcut",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B019_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B020_mevcut",
+   "hacim_mm3": 1.8
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B078_D3",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B103_D10a",
+   "hacim_mm3": 3.0
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B104_D10a",
+   "hacim_mm3": 2.9
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B105_D10b",
+   "hacim_mm3": 3.5
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B106_D10b",
+   "hacim_mm3": 2.4
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B116_D12",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "sase/B003_mevcut",
+   "b": "sase/B118_D12",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B004_mevcut",
+   "b": "sase/B016_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B004_mevcut",
+   "b": "sase/B114_D12",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B004_mevcut",
+   "b": "sase/B118_D12",
+   "hacim_mm3": 1.7
+  },
+  {
+   "a": "sase/B006_mevcut",
+   "b": "sase/B024_mevcut",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B006_mevcut",
+   "b": "sase/B025_mevcut",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B006_mevcut",
+   "b": "sase/B041_mevcut",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B006_mevcut",
+   "b": "sase/B092_D16",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B007_mevcut",
+   "b": "sase/B012_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B019_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B020_mevcut",
+   "hacim_mm3": 2.0
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B103_D10a",
+   "hacim_mm3": 3.5
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B104_D10a",
+   "hacim_mm3": 2.9
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B105_D10b",
+   "hacim_mm3": 2.4
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B106_D10b",
+   "hacim_mm3": 3.6
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B115_D12",
+   "hacim_mm3": 2.0
+  },
+  {
+   "a": "sase/B008_mevcut",
+   "b": "sase/B117_D12",
+   "hacim_mm3": 1.7
+  },
+  {
+   "a": "sase/B009_mevcut",
+   "b": "sase/B021_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B009_mevcut",
+   "b": "sase/B105_D10b",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B009_mevcut",
+   "b": "sase/B113_D12",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B009_mevcut",
+   "b": "sase/B117_D12",
+   "hacim_mm3": 3.0
+  },
+  {
+   "a": "sase/B011_mevcut",
+   "b": "sase/B023_mevcut",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "sase/B011_mevcut",
+   "b": "sase/B025_mevcut",
+   "hacim_mm3": 1.8
+  },
+  {
+   "a": "sase/B011_mevcut",
+   "b": "sase/B091_D16",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B012_mevcut",
+   "b": "sase/B013_mevcut",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B012_mevcut",
+   "b": "sase/B014_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B012_mevcut",
+   "b": "sase/B109_D12",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B012_mevcut",
+   "b": "sase/B111_D12",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B013_mevcut",
+   "b": "sase/B017_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B013_mevcut",
+   "b": "sase/B021_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B013_mevcut",
+   "b": "sase/B109_D12",
+   "hacim_mm3": 4.6
+  },
+  {
+   "a": "sase/B014_mevcut",
+   "b": "sase/B016_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B014_mevcut",
+   "b": "sase/B017_mevcut",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "sase/B014_mevcut",
+   "b": "sase/B092_D16",
+   "hacim_mm3": 1.9
+  },
+  {
+   "a": "sase/B014_mevcut",
+   "b": "sase/B111_D12",
+   "hacim_mm3": 8.8
+  },
+  {
+   "a": "sase/B015_mevcut",
+   "b": "sase/B018_mevcut",
+   "hacim_mm3": 2.2
+  },
+  {
+   "a": "sase/B015_mevcut",
+   "b": "sase/B041_mevcut",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "sase/B017_mevcut",
+   "b": "sase/B018_mevcut",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B017_mevcut",
+   "b": "sase/B026_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B017_mevcut",
+   "b": "sase/B091_D16",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B018_mevcut",
+   "b": "sase/B042_mevcut",
+   "hacim_mm3": 20.2
+  },
+  {
+   "a": "sase/B018_mevcut",
+   "b": "sase/B120_D13",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B019_mevcut",
+   "b": "sase/B103_D10a",
+   "hacim_mm3": 9.4
+  },
+  {
+   "a": "sase/B019_mevcut",
+   "b": "sase/B104_D10a",
+   "hacim_mm3": 8.0
+  },
+  {
+   "a": "sase/B019_mevcut",
+   "b": "sase/B121_D14",
+   "hacim_mm3": 5.5
+  },
+  {
+   "a": "sase/B022_mevcut",
+   "b": "sase/B026_mevcut",
+   "hacim_mm3": 1.9
+  },
+  {
+   "a": "sase/B022_mevcut",
+   "b": "sase/B028_mevcut",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B022_mevcut",
+   "b": "sase/B043_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B022_mevcut",
+   "b": "sase/B091_D16",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B023_mevcut",
+   "b": "sase/B024_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B023_mevcut",
+   "b": "sase/B025_mevcut",
+   "hacim_mm3": 5.9
+  },
+  {
+   "a": "sase/B023_mevcut",
+   "b": "sase/B091_D16",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B024_mevcut",
+   "b": "sase/B025_mevcut",
+   "hacim_mm3": 3.2
+  },
+  {
+   "a": "sase/B024_mevcut",
+   "b": "sase/B092_D16",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B025_mevcut",
+   "b": "sase/B027_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B025_mevcut",
+   "b": "sase/B029_mevcut",
+   "hacim_mm3": 1.8
+  },
+  {
+   "a": "sase/B025_mevcut",
+   "b": "sase/B038_mevcut",
+   "hacim_mm3": 1.7
+  },
+  {
+   "a": "sase/B025_mevcut",
+   "b": "sase/B047_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B026_mevcut",
+   "b": "sase/B043_mevcut",
+   "hacim_mm3": 23.2
+  },
+  {
+   "a": "sase/B026_mevcut",
+   "b": "sase/B119_D13",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B027_mevcut",
+   "b": "sase/B028_mevcut",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B027_mevcut",
+   "b": "sase/B029_mevcut",
+   "hacim_mm3": 2.6
+  },
+  {
+   "a": "sase/B027_mevcut",
+   "b": "sase/B034_mevcut",
+   "hacim_mm3": 3.1
+  },
+  {
+   "a": "sase/B027_mevcut",
+   "b": "sase/B039_mevcut",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B027_mevcut",
+   "b": "sase/B107_D11",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B027_mevcut",
+   "b": "sase/B108_D11",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B028_mevcut",
+   "b": "sase/B043_mevcut",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B029_mevcut",
+   "b": "sase/B107_D11",
+   "hacim_mm3": 3.9
+  },
+  {
+   "a": "sase/B030_mevcut",
+   "b": "sase/B036_mevcut",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B030_mevcut",
+   "b": "sase/B037_mevcut",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B030_mevcut",
+   "b": "sase/B107_D11",
+   "hacim_mm3": 5.0
+  },
+  {
+   "a": "sase/B031_mevcut",
+   "b": "sase/B036_mevcut",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B031_mevcut",
+   "b": "sase/B037_mevcut",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "sase/B031_mevcut",
+   "b": "sase/B054_mevcut",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "sase/B033_mevcut",
+   "b": "sase/B047_mevcut",
+   "hacim_mm3": 3.0
+  },
+  {
+   "a": "sase/B033_mevcut",
+   "b": "sase/B071_mevcut",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B033_mevcut",
+   "b": "sase/B100_D15",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B033_mevcut",
+   "b": "sase/B108_D11",
+   "hacim_mm3": 4.0
+  },
+  {
+   "a": "sase/B034_mevcut",
+   "b": "sase/B040_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B034_mevcut",
+   "b": "sase/B099_D15",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B034_mevcut",
+   "b": "sase/B108_D11",
+   "hacim_mm3": 4.4
+  },
+  {
+   "a": "sase/B036_mevcut",
+   "b": "sase/B050_mevcut",
+   "hacim_mm3": 1.7
+  },
+  {
+   "a": "sase/B037_mevcut",
+   "b": "sase/B107_D11",
+   "hacim_mm3": 4.8
+  },
+  {
+   "a": "sase/B038_mevcut",
+   "b": "sase/B047_mevcut",
+   "hacim_mm3": 3.3
+  },
+  {
+   "a": "sase/B038_mevcut",
+   "b": "sase/B107_D11",
+   "hacim_mm3": 5.1
+  },
+  {
+   "a": "sase/B039_mevcut",
+   "b": "sase/B064_mevcut",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B039_mevcut",
+   "b": "sase/B099_D15",
+   "hacim_mm3": 2.5
+  },
+  {
+   "a": "sase/B040_mevcut",
+   "b": "sase/B099_D15",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B041_mevcut",
+   "b": "sase/B042_mevcut",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B041_mevcut",
+   "b": "sase/B047_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B042_mevcut",
+   "b": "sase/B048_mevcut",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B043_mevcut",
+   "b": "sase/B045_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B044_mevcut",
+   "b": "sase/B119_D13",
+   "hacim_mm3": 11.3
+  },
+  {
+   "a": "sase/B044_mevcut",
+   "b": "sase/B120_D13",
+   "hacim_mm3": 9.5
+  },
+  {
+   "a": "sase/B045_mevcut",
+   "b": "sase/B119_D13",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B045_mevcut",
+   "b": "sase/B120_D13",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B046_mevcut",
+   "b": "sase/B120_D13",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B047_mevcut",
+   "b": "sase/B061_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B047_mevcut",
+   "b": "sase/B107_D11",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B047_mevcut",
+   "b": "sase/B108_D11",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B048_mevcut",
+   "b": "sase/B119_D13",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B048_mevcut",
+   "b": "sase/B120_D13",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B049_mevcut",
+   "b": "sase/B057_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B049_mevcut",
+   "b": "sase/B058_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B049_mevcut",
+   "b": "sase/B119_D13",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B050_mevcut",
+   "b": "sase/B051_mevcut",
+   "hacim_mm3": 2.6
+  },
+  {
+   "a": "sase/B050_mevcut",
+   "b": "sase/B052_mevcut",
+   "hacim_mm3": 4.8
+  },
+  {
+   "a": "sase/B050_mevcut",
+   "b": "sase/B054_mevcut",
+   "hacim_mm3": 5.4
+  },
+  {
+   "a": "sase/B050_mevcut",
+   "b": "sase/B101_D7",
+   "hacim_mm3": 13.1
+  },
+  {
+   "a": "sase/B050_mevcut",
+   "b": "sase/B108_D11",
+   "hacim_mm3": 10.9
+  },
+  {
+   "a": "sase/B051_mevcut",
+   "b": "sase/B052_mevcut",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B051_mevcut",
+   "b": "sase/B054_mevcut",
+   "hacim_mm3": 2.8
+  },
+  {
+   "a": "sase/B051_mevcut",
+   "b": "sase/B055_mevcut",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B053_mevcut",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B071_mevcut",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B075_mevcut",
+   "hacim_mm3": 2.9
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B076_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B084_D4",
+   "hacim_mm3": 2.6
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B087_D4",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B090_D5",
+   "hacim_mm3": 5.9
+  },
+  {
+   "a": "sase/B052_mevcut",
+   "b": "sase/B101_D7",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B053_mevcut",
+   "b": "sase/B074_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B054_mevcut",
+   "b": "sase/B055_mevcut",
+   "hacim_mm3": 5.1
+  },
+  {
+   "a": "sase/B054_mevcut",
+   "b": "sase/B101_D7",
+   "hacim_mm3": 11.9
+  },
+  {
+   "a": "sase/B054_mevcut",
+   "b": "sase/B108_D11",
+   "hacim_mm3": 11.7
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B056_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B075_mevcut",
+   "hacim_mm3": 2.9
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B076_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B083_D4",
+   "hacim_mm3": 2.5
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B086_D4",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B089_D5",
+   "hacim_mm3": 6.3
+  },
+  {
+   "a": "sase/B055_mevcut",
+   "b": "sase/B101_D7",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B057_mevcut",
+   "b": "sase/B059_mevcut",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B057_mevcut",
+   "b": "sase/B060_mevcut",
+   "hacim_mm3": 1.7
+  },
+  {
+   "a": "sase/B057_mevcut",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "sase/B058_mevcut",
+   "b": "sase/B059_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B058_mevcut",
+   "b": "sase/B063_mevcut",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B059_mevcut",
+   "b": "sase/B060_mevcut",
+   "hacim_mm3": 4.2
+  },
+  {
+   "a": "sase/B059_mevcut",
+   "b": "sase/B066_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B060_mevcut",
+   "b": "sase/B061_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B060_mevcut",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 2.3
+  },
+  {
+   "a": "sase/B061_mevcut",
+   "b": "sase/B100_D15",
+   "hacim_mm3": 3.3
+  },
+  {
+   "a": "sase/B062_mevcut",
+   "b": "sase/B063_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B062_mevcut",
+   "b": "sase/B064_mevcut",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B062_mevcut",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 2.2
+  },
+  {
+   "a": "sase/B063_mevcut",
+   "b": "sase/B064_mevcut",
+   "hacim_mm3": 5.3
+  },
+  {
+   "a": "sase/B063_mevcut",
+   "b": "sase/B066_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B064_mevcut",
+   "b": "sase/B070_mevcut",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B064_mevcut",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 2.3
+  },
+  {
+   "a": "sase/B065_mevcut",
+   "b": "sase/B066_mevcut",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B065_mevcut",
+   "b": "sase/B067_mevcut",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B065_mevcut",
+   "b": "sase/B068_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B067_mevcut",
+   "b": "sase/B068_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B067_mevcut",
+   "b": "sase/B070_mevcut",
+   "hacim_mm3": 0.5
+  },
+  {
+   "a": "sase/B067_mevcut",
+   "b": "sase/B072_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B067_mevcut",
+   "b": "sase/B089_D5",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B068_mevcut",
+   "b": "sase/B074_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B068_mevcut",
+   "b": "sase/B084_D4",
+   "hacim_mm3": 1.5
+  },
+  {
+   "a": "sase/B068_mevcut",
+   "b": "sase/B087_D4",
+   "hacim_mm3": 3.4
+  },
+  {
+   "a": "sase/B068_mevcut",
+   "b": "sase/B090_D5",
+   "hacim_mm3": 2.2
+  },
+  {
+   "a": "sase/B069_mevcut",
+   "b": "sase/B076_mevcut",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B069_mevcut",
+   "b": "sase/B090_D5",
+   "hacim_mm3": 3.9
+  },
+  {
+   "a": "sase/B070_mevcut",
+   "b": "sase/B072_mevcut",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B072_mevcut",
+   "b": "sase/B074_mevcut",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B072_mevcut",
+   "b": "sase/B083_D4",
+   "hacim_mm3": 1.8
+  },
+  {
+   "a": "sase/B072_mevcut",
+   "b": "sase/B086_D4",
+   "hacim_mm3": 4.1
+  },
+  {
+   "a": "sase/B072_mevcut",
+   "b": "sase/B089_D5",
+   "hacim_mm3": 2.5
+  },
+  {
+   "a": "sase/B073_mevcut",
+   "b": "sase/B089_D5",
+   "hacim_mm3": 3.1
+  },
+  {
+   "a": "sase/B077_D3",
+   "b": "sase/B115_D12",
+   "hacim_mm3": 1.6
+  },
+  {
+   "a": "sase/B078_D3",
+   "b": "sase/B116_D12",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B079_D3",
+   "b": "sase/B109_D12",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B079_D3",
+   "b": "sase/B111_D12",
+   "hacim_mm3": 0.8
+  },
+  {
+   "a": "sase/B079_D3",
+   "b": "sase/B115_D12",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B080_D3",
+   "b": "sase/B117_D12",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "sase/B081_D3",
+   "b": "sase/B118_D12",
+   "hacim_mm3": 0.9
+  },
+  {
+   "a": "sase/B082_D3",
+   "b": "sase/B114_D12",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B082_D3",
+   "b": "sase/B117_D12",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B082_D3",
+   "b": "sase/B118_D12",
+   "hacim_mm3": 0.6
+  },
+  {
+   "a": "sase/B083_D4",
+   "b": "sase/B085_D4",
+   "hacim_mm3": 1.4
+  },
+  {
+   "a": "sase/B084_D4",
+   "b": "sase/B085_D4",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B086_D4",
+   "b": "sase/B088_D4",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B086_D4",
+   "b": "sase/B089_D5",
+   "hacim_mm3": 2.4
+  },
+  {
+   "a": "sase/B087_D4",
+   "b": "sase/B088_D4",
+   "hacim_mm3": 1.1
+  },
+  {
+   "a": "sase/B087_D4",
+   "b": "sase/B090_D5",
+   "hacim_mm3": 2.5
+  },
+  {
+   "a": "sase/B089_D5",
+   "b": "toe_kulagi_arka_sol",
+   "hacim_mm3": 1.3
+  },
+  {
+   "a": "sase/B095_D15",
+   "b": "sase/B099_D15",
+   "hacim_mm3": 4.5
+  },
+  {
+   "a": "sase/B096_D15",
+   "b": "sase/B100_D15",
+   "hacim_mm3": 4.5
+  },
+  {
+   "a": "sase/B096_D15",
+   "b": "sase/B101_D7",
+   "hacim_mm3": 0.7
+  },
+  {
+   "a": "sase/B103_D10a",
+   "b": "sase/B104_D10a",
+   "hacim_mm3": 11.2
+  },
+  {
+   "a": "sase/B103_D10a",
+   "b": "sase/B121_D14",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B104_D10a",
+   "b": "sase/B121_D14",
+   "hacim_mm3": 1.2
+  },
+  {
+   "a": "sase/B105_D10b",
+   "b": "sase/B106_D10b",
+   "hacim_mm3": 8.2
+  },
+  {
+   "a": "sase/B109_D12",
+   "b": "sase/B115_D12",
+   "hacim_mm3": 1.8
+  },
+  {
+   "a": "sase/B111_D12",
+   "b": "sase/B116_D12",
+   "hacim_mm3": 2.4
+  },
+  {
+   "a": "sase/B113_D12",
+   "b": "sase/B117_D12",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B114_D12",
+   "b": "sase/B118_D12",
+   "hacim_mm3": 1.0
+  },
+  {
+   "a": "sase/B119_D13",
+   "b": "sase/B120_D13",
+   "hacim_mm3": 17.4
+  }
+ ],
+ "bilesen_sayisi": 22,
+ "ana_bilesen": 482,
+ "bosta_adaylari": [
+  {
+   "grup": [
+    "P12_aku_kablosu_arti",
+    "P12_aku_kablosu_eksi",
+    "P12_faz_kablosu_A",
+    "P12_faz_kablosu_B",
+    "P12_faz_kablosu_C",
+    "semg4_dikmeler_M3",
+    "semg4_kart",
+    "semg4_kutu",
+    "semg4_takviye_levhasi"
+   ],
+   "en_yakin_parca": "P12_aku_kablosu_arti",
+   "ana_yapidaki_komsu": "aku_kutu_saydam_PC",
+   "uzaklik_mm": 7.8
+  },
+  {
+   "grup": [
+    "acil_durdurma_butonu",
+    "acil_durdurma_tabani"
+   ],
+   "en_yakin_parca": "acil_durdurma_tabani",
+   "ana_yapidaki_komsu": "kabuk_arka_tampon",
+   "uzaklik_mm": 14.5
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_arka_tampon_alt_sag",
+    "baglanti_pedi_arka_tampon_alt_sag"
+   ],
+   "en_yakin_parca": "baglanti_ayagi_arka_tampon_alt_sag",
+   "ana_yapidaki_komsu": "sase/B069_mevcut",
+   "uzaklik_mm": 7.0
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_arka_tampon_alt_sol",
+    "baglanti_pedi_arka_tampon_alt_sol"
+   ],
+   "en_yakin_parca": "baglanti_ayagi_arka_tampon_alt_sol",
+   "ana_yapidaki_komsu": "sase/B076_mevcut",
+   "uzaklik_mm": 7.2
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_kapi_kilit_sag",
+    "kilit_kapi_kilit_sag"
+   ],
+   "en_yakin_parca": "baglanti_ayagi_kapi_kilit_sag",
+   "ana_yapidaki_komsu": "sase/B061_mevcut",
+   "uzaklik_mm": 7.0
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_kapi_kilit_sol",
+    "kilit_kapi_kilit_sol"
+   ],
+   "en_yakin_parca": "kilit_kapi_kilit_sol",
+   "ana_yapidaki_komsu": "kabuk_kabin_ust",
+   "uzaklik_mm": 7.0
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_kapi_mentese_ust_sag",
+    "mentese_kapi_mentese_ust_sag"
+   ],
+   "en_yakin_parca": "mentese_kapi_mentese_ust_sag",
+   "ana_yapidaki_komsu": "kabuk_kabin_ust",
+   "uzaklik_mm": 5.7
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_kapi_mentese_ust_sol",
+    "mentese_kapi_mentese_ust_sol"
+   ],
+   "en_yakin_parca": "mentese_kapi_mentese_ust_sol",
+   "ana_yapidaki_komsu": "kabuk_kabin_ust",
+   "uzaklik_mm": 6.6
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_on_tampon_alt_sag",
+    "baglanti_pedi_on_tampon_alt_sag"
+   ],
+   "en_yakin_parca": "baglanti_ayagi_on_tampon_alt_sag",
+   "ana_yapidaki_komsu": "sase/B002_mevcut",
+   "uzaklik_mm": 7.1
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_on_tampon_alt_sol",
+    "baglanti_pedi_on_tampon_alt_sol"
+   ],
+   "en_yakin_parca": "baglanti_ayagi_on_tampon_alt_sol",
+   "ana_yapidaki_komsu": "sase/B007_mevcut",
+   "uzaklik_mm": 7.0
+  },
+  {
+   "grup": [
+    "baglanti_ayagi_on_tampon_ust_sag",
+    "baglanti_pedi_on_tampon_ust_sag"
+   ],
+   "en_yakin_parca": "baglanti_pedi_on_tampon_ust_sag",
+   "ana_yapidaki_komsu": "kabuk_on_tampon",
+   "uzaklik_mm": 3.5
+  },
+  {
+   "grup": [
+    "ADC_bilgisayar"
+   ],
+   "en_yakin_parca": "ADC_bilgisayar",
+   "ana_yapidaki_komsu": "sase/B074_mevcut",
+   "uzaklik_mm": 20.0
+  },
+  {
+   "grup": [
+    "BMS_kontaktor_sigorta_acil_durdurma"
+   ],
+   "en_yakin_parca": "BMS_kontaktor_sigorta_acil_durdurma",
+   "ana_yapidaki_komsu": "sase/B088_D4",
+   "uzaklik_mm": 39.1
+  },
+  {
+   "grup": [
+    "dzus_kabin_ust_orta_sag"
+   ],
+   "en_yakin_parca": "dzus_kabin_ust_orta_sag",
+   "ana_yapidaki_komsu": "baglanti_pedi_kabin_ust_orta_sag",
+   "uzaklik_mm": 8.4
+  },
+  {
+   "grup": [
+    "dzus_kabin_ust_orta_sol"
+   ],
+   "en_yakin_parca": "dzus_kabin_ust_orta_sol",
+   "ana_yapidaki_komsu": "kabuk_kabin_ust",
+   "uzaklik_mm": 7.8
+  },
+  {
+   "grup": [
+    "dzus_on_clamshell_orta_sol"
+   ],
+   "en_yakin_parca": "dzus_on_clamshell_orta_sol",
+   "ana_yapidaki_komsu": "kabuk_on_clamshell",
+   "uzaklik_mm": 3.7
+  },
+  {
+   "grup": [
+    "isik_korna_silecek_ayna"
+   ],
+   "en_yakin_parca": "isik_korna_silecek_ayna",
+   "ana_yapidaki_komsu": "sase/B012_mevcut",
+   "uzaklik_mm": 34.6
+  },
+  {
+   "grup": [
+    "joulemetre"
+   ],
+   "en_yakin_parca": "joulemetre",
+   "ana_yapidaki_komsu": "sase/B088_D4",
+   "uzaklik_mm": 49.1
+  },
+  {
+   "grup": [
+    "kablolar"
+   ],
+   "en_yakin_parca": "kablolar",
+   "ana_yapidaki_komsu": "sase/B034_mevcut",
+   "uzaklik_mm": 5.0
+  },
+  {
+   "grup": [
+    "mentese_kapi_mentese_alt_sag"
+   ],
+   "en_yakin_parca": "mentese_kapi_mentese_alt_sag",
+   "ana_yapidaki_komsu": "kabuk_kapi_sag",
+   "uzaklik_mm": 9.1
+  },
+  {
+   "grup": [
+    "mentese_kapi_mentese_alt_sol"
+   ],
+   "en_yakin_parca": "mentese_kapi_mentese_alt_sol",
+   "ana_yapidaki_komsu": "kabuk_kapi_sol",
+   "uzaklik_mm": 9.2
+  }
+ ],
+ "sure_s": 27
+}
