@@ -8,7 +8,7 @@ ISARET=${ISARET:-/tmp/claude-0/s/511783456372/scratchpad/v10_isaret}; LOG=$ISARE
 GLB=$ISARET/v10.glb
 command -v cad >/dev/null || uv tool install --force cad
 python3 -c "import trimesh, manifold3d, networkx, rtree" 2>/dev/null || pip install -q trimesh manifold3d networkx rtree scipy
-cad server status >/dev/null 2>&1 || cad server start >/dev/null 2>&1
+cad server start >/dev/null 2>&1 || true
 gonder() {
   git add -A "$@" && git -c user.name="Vaccino" -c user.email="noreply@anthropic.com" commit -q -m "v10 zinciri: $ADIM
 
