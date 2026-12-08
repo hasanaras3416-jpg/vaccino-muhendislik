@@ -57,9 +57,13 @@ def yuzey_isabetleri(p, d):
 def ayak_v10(ad, p, d, tip="dzus"):
     p, d = np.array(p, float), np.array(d, float) / np.linalg.norm(d)
     ts = yuzey_isabetleri(p, d)
-    if not ts: print("bağlantı: kabuk bulunamadı", ad); return []
-    q_in = p + d * ts[0]
-    q_out = p + d * ts[1] if len(ts) > 1 and ts[1] - ts[0] < 12 else q_in + d * GK.KAL
+    if ts:
+        q_in = p + d * ts[0]
+        q_out = p + d * ts[1] if len(ts) > 1 and ts[1] - ts[0] < 12 else q_in + d * GK.KAL
+    else:                                                                 # yedek: v8 yaklaşık iç gövde (sonra kabuktan çıkarılarak oturtulur)
+        h = _isabet_v8(p, d)
+        if h is None: print("bağlantı: kabuk bulunamadı", ad); return []
+        q_in = np.array([h.X, h.Y, h.Z]); q_out = q_in + d * GK.KAL; print("bağlantı: yaklaşık yüzey kullanıldı", ad)
     a0 = p + d * 10.0                                                     # boru içinden başlar; borudan çıkarılınca eyer kaynak yüzü
     out = []
     if tip in ("dzus", "gizli"):
@@ -77,39 +81,42 @@ def ayak_v10(ad, p, d, tip="dzus"):
         olc = np.where(np.abs(d) > 0.5, Lb + 3.0, 34.0 if tip == "mentese" else 26.0)
         bx = bd.Box(*olc).moved(bd.Location(tuple((b0 + b1) / 2))); bx.label = f"{tip}_{ad}"; bx.color = "#6b7280"; out.append(bx)
     return out
+_isabet_v8 = A8.isabet
 A8.ayak = ayak_v10
 
 # ---------------- 3) montaj braketleri
 BOSTA = ("ADC_bilgisayar", "BMS_kontaktor_sigorta_acil_durdurma", "joulemetre", "isik_korna_silecek_ayna", "semg4_kutu", "kablolar")
 YAPI = ("taban_saci", "bolme_saci", "aku_tepsi", "aku_kutu")
 def braketler(P, sase):
+    """Kutu ile en yakın yapı (şase borusu, taban/bölme sacı, akü) arasındaki en kısa doğru üzerinde Ø20 çubuk braket; iki ucundan
+    kutuya ve yapıya 3 mm gömülüp ikisinden de çıkarılır → iki yüzeye de oturur. Kablo demeti için 3 kelepçe."""
     yapi = katilar(sase) + [k for p in P if L(p).startswith(YAPI) for k in katilar(p)]
     out = []
     for p in P:
         if L(p) not in BOSTA: continue
-        b = p.bounding_box(); c = b.center()
-        xs = [b.min.X + 0.15 * b.size.X, c.X, b.max.X - 0.15 * b.size.X] if L(p) == "kablolar" else [c.X]
-        for j, x in enumerate(xs):
+        b = p.bounding_box()
+        parcalar = [p]
+        if L(p) == "kablolar":
+            parcalar = []
+            for j, f in enumerate((0.15, 0.5, 0.85)):
+                x = b.min.X + f * b.size.X
+                parcalar.append(p & bd.Box(40, 400, 400).moved(bd.Location((x, b.center().Y, b.center().Z))))
+        for j, q in enumerate(parcalar):
             en = None
-            for d in ((0, -1, 0), (0, 0, -1), (0, 0, 1), (-1, 0, 0), (1, 0, 0), (0, 1, 0)):
-                yuz = [x if d[0] == 0 else (b.max.X if d[0] > 0 else b.min.X), c.Y if d[1] == 0 else (b.max.Y if d[1] > 0 else b.min.Y),
-                       c.Z if d[2] == 0 else (b.max.Z if d[2] > 0 else b.min.Z)]
-                ax = bd.Axis(tuple(yuz), d); o = bd.Vector(*yuz); dv = bd.Vector(*d)
-                for k in yapi:
-                    kb = k.bounding_box()
-                    if (kb.min.X > yuz[0] + 160 or kb.max.X < yuz[0] - 160 or kb.min.Y > yuz[1] + 160 or kb.max.Y < yuz[1] - 160
-                            or kb.min.Z > yuz[2] + 160 or kb.max.Z < yuz[2] - 160): continue
-                    try: hs = k.find_intersection_points(ax)
-                    except Exception: continue
-                    for h in hs:
-                        t = ((h[0] if isinstance(h, tuple) else h) - o).dot(dv)
-                        if 0.5 < t < 150 and (en is None or t < en[0]): en = (t, np.array(yuz), np.array(d, float), k)
+            for k in yapi:
+                if not kutu_kes(q, k, 250): continue
+                try:
+                    d = q.distance_to(k)
+                    if en is None or d < en[0]: en = (d, k)
+                except Exception: continue
             if en is None: print("braket: yapı bulunamadı", L(p)); continue
-            t, y0, d, k = en
-            ana = np.argmax(np.abs(d)); w = np.full(3, 30.0); w[ana] = t + 4.0; m = y0 + d * (t / 2.0)
-            br = bd.Box(*w).moved(bd.Location(tuple(m)))
-            br = cikar(br, [p, k], oran=0.05)
-            br.label = f"montaj_braketi_{L(p)}" + (f"_{j + 1}" if len(xs) > 1 else ""); br.color = "#9aa1aa"; out.append(br)
+            try:
+                a_, b_ = q.closest_points(en[1]); a_, b_ = np.array(tuple(a_)), np.array(tuple(b_))
+                u = (b_ - a_) / max(np.linalg.norm(b_ - a_), 1e-6)
+                br = TD.cyl(a_ - u * 3.0, b_ + u * 3.0, 10)
+                br = cikar(br, [p, en[1]], oran=0.05)
+            except Exception as e: print("braket atlandı", L(p), e); continue
+            br.label = f"montaj_braketi_{L(p)}" + (f"_{j + 1}" if len(parcalar) > 1 else ""); br.color = "#9aa1aa"; out.append(br)
     return out
 
 # ---------------- 4) uydurma kuralları: (kesilen önekler, kesen önekler)
