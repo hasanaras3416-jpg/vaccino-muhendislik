@@ -520,41 +520,49 @@ def kapi_kollari():
             q = kutu(x0, x1, y0, y1, *kz(za, zb_, sz)); q.label, q.color = ad, renk; out.append(q)
     return out
 
+LINER_R = YUVA_R + 12.0      # v10: iç çamurluk yarıçapı 324 (Madde 48b: tam dönüş + 25 mm yaylanmada lastiğe ≥10 mm; v9'da 3,9 mm)
 def ic_camurluklar():
-    """4 iç çamurluk (liner): teker yuvası silindiri r 312–314,5; kabuğun iç yüzünde biter (yapıştırma)."""
-    out = []; Gi = govde_kati(KAL)
+    """4 iç çamurluk (liner): r 324–326,5 silindir kabuğu, kabuğun iç gövdesi içinde kalan kısım (kenarları kabuk iç yüzüne yapışır)."""
+    out = []
     for x, ad in ((AKSLAR[0], "on"), (AKSLAR[1], "arka")):
         for sz, t in ((1, "sol"), (-1, "sag")):
             pl = bd.Plane(origin=(x, 115.0, sz * 430.0), z_dir=(0, 0, sz))
-            h = bd.Solid.make_cylinder(YUVA_R + 2.5, 400, pl) - bd.Solid.make_cylinder(YUVA_R, 400, pl)
-            try:
-                L = h & Gi & kutu(-500, 3500, -40, 2000, -900, 900)
-                if L._wrapped and L.volume > 1000: L.label, L.color = f"ic_camurluk_{ad}_{t}", ALT; out.append(L)
-            except Exception as e: print("iç çamurluk atlandı", ad, t, e)
+            h = bd.Solid.make_cylinder(LINER_R + 2.5, 400, pl) - bd.Solid.make_cylinder(LINER_R, 400, pl)
+            sonuc = None
+            for Gi in (govde_kati(KAL), govde_kati(KAL + 0.5), govde_kati(KAL + 1.0)):     # v10: kesişim bazen boş dönüyordu (arka sol)
+                try:
+                    q = (h & Gi) & kutu(-500, 3500, -40, 2000, -900, 900)
+                    ss = [k for k in q.solids() if k.volume > 1000] if q is not None and q._wrapped else []
+                    if ss: sonuc = max(ss, key=lambda k: k.volume); break
+                except Exception as e: print("iç çamurluk denemesi", ad, t, e)
+            if sonuc is None: print("iç çamurluk atlandı", ad, t); continue
+            sonuc.label, sonuc.color = f"ic_camurluk_{ad}_{t}", ALT; out.append(sonuc)
     return out
 
+def _kanat(ad, xs, ys, z_dis=597.0, sz=1):
+    """İnce dikey kanat: alttan (ys[0]) tam genişlik, üstte gövdeye inerek biter; gövde katısından çıkarılır → dış yüzeye oturur."""
+    x0, x1, x2, x3 = xs; tel = []
+    for y in ys:
+        zin = (z_yan(0.5 * (x0 + x3), y, sz) or 560.0) - 6.0
+        u = (y - ys[0]) / (ys[-1] - ys[0])
+        k = 1.0 if u < 0.6 else max(0.15, np.cos(0.5 * np.pi * (u - 0.6) / 0.4) ** 0.6)
+        zo = zin + (z_dis - zin) * k
+        tel.append(bd.Wire.make_polygon([bd.Vector(x, y, sz * z) for x, z in ((x0, zin), (x1, zo), (x2, zo), (x3, zin))], close=True))
+    K = bd.Solid.make_loft(tel, ruled=False)
+    if K.volume < 0: K = bd.Solid(K.wrapped.Reversed())
+    K2 = K - govde_kati()
+    ss = [k for k in K2.solids() if k.volume > 100]
+    if not ss: raise ValueError("kanat boş")
+    K2 = max(ss, key=lambda k: k.volume); K2.label, K2.color = ad, KARBON; return K2
+
 def kanatciklar():
-    """Madde 46b: arkadan bakınca arka lastik omzu (z≈±587) dingil ortasından yukarı örtülü olsun. Arka davlumbazın arkasında, gövde
-    dışında ±597'ye uzanan ince dikey kanat (Blender v9b); gövde katısından çıkarılır → dış yüzeye oturur, arka clamshell'e yapışık.
-    Köpük çekirdekli karbon (CAD'de dolu)."""
-    out = []; Z_DIS = 597.0
+    """Madde 46b: önden/arkadan bakınca lastik omzu (z≈±587) dingil ortasından (y115) yukarı örtülü. Arka: davlumbaz arkası
+    (Blender v9b, kaptan onaylı); ön (v10): davlumbaz önü, dönen tekerin süpürme alanının önünde (≥30 mm). Gövde dışında ±597'ye."""
+    out = []
     for sz, t in ((1, "sol"), (-1, "sag")):
-        ys = np.linspace(95, 395, 11); tel = []
-        for y in ys:
-            zin = (z_yan(2805.0, y, sz) or 560.0) - 6.0
-            k = max(0.18, np.sin(np.pi * (y - ys[0]) / (ys[-1] - ys[0])) ** 0.35)
-            zo = zin + (Z_DIS - zin) * k
-            pts = [(2778, y, zin), (2794, y, zo), (2826, y, zo), (2840, y, zin)]
-            tel.append(bd.Wire.make_polygon([bd.Vector(x, yy, sz * z) for x, yy, z in pts], close=True))
-        try:
-            K = bd.Solid.make_loft(tel, ruled=False)
-            if K.volume < 0: K = bd.Solid(K.wrapped.Reversed())
-            K2 = K - govde_kati()
-            if K2._wrapped and K2.volume > 0.3 * K.volume:
-                K2 = max(K2.solids(), key=lambda q: q.volume) if len(K2.solids()) > 1 else K2.solids()[0]
-                K2.label, K2.color = f"teker_arkasi_kanatcik_{t}", KARBON; out.append(K2)
-            else: print("kanatçık geçersiz", t)
-        except Exception as e: print("kanatçık atlandı", t, e)
+        for ad, xs in ((f"teker_arkasi_kanatcik_{t}", (2778, 2794, 2826, 2840)), (f"teker_onu_kanatcik_{t}", (94, 104, 118, 126))):
+            try: out.append(_kanat(ad, xs, np.linspace(98, 380, 11), sz=sz))
+            except Exception as e: print("kanatçık atlandı", ad, e)
     return out
 
 def v9_ekler(parcalar):

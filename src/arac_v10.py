@@ -124,6 +124,7 @@ KURAL = [
     (("hava_girisi_", "far_sol_insert", "far_sag_insert", "izgara_insert"), ("kabuk_on_clamshell", "kabuk_on_tampon")),
     (("kapi_kolu_",), ("kabuk_kapi_",)),
     (("teker_arkasi_kanatcik_",), ("kabuk_arka_clamshell",)),
+    (("teker_onu_kanatcik_",), ("kabuk_on_tampon", "hava_girisi_")),
     (("silecek_kolu",), ("cam_on", "silecek_mili")),
     (("silecek_motoru", "silecek_motor_braketi"), ("kabuk_",)),
     (("sensor_taci",), ("kabuk_kabin_ust", "cam_on")),
@@ -138,6 +139,14 @@ def tum_parcalar_v10(surucu="adc_hafif"):
     KABUK = [k for k in GK.parcalar_ham() if L(k).startswith(("kabuk_", "cam_"))]
     P = A9.tum_parcalar_v9(surucu)
     sase = next(p for p in P if L(p).startswith("sase"))
+    # 46h: BMS/kontaktör ve joulemetre bagaj hacminin (z ±100) dışına
+    for i, p in enumerate(P):
+        dz = {"BMS_kontaktor_sigorta_acil_durdurma": 40.0, "joulemetre": -25.0}.get(L(p))
+        if dz:
+            q = p.moved(bd.Location((0, 0, dz))); q.label, q.color = p.label, p.color
+            try: q.material = p.material
+            except Exception: pass
+            P[i] = q
     # ayaklar: şase borularından çıkar (eyer)
     for i, p in enumerate(P):
         if L(p).startswith("baglanti_ayagi_"): P[i] = cikar(p, katilar(sase), oran=0.5)
