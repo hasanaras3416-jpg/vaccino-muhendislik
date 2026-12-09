@@ -7,7 +7,8 @@
 | `Vaccino_v10_01a_sase_saclar.step` | Şase v4 (6061 Ø30×2), taban/bölme sacları, çeki kancası, akü tepsisi |
 | `Vaccino_v10_01b_suspansiyon_direksiyon_teker.step` | Salıncaklar, rotlar, coilover, porya, rulman, göbek, jant, lastik, disk, kremayer, direksiyon |
 | `Vaccino_v10_01c_tahrik_fren_enerji.step` | Motor–diferansiyel, aks milleri, fren hidroliği, akü, BMS/kontaktör, joulemetre, SEM-G4, ADC bilgisayarı, kablo demeti, montaj braketleri |
-| `Vaccino_v10_01d_ic_donanim_surucu.step` | PFD koltuk, 5 noktalı kemer, gösterge paneli, pedallar, sürücü modeli |
+| `Vaccino_v10_01d_ic_donanim.step` | PFD koltuk, 5 noktalı kemer, gösterge paneli, pedallar |
+| `Vaccino_v10_01g_surucu_modeli.step` | Ekibin sürücü modeli (174 cm, mesh) — yalnız referans |
 | `Vaccino_v10_01e_baglantilar_sensorler.step` | Kabuk bağlantı ayakları/pedleri, Dzus, menteşe, kilit, bagaj paneli mandalları, ayna kameraları, sensör tacı, LiDAR, kamera |
 | `Vaccino_v10_01f_diger.step` | Yukarıdakilere girmeyen parçalar (varsa) |
 | `Vaccino_v10_02a_kabuk_panelleri.step` | Karbon kabuk kalıp parçaları (2,5 mm derzli), iç çamurluklar dahil değil |

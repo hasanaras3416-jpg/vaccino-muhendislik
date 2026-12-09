@@ -29,7 +29,8 @@ GRUPLAR = [
     ("01b_suspansiyon_direksiyon_teker", ("alt_salincak", "ust_salincak", "rot_", "coilover", "amortisor", "porya", "rulman", "gobek", "jant",
                                           "lastik", "fren_disk", "disk_", "kaliper", "kremayer", "direksiyon", "teker_", "salincak", "pinyon", "kolon")),
     ("01c_tahrik_fren_enerji", ("P", "motor", "aks", "fren", "aku", "BMS", "joulemetre", "ADC", "semg4", "kablolar", "isik_korna", "montaj_braketi", "kontaktor")),
-    ("01d_ic_donanim_surucu", ("koltuk", "kemer", "gosterge", "nextion", "surucu", "pedal", "ADC_", "kask")),
+    ("01g_surucu_modeli", ("surucu",)),
+    ("01d_ic_donanim", ("koltuk", "kemer", "gosterge", "nextion", "pedal", "ADC_", "kask")),
     ("01e_baglantilar_sensorler", ("baglanti_", "dzus_", "mentese_", "kilit_", "bagaj_mandal", "ayna", "sensor", "lidar", "otonom", "kamera")),
 ]
 def _grup(ad):
@@ -51,6 +52,7 @@ def vaccino_v10_step_mekanik():
     OUT.mkdir(parents=True, exist_ok=True); yaz = []
     for g, L in sorted(gr.items()):
         f = OUT / f"Vaccino_v10_{g}.step"
+        if f.exists() and f.stat().st_size > 1000: yaz.append(f"{g}: önceden yazılmış"); continue      # yeniden başlamaya dayanıklı
         bd.export_step(bd.Compound(children=L, label=f"Vaccino_v10_{g}"), str(f)); yaz.append(f"{g}: {len(L)} parça"); gc.collect()
     print("MEKANIK_STEP", yaz)
     return bd.Box(1, 1, 1)
@@ -70,7 +72,9 @@ def vaccino_v10_step_kabuk():
         ad = A10.L(p); g = next((g for g, on in KGRUP if ad.startswith(on)), "02c_trim_lamba_aksesuar"); gr.setdefault(g, []).append(p)
     OUT.mkdir(parents=True, exist_ok=True); yaz = []
     for g, L in sorted(gr.items()):
-        bd.export_step(bd.Compound(children=L, label=f"Vaccino_v10_{g}"), str(OUT / f"Vaccino_v10_{g}.step")); yaz.append(f"{g}: {len(L)}"); gc.collect()
+        f = OUT / f"Vaccino_v10_{g}.step"
+        if f.exists() and f.stat().st_size > 1000: yaz.append(f"{g}: önceden yazılmış"); continue
+        bd.export_step(bd.Compound(children=L, label=f"Vaccino_v10_{g}"), str(f)); yaz.append(f"{g}: {len(L)}"); gc.collect()
     print("KABUK_STEP", yaz)
     return bd.Box(1, 1, 1)
 
