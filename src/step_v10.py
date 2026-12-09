@@ -11,10 +11,10 @@ GK = A10.GK
 OUT = Path(__file__).resolve().parent.parent / "export/vaccino_v10"
 BUYUK = ("kabuk_", "cam_", "bagaj_paneli", "ic_camurluk")
 
-def _donustur(P):
+def _donustur(P, yuzey_hepsi=False):
     out = []
     for p in P:
-        GK.YUZEY_MODU = A10.L(p).startswith(BUYUK)
+        GK.YUZEY_MODU = yuzey_hepsi or A10.L(p).startswith(BUYUK)
         try: out.append(GK.nurbsla(p))
         finally: GK.YUZEY_MODU = False
     return out
@@ -66,7 +66,7 @@ def vaccino_v10_step_kabuk():
     A10.STEP_MODU = True
     try: _, k = _ayir()
     finally: A10.STEP_MODU = False
-    k = _donustur(k)
+    k = _donustur(k, yuzey_hepsi=True)          # kabuk grubu: ofset yüzlü bütün parçalar dış yüzey + kenar (trim B-spline dönüşümü bellek taşırıyordu)
     gr = {}
     for p in k:
         ad = A10.L(p); g = next((g for g, on in KGRUP if ad.startswith(on)), "02c_trim_lamba_aksesuar"); gr.setdefault(g, []).append(p)
