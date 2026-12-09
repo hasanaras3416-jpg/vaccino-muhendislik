@@ -38,7 +38,12 @@ def cikar(p, kesiciler, oran=0.3):
                 ss = [x for x in katilar(r) if x.volume > 1.0]
                 if not ss: continue
                 r = max(ss, key=lambda x: x.volume) if len(ss) > 1 else ss[0]
-                if r.is_valid and r.volume > oran * v0: q = r
+                if not r.is_valid:                                            # ofset yüzlü kabukla boolean çoğu kez "geçersiz" işaretli döner
+                    from OCP.ShapeFix import ShapeFix_Shape
+                    fx = ShapeFix_Shape(r.wrapped); fx.Perform(); r2 = bd.Shape.cast(fx.Shape())
+                    ss2 = [x for x in katilar(r2) if x.volume > 1.0]
+                    if ss2: r = max(ss2, key=lambda x: x.volume)
+                if r.volume > oran * v0 and r.volume < v0 + 1.0 and r.bounding_box().size.X < 5000: q = r
             except Exception as e: print("çıkarma atlandı", L(p), L(k), str(e)[:60])
     if q is not p: q.label, q.color = p.label, p.color
     try: q.material = p.material
@@ -86,6 +91,14 @@ def ayak_v10(ad, p, d, tip="dzus"):
     return out
 _isabet_v8 = A8.isabet
 A8.ayak = ayak_v10
+_baglantilar_v9 = A8.baglantilar
+def baglantilar_v10():
+    """v9 listesi; arka clamshell arka Dzus'u yana (z) çevrildi: v9'da (0, 0.6, z) yönü sökülebilir bagaj camına çarpıyordu."""
+    out = [q for q in _baglantilar_v9() if "arka_clamshell_arka_" not in L(q)]
+    for sz, t in ((1, "sol"), (-1, "sag")):
+        out += ayak_v10(f"arka_clamshell_arka_{t}", (2680, 722, sz * 225), (0, 0.05, sz), "dzus")
+    return out
+A8.baglantilar = baglantilar_v10
 
 # ---------------- 3) montaj braketleri
 BOSTA = ("ADC_bilgisayar", "BMS_kontaktor_sigorta_acil_durdurma", "joulemetre", "isik_korna_silecek_ayna", "semg4_kutu", "kablolar")
@@ -125,7 +138,9 @@ def braketler(P, sase):
 # ---------------- 4) uydurma kuralları: (kesilen önekler, kesen önekler)
 KURAL = [
     (("baglanti_pedi_", "dzus_", "mentese_", "kilit_"), ("kabuk_", "cam_", "bagaj_paneli")),
-    (("ic_camurluk_",), ("kabuk_", "SASE")),
+    (("ic_camurluk_",), ("kabuk_", "SASE", "hava_girisi_", "far_", "izgara_")),
+    (("ayna_kamerasi",), ("kabuk_", "cam_")),
+    (("montaj_braketi_",), ("semg4_", "ADC_", "BMS_", "joulemetre", "isik_korna", "kablolar", "P12_", "aku_")),
     (("cam_", "bagaj_paneli"), ("kabuk_",)),
     (("arka_maske",), ("kabuk_arka_panel", "isik_bandi", "sinyal_pence_", "maske_altin_cizgi", "arka_yazi_vaccino")),
     (("isik_bandi", "sinyal_pence_", "maske_altin_cizgi", "arka_valans", "kabuk_arka_tampon", "acil_durdurma_tabani"), ("kabuk_arka_panel",)),
@@ -146,7 +161,7 @@ KURAL = [
 
 def tum_parcalar_v10(surucu="adc_hafif"):
     global KABUK
-    KABUK = [k for k in GK.parcalar_ham() if L(k).startswith(("kabuk_", "cam_"))]
+    KABUK = [k for k in GK.parcalar_ham() if L(k).startswith("kabuk_")]          # bağlantılar yalnız karbona (cam sökülebilir)
     P = A9.tum_parcalar_v9(surucu)
     sase = next(p for p in P if L(p).startswith("sase"))
     # 46h: BMS/kontaktör ve joulemetre bagaj hacminin (z ±100) dışına
@@ -161,6 +176,16 @@ def tum_parcalar_v10(surucu="adc_hafif"):
     for i, p in enumerate(P):
         if L(p).startswith("baglanti_ayagi_"): P[i] = cikar(p, katilar(sase), oran=0.5)
     P += braketler(P, sase)
+    # acil durdurma tabanı + butonu: tampon/arka panel yüzeyine en kısa vektörle oturt (v10 ilk turda 7,7 mm açıktaydı)
+    try:
+        tab = next(p for p in P if L(p) == "acil_durdurma_tabani")
+        hedef = min((p for p in P if L(p) in ("kabuk_arka_tampon", "kabuk_arka_panel")), key=lambda k: tab.distance_to(k))
+        a_, b_ = tab.closest_points(hedef); v = b_ - a_
+        if v.length > 0.05:
+            for i, p in enumerate(P):
+                if L(p).startswith("acil_durdurma_"):
+                    q = p.moved(bd.Location(tuple(v))); q.label, q.color = p.label, p.color; P[i] = q
+    except Exception as e: print("acil durdurma oturtma atlandı", e)
     for kesilen, kesen in KURAL:
         ks = [q for q in P if L(q).startswith(tuple(x for x in kesen if x != "SASE"))] + (katilar(sase) if "SASE" in kesen else [])
         if kesen == ("direksiyon_kolonu",):                                # dönen kolon: 2 mm boşluklu delik
