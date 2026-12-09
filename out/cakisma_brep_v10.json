@@ -1,25 +1,19 @@
 {
  "not_": "mesh_mm3: GLB üçgen ağı kesişimi · brep_mm3: CAD katı kesişimi (gerçek). >1 mm³ gerçek çakışma sayılır.",
- "cift": 78,
- "gercek_cakisma": 5,
+ "cift": 82,
+ "gercek_cakisma": 7,
  "gercekler": [
-  {
-   "a": "kabuk_kapi_sol",
-   "b": "kapi_kolu_cebi_sol",
-   "hacim_mm3": 167.6,
-   "brep_mm3": 3744.0
-  },
-  {
-   "a": "ic_camurluk_arka_sol",
-   "b": "sase/B039_mevcut",
-   "hacim_mm3": 2491.7,
-   "brep_mm3": 2746.3
-  },
   {
    "a": "ic_camurluk_arka_sol",
    "b": "sase/B099_D15",
-   "hacim_mm3": 1280.4,
-   "brep_mm3": 1375.5
+   "hacim_mm3": 1285.6,
+   "brep_mm3": 1355.9
+  },
+  {
+   "a": "difuzor_kanatcigi_1",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 294.3,
+   "brep_mm3": 284.4
   },
   {
    "a": "kemer_omuz_sag",
@@ -32,26 +26,44 @@
    "b": "sase/B102_D8",
    "hacim_mm3": 168.2,
    "brep_mm3": 192.3
+  },
+  {
+   "a": "difuzor_kanatcigi_4",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 144.3,
+   "brep_mm3": 154.2
+  },
+  {
+   "a": "kapi_kolu_cebi_sol",
+   "b": "kapi_kolu_ic_sol",
+   "hacim_mm3": 112.8,
+   "brep_mm3": 134.2
+  },
+  {
+   "a": "kapi_kolu_cebi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 112.7,
+   "brep_mm3": 134.1
   }
  ],
  "hepsi": [
   {
-   "a": "koltuk_pfd/Document.1_db8cea",
-   "b": "koltuk_pfd/Document.2_d065d6",
+   "a": "koltuk_pfd/Document.1_4307ec",
+   "b": "koltuk_pfd/Document.2_b5c2ce",
    "hacim_mm3": 124551.5,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
-   "a": "koltuk_pfd/Document.1_4794f5",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "a": "koltuk_pfd/Document.1_009e68",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 40221.9,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 5015.2,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -81,12 +93,6 @@
    "brep_mm3": null
   },
   {
-   "a": "ic_camurluk_arka_sol",
-   "b": "sase/B039_mevcut",
-   "hacim_mm3": 2491.7,
-   "brep_mm3": 2746.3
-  },
-  {
    "a": "arka_maske",
    "b": "kabuk_arka_panel",
    "hacim_mm3": 2104.5,
@@ -94,7 +100,7 @@
   },
   {
    "a": "kemer_toka_doner_kilit",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 2040.0,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -107,14 +113,14 @@
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 1664.1,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 1331.7,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -122,8 +128,8 @@
   {
    "a": "ic_camurluk_arka_sol",
    "b": "sase/B099_D15",
-   "hacim_mm3": 1280.4,
-   "brep_mm3": 1375.5
+   "hacim_mm3": 1285.6,
+   "brep_mm3": 1355.9
   },
   {
    "a": "porya_on",
@@ -186,21 +192,21 @@
    "brep_mm3": null
   },
   {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 645.1,
+   "brep_mm3": null
+  },
+  {
    "a": "baglanti_pedi_arka_clamshell_on_sol",
    "b": "kabuk_arka_clamshell",
    "hacim_mm3": 641.1,
    "brep_mm3": null
   },
   {
-   "a": "kabuk_kapi_sag",
-   "b": "kapi_kolu_ic_sag",
-   "hacim_mm3": 607.6,
-   "brep_mm3": null
-  },
-  {
    "a": "kabuk_kapi_sol",
    "b": "kapi_kolu_ic_sol",
-   "hacim_mm3": 598.0,
+   "hacim_mm3": 637.2,
    "brep_mm3": null
   },
   {
@@ -211,14 +217,14 @@
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_1c7e60",
+   "b": "koltuk_pfd/Document.1_1931c1",
    "hacim_mm3": 547.3,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_1c7e60",
+   "b": "koltuk_pfd/Document.1_1931c1",
    "hacim_mm3": 547.1,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -243,7 +249,7 @@
   },
   {
    "a": "kemer_kulagi_bacak",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 448.6,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -267,8 +273,8 @@
    "brep_mm3": null
   },
   {
-   "a": "koltuk_pfd/Document.1_ab2f1a",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "a": "koltuk_pfd/Document.1_1e2ffb",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 419.7,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -281,7 +287,7 @@
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.2_d065d6",
+   "b": "koltuk_pfd/Document.2_b5c2ce",
    "hacim_mm3": 369.8,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -290,6 +296,18 @@
    "a": "far_sol_insert",
    "b": "sinyal_on_sol",
    "hacim_mm3": 369.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "kapi_kolu_cebi_sol",
+   "hacim_mm3": 357.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_cebi_sag",
+   "hacim_mm3": 350.4,
    "brep_mm3": null
   },
   {
@@ -309,6 +327,12 @@
    "b": "kabuk_marspiyel_sag",
    "hacim_mm3": 295.6,
    "brep_mm3": null
+  },
+  {
+   "a": "difuzor_kanatcigi_1",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 294.3,
+   "brep_mm3": 284.4
   },
   {
    "a": "cam_arka_yan_sag_2",
@@ -389,12 +413,6 @@
    "brep_mm3": 192.3
   },
   {
-   "a": "kabuk_kapi_sol",
-   "b": "kapi_kolu_cebi_sol",
-   "hacim_mm3": 167.6,
-   "brep_mm3": 3744.0
-  },
-  {
    "a": "ayna_kamerasi_sol",
    "b": "kabuk_kabin_ust",
    "hacim_mm3": 156.7,
@@ -413,17 +431,35 @@
    "brep_mm3": null
   },
   {
+   "a": "difuzor_kanatcigi_4",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 144.3,
+   "brep_mm3": 154.2
+  },
+  {
    "a": "P3_motor_kelepcesi_aski",
    "b": "motor_diferansiyel",
    "hacim_mm3": 125.2,
    "brep_mm3": null
   },
   {
-   "a": "koltuk_pfd/Document.1_4794f5",
-   "b": "koltuk_pfd/Document.1_ab2f1a",
+   "a": "koltuk_pfd/Document.1_009e68",
+   "b": "koltuk_pfd/Document.1_1e2ffb",
    "hacim_mm3": 114.9,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kapi_kolu_cebi_sol",
+   "b": "kapi_kolu_ic_sol",
+   "hacim_mm3": 112.8,
+   "brep_mm3": 134.2
+  },
+  {
+   "a": "kapi_kolu_cebi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 112.7,
+   "brep_mm3": 134.1
   },
   {
    "a": "isik_bandi",
@@ -474,8 +510,8 @@
    "brep_mm3": null
   },
   {
-   "a": "koltuk_pfd/Document.1_1c7e60",
-   "b": "koltuk_pfd/Document.1_4794f5",
+   "a": "koltuk_pfd/Document.1_009e68",
+   "b": "koltuk_pfd/Document.1_1931c1",
    "hacim_mm3": 72.7,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
