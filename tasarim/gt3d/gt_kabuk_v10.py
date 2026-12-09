@@ -20,7 +20,8 @@ from scipy.spatial import Delaunay
 HIZLI = "hizli" in sys.argv
 TEKER_Z = 540.0      # teker merkezi yarı iz (mm); v5: iz 1080
 YUVA_R = 0.312       # davlumbaz yarıçapı (m): lastik 279 + yaylanma 25 + 8
-OUT = Path(__file__).resolve().parent / "render" / "v10"; OUT.mkdir(parents=True, exist_ok=True)
+KOYU = "koyu" in sys.argv                     # koyu stüdyo (kapak/sunum görselleri): render/v10/koyu/
+OUT = Path(__file__).resolve().parent / "render" / "v10" / ("koyu" if KOYU else ""); OUT.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
@@ -463,9 +464,9 @@ for k in CEPLER:
 
 # ------------------------------------------------------------------ stüdyo
 w = bpy.data.worlds.new("dunya"); sc.world = w; w.use_nodes = True
-w.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.63, 0.65, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+w.node_tree.nodes["Background"].inputs[0].default_value = (0.012, 0.012, 0.014, 1) if KOYU else (0.62, 0.63, 0.65, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
 bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0)); zem = bpy.context.active_object
-zem.data.materials.append(mat("zemin", (0.55, 0.56, 0.58), metal=0.0, puruz=0.18, kaplama=0.0))
+zem.data.materials.append(mat("zemin", (0.02, 0.02, 0.022) if KOYU else (0.55, 0.56, 0.58), metal=0.0, puruz=0.12 if KOYU else 0.18, kaplama=0.4 if KOYU else 0.0))
 def isik(ad, loc, rot, guc, boy, renk=(1, 1, 1)):
     l = bpy.data.lights.new(ad, "AREA"); l.energy = guc; l.size = boy[0]; l.shape = "RECTANGLE"; l.size_y = boy[1]; l.color = renk
     o = bpy.data.objects.new(ad, l); o.location = loc; o.rotation_euler = rot; sc.collection.objects.link(o)

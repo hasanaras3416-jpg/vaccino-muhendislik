@@ -31,7 +31,8 @@ def qr(url):
 def b(k): return f'<span class="bosluk">{B[k]}</span>' if B[k].startswith("[") else B[k]
 
 R10 = "tasarim/gt3d/render/v10/"
-H = dict(kapak=img(R10 + "gt_ref_34.png", 2000), on34=img(R10 + "gt_on_34.png", 1800), yan=img(R10 + "gt_yan.png", 2000),
+H = dict(kapak=img(R10 + "koyu/gt_on_34.png", 2200), ust34k=img(R10 + "koyu/gt_ust_34.png", 2000), refk=img(R10 + "koyu/gt_ref_34.png", 2000),
+         yank=img("pr/is_dosyasi/yan_kirpik.png", 2000), on34=img(R10 + "gt_on_34.png", 1800), yan=img(R10 + "gt_yan.png", 2000),
          arka34=img(R10 + "gt_arka_34.png", 1600), arka=img(R10 + "gt_arka.png", 1400), ust34=img(R10 + "gt_ust_34.png", 1600),
          on=img(R10 + "gt_on.png", 1400),
          sase=img("rapor/plan/foto/sase.png", 1200), onkose=img("rapor/plan/foto/on_kose_tekerli.png", 1000),
@@ -85,15 +86,16 @@ def sayfa(icerik, no, baslik, koyu=False, stil=""):
 
 S = []
 # 1 KAPAK
-S.append(f'''<section class="sayfa koyu" style="padding:0">
-<img src="{H["kapak"]}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.92)">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.92) 0%,rgba(12,13,15,.25) 38%,rgba(12,13,15,0) 55%,rgba(12,13,15,.85) 88%,#0c0d0f 100%)"></div>
-<div style="position:absolute;top:20mm;left:18mm;right:18mm">
+S.append(f'''<section class="sayfa koyu" style="padding:0;background:#030304">
+<img src="{H["kapak"]}" style="position:absolute;left:0;right:0;bottom:22mm;width:100%;height:170mm;object-fit:cover;object-position:50% 62%">
+<div style="position:absolute;left:0;right:0;bottom:22mm;height:170mm;background:linear-gradient(180deg,#030304 0%,rgba(3,3,4,0) 30%,rgba(3,3,4,0) 80%,#030304 100%)"></div>
+<div style="position:absolute;top:22mm;left:18mm;right:18mm">
  <div class="ust" style="color:var(--gold2)">Sponsorluk ve İş Birliği Dosyası · 2026–2027</div>
- <div class="disp" style="font-size:66pt;font-weight:800;letter-spacing:-.045em;line-height:.9;color:#fff">VACCINO</div>
- <div style="font-size:14pt;color:#d6d4cd;margin-top:5mm;max-width:150mm;line-height:1.4">Türkiye'den çıkan, otonom sürüşe hazır, elektrikli bir GT şehir aracı. Lise öğrencileri tarafından, bir otomotiv mühendislik ekibinin titizliğiyle tasarlandı.</div>
+ <div class="disp" style="font-size:72pt;font-weight:800;letter-spacing:-.045em;line-height:.9;color:#fff">VACCINO</div>
+ <div style="width:26mm;height:1.2mm;background:var(--gold2);margin:7mm 0 6mm"></div>
+ <div style="font-size:14pt;color:#d6d4cd;max-width:155mm;line-height:1.45">Türkiye'den çıkan, otonom sürüşe hazır, elektrikli bir GT şehir aracı. Lise öğrencileri tarafından, bir otomotiv mühendislik ekibinin titizliğiyle tasarlandı.</div>
 </div>
-<div style="position:absolute;bottom:20mm;left:18mm;right:18mm;display:flex;justify-content:space-between;align-items:flex-end">
+<div style="position:absolute;bottom:14mm;left:18mm;right:18mm;display:flex;justify-content:space-between;align-items:flex-end">
  <div><div style="font:700 13pt 'Inter Display';color:#fff">OİB VACCİNO</div><div style="font-size:8.5pt;color:#a9a7a0;margin-top:1mm">Shell Eco-marathon 2027 · TEKNOFEST Robotaksi 2027</div></div>
  <div style="font:500 7.5pt 'JetBrains Mono';color:var(--gold2);letter-spacing:.15em;text-align:right">TASARIM v10 · ARALIK 2026</div>
 </div></section>''')
@@ -111,7 +113,7 @@ S.append(sayfa(f'''
  <div class="kart" style="margin-bottom:5mm"><div class="sayi">543</div><div class="etiket">parçalı tam araç dijital modeli: şase, süspansiyon, fren, elektronik, karbon kabuk; tek STEP dosyası</div></div>
  <div class="grid2" style="gap:5mm">
   <div class="kart"><div class="sayi">3,9</div><div class="etiket">şasenin 1 g güvenlik katsayısı (sonlu elemanlar, bağımsız çözücüyle doğrulandı)</div></div>
-  <div class="kart"><div class="sayi">13</div><div class="etiket">şartname maddesi geometriden otomatik ölçülüyor</div></div>
+  <div class="kart"><div class="sayi">12</div><div class="etiket">şartname kontrolü 3B modelden otomatik ölçülüyor</div></div>
   <div class="kart"><div class="sayi">1</div><div class="etiket">kendi tasarımımız motor sürücü kartı: SEM-G4</div></div>
   <div class="kart"><div class="sayi">2</div><div class="etiket">yarışma: uluslararası Shell Eco-marathon ve TEKNOFEST</div></div>
  </div>
@@ -146,7 +148,7 @@ S.append(sayfa(f'''
 # 4 ARAÇ
 S.append(sayfa(f'''
 <div class="ust">03 · Araç</div><h2>Vaccino v10</h2><div class="cizgi"></div>
-<img class="foto" src="{H["yan"]}" style="height:96mm;object-fit:cover">
+<img class="foto" src="{H["yank"]}" style="height:88mm;object-fit:cover">
 <div class="grid4" style="margin-top:7mm">
  <div><div class="sayi">3240<small> mm</small></div><div class="etiket">uzunluk · genişlik 1222 · yükseklik 1210</div></div>
  <div><div class="sayi">154<small> kg</small></div><div class="etiket">sürücüsüz hedef kütle (hesap)</div></div>
@@ -177,14 +179,15 @@ S.append(sayfa(f'''
 <li>Jaguar esinli geniş ızgara, beş altın çıta</li><li>Dışa açılan “pençe” farlar, amber sinyal şeridiyle</li>
 <li>Fastback çatı, ducktail ve tam genişlik ışık bandı</li><li>Dörder bıçaklı “aslan pençesi” sinyaller</li><li>Mat karbon gövde, şampanya altın detaylar</li></ul></div>
 <div><img class="foto" src="{H["arka"]}" style="height:62mm"><div class="alt">Arka: oval maske, ışık bandı, gömme plaka ve acil durdurma butonu</div></div>
-</div>''', 5, "Tasarım"))
+</div>
+<img class="foto" src="{H["refk"]}" style="height:50mm;margin-top:6mm;object-position:50% 60%"><div class="alt">Koyu stüdyo · v10 · karbon gövde, A direkleri ve sensör tacı</div>''', 5, "Tasarım"))
 
 # 6 MÜHENDİSLİK
 S.append(sayfa(f'''
 <div class="ust">05 · Mühendislik</div><h2>Her karar<br>bir hesaba dayanır.</h2><div class="cizgi"></div>
 <div class="grid2" style="gap:6mm">
- <div><img class="foto" src="{H["sase"]}" style="height:62mm;background:#fff"><div class="alt">Alüminyum uzay kafes şase</div></div>
- <div><img class="foto" src="{H["onkose"]}" style="height:62mm;background:#fff"><div class="alt">Çift salıncaklı ön köşe, CNC porya ve disk fren</div></div>
+ <div><img class="foto" src="{H["sase"]}" style="height:74mm;background:#fff"><div class="alt">Alüminyum uzay kafes şase</div></div>
+ <div><img class="foto" src="{H["onkose"]}" style="height:74mm;background:#fff"><div class="alt">Çift salıncaklı ön köşe, CNC porya ve disk fren</div></div>
 </div>
 <table style="margin-top:7mm">
 <tr><th>Doğrulama</th><th>Sonuç</th><th>Kaynak</th></tr>
@@ -194,7 +197,7 @@ S.append(sayfa(f'''
 <tr><td>Göbek ve porya</td><td>SF ≥ 2,2</td><td>Katı FEA</td></tr>
 <tr><td>Tekerlek açıklığı, tam dönüş + 25 mm yaylanma</td><td>en az 14,5 mm</td><td>Kinematik süpürme</td></tr>
 <tr><td>Tam araç çakışma ve bağlantı kontrolü</td><td>539 parça, boşta parça yok</td><td>Mesh + B-rep tarama</td></tr>
-<tr><td>Şartname geometri kontrolleri</td><td>13 madde ölçülüyor; 12'si geçiyor, 1'i karar aşamasında</td><td>Otomatik kontrol betikleri</td></tr>
+<tr><td>Şartname geometri kontrolleri</td><td>12 kontrol; 11'i geçiyor, 1'i (bagaj yerleşimi) karar aşamasında</td><td>Otomatik kontrol betikleri</td></tr>
 </table>
 <p style="margin-top:6mm">Dürüstlük ilkemiz: raporlarımızda ölçüm, hesap ve varsayımı ayrı etiketlerle yazarız. Henüz doğrulanmamış bir değer, doğrulanmış gibi sunulmaz.</p>
 ''', 6, "Mühendislik"))
@@ -217,7 +220,7 @@ S.append(sayfa(f'''
 
 # 8 NASIL ÇALIŞIYORUZ
 S.append(sayfa(f'''
-<div class="ust">07 · Süreç</div><h2>Bir sezon planı,<br>altı kalite kapısı.</h2><div class="cizgi"></div>
+<div class="ust">07 · Süreç</div><h2>Bir sezon planı,<br>yedi kalite kapısı.</h2><div class="cizgi"></div>
 <p style="max-width:160mm">Projeyi tarihleri ve ölçütleri belli kapılarla yönetiyoruz. Bir kapıdan geçmek için kanıt gerekir: test tutanağı, ölçüm ya da kayıt. Dokuz riski sahibi ve tetik ölçütüyle izliyoruz.</p>
 <img class="foto" src="{H["gantt"]}" style="height:92mm;object-fit:contain;background:#fff;margin-top:4mm">
 <div class="alt">Sezon takvimi, Aralık 2026 – Haziran 2027 [plan]</div>
@@ -238,22 +241,25 @@ S.append(sayfa(f'''
  <div class="kart"><h3>Eğitim ve toplum</h3><p>Mesleki ve teknik eğitimde ulaşılabilecek mühendislik seviyesinin somut bir örneği. Okullarda ve etkinliklerde birlikte anlatabileceğimiz bir hikâye.</p></div>
 </div>
 <div class="kart" style="margin-top:7mm;background:#0c0d0f;border:0;color:#ecebe6;display:flex;gap:8mm;align-items:center">
- <div class="sayi" style="color:var(--gold2)">1,03 M</div><div style="font-size:10pt;line-height:1.5;color:#c9c7c0">TEKNOFEST İstanbul 2025 ziyaretçisi. Shell Eco-marathon Avrupa ve Afrika etabında 25'i aşkın ülkeden 120'yi aşkın takım.</div>
-</div>''', 9, "Neden Vaccino"))
+ <div class="sayi" style="color:var(--gold2);white-space:nowrap;flex:none">1,03 M</div><div style="font-size:10pt;line-height:1.5;color:#c9c7c0">TEKNOFEST İstanbul 2025 ziyaretçisi. Shell Eco-marathon Avrupa ve Afrika etabında 25'i aşkın ülkeden 120'yi aşkın takım.</div>
+</div>
+<img class="foto" src="{H["refk"]}" style="height:82mm;margin-top:7mm;object-position:50% 58%">''', 9, "Neden Vaccino"))
 
 # 10 LOGO YERLEŞİMİ
-alanlar = [("Ana sponsor · kaput", 26, 47, 20, 7), ("Kapı paneli", 47, 55, 20, 9), ("Arka çamurluk", 71, 52, 12, 7),
-           ("Tavan / sensör tacı", 49, 30, 12, 5), ("Marşpiyel şeridi", 40, 68, 24, 4)]
-kutular = "".join(f'<div style="position:absolute;left:{x}%;top:{y}%;width:{w}%;height:{h}%;border:.5mm dashed var(--amber);background:rgba(217,119,6,.12);border-radius:1.5mm"><span style="position:absolute;top:-4.2mm;left:0;font:600 6.5pt \'JetBrains Mono\';color:#9a3412;white-space:nowrap;letter-spacing:.05em">{a}</span></div>' for a, x, y, w, h in alanlar)
+alanlar = [("Ana sponsor · kapı paneli", 41.9, 50.7, 26.7, 15.9), ("Ön çamurluk", 28.6, 52.1, 11.4, 16.5), ("Arka kalça", 71.0, 42.1, 17.6, 9.9),
+           ("Sensör tacı", 53.4, 11.9, 9.5, 7.6), ("Marşpiyel şeridi", 31.5, 70.8, 38.1, 4.4)]
+kutular = "".join(f'<div style="position:absolute;left:{x}%;top:{y}%;width:{w}%;height:{h}%;border:.5mm dashed var(--amber);background:rgba(217,119,6,.12);border-radius:1.5mm"><span style="position:absolute;top:-5mm;left:0;font:600 6.5pt \'JetBrains Mono\';color:#7c2d12;background:#fef3c7;padding:.4mm 1.4mm;border-radius:1mm;white-space:nowrap;letter-spacing:.04em">{a}</span></div>' for a, x, y, w, h in alanlar)
 S.append(sayfa(f'''
 <div class="ust">09 · Görünürlük</div><h2>Logonuz nerede<br>görünür?</h2><div class="cizgi"></div>
-<div style="position:relative"><img class="foto" src="{H["yan"]}" style="height:98mm;object-fit:cover">{kutular}</div>
-<div class="alt">Yerleşim önerisidir; kesin alanlar paketlere göre belirlenir ve kabuğun karbon kaplaması üzerine folyo / baskı olarak uygulanır.</div>
+<div style="position:relative"><img class="foto" src="{H["yank"]}" style="width:100%;height:auto">{kutular}</div>
+<div class="alt">Üstten görünüşte kaput da ana sponsor alanıdır. Yerleşim önerisidir; kesin alanlar paketlere göre belirlenir ve kabuğun karbon kaplaması üzerine folyo / baskı olarak uygulanır.</div>
 <div class="grid3" style="margin-top:8mm">
  <div><h3>Araç dışında</h3><ul class="liste"><li>Takım kıyafetleri ve pilot tulumu</li><li>Pit alanı ve stant</li></ul></div>
  <div><h3>Dijitalde</h3><ul class="liste"><li>Web sitesi sponsor sayfası</li><li>Sosyal medya duyuruları</li><li>Yarış günü içerikleri</li></ul></div>
  <div><h3>Belgelerde</h3><ul class="liste"><li>Teknik raporlar ve sunumlar</li><li>Yarışma raporlarında teşekkür</li><li>Sezon sonu etki raporu</li></ul></div>
-</div>''', 10, "Görünürlük"))
+</div>
+<div class="grid2" style="margin-top:6mm;gap:6mm"><img class="foto" src="{H["on"]}" style="height:58mm"><img class="foto" src="{H["arka"]}" style="height:58mm"></div>
+<div class="alt">Ön ve arka: ızgara üstü, ışık bandı altı maske ve arka tampon ek görünürlük alanlarıdır.</div>''', 10, "Görünürlük"))
 
 # 11 PAKETLER
 paket = [("Ana Sponsor", b("paket_ana"), "Araç adında ya da kaput ana alanında logo · tüm kanallarda birinci sıra · sezon sonu sunumu · ürün/etkinlik iş birliği"),
@@ -267,6 +273,10 @@ S.append(sayfa(f'''
 <table><tr><th>Paket</th><th>Katkı</th><th>Karşılığında</th></tr>{satir}</table>
 <p style="margin-top:6mm">Paketler başlangıç önerisidir; ihtiyaçlarınıza göre birlikte şekillendiririz. Ayni destekler (malzeme, üretim, hizmet) nakdi destekle eşdeğer kabul edilir.</p>
 <div class="kart" style="margin-top:4mm"><h3>Sezon bütçe hedefi: {b("toplam_butce")}</h3><div class="etiket">Bütçe kalem bazında izlenir ve sponsorlarımıza sezon sonunda harcama özeti sunulur.</div></div>
+<h3 style="margin-top:9mm">Birlikte nasıl ilerleriz?</h3>
+<div class="grid4" style="grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:3mm">
+<div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">1</div><div style="font:600 9pt Inter;margin-top:2mm">Tanışma</div><div class="etiket">Kısa bir görüşme; aracı ve planı canlı gösteririz</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">2</div><div style="font:600 9pt Inter;margin-top:2mm">Eşleştirme</div><div class="etiket">İhtiyacınıza uyan paket ve görünürlük alanı</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">3</div><div style="font:600 9pt Inter;margin-top:2mm">Protokol</div><div class="etiket">Katkı, teslim ve görünürlük yazılı olarak</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">4</div><div style="font:600 9pt Inter;margin-top:2mm">Sezon boyunca</div><div class="etiket">Aylık ilerleme notu, üretim ve test görüntüleri</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">5</div><div style="font:600 9pt Inter;margin-top:2mm">Sezon sonu</div><div class="etiket">Etki raporu: sonuçlar, görünürlük, harcama özeti</div></div>
+</div>
 ''', 11, "Paketler"))
 
 # 12 İHTİYAÇLAR
@@ -285,12 +295,16 @@ S.append(sayfa(f'''
 <div class="grid2" style="margin-top:7mm;gap:6mm">
  <img class="foto" src="{H["gobek"]}" style="height:58mm;background:#fff">
  <img class="foto" src="{H["arkatahrik"]}" style="height:58mm;background:#fff">
-</div><div class="alt">Üretime hazır parçalardan örnekler: CNC tekerlek göbeği ve arka tahrik grubu. Üretim çizimleri ve dijital modeller hazırdır.</div>
+</div><div class="alt">Örnekler: CNC tekerlek göbeği ve arka tahrik grubu. Dijital modeller ve üretim çizimleri hazırdır.</div>
+<div class="kart" style="margin-top:8mm;background:#0c0d0f;border:0;color:#ecebe6">
+ <div class="ust" style="color:var(--gold2);margin-bottom:2mm">Neden şimdi?</div>
+ <div style="font-size:10.5pt;line-height:1.55;color:#d6d4cd">Planımızda üretim 4 Ocak 2027'de başlıyor (G2) ve araç 28 Şubat'ta kendi tekerlekleri üzerinde olmalı (G3). Jetson, LiDAR, coilover ve lastikler gibi uzun teslimli kalemler üretim başlamadan sipariş edilmeli. Aralık ve Ocak'ta verilecek destek, sezonun takvimini doğrudan belirler.</div>
+</div>
 ''', 12, "İhtiyaçlar"))
 
 # 13 İLETİŞİM
 S.append(f'''<section class="sayfa koyu" style="padding:0">
-<img src="{H["ust34"]}" style="position:absolute;inset:0;width:100%;height:62%;object-fit:cover;filter:brightness(.9)">
+<img src="{H["ust34k"]}" style="position:absolute;inset:0;width:100%;height:62%;object-fit:cover">
 <div style="position:absolute;left:0;right:0;top:48%;height:14%;background:linear-gradient(180deg,rgba(12,13,15,0),#0c0d0f)"></div>
 <div style="position:absolute;left:18mm;right:18mm;top:64%">
  <div class="ust" style="color:var(--gold2)">12 · İletişim</div>
@@ -307,14 +321,8 @@ S.append(f'''<section class="sayfa koyu" style="padding:0">
 
 html = f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Vaccino — Sponsorluk ve İş Birliği Dosyası 2026–2027</title><style>{CSS}</style></head><body>{"".join(S)}</body></html>'
 (OUT / "Vaccino_Is_Dosyasi_2027.html").write_text(html, encoding="utf-8")
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    br = p.chromium.launch(); pg = br.new_page()
-    pg.goto((OUT / "Vaccino_Is_Dosyasi_2027.html").as_uri()); pg.wait_for_timeout(800)
-    pg.pdf(path=str(OUT / "Vaccino_Is_Dosyasi_2027.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
-    if "--onizleme" in sys.argv:
-        pg.set_viewport_size({"width": 794, "height": 1123})
-        for i in range(len(S)):
-            pg.evaluate(f"window.scrollTo(0, {i} * 1123)"); pg.screenshot(path=str(OUT / f"onizleme_{i + 1:02d}.png"))
-    br.close()
+import subprocess
+arg = ["node", str(ROOT / "araclar/html_pdf.js"), str(OUT / "Vaccino_Is_Dosyasi_2027.html"), str(OUT / "Vaccino_Is_Dosyasi_2027.pdf")]
+if "--onizleme" in sys.argv: arg += [str(OUT), str(len(S))]
+subprocess.run(arg, check=True)
 print("PDF:", OUT / "Vaccino_Is_Dosyasi_2027.pdf", "sayfa:", len(S), "boş alan:", [k for k, v in B.items() if v.startswith("[")])
