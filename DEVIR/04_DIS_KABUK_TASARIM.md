@@ -25,7 +25,15 @@
 | **Blender v6b (onaylı)** | Basamak kaldırıldı, tavandan kuyruğa tek sürekli yüzey; bant gövde siluetinin içine çekildi | **"Hadi CAD'e aktaralım"** → onaylandı |
 | **CAD v7 (5 Ara, GÜNCEL)** | v6b birebir CAD'e aktarıldı | "Eline sağlık, gayet güzel" |
 
-## v9 (7 Ara, GÜNCEL; Hesap B) — v8'den farkları
+## v10 (9 Ara, GÜNCEL; Hesap B) — v9'dan farkları
+- **Profil** (`src/kabuk_profil.py`, kaptan isteği): kaput (x 700) → x 1450 tek kübik Hermite, v9 tavanına teğet; kaput–ön cam birleşimindeki çukur ve keskin cam inişi kalktı; ön cam hiçbir yerde v9'dan alçak değil (gösterge muhafazası), kaput arkası/cowl ≈39 mm yükseldi. Her 100 mm istasyon. Blender: `tasarim/gt3d/gt_kabuk_v10.py`.
+- **Kalınlık yönü düzeltmesi:** `_kalin_yon` yüz içinden 9 nokta oylar; v9'da kapı paneli dışa 3 mm kalınlaşıyordu (derzde basamak).
+- **Ön teker kanatçığı** (ön tamponda, x 94–126) + arka kanatçık y 98–420 (Madde 46b tam örtme).
+- **İç çamurluk R 324** (Madde 48b ≥10 mm; ölçülen 14,5), kabuk iç yüzünden 3 mm içeride, şase borularına çentikli; arka ön kenar x≥2170.
+- Kapı kolları kapının kendi yüzeyine oturur; valans gövde dışında; difüzör kanatçıkları arka panele oturur; ön sinyal far camının önünde; acil durdurma tampona oturur; silecek kolu camın bombesini izler, motoru kaput dışında.
+- Montaj (`src/arac_v10.py`): bağlantılar gerçek kabuk/şase yüzeyine; montaj braketleri; uydurma kuralları. Kontrol sonuçları: `DEVIR/13`.
+
+## v9 (7 Ara; Hesap B) — v8'den farkları
 Kapsam ve kararlar: `DEVIR/12_V9_KABUK_TASARIM_NOTU.md`. Blender: `tasarim/gt3d/gt_kabuk_v9.py` (render `render/v9/`). CAD: `src/gt_kabuk_cad.py` (v8 yedeği `gt_kabuk_cad_v8_yedek.py`), montaj `src/arac_v9.py`, STEP `src/step_v9.py`, tam zincir `araclar/v9_zincir.sh`.
 - **A direği** (gövde rengi mat karbon): ön cam önden `ON_CAM_ON` çokgeniyle sınırlı (taban ±497 → tepe ±345), x 1000–1040 sabit **cowl şeridi**; kapı üst ön kenarı direğe oturur. v7/v8'de cam tam genişlikteydi (kapı sabit camla çakışıyordu).
 - **Derz** 2,5 mm: kalıp bölümleri arası ve kapı çevresi.

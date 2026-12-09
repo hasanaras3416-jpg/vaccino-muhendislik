@@ -26,6 +26,7 @@
 | `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |
 | `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |
 | `10_YENI_SOHBET_BASLANGIC_METINLERI.md` | Konu bazında yeni sohbete yapıştırılacak hazır başlangıç metinleri |
+| `13_URETIM_HAZIRLIK_v10.md` | v10 kontrol sonuçları (şartname, çakışma, boşta parça, hesaplar) ve alt sistem bazında üretime hazır mı kararı |
 | `12_V9_KABUK_TASARIM_NOTU.md` | v9 kabuk kapsamı: tasarım değişiklikleri, kural/üretim/kütle işleri, kabul ölçütleri |
 | `11_DIS_GOZ_ANALIZ.md` | 6 Ara proje bütünü dış göz analizi: süreç, kural, takvim riskleri |
 | `KRONOLOJI.md` | Gün gün ne istendi, ne yapıldı, ne karar verildi |
@@ -38,8 +39,8 @@
 | Şase | Bitti; GT kabuğa uyduruldu, FEM geçti | **v4** (`out/v4_graph.json`) |
 | Süspansiyon / direksiyon | İz 1080'e göre yeniden çözüldü | **v5** (`out/susp_kinematik_v5.json`) |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
-| Dış kabuk | **v9** CAD + STEP (7 Ara): v8 dili + A direği, silecek, sinyaller, kapı kolları, iç çamurluklar, arka teker kanatçıkları, derzler; kural kontrolleri betikle ölçüldü | **v9** (`export/vaccino_v9/`), Blender `tasarim/gt3d/gt_kabuk_v9.py`, not `DEVIR/12` |
-| Tam araç STEP | v9: 513 parça, 3252 × 1222 (aynalar hariç) × 1210; iki dosya (mekanik + kabuk), zip 48 MB | `export/vaccino_v9/Vaccino_v9_STEP.zip` |
+| Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
+| Tam araç STEP | v10: 539 parça, 3240 × 1222 × 1210; iki dosya (mekanik + kabuk) | `export/vaccino_v10/Vaccino_v10_STEP.zip` |
 | Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
 | Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
 | Web sitesi | PR #9 (6 Ara): yazılım bölümü + v8 tasarım galerisi; 3B araç hâlâ v3.1 mekanik | GitHub `hasanaras3416-jpg/vaccino-showcase` |
