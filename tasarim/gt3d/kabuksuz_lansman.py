@@ -20,7 +20,7 @@ for o in sc.objects:
 bpy.context.view_layer.update()
 
 GIZLE = ("kabuk", "cam_", "bagaj_paneli", "ic_camurluk", "kapi", "izgara", "maske", "far", "isik", "sinyal", "plaka", "ayna",
-         "silecek", "difuzor", "arka_maske", "arka_yazi", "arka_valans", "otonom_lamba", "sensor_taci", "document", "surucu", "marspiyel", "mentese", "dzus", "kollu", "kilit", "cekme", "hava")
+         "silecek", "difuzor", "arka_maske", "arka_yazi", "arka_valans", "otonom_lamba", "sensor_taci", "document", "surucu", "baglanti_ayagi", "baglanti_pedi", "bagaj_mandal", "teker_arkasi", "teker_onu", "marspiyel", "mentese", "dzus", "kollu", "kilit", "cekme", "hava")
 def mat(ad, renk, metal=0.0, puruz=0.4, kaplama=0.0):
     m = bpy.data.materials.new(ad); m.use_nodes = True; p = m.node_tree.nodes["Principled BSDF"]
     p.inputs["Base Color"].default_value = (*renk, 1); p.inputs["Metallic"].default_value = metal; p.inputs["Roughness"].default_value = puruz
@@ -72,10 +72,12 @@ sc.render.resolution_x, sc.render.resolution_y = (960, 480) if HIZLI else (2000,
 sc.view_settings.view_transform = "AgX" if "AgX" in [i.identifier for i in sc.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
 cd = bpy.data.cameras.new("k"); cd.lens = 50; cam = bpy.data.objects.new("k", cd); sc.collection.objects.link(cam); sc.camera = cam
 def bak(ad, az, el, mesafe):
-    a, e = math.radians(az), math.radians(el); hedef = merkez + Vector((0, 0, -0.05))
+    a, e = math.radians(az), math.radians(el); hedef = merkez + Vector((0, 0, -0.32))
     yon = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)))
     if L == 1: yon = Vector((yon.y, yon.x, yon.z))
     cam.location = hedef + yon * mesafe; cam.rotation_euler = (hedef - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.filepath = str(OUT / f"{ad}.png"); bpy.ops.render.render(write_still=True); print("render", sc.render.filepath, flush=True)
 AZ = [float(a.split("=")[1]) for a in sys.argv if a.startswith("az=")]
-bak("kabuksuz_34", AZ[0] if AZ else 215, 13, boy * 2.05)
+AD = next((a.split("=")[1] for a in sys.argv if a.startswith("ad=")), "kabuksuz_34")
+EL = [float(a.split("=")[1]) for a in sys.argv if a.startswith("el=")]
+bak(AD, AZ[0] if AZ else 215, EL[0] if EL else 13, boy * 2.2)
