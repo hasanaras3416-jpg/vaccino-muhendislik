@@ -1,6 +1,6 @@
 # Vaccino v10 — STEP paketi (9 Aralık 2026)
 
-`Vaccino_v10_STEP.zip` içindeki bütün dosyalar **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v10 aracı oluşur. (Tek dosya bu makinenin belleğine sığmadığı için alt sistemlere bölündü.)
+`Vaccino_v10_STEP_1_mekanik.zip` (7 dosya, 51 MB) ve `Vaccino_v10_STEP_2_kabuk.zip` (3 dosya, 37 MB) içindeki bütün dosyalar (GitHub 100 MB sınırı için iki zip) **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v10 aracı oluşur. (Tek dosya bu makinenin belleğine sığmadığı için alt sistemlere bölündü.)
 
 | Dosya | İçerik |
 |---|---|

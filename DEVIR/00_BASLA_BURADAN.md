@@ -40,7 +40,7 @@
 | Süspansiyon / direksiyon | İz 1080'e göre yeniden çözüldü | **v5** (`out/susp_kinematik_v5.json`) |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
-| Tam araç STEP | v10: 539 parça, 3240 × 1222 × 1210; iki dosya (mekanik + kabuk) | `export/vaccino_v10/Vaccino_v10_STEP.zip` |
+| Tam araç STEP | v10: 539 parça, 3240 × 1222 × 1210; iki dosya (mekanik + kabuk) | `export/vaccino_v10/Vaccino_v10_STEP_1_mekanik.zip` + `_2_kabuk.zip` |
 | Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
 | Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
 | Web sitesi | PR #9 (6 Ara): yazılım bölümü + v8 tasarım galerisi; 3B araç hâlâ v3.1 mekanik | GitHub `hasanaras3416-jpg/vaccino-showcase` |
