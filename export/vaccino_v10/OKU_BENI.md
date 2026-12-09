@@ -1,5 +1,9 @@
 # Vaccino v10 — STEP paketi (9 Aralık 2026)
 
+**Tek dosya:** `Vaccino_v10_TAM_STEP.zip` → `Vaccino_v10_TAM.step` (397 MB): aracın bütün parçaları (543 ürün, 10 alt montaj kökü) tek dosyada.
+Aşağıdaki 10 dosyanın `araclar/step_birlestir.py` ile birleştirilmiş hâlidir (varlık numaraları kaydırıldı; OpenCASCADE okuyucusuyla
+doğrulandı: okuma tamam, 4 307 521 varlık, 10 kök). Bilgisayarınız zorlanırsa aynı içeriği bölünmüş iki zip'ten açabilirsiniz.
+
 `Vaccino_v10_STEP_1_mekanik.zip` (7 dosya, 51 MB) ve `Vaccino_v10_STEP_2_kabuk.zip` (3 dosya, 37 MB) içindeki bütün dosyalar (GitHub 100 MB sınırı için iki zip) **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v10 aracı oluşur. (Tek dosya bu makinenin belleğine sığmadığı için alt sistemlere bölündü.)
 
 | Dosya | İçerik |
