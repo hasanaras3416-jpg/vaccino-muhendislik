@@ -55,9 +55,24 @@ def vaccino_v10_step_mekanik():
     print("MEKANIK_STEP", yaz)
     return bd.Box(1, 1, 1)
 
+KGRUP = [("02a_kabuk_panelleri", ("kabuk_",)), ("02b_camlar", ("cam_", "bagaj_paneli"))]
 @model
 def vaccino_v10_step_kabuk():
-    _, k = _ayir(); return bd.Compound(children=_donustur(k), label="Vaccino_v10_kabuk_ve_camlar")
+    """Kabuk STEP'leri: paneller / camlar / trim–lamba–aksesuar ayrı dosya, işçide yazılır. Büyük kabuk ve camlarda ofset (iç) yüzler atılır
+    (dış yüzey + kenar şeridi); trimler STEP_MODU'nda ofsetsiz yaklaşık kabukla kırpılır."""
+    import gc
+    A10.STEP_MODU = True
+    try: _, k = _ayir()
+    finally: A10.STEP_MODU = False
+    k = _donustur(k)
+    gr = {}
+    for p in k:
+        ad = A10.L(p); g = next((g for g, on in KGRUP if ad.startswith(on)), "02c_trim_lamba_aksesuar"); gr.setdefault(g, []).append(p)
+    OUT.mkdir(parents=True, exist_ok=True); yaz = []
+    for g, L in sorted(gr.items()):
+        bd.export_step(bd.Compound(children=L, label=f"Vaccino_v10_{g}"), str(OUT / f"Vaccino_v10_{g}.step")); yaz.append(f"{g}: {len(L)}"); gc.collect()
+    print("KABUK_STEP", yaz)
+    return bd.Box(1, 1, 1)
 
 if __name__ == "__main__":
     # Bellek: her aşama ayrı süreçte → `cad run src/step_v10.py mekanik`, `... kabuk`, `... zip`
@@ -66,7 +81,7 @@ if __name__ == "__main__":
     if "mekanik" in sys.argv:
         print("mekanik", vaccino_v10_step_mekanik().id)
     if "kabuk" in sys.argv:
-        k = vaccino_v10_step_kabuk(); print("kabuk", k.id); k.export(str(OUT / f2))
+        print("kabuk", vaccino_v10_step_kabuk().id)
     if "zip" in sys.argv:
         dosyalar = sorted(f.name for f in OUT.glob("Vaccino_v10_0*.step"))
         with zipfile.ZipFile(OUT / "Vaccino_v10_STEP.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

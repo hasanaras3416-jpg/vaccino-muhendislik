@@ -194,7 +194,8 @@ def tum_parcalar_v10(surucu="adc_hafif"):
     except Exception as e: print("acil durdurma oturtma atlandı", e)
     for kesilen, kesen in KURAL:
         ks = [q for q in P if L(q).startswith(tuple(x for x in kesen if x != "SASE"))] + (katilar(sase) if "SASE" in kesen else [])
-        if STEP_MODU and kesilen[0] in ("baglanti_pedi_", "baglanti_ayagi_", "ayna_kamerasi", "sensor_taci"):   # mekanik STEP: ofsetsiz kesici
+        if STEP_MODU and not kesilen[0].startswith(("cam_", "bagaj_paneli", "ic_camurluk", "kabuk_")) \
+                and any(x.startswith(("kabuk_", "cam_", "bagaj_paneli")) for x in kesen):          # STEP: ofsetsiz yaklaşık kabuk kesici
             ks = [k for k in ks if not L(k).startswith(("kabuk_", "cam_", "bagaj_paneli"))] + [_kabuk_yaklasik()]
         if kesen == ("direksiyon_kolonu",):                                # dönen kolon: 2 mm boşluklu delik
             ks2 = []
