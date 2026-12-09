@@ -46,7 +46,7 @@ def yaz(b):
     ], [3.2, 1.0, 6.5, 5.3])
     b.h2('Ekibin Geçmiş Deneyimleri')
     b.madde([
-        'Okulumuz TEKNOFEST 2025 Robotaksi Hazır Araç kategorisinde **En İyi Takım Ödülü**’nü almıştır; takımın otonom yazılım birikimi bu çalışmalara dayanır.',
+        'Okulumuz TEKNOFEST 2025 Robotaksi Binek Otonom Araç Yarışması Hazır Araç kategorisinde **En İyi Takım Ruhu Ödülü**’nü almıştır; takımın otonom yazılım birikimi bu çalışmalara dayanır.',
         '2026’da Özgün Araç kategorisinde TYF ve KTR aşamaları geçilmiş; PilotCar PC-2 platformunda by-wire direksiyon, fren ve gaz sistemleri kurulmuş, YOLOv8 ile tabela ve ışık tanıma modelleri eğitilmiştir.',
         '2026 test videosu aşamasında elenilmesi, araç üzerinde yeterli test süresi ayırmanın ve görevlerin uçtan uca kanıtlanmasının önemini göstermiştir. 2027 takvimi bu ders üzerine kurulmuştur.',
         '2026–2027 sezonunda takım, aynı aracı Shell Eco-marathon için de geliştirmektedir; kendi motor sürücüsünü (SEM-G4) tasarlamış ve simülasyonla doğrulamıştır.',

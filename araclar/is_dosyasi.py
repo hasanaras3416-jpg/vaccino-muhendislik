@@ -1,23 +1,18 @@
-"""Vaccino sponsorluk ve iş birliği dosyası (A4 dikey, PDF). HTML üretir, Chromium (Playwright) ile basar.
-Çıktı: pr/is_dosyasi/Vaccino_Is_Dosyasi_2027.pdf (+ .html). Çalıştır: python3 araclar/is_dosyasi.py
-Bütün sayılar depodaki hesap/CAD çıktılarından ya da kaynaklı dış bilgilerden gelir; doldurulacak alanlar sarı vurgulu (BOSLUK)."""
-import base64, io, json, sys
+"""Vaccino sponsorluk ve iş birliği dosyası (A4 dikey, PDF). HTML üretir, Chromium (Playwright, node) ile basar.
+Çıktı: pr/is_dosyasi/Vaccino_Is_Dosyasi_2027.pdf. Çalıştır: python3 araclar/is_dosyasi.py [--onizleme]
+v2 (9 Ara 2026): kaptan geri bildirimi; tutarlar kaldırıldı (görüşmede, sözlü), sayfa 7 yalnız SEM-G4, iş birliği süreci kartları,
+atölye fotoğrafları eski Canva dosyasından (pr/is_dosyasi/gorsel/), kabuksuz lansman görseli tasarim/gt3d/kabuksuz_lansman.py."""
+import base64, io, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "pr/is_dosyasi"; OUT.mkdir(parents=True, exist_ok=True)
 
-# ---------- doldurulacak alanlar (kaptan verince burada değişir)
-B = dict(
-    eposta="[takım e-postası]", telefon="[telefon]", instagram="[@instagram]", linkedin="[LinkedIn]",
-    sehir="[şehir]", uye="[≈20]", kurulus="[kuruluş yılı]",
-    paket_ana="[tutar]", paket_platin="[tutar]", paket_altin="[tutar]", paket_gumus="[tutar]",
-    toplam_butce="[sezon bütçesi]",
-)
+B = dict(eposta="vaccinooib@gmail.com", telefon="0 549 116 16 03", sehir="Bursa", uye="10", kurulus="2026")
 SITE = "https://hasanaras3416-jpg.github.io/vaccino-showcase/"
 
 def img(p, maxw=None):
     p = ROOT / p
-    if not p.exists(): return ""
+    if not p.exists(): print("EKSİK GÖRSEL:", p); return ""
     if maxw:
         from PIL import Image
         im = Image.open(p); im.thumbnail((maxw, maxw * 2)); buf = io.BytesIO()
@@ -31,17 +26,18 @@ def qr(url):
 def b(k): return f'<span class="bosluk">{B[k]}</span>' if B[k].startswith("[") else B[k]
 
 R10 = "tasarim/gt3d/render/v10/"
+G = "pr/is_dosyasi/gorsel/"
 H = dict(kapak=img(R10 + "koyu/gt_on_34.png", 2200), ust34k=img(R10 + "koyu/gt_ust_34.png", 2000), refk=img(R10 + "koyu/gt_ref_34.png", 2000),
-         yank=img("pr/is_dosyasi/yan_kirpik.png", 2000), on34=img(R10 + "gt_on_34.png", 1800), yan=img(R10 + "gt_yan.png", 2000),
-         arka34=img(R10 + "gt_arka_34.png", 1600), arka=img(R10 + "gt_arka.png", 1400), ust34=img(R10 + "gt_ust_34.png", 1600),
-         on=img(R10 + "gt_on.png", 1400),
+         yank=img("pr/is_dosyasi/yan_kirpik.png", 2000), on34=img(R10 + "gt_on_34.png", 1800),
+         arka=img(R10 + "gt_arka.png", 1400), on=img(R10 + "gt_on.png", 1400),
          sase=img("rapor/plan/foto/sase.png", 1200), onkose=img("rapor/plan/foto/on_kose_tekerli.png", 1000),
-         gobek=img("rapor/plan/foto/gobek.png", 900), kokpit=img("rapor/plan/foto/kokpit.png", 1000),
-         elektronik=img("rapor/plan/foto/elektronik.png", 1000), arkatahrik=img("rapor/plan/foto/arka_tahrik.png", 1000),
-         mimari=img("rapor/plan/sekil/mimari.png", 1600), sensor=img("rapor/plan/sekil/sensor-yerlesimi.png", 1400),
-         ikiz=img("rapor/plan/sekil/dijital-ikiz.png", 1400), gantt=img("rapor/plan/sekil/takvim_gantt.png", 1800),
+         gobek=img("rapor/plan/foto/gobek.png", 900), arkatahrik=img("rapor/plan/foto/arka_tahrik.png", 1000),
+         gantt=img("rapor/plan/sekil/takvim_gantt.png", 1800),
          eskiz=img("DEVIR/gorseller/eskiz_gt_eskiz_v3.png", 1200), v6b=img("DEVIR/gorseller/v6b_on_34.png", 1200),
-         cad=img("export/vaccino_v10/goruntu/v10_on34.png", 1200), logo=img("rapor/logo_vaccino.jpg", 400), qr=qr(SITE))
+         cad=img("export/vaccino_v10/goruntu/v10_on34.png", 1200), kabuksuz=img(R10 + "koyu/kabuksuz_34.png", 2000),
+         semg4=img(G + "semg4_on.png", 2000), odul=img(G + "odul.jpg", 900),
+         shell=img(G + "shell-logo.png", 400), teknofest=img(G + "teknofest-logo.png", 400), qr=qr(SITE),
+         **{"a_" + k: img(G + f"atolye_{k}.jpg", 700) for k in ("kaynak", "plazma", "arac_kaynak", "taslama")})
 
 CSS = """
 @page { size: A4; margin: 0 }
@@ -56,8 +52,8 @@ h2 { font-size: 30pt; font-weight: 700; line-height: 1.05; margin-bottom: 6mm }
 h3 { font-size: 13pt; font-weight: 600; margin-bottom: 2mm }
 p { font-size: 10.2pt; line-height: 1.55; color: #33363b; margin-bottom: 3mm }
 .ust { font: 600 7.5pt "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4mm }
-.no { position: absolute; bottom: 9mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font: 500 7pt "JetBrains Mono", monospace; color: #9a978f; letter-spacing: .12em }
-.koyu .no { color: #66645e }
+.no { position: absolute; bottom: 9mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font: 500 7pt "JetBrains Mono", monospace; color: #9a978f; letter-spacing: .12em; z-index: 5 }
+.koyu .no, .no.koyuno { color: #66645e }
 .cizgi { width: 22mm; height: 1.2mm; background: var(--gold); margin: 0 0 6mm }
 .bosluk { background: #fde68a; color: #7c2d12; padding: 0 1.2mm; border-radius: 1mm; font-weight: 600 }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm }
@@ -75,14 +71,18 @@ table { width: 100%; border-collapse: collapse; font-size: 8.8pt }
 td, th { padding: 2.2mm 2mm; border-bottom: 0.25mm solid var(--line); text-align: left; vertical-align: top }
 th { font: 600 7pt "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--mute) }
 .etk { display: inline-block; font: 600 6.5pt "JetBrains Mono"; letter-spacing: .08em; padding: .6mm 1.6mm; border-radius: 1mm; background: #ece8dd; color: #6b5a2e }
-.tick { color: var(--gold); font-weight: 700 }
 ul.liste { list-style: none } ul.liste li { font-size: 9.8pt; line-height: 1.5; padding: 1.4mm 0 1.4mm 5mm; position: relative; color: #33363b }
 ul.liste li:before { content: ""; position: absolute; left: 0; top: 3.2mm; width: 2mm; height: .6mm; background: var(--gold) }
 .koyu ul.liste li { color: #c9c7c0 }
+.adim { display: grid; grid-template-columns: 16mm 1fr; gap: 5mm; align-items: start; background: #fff; border: .3mm solid var(--line); border-left: 1.4mm solid var(--gold); border-radius: 2.5mm; padding: 4.5mm 5mm }
+.adim .n { font: 700 24pt "Inter Display"; color: var(--gold); line-height: 1 }
+.adim .t { font: 600 11.5pt "Inter Display"; margin-bottom: 1mm }
+.adim .d { font-size: 9pt; line-height: 1.5; color: #44474d }
 """
 
-def sayfa(icerik, no, baslik, koyu=False, stil=""):
-    return f'<section class="sayfa{" koyu" if koyu else ""}" style="{stil}">{icerik}<div class="no"><span>VACCINO · OİB VACCİNO · 2026–2027</span><span>{baslik} · {no:02d}</span></div></section>'
+def sayfa(icerik, no, baslik, koyu=False, stil="", koyu_no=False):
+    return (f'<section class="sayfa{" koyu" if koyu else ""}" style="{stil}">{icerik}<div class="no{" koyuno" if koyu_no else ""}">'
+            f'<span>VACCINO · OİB VACCİNO · 2026–2027</span><span>{baslik} · {no:02d}</span></div></section>')
 
 S = []
 # 1 KAPAK
@@ -100,47 +100,59 @@ S.append(f'''<section class="sayfa koyu" style="padding:0;background:#030304">
  <div style="font:500 7.5pt 'JetBrains Mono';color:var(--gold2);letter-spacing:.15em;text-align:right">TASARIM v10 · ARALIK 2026</div>
 </div></section>''')
 
-# 2 BİR LİSE TAKIMINDAN FAZLASI
+# 2 BİZ KİMİZ
+kart2 = [("543", "parça", "Tam aracın dijital modeli: şase, süspansiyon, fren, elektronik ve karbon kabuk tek dosyada"),
+         ("SEM-G4", "", "Kendi tasarımımız motor sürücü kartı: 48 V, 1 kW, üç faz"),
+         ("154", "kg", "Sürücüsüz hedef araç kütlesi; alüminyum uzay kafes şase yalnızca 25,7 kg"),
+         ("4 × 2", "salıncak", "Dört köşe çift salıncaklı alt takım; bump steer ≈0°, CNC işlenmiş 7075 porya")]
+kartlar2 = "".join(f'<div class="kart" style="padding:4.5mm"><div class="sayi" style="font-size:{21 if len(a) > 4 else 28}pt">{a}<small> {u}</small></div><div class="etiket">{t}</div></div>' for a, u, t in kart2)
 S.append(sayfa(f'''
-<div class="ust">01 · Biz kimiz</div><h2>Bir lise takımından<br>fazlası.</h2><div class="cizgi"></div>
-<div class="grid2" style="gap:10mm">
+<div class="ust">01 · Biz kimiz</div><h2>Bir lise takımından<br>beklenmeyeni yaptık.</h2><div class="cizgi"></div>
+<div class="grid2" style="gap:9mm">
 <div>
-<p style="font-size:11.5pt;color:var(--ink)">Sponsor adaylarından en sık şunu duyduk: <i>“Önce planınızı yapın, sonra konuşalım.”</i> Bu dosya o planın kendisi.</p>
-<p>OİB VACCİNO, Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi öğrencilerinden kurulu, mekanik, elektrik-elektronik, yazılım ve PR birimleri olan disiplinler arası bir takımdır. Vaccino'yu sıfırdan tasarlıyoruz: şaseyi, süspansiyonu, tekerlek göbeğini, motor sürücü kartını ve otonom yazılımı kendimiz geliştiriyoruz.</p>
-<p>Fark yaratan şey süreç: aracın her parçası tek bir dijital modelde birbirine bağlı; her tasarım kararı hesapla, her hesap şartname maddesiyle eşleşiyor. Bir sorunu sahada değil, ekranda buluyoruz.</p>
+<p style="font-size:11.5pt;color:var(--ink)">OİB VACCİNO, {b("sehir")}'da Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi'nde {b("kurulus")}'da kurulan {b("uye")} kişilik bir öğrenci takımıdır.</p>
+<p>Vaccino'yu sıfırdan tasarlıyoruz: şaseyi, süspansiyonu, tekerlek göbeğini, motor sürücü kartını ve otonom sürüş sistemini kendimiz geliştiriyoruz. Her kararı bir hesaba, her hesabı şartnameye dayandırıyoruz.</p>
+<div style="display:flex;gap:9mm;margin-top:6mm;padding-top:5mm;border-top:.3mm solid var(--line)">
+ <div><div class="sayi" style="font-size:20pt">{b("uye")}</div><div class="etiket">takım üyesi</div></div>
+ <div><div class="sayi" style="font-size:20pt">{b("kurulus")}</div><div class="etiket">kuruluş yılı</div></div>
+ <div><div class="sayi" style="font-size:20pt">{b("sehir")}</div><div class="etiket">Nilüfer</div></div>
 </div>
-<div>
- <div class="kart" style="margin-bottom:5mm"><div class="sayi">543</div><div class="etiket">parçalı tam araç dijital modeli: şase, süspansiyon, fren, elektronik, karbon kabuk; tek STEP dosyası</div></div>
- <div class="grid2" style="gap:5mm">
-  <div class="kart"><div class="sayi">3,9</div><div class="etiket">şasenin 1 g güvenlik katsayısı (sonlu elemanlar, bağımsız çözücüyle doğrulandı)</div></div>
-  <div class="kart"><div class="sayi">12</div><div class="etiket">şartname kontrolü 3B modelden otomatik ölçülüyor</div></div>
-  <div class="kart"><div class="sayi">1</div><div class="etiket">kendi tasarımımız motor sürücü kartı: SEM-G4</div></div>
-  <div class="kart"><div class="sayi">2</div><div class="etiket">yarışma: uluslararası Shell Eco-marathon ve TEKNOFEST</div></div>
- </div>
-</div></div>
-<img class="foto" src="{H["on34"]}" style="height:88mm;margin-top:8mm">
+</div>
+<div class="grid2" style="gap:4mm">{kartlar2}</div>
+</div>
+<div class="ust" style="margin-top:9mm;margin-bottom:3mm">Atölyeden</div>
+<div class="grid4" style="gap:3mm">
+ <img class="foto" src="{H["a_kaynak"]}" style="height:92mm"><img class="foto" src="{H["a_plazma"]}" style="height:92mm">
+ <img class="foto" src="{H["a_arac_kaynak"]}" style="height:92mm"><img class="foto" src="{H["a_taslama"]}" style="height:92mm">
+</div>
+<div class="alt">Kaynak, plazma kesim, taşlama ve montaj: 2025–2026 sezonunda aracımızı kendi atölyemizde, kendi ellerimizle yeniden inşa ettik.</div>
 ''', 2, "Biz kimiz"))
 
 # 3 YARIŞMALAR
+def wrap(logo, etk, ad, cumle, buyuk, buyuk_e, siniflar, renk):
+    rozet = "".join(f'<span style="font:600 7pt Inter;padding:1mm 2.4mm;border-radius:5mm;border:.3mm solid rgba(255,255,255,.28)">{x}</span>' for x in siniflar)
+    return f'''<div style="border-radius:4mm;padding:6mm;color:#ecebe6;background:radial-gradient(130% 90% at 100% 0%,{renk} 0%,#141518 58%,#0c0d0f 100%)">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start">
+  <div style="background:#fff;border-radius:2.5mm;padding:2mm;width:26mm;height:19mm;display:flex;align-items:center;justify-content:center"><img src="{logo}" style="max-width:100%;max-height:100%"></div>
+  <span class="etk" style="background:rgba(255,255,255,.12);color:#ecebe6">{etk}</span></div>
+ <div style="font:700 15pt 'Inter Display';margin-top:6mm;letter-spacing:-.01em;color:#fff">{ad}</div>
+ <div style="font-size:8.8pt;line-height:1.5;color:#b9b7b0;margin-top:2mm;height:20mm">{cumle}</div>
+ <div class="sayi" style="color:#fff;margin-top:3mm">{buyuk}</div><div class="etiket" style="color:#a9a7a0">{buyuk_e}</div>
+ <div style="display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:5mm">{rozet}</div>
+</div>'''
 S.append(sayfa(f'''
 <div class="ust">02 · Sahne</div><h2>İki büyük sahne,<br>tek araç.</h2><div class="cizgi"></div>
-<div class="grid2" style="gap:8mm">
-<div class="kart">
- <div class="etk">ULUSLARARASI</div><h3 style="margin-top:3mm">Shell Eco-marathon 2027</h3>
- <p>Dünyanın en köklü öğrenci verimlilik yarışmalarından biri. Avrupa ve Afrika etabı 2026'da Polonya'daki Silesia Ring pistinde, 25'i aşkın ülkeden 120'yi aşkın üniversite ve lise takımıyla koşuldu.</p>
- <ul class="liste"><li><b>Urban Concept</b> sınıfı: kapılı, farlı, silecekli gerçek bir şehir aracı</li><li><b>Mileage:</b> en az enerjiyle en uzun yol</li><li><b>Autonomous Driving Challenge:</b> aynı aracın sürücüsüz görevleri</li></ul>
+<div class="grid2" style="gap:6mm">
+{wrap(H["shell"], "ULUSLARARASI", "Shell Eco-marathon 2027", "Dünyanın en köklü öğrenci verimlilik yarışmalarından biri. Avrupa ve Afrika etabı 2026'da Polonya'daki Silesia Ring pistinde koşuldu.", "120+", "takım, 25'i aşkın ülkeden", ["Urban Concept", "Mileage", "Autonomous Driving Challenge"], "#6e5412")}
+{wrap(H["teknofest"], "ULUSAL", "TEKNOFEST Robotaksi 2027", "Türkiye'nin en büyük teknoloji festivali. Şerit takibi, trafik ışığı, yaya, engel ve park görevleri; raporlu, çok aşamalı eleme.", "1,03 M", "ziyaretçi · TEKNOFEST İstanbul 2025", ["Özgün Araç", "Otonom sürüş", "Kendi aracımızla"], "#6e1a26")}
 </div>
-<div class="kart">
- <div class="etk">ULUSAL</div><h3 style="margin-top:3mm">TEKNOFEST Robotaksi 2027</h3>
- <p>Türkiye'nin en büyük teknoloji festivali. TEKNOFEST İstanbul 2025, 1 milyon 32 bin ziyaretçiyi ağırladı; yarışmalara 1 milyonu aşkın başvuru yapıldı.</p>
- <ul class="liste"><li><b>Özgün Araç</b> kategorisi: kendi tasarladığımız araçla</li><li>Şerit takibi, trafik ışığı ve tabela, yaya ve engel, park görevleri</li><li>Raporlar ve test videosuyla çok aşamalı eleme</li></ul>
-</div></div>
-<div class="grid2" style="gap:8mm;margin-top:8mm">
-<div><h3>Geçmişimiz</h3>
-<ul class="liste"><li>Okulumuz TEKNOFEST 2025 Robotaksi Hazır Araç kategorisinde <b>En İyi Takım Ödülü</b>'nü aldı.</li>
-<li>2026'da Özgün Araç kategorisinde Teknik Yeterlilik Formu ve Kritik Tasarım Raporu aşamalarını geçtik.</li>
-<li>Test videosu aşamasında elendik. Bu dersi 2027 planının merkezine koyduk: araç üzerinde uzun bir test dönemi ve videonun takvimden üç hafta önce çekilmesi.</li></ul></div>
-<div><img class="foto" src="{H["arka34"]}" style="height:70mm"><div class="alt">Vaccino v10 · arka üç çeyrek · amber pençe sinyaller ve tam genişlik ışık bandı</div></div>
+<div style="display:grid;grid-template-columns:60mm 1fr;gap:8mm;margin-top:9mm;align-items:start">
+ <img class="foto" src="{H["odul"]}" style="height:92mm;object-position:50% 78%">
+ <div><h3>Geçmişimiz</h3>
+ <ul class="liste">
+ <li>Okulumuz TEKNOFEST 2025'te Robotaksi Binek Otonom Araç Yarışması, Hazır Araç kategorisinde <b>En İyi Takım Ruhu Ödülü</b>'nü aldı.</li>
+ <li>2026'da Özgün Araç kategorisinde Teknik Yeterlilik Formu ve Kritik Tasarım Raporu aşamalarını geçtik.</li>
+ <li>Test videosu aşamasında elendik. Bu dersi 2027 planının merkezine koyduk: araç üzerinde uzun bir test dönemi ve videonun takvimden üç hafta önce çekilmesi.</li></ul></div>
 </div>
 <div class="alt" style="position:absolute;bottom:16mm;left:17mm;right:17mm">Kaynaklar: Shell Eco-marathon 2026 katılım bilgisi üniversite basın açıklamaları (ÇVUT Prag, BTU Cottbus, Lublin TÜ); TEKNOFEST 2025 ziyaretçi sayısı DHA ve T3 Vakfı.</div>
 ''', 3, "Sahne"))
@@ -165,22 +177,24 @@ S.append(sayfa(f'''
 <tr><td>Gövde</td><td>Çok parçalı karbon fiber GT kabuk; Konya'da kalıp ve üretim</td></tr>
 </table>''', 4, "Araç"))
 
-# 5 TASARIM HİKÂYESİ
+# 5 TASARIM
 S.append(sayfa(f'''
 <div class="ust">04 · Tasarım</div><h2>Damla değil,<br>gerçek bir otomobil.</h2><div class="cizgi"></div>
 <p style="max-width:150mm">Verimlilik yarışmalarındaki araçların çoğu damla formundadır. Biz farklı bir yol seçtik: uzun kaputlu, geride oturan kabinli, karakterli bir GT. Fikirler önce eskizde ve 3B stüdyo modelinde olgunlaştı, onaydan sonra tek seferde mühendislik modeline geçti.</p>
-<div class="grid3" style="margin-top:6mm">
- <div><img class="foto" src="{H["eskiz"]}" style="height:52mm"><div class="alt">1 · Eskiz: oranlar ve karakter çizgileri</div></div>
- <div><img class="foto" src="{H["v6b"]}" style="height:52mm"><div class="alt">2 · 3B stüdyo modeli (Blender)</div></div>
- <div><img class="foto" src="{H["cad"]}" style="height:52mm;background:#e9e9e9"><div class="alt">3 · Mühendislik modeli (CAD), tüm sistemlerle</div></div>
+<div class="grid3" style="margin-top:5mm">
+ <div><img class="foto" src="{H["eskiz"]}" style="height:46mm"><div class="alt">1 · Eskiz: oranlar ve karakter çizgileri</div></div>
+ <div><img class="foto" src="{H["v6b"]}" style="height:46mm"><div class="alt">2 · 3B stüdyo modeli (Blender)</div></div>
+ <div><img class="foto" src="{H["cad"]}" style="height:46mm;background:#e9e9e9"><div class="alt">3 · Mühendislik modeli (CAD), tüm sistemlerle</div></div>
 </div>
-<div class="grid2" style="margin-top:8mm;gap:8mm">
-<div><h3>Tasarım dili</h3><ul class="liste">
-<li>Jaguar esinli geniş ızgara, beş altın çıta</li><li>Dışa açılan “pençe” farlar, amber sinyal şeridiyle</li>
-<li>Fastback çatı, ducktail ve tam genişlik ışık bandı</li><li>Dörder bıçaklı “aslan pençesi” sinyaller</li><li>Mat karbon gövde, şampanya altın detaylar</li></ul></div>
-<div><img class="foto" src="{H["arka"]}" style="height:62mm"><div class="alt">Arka: oval maske, ışık bandı, gömme plaka ve acil durdurma butonu</div></div>
-</div>
-<img class="foto" src="{H["refk"]}" style="height:50mm;margin-top:6mm;object-position:50% 60%"><div class="alt">Koyu stüdyo · v10 · karbon gövde, A direkleri ve sensör tacı</div>''', 5, "Tasarım"))
+<div style="position:absolute;left:0;right:0;bottom:0;height:150mm;background:#08090a">
+ <img src="{H["kabuksuz"]}" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:132mm;object-fit:cover;object-position:50% 70%">
+ <div style="position:absolute;left:0;right:0;top:18mm;height:20mm;background:linear-gradient(180deg,#08090a,rgba(8,9,10,0))"></div>
+ <div style="position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;align-items:flex-end">
+  <div><div class="ust" style="color:var(--gold2);margin-bottom:2mm">Kabuğun altında</div>
+  <div class="disp" style="font:700 20pt 'Inter Display';color:#fff;line-height:1.1">Gerçek bir mühendislik ürünü.</div></div>
+  <div style="font-size:8.4pt;color:#a9a7a0;max-width:78mm;line-height:1.5;text-align:right">Alüminyum uzay kafes şase, çift salıncak ve coilover, CNC porya, disk frenler, yarış koltuğu ve LiDAR. Kabuk takılmadan önce her parça yerinde ve kontrol edilmiş.</div>
+ </div>
+</div>''', 5, "Tasarım", koyu_no=True))
 
 # 6 MÜHENDİSLİK
 S.append(sayfa(f'''
@@ -197,28 +211,28 @@ S.append(sayfa(f'''
 <tr><td>Göbek ve porya</td><td>SF ≥ 2,2</td><td>Katı FEA</td></tr>
 <tr><td>Tekerlek açıklığı, tam dönüş + 25 mm yaylanma</td><td>en az 14,5 mm</td><td>Kinematik süpürme</td></tr>
 <tr><td>Tam araç çakışma ve bağlantı kontrolü</td><td>539 parça, boşta parça yok</td><td>Mesh + B-rep tarama</td></tr>
-<tr><td>Şartname geometri kontrolleri</td><td>12 kontrol; 11'i geçiyor, 1'i (bagaj yerleşimi) karar aşamasında</td><td>Otomatik kontrol betikleri</td></tr>
+<tr><td>Şartname geometri kontrolleri</td><td>12 kontrolün 12'si</td><td>Otomatik kontrol betikleri</td></tr>
 </table>
 <p style="margin-top:6mm">Dürüstlük ilkemiz: raporlarımızda ölçüm, hesap ve varsayımı ayrı etiketlerle yazarız. Henüz doğrulanmamış bir değer, doğrulanmış gibi sunulmaz.</p>
 ''', 6, "Mühendislik"))
 
-# 7 ELEKTRONİK + OTONOM
+# 7 SEM-G4
 S.append(sayfa(f'''
-<div class="ust">06 · Elektronik ve otonom</div><h2>Kendi kartımız,<br>kendi yazılımımız.</h2><div class="cizgi"></div>
-<div class="grid2" style="gap:8mm">
-<div><h3>SEM-G4 motor sürücü</h3><p>Shell Eco-marathon kurallarına uygun motor sürücü kartını takım olarak sıfırdan tasarladık. Hazır sürücü yerine kendi kartımız: verim, teşhis ve kontrol bizde.</p>
-<h3 style="margin-top:4mm">Güvenlik zinciri</h3><p>İç ve dış acil durdurma, normalde açık kontaktör ve sürücünün iki elle tuttuğu emniyet düzenekleri doğrudan donanımla çalışır; araya yazılım girmez.</p></div>
-<div><img class="foto" src="{H["elektronik"]}" style="height:62mm;background:#fff"><div class="alt">Akü, BMS, sürücü kartı ve güç dağıtımı yerleşimi</div></div>
+<div class="ust">06 · Elektronik</div><h2>Kendi motor sürücümüz:<br>SEM-G4.</h2><div class="cizgi"></div>
+<img class="foto" src="{H["semg4"]}" style="height:118mm;object-fit:contain;background:#0f2a1b">
+<div class="alt">SEM-G4 rev 0.2 · kartın ön yüzü (KiCad) · 140 × 100 mm · üç faz güç katı, CAN, I²C, UART ve acil durdurma girişi</div>
+<div class="grid4" style="margin-top:7mm">
+ <div><div class="sayi">48<small> V</small></div><div class="etiket">1 kW, üç fazlı fırçasız motor sürücü</div></div>
+ <div><div class="sayi">1023<small> W</small></div><div class="etiket">azami güç (simülasyon)</div></div>
+ <div><div class="sayi">4,9<small> Wh/km</small></div><div class="etiket">20 km/s sabit hızda tüketim (simülasyon)</div></div>
+ <div><div class="sayi">%59</div><div class="etiket">frenlemede geri kazanılan enerji (simülasyon)</div></div>
 </div>
-<img class="foto" src="{H["mimari"]}" style="height:68mm;object-fit:contain;background:#fff;margin-top:6mm">
-<div class="alt">Otonom yazılım mimarisi: ROS 2 · FAST-LIO2 haritalama · Lanelet2 yol haritası · planlama ve kontrol</div>
-<div class="grid3" style="margin-top:5mm">
- <div class="kart"><h3>Dijital ikiz</h3><div class="etiket">Yarışma pisti Gazebo'da 1:1; araç ve tüm sensörler simülasyonda</div></div>
- <div class="kart"><h3>Haritalama</h3><div class="etiket">LiDAR nokta bulutu haritası ve otomatik şerit haritası hazır</div></div>
- <div class="kart"><h3>Sıradaki</h3><div class="etiket">Konumlama, rota takibi, engel algılama, durma görevleri</div></div>
-</div>''', 7, "Elektronik ve otonom"))
+<div class="grid2" style="margin-top:8mm;gap:8mm">
+<div><h3>Neden kendi kartımız?</h3><p>Yarışmanın asıl ölçütü enerji verimliliği. Kendi sürücümüzle verimi ölçebiliyor, her sürüşün enerji ve sıcaklık verisini kaydedebiliyor ve otonom sürüş bilgisayarını doğrudan bağlayabiliyoruz. Hazır bir sürücüde bu verilere ve ayarlara erişim sınırlıdır.</p></div>
+<div><h3>Güvenlik ve durum</h3><p>Acil durdurma girişi motoru donanımla keser; kablo koparsa da keser. Aşırı akım, sıcaklık, gerilim ve haberleşme kopması korumaları var. Şema, kart çizimi ve yazılım tamam; 16 sanal sürüş senaryosu geçti. Sıradaki adım prototip üretimi ve masa testi.</p></div>
+</div>''', 7, "Elektronik"))
 
-# 8 NASIL ÇALIŞIYORUZ
+# 8 SÜREÇ
 S.append(sayfa(f'''
 <div class="ust">07 · Süreç</div><h2>Bir sezon planı,<br>yedi kalite kapısı.</h2><div class="cizgi"></div>
 <p style="max-width:160mm">Projeyi tarihleri ve ölçütleri belli kapılarla yönetiyoruz. Bir kapıdan geçmek için kanıt gerekir: test tutanağı, ölçüm ya da kayıt. Dokuz riski sahibi ve tetik ölçütüyle izliyoruz.</p>
@@ -252,7 +266,7 @@ kutular = "".join(f'<div style="position:absolute;left:{x}%;top:{y}%;width:{w}%;
 S.append(sayfa(f'''
 <div class="ust">09 · Görünürlük</div><h2>Logonuz nerede<br>görünür?</h2><div class="cizgi"></div>
 <div style="position:relative"><img class="foto" src="{H["yank"]}" style="width:100%;height:auto">{kutular}</div>
-<div class="alt">Üstten görünüşte kaput da ana sponsor alanıdır. Yerleşim önerisidir; kesin alanlar paketlere göre belirlenir ve kabuğun karbon kaplaması üzerine folyo / baskı olarak uygulanır.</div>
+<div class="alt">Üstten görünüşte kaput da ana sponsor alanıdır. Yerleşim önerisidir; kesin alanlar görüşmede birlikte belirlenir ve kabuğun karbon kaplaması üzerine folyo / baskı olarak uygulanır.</div>
 <div class="grid3" style="margin-top:8mm">
  <div><h3>Araç dışında</h3><ul class="liste"><li>Takım kıyafetleri ve pilot tulumu</li><li>Pit alanı ve stant</li></ul></div>
  <div><h3>Dijitalde</h3><ul class="liste"><li>Web sitesi sponsor sayfası</li><li>Sosyal medya duyuruları</li><li>Yarış günü içerikleri</li></ul></div>
@@ -261,46 +275,42 @@ S.append(sayfa(f'''
 <div class="grid2" style="margin-top:6mm;gap:6mm"><img class="foto" src="{H["on"]}" style="height:58mm"><img class="foto" src="{H["arka"]}" style="height:58mm"></div>
 <div class="alt">Ön ve arka: ızgara üstü, ışık bandı altı maske ve arka tampon ek görünürlük alanlarıdır.</div>''', 10, "Görünürlük"))
 
-# 11 PAKETLER
-paket = [("Ana Sponsor", b("paket_ana"), "Araç adında ya da kaput ana alanında logo · tüm kanallarda birinci sıra · sezon sonu sunumu · ürün/etkinlik iş birliği"),
-         ("Platin", b("paket_platin"), "Kapı panelinde büyük logo · kıyafet göğüs logosu · web ve raporlarda öncelikli yer"),
-         ("Altın", b("paket_altin"), "Arka çamurlukta logo · kıyafet kol logosu · web ve sosyal medya"),
-         ("Gümüş", b("paket_gumus"), "Marşpiyel şeridinde logo · web sitesi ve rapor teşekkür"),
-         ("Teknoloji ortağı (ayni)", "Ürün / hizmet", "Malzeme, parça, üretim, yazılım ya da test desteği · ürününüz araçta, sonuçları raporda · değerine göre denk paket")]
-satir = "".join(f'<tr><td style="width:24%"><b>{a}</b></td><td style="width:18%">{t}</td><td>{d}</td></tr>' for a, t, d in paket)
+# 11 İŞ BİRLİĞİ SÜRECİ
+adimlar = [("Tanışma", "Kısa bir görüşme. Aracı, dijital modeli ve sezon planını canlı gösteririz; sizin önceliklerinizi dinleriz."),
+           ("Birlikte şekillendirme", "Katkının biçimini birlikte belirleriz: malzeme, parça, üretim, hizmet, yazılım ya da nakdi destek. Logonuzun yeri ve görünürlük kanalları bu adımda netleşir."),
+           ("Yazılı mutabakat", "Katkı, teslim zamanı ve karşılığında sunduklarımız kısa bir protokolle yazıya geçer. Sürpriz yok."),
+           ("Üretim ve test", "Her ay kısa bir ilerleme notu göndeririz: üretimden ve testlerden fotoğraf, video ve ölçüm. Desteğinizin nereye gittiğini görürsünüz."),
+           ("Yarış günü", "Logonuz pistte, aracın üzerinde. Yarış gününü sosyal medyada canlı paylaşır, sizi etiketleriz; dilerseniz sizi pitte ağırlarız."),
+           ("Sezon sonu", "Etki raporu: sonuçlar, görünürlük ve katkınızın karşılığı. Aracı şirketinize getirip ekibinizle tanıştırabiliriz.")]
+adim_html = "".join(f'<div class="adim"><div class="n">{i:02d}</div><div><div class="t">{a}</div><div class="d">{d}</div></div></div>' for i, (a, d) in enumerate(adimlar, 1))
 S.append(sayfa(f'''
-<div class="ust">10 · İş birliği paketleri</div><h2>Birlikte<br>nasıl çalışabiliriz?</h2><div class="cizgi"></div>
-<table><tr><th>Paket</th><th>Katkı</th><th>Karşılığında</th></tr>{satir}</table>
-<p style="margin-top:6mm">Paketler başlangıç önerisidir; ihtiyaçlarınıza göre birlikte şekillendiririz. Ayni destekler (malzeme, üretim, hizmet) nakdi destekle eşdeğer kabul edilir.</p>
-<div class="kart" style="margin-top:4mm"><h3>Sezon bütçe hedefi: {b("toplam_butce")}</h3><div class="etiket">Bütçe kalem bazında izlenir ve sponsorlarımıza sezon sonunda harcama özeti sunulur.</div></div>
-<h3 style="margin-top:9mm">Birlikte nasıl ilerleriz?</h3>
-<div class="grid4" style="grid-template-columns:repeat(5,1fr);gap:3mm;margin-top:3mm">
-<div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">1</div><div style="font:600 9pt Inter;margin-top:2mm">Tanışma</div><div class="etiket">Kısa bir görüşme; aracı ve planı canlı gösteririz</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">2</div><div style="font:600 9pt Inter;margin-top:2mm">Eşleştirme</div><div class="etiket">İhtiyacınıza uyan paket ve görünürlük alanı</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">3</div><div style="font:600 9pt Inter;margin-top:2mm">Protokol</div><div class="etiket">Katkı, teslim ve görünürlük yazılı olarak</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">4</div><div style="font:600 9pt Inter;margin-top:2mm">Sezon boyunca</div><div class="etiket">Aylık ilerleme notu, üretim ve test görüntüleri</div></div><div class="kart" style="padding:4mm"><div class="sayi" style="font-size:18pt;color:var(--gold)">5</div><div style="font:600 9pt Inter;margin-top:2mm">Sezon sonu</div><div class="etiket">Etki raporu: sonuçlar, görünürlük, harcama özeti</div></div>
-</div>
-''', 11, "Paketler"))
+<div class="ust">10 · İş birliği</div><h2>Birlikte<br>nasıl ilerleriz?</h2><div class="cizgi"></div>
+<p style="max-width:158mm">Hazır paketlerle değil, sizi tanıyarak başlıyoruz. Her şirketin önceliği farklı; iş birliğinin biçimini ilk görüşmede birlikte kuruyoruz.</p>
+<div style="display:grid;gap:5mm;margin-top:6mm">{adim_html}</div>
+''', 11, "İş birliği"))
 
 # 12 İHTİYAÇLAR
-ih = [("Şase üretimi", "Alüminyum boru, kesim, TIG kaynak, braketler", "Ayni / nakdi"),
-      ("Karbon kabuk", "Kalıp, karbon kumaş, reçine, köpük çekirdek, camlar, lambalar", "Ayni / nakdi"),
-      ("Süspansiyon ve direksiyon", "Coilover ×4, rotiller, kremayer", "Ayni / nakdi"),
-      ("Tekerlek, göbek, fren", "Michelin lastikler, CNC porya ve jant merkezi, hidrolik fren seti", "Ayni / nakdi"),
-      ("Enerji ve elektronik", "LiFePO₄ hücreler, BMS, kontaktör, kablo, DC-DC; SEM-G4 kartları", "Ayni / nakdi"),
-      ("Otonom donanım", "NVIDIA Jetson AGX Orin, Hesai JT128 LiDAR, ZED 2i, GPS-RTK", "Ayni / nakdi"),
-      ("Yarış ve lojistik", "Kayıt, araç taşıma, ulaşım ve konaklama", "Nakdi"),
-      ("Yazılım ve araçlar", "CAD/simülasyon lisansları, yapay zekâ araçları, bulut", "Ayni")]
-satir = "".join(f'<tr><td style="width:26%"><b>{a}</b></td><td>{k}</td><td style="width:16%"><span class="etk">{t}</span></td></tr>' for a, k, t in ih)
+ih = [("01", "Şase üretimi", "Alüminyum boru, kesim, TIG kaynak, braketler"),
+      ("02", "Karbon kabuk", "Kalıp, karbon kumaş, reçine, camlar ve lambalar"),
+      ("03", "Süspansiyon ve direksiyon", "Coilover, rotiller, kremayer"),
+      ("04", "Tekerlek, göbek ve fren", "Lastikler, CNC porya, hidrolik fren seti"),
+      ("05", "Enerji ve elektronik", "LiFePO₄ hücreler, BMS, kablo; SEM-G4 kart üretimi"),
+      ("06", "Otonom donanım", "Jetson AGX Orin, LiDAR, stereo kamera, GPS-RTK"),
+      ("07", "Yarış ve lojistik", "Araç taşıma, ulaşım ve konaklama"),
+      ("08", "Yazılım ve araçlar", "CAD ve simülasyon lisansları, bulut")]
+ih_html = "".join(f'<div style="background:#fff;border:.3mm solid var(--line);border-radius:2.5mm;padding:4mm 4.5mm;display:flex;gap:4mm;align-items:flex-start"><div style="font:700 10pt \'JetBrains Mono\';color:var(--gold);padding-top:.6mm">{n}</div><div><div style="font:600 10.5pt \'Inter Display\'">{a}</div><div class="etiket" style="font-size:8.3pt">{k}</div></div></div>' for n, a, k in ih)
 S.append(sayfa(f'''
-<div class="ust">11 · İhtiyaçlar</div><h2>Hangi alanda<br>destek arıyoruz?</h2><div class="cizgi"></div>
-<table><tr><th>Alan</th><th>Kapsam</th><th>Destek türü</th></tr>{satir}</table>
-<div class="grid2" style="margin-top:7mm;gap:6mm">
- <img class="foto" src="{H["gobek"]}" style="height:58mm;background:#fff">
- <img class="foto" src="{H["arkatahrik"]}" style="height:58mm;background:#fff">
-</div><div class="alt">Örnekler: CNC tekerlek göbeği ve arka tahrik grubu. Dijital modeller ve üretim çizimleri hazırdır.</div>
-<div class="kart" style="margin-top:8mm;background:#0c0d0f;border:0;color:#ecebe6">
- <div class="ust" style="color:var(--gold2);margin-bottom:2mm">Neden şimdi?</div>
- <div style="font-size:10.5pt;line-height:1.55;color:#d6d4cd">Planımızda üretim 4 Ocak 2027'de başlıyor (G2) ve araç 28 Şubat'ta kendi tekerlekleri üzerinde olmalı (G3). Jetson, LiDAR, coilover ve lastikler gibi uzun teslimli kalemler üretim başlamadan sipariş edilmeli. Aralık ve Ocak'ta verilecek destek, sezonun takvimini doğrudan belirler.</div>
+<div class="ust">11 · İhtiyaçlar</div><h2>Hangi alanlarda<br>yol arkadaşı arıyoruz?</h2><div class="cizgi"></div>
+<div class="grid2" style="gap:3.5mm">{ih_html}</div>
+<div class="grid2" style="margin-top:6mm;gap:6mm">
+ <img class="foto" src="{H["gobek"]}" style="height:52mm;background:#fff">
+ <img class="foto" src="{H["arkatahrik"]}" style="height:52mm;background:#fff">
+</div><div class="alt">CNC tekerlek göbeği ve arka tahrik grubu: dijital modeller ve üretim çizimleri hazır.</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:62mm;background:#0c0d0f;padding:13mm 17mm 0">
+ <div style="width:22mm;height:1.2mm;background:var(--gold2);margin-bottom:6mm"></div>
+ <div class="disp" style="font:800 25pt 'Inter Display';letter-spacing:-.015em;line-height:1.08;color:#fff;text-transform:uppercase">Sizinle birlikte,<br><span style="color:var(--gold2)">beklenenin ötesine</span> geçeceğiz.</div>
 </div>
-''', 12, "İhtiyaçlar"))
+''', 12, "İhtiyaçlar", koyu_no=True))
 
 # 13 İLETİŞİM
 S.append(f'''<section class="sayfa koyu" style="padding:0">
@@ -312,11 +322,11 @@ S.append(f'''<section class="sayfa koyu" style="padding:0">
  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:9mm">
   <div style="font-size:10pt;line-height:1.9;color:#d6d4cd">
    <b style="color:#fff">Hasan Aras Aslan</b> · Takım Kaptanı<br>
-   {b("eposta")} · {b("telefon")}<br>{b("instagram")} · {b("linkedin")}<br>
+   {b("eposta")}<br>{b("telefon")}<br>
    <span style="color:var(--gold2)">{SITE.replace("https://", "")}</span></div>
   <div style="text-align:center"><img src="{H["qr"]}" style="width:30mm;height:30mm;border-radius:2mm"><div style="font:500 6.5pt 'JetBrains Mono';color:#8f8d86;margin-top:2mm;letter-spacing:.1em">WEB SİTESİ</div></div>
  </div>
- <div style="font-size:8pt;color:#66645e;margin-top:10mm">OİB VACCİNO · Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi</div>
+ <div style="font-size:8pt;color:#66645e;margin-top:10mm">OİB VACCİNO · Otomotiv Endüstrisi İhracatçıları Birliği Mesleki ve Teknik Anadolu Lisesi · Nilüfer / {b("sehir")} · {b("kurulus")}</div>
 </div></section>''')
 
 html = f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Vaccino — Sponsorluk ve İş Birliği Dosyası 2026–2027</title><style>{CSS}</style></head><body>{"".join(S)}</body></html>'
@@ -325,4 +335,4 @@ import subprocess
 arg = ["node", str(ROOT / "araclar/html_pdf.js"), str(OUT / "Vaccino_Is_Dosyasi_2027.html"), str(OUT / "Vaccino_Is_Dosyasi_2027.pdf")]
 if "--onizleme" in sys.argv: arg += [str(OUT), str(len(S))]
 subprocess.run(arg, check=True)
-print("PDF:", OUT / "Vaccino_Is_Dosyasi_2027.pdf", "sayfa:", len(S), "boş alan:", [k for k, v in B.items() if v.startswith("[")])
+print("PDF:", OUT / "Vaccino_Is_Dosyasi_2027.pdf", "sayfa:", len(S))
