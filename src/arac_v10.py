@@ -43,7 +43,8 @@ def cikar(p, kesiciler, oran=0.3):
                     fx = ShapeFix_Shape(r.wrapped); fx.Perform(); r2 = bd.Shape.cast(fx.Shape())
                     ss2 = [x for x in katilar(r2) if x.volume > 1.0]
                     if ss2: r = max(ss2, key=lambda x: x.volume)
-                if r.volume > oran * v0 and r.volume < v0 + 1.0 and r.bounding_box().size.X < 5000: q = r
+                if r.volume > oran * v0 and r.volume < v0 * 1.02 + 1.0 and r.bounding_box().size.X < 5000: q = r
+                else: print("kırpma reddedildi", L(p), L(k), round(v0), round(r.volume))
             except Exception as e: print("çıkarma atlandı", L(p), L(k), str(e)[:60])
     if q is not p: q.label, q.color = p.label, p.color
     try: q.material = p.material
@@ -140,6 +141,7 @@ KURAL = [
     (("baglanti_pedi_", "dzus_", "mentese_", "kilit_"), ("kabuk_", "cam_", "bagaj_paneli")),
     (("ic_camurluk_",), ("kabuk_", "SASE", "hava_girisi_", "far_", "izgara_")),
     (("ayna_kamerasi",), ("kabuk_", "cam_")),
+    (("baglanti_ayagi_",), ("kabuk_",)),
     (("montaj_braketi_",), ("semg4_", "ADC_", "BMS_", "joulemetre", "isik_korna", "kablolar", "P12_", "aku_")),
     (("cam_", "bagaj_paneli"), ("kabuk_",)),
     (("arka_maske",), ("kabuk_arka_panel", "isik_bandi", "sinyal_pence_", "maske_altin_cizgi", "arka_yazi_vaccino")),

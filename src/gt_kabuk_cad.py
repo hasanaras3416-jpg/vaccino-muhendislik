@@ -211,14 +211,23 @@ def taban_kesici(): return kutu(-300, 3300, -400, 6, -TABAN_ACIK, TABAN_ACIK) + 
 def _kalin_yon(q, kal):
     """Et kalınlığı her zaman gövdenin İÇİNE: yüzün bir kenar noktasında normalin yönü gövde katısına göre sınanır."""
     G = govde_kati()
-    yon = None
-    for e in q.edges()[:6]:
-        p = e.position_at(0.5)
-        try: n = q.normal_at(p)
-        except Exception: continue
-        a, b = G.is_inside(p + n * 2.0), G.is_inside(p - n * 2.0)
-        if a != b: yon = 1.0 if a else -1.0; break
-    s = bd.Solid.thicken(q, (yon or -1.0) * kal)
+    oy = 0.0                                              # v10: yüzün İÇİNDEN 9 noktada oylama (v9'da kenar noktaları kapıda yanlış
+    for u in (0.25, 0.5, 0.75):                           #      karar verip kapıyı dışa 3 mm kalınlaştırıyordu)
+        for v in (0.25, 0.5, 0.75):
+            try:
+                p = q.position_at(u, v); n = q.normal_at(p)
+                a_, b_ = G.is_inside(p + n * 1.5), G.is_inside(p - n * 1.5)
+                if a_ != b_: oy += 1.0 if a_ else -1.0
+            except Exception: continue
+    if oy == 0:
+        for e in q.edges()[:6]:
+            p = e.position_at(0.5)
+            try: n = q.normal_at(p)
+            except Exception: continue
+            a_, b_ = G.is_inside(p + n * 2.0), G.is_inside(p - n * 2.0)
+            if a_ != b_: oy = 1.0 if a_ else -1.0; break
+    yon = 1.0 if oy > 0 else -1.0
+    s = bd.Solid.thicken(q, yon * kal)
     if s.volume < 0: s = bd.Solid(s.wrapped.Reversed())
     return s
 
@@ -451,6 +460,11 @@ def _parcalar_ham():
     # ---- valans + difüzör: tampon altında, içeri çekilmiş (Blender v8b)
     try:
         v = kutu(3010, 3060, 8, 40, -440, 440) - kutu(3013, 3057, 0, 37, -437, 437)     # v9: 3 mm kabuk (alttan açık), dolu kutu değil
+        try:
+            v2 = v - govde_kati()                                                        # v10: gövde dışında kalsın (arka panelle çakışıyordu)
+            ss = [k for k in v2.solids() if k.volume > 100]
+            if ss: v = max(ss, key=lambda k: k.volume)
+        except Exception as e: print("valans gövde kesimi", e)
         if tampon is not None:
             v2 = v - L
             if v2.is_valid and v2.volume > 0.2 * v.volume: v = v2
@@ -529,7 +543,8 @@ def ic_camurluklar():
             pl = bd.Plane(origin=(x, 115.0, sz * 430.0), z_dir=(0, 0, sz))
             h = bd.Solid.make_cylinder(LINER_R + 2.5, 400, pl) - bd.Solid.make_cylinder(LINER_R, 400, pl)
             sonuc = None
-            for Gi in (govde_kati(KAL), govde_kati(KAL + 0.5), govde_kati(KAL + 1.0)):     # v10: kesişim bazen boş dönüyordu (arka sol)
+            for Gi in (govde_kati(KAL + 3.0), govde_kati(KAL + 3.5), govde_kati(KAL + 4.0)):   # v10b: kabuk iç yüzünden 3 mm içeride biter (yapıştırma
+                                                                                          # macunu boşluğu; govde_kati(KAL) iç yüzü tam izlemiyor, kaputla çakışıyordu)
                 try:
                     q = (h & Gi) & kutu(-500, 3500, -40, 2000, -900, 900)
                     ss = [k for k in q.solids() if k.volume > 1000] if q is not None and q._wrapped else []
