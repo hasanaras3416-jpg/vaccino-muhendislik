@@ -15,8 +15,29 @@
 | Kanatçıklar | Ön tampona teker önü kanatçığı; arka kanatçığın alt ucu tam genişlik | Madde 46b: önden bakınca lastik omzu dingil ortasından 70 mm yukarı görünüyordu |
 | Elektronik yerleşimi | BMS/kontaktör z +40, joulemetre z −25 | Madde 46h: bagaj hacmine giriyorlardı |
 
-## 2. Kontrol sonuçları (v10)
-_(zincir bitince doldurulur: `out/mesh_kontrol_v10.json`, `out/mesh_kural_v10.json`)_
+## 2. Kontrol sonuçları (v10, tam araç 539 parça)
+Araçlar: `araclar/mesh_kural.py` (şartname), `araclar/mesh_kontrol.py` (tam araç çakışma + boşta parça), `src/cakisma_dogrula.py`
+(mesh'in bulduğu çiftleri gerçek B-rep geometride doğrular). Zincir: `bash araclar/v10_zincir.sh`.
+
+| Madde | Ölçüt | v10 sonucu | |
+|---|---|---|---|
+| 45a–c boyut | L 2200–3500, G 1200–1300 (ayna hariç), H 1000–1300 | 3240 × 1222 × 1210 | ✓ |
+| 45d–e | ön iz ≥1000, dingil ≥1200 | 1080 / 2000 | ✓ |
+| 45f sürücü bölmesi | yükseklik ≥880, omuz genişliği ≥700 | 927 / 1179 | ✓ |
+| 45g yerden yükseklik | ≥100 (tekerlekler hariç) | 114 mm (v8–v9 başı 97 mm idi) | ✓ |
+| 26b kask boşluğu | her boru/panel ≥50 | en yakın bölme sacı 96 mm | ✓ |
+| 28a görüş | ±90° doğrudan | A direkleri her yanda ~12–15° gölge (tek göz noktası; kural baş hareketine izin verir) | ✓ (not) |
+| 46b örtme | üstten teker+süspansiyon, önden/arkadan dingil ortasına kadar | açık nokta 0 (ön+arka kanatçıklarla) | ✓ |
+| 46d kapı | 500×800 R50 şablon | yatay, merkez (1635, 355); şase borularına 73 mm pay | ✓ |
+| 46h bagaj | 500×400×200, dışarıdan kolay erişim, taban+duvar | **✗ — şase kararı gerekiyor (§4)** | ✗ |
+| 46j çeki kancası | gövde altında | ✓ | ✓ |
+| 48b teker açıklığı | tekerlek hiçbir şeye değmez (ölçüt ≥10 mm, ±25° × ±25 mm) | en kötü 14,5 mm (v9: 3,9) | ✓ |
+| 50g lambalar | dış kenar araç kenarından ≤300 | 7–143 mm | ✓ |
+| Boşta parça | her parça yapıya bağlı | v10d: tek parça (difüzör kanatçığı 2) → v10e'de düzeltildi | bkz. §2.1 |
+| Çakışma | 0 (bilinçli temaslar hariç) | bkz. §2.1 | |
+
+### 2.1 Çakışma ve boşta parça
+_(v10e son tur sonucu aşağıya işlenir)_
 
 ## 3. Hesaplar
 | Kontrol | Sonuç | Kaynak |
@@ -26,3 +47,21 @@ _(zincir bitince doldurulur: `out/mesh_kontrol_v10.json`, `out/mesh_kural_v10.js
 | Salıncak kulakları, 3 g çukur + 0,8 g fren (çift plaka) | SF 2,7 ✓ | [Hesap, VARSAYIM kaldıraç 2,0] |
 | Şase FEM (v4) | 1 g SF 3,93; 3 g SF 1,31; burulma 706 N·m/°; 700 N çatı SF 1,70 | `RAPOR_sase_analiz.md` |
 | Göbek/porya FEA | SF ≥ 2,2 | `RAPOR_gobek.md` |
+
+## 4. Üretime hazır mı? (dürüst karar)
+**Kısa cevap: Hayır, aracın tamamı için değil. Alt sistem bazında:**
+
+| Alt sistem | Karar | Koşul / neden |
+|---|---|---|
+| **Şase (6061 Ø30×2 kafes, v4)** | **Bekle (tek karar)** | Geometri, FEM ve kaynak planı hazır; ama **46h bagaj** için x=2680, y=722'deki üst arka çapraz boru (düğüm 33–35) taşınacak ya da sökülebilir yapılacaksa bu **kaynaktan önce** karara bağlanmalı. Ayrıca katı FEA'nın önerdiği düğüm köşebentleri kesim listesine eklenmeli (`08` madde 11). Karar sonrası üretime hazır. |
+| **Süspansiyon salıncakları, rotlar** | **Hazır** (yay hariç) | Kinematik v5, kulak hesabı SF 2,7. **Yay/coilover ürünü seçilmedi** (öneri 350/475 lb/in, `sim_v7/README.md`). |
+| **Göbek, porya, jant merkezi, fren diski** | **Hazır** | CNC sipariş paketi (`cizim/`), FEA SF ≥2,2. Porya kaliper kulağı delikleri kaliper ürünü seçilince teyit edilmeli. |
+| **Tahrik (motor asma, aks milleri)** | **Ürün ölçüsü bekliyor** | Motor gövde delik çemberi PCD62 ve kardan ölçüleri [VARSAYIM] (`src/tahrik_detay.py`). Motor üzerinde ölçülmeden asma plakası kesilmemeli. |
+| **Fren hidroliği** | **Hayır** | Kaliper, ana silindirler, MC2 motoru, mekik valf temsili [VARSAYIM] (`src/fren.py`); mekik valf için organizatör onayı yok (`11` Y4). |
+| **Kabuk (karbon)** | **Konya'ya referans olarak hazır, kalıp için değil** | STEP stil yüzeyidir; A-sınıfı (G2) yeniden örme, flanşlar, iç takviyeler, laminat (kütle 33–46 kg; tablo 20 kg) Konya işidir. Profil (v10), A direği, derzler, açıklıklar, kanatçıklar, bağlantı noktaları bu STEP'te kesin. |
+| **Camlar** | **Ölçü referansı** | PC 4–5 mm; ısıl şekillendirme kalıbı kabuk A-yüzeyinden türetilmeli. |
+| **Bağlantı elemanları (ayak, ped, Dzus, menteşe, kilit)** | **Yerleşim hazır, ürün seçimi gerek** | Konumlar ve yüzeye oturma doğrulandı; menteşe/kilit/Dzus ürünleri seçilmedi; Ø16×2 ayakların dayanım hesabı yapılmadı. |
+| **Elektronik kutuları ve braketler** | **Hayır** | BMS, joulemetre, ADC bilgisayarı, ışık/korna kutusu temsili hacimlerdir; braketler bu kutulara göre. Ürünler seçilince braketler yeniden çizilmeli. |
+| **Kemer kulakları** | **Kurala uygun, güçlendirme önerisi** | 29d (200 N) SF 30 ✓; 10 kN mühendislik yükünde tek 5 mm Al kulak SF 0,6 → 6 mm + takviye levhası ya da çelik kulak önerilir. |
+
+**Kaptanın kararını bekleyenler:** (1) 46h bagaj — çapraz boru taşınsın mı / sökülebilir mi / bagaj başka yere mi? (2) Kabuk laminatı ve kütle hedefi. (3) Coilover ürünü. (4) Fren mekik valfi organizatör sorusu.
