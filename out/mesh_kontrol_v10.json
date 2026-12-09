@@ -6,8 +6,8 @@
   "far_sol_yuva_ceperi",
   "hava_girisi_sol_yuva_ceperi",
   "izgara_yuva_ceperi",
-  "koltuk_pfd/Document.2_a6b9a6",
-  "koltuk_pfd/Document.2_fa3d9b",
+  "koltuk_pfd/Document.2_5c70a5",
+  "koltuk_pfd/Document.2_a07245",
   "sase/B097_D15",
   "sase/B098_D15",
   "surucu_Emblem",
@@ -24,21 +24,21 @@
   "teker_onu_kanatcik_sag",
   "teker_onu_kanatcik_sol"
  ],
- "cakisma_sayisi": 78,
+ "cakisma_sayisi": 82,
  "cakismalar": [
   {
-   "a": "koltuk_pfd/Document.1_db8cea",
-   "b": "koltuk_pfd/Document.2_d065d6",
+   "a": "koltuk_pfd/Document.1_4307ec",
+   "b": "koltuk_pfd/Document.2_b5c2ce",
    "hacim_mm3": 124551.5
   },
   {
-   "a": "koltuk_pfd/Document.1_4794f5",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "a": "koltuk_pfd/Document.1_009e68",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 40221.9
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 5015.2
   },
   {
@@ -62,18 +62,13 @@
    "hacim_mm3": 3280.9
   },
   {
-   "a": "ic_camurluk_arka_sol",
-   "b": "sase/B039_mevcut",
-   "hacim_mm3": 2491.7
-  },
-  {
    "a": "arka_maske",
    "b": "kabuk_arka_panel",
    "hacim_mm3": 2104.5
   },
   {
    "a": "kemer_toka_doner_kilit",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 2040.0
   },
   {
@@ -83,18 +78,18 @@
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 1664.1
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 1331.7
   },
   {
    "a": "ic_camurluk_arka_sol",
    "b": "sase/B099_D15",
-   "hacim_mm3": 1280.4
+   "hacim_mm3": 1285.6
   },
   {
    "a": "porya_on",
@@ -147,19 +142,19 @@
    "hacim_mm3": 658.8
   },
   {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 645.1
+  },
+  {
    "a": "baglanti_pedi_arka_clamshell_on_sol",
    "b": "kabuk_arka_clamshell",
    "hacim_mm3": 641.1
   },
   {
-   "a": "kabuk_kapi_sag",
-   "b": "kapi_kolu_ic_sag",
-   "hacim_mm3": 607.6
-  },
-  {
    "a": "kabuk_kapi_sol",
    "b": "kapi_kolu_ic_sol",
-   "hacim_mm3": 598.0
+   "hacim_mm3": 637.2
   },
   {
    "a": "cam_on",
@@ -168,12 +163,12 @@
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_1c7e60",
+   "b": "koltuk_pfd/Document.1_1931c1",
    "hacim_mm3": 547.3
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_1c7e60",
+   "b": "koltuk_pfd/Document.1_1931c1",
    "hacim_mm3": 547.1
   },
   {
@@ -193,7 +188,7 @@
   },
   {
    "a": "kemer_kulagi_bacak",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 448.6
   },
   {
@@ -212,8 +207,8 @@
    "hacim_mm3": 430.5
   },
   {
-   "a": "koltuk_pfd/Document.1_ab2f1a",
-   "b": "koltuk_pfd/Document.1_db8cea",
+   "a": "koltuk_pfd/Document.1_1e2ffb",
+   "b": "koltuk_pfd/Document.1_4307ec",
    "hacim_mm3": 419.7
   },
   {
@@ -223,13 +218,23 @@
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.2_d065d6",
+   "b": "koltuk_pfd/Document.2_b5c2ce",
    "hacim_mm3": 369.8
   },
   {
    "a": "far_sol_insert",
    "b": "sinyal_on_sol",
    "hacim_mm3": 369.7
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "kapi_kolu_cebi_sol",
+   "hacim_mm3": 357.0
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_cebi_sag",
+   "hacim_mm3": 350.4
   },
   {
    "a": "kabuk_kabin_ust",
@@ -245,6 +250,11 @@
    "a": "baglanti_pedi_marspiyel_on_sag",
    "b": "kabuk_marspiyel_sag",
    "hacim_mm3": 295.6
+  },
+  {
+   "a": "difuzor_kanatcigi_1",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 294.3
   },
   {
    "a": "cam_arka_yan_sag_2",
@@ -312,11 +322,6 @@
    "hacim_mm3": 168.2
   },
   {
-   "a": "kabuk_kapi_sol",
-   "b": "kapi_kolu_cebi_sol",
-   "hacim_mm3": 167.6
-  },
-  {
    "a": "ayna_kamerasi_sol",
    "b": "kabuk_kabin_ust",
    "hacim_mm3": 156.7
@@ -332,14 +337,29 @@
    "hacim_mm3": 147.1
   },
   {
+   "a": "difuzor_kanatcigi_4",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 144.3
+  },
+  {
    "a": "P3_motor_kelepcesi_aski",
    "b": "motor_diferansiyel",
    "hacim_mm3": 125.2
   },
   {
-   "a": "koltuk_pfd/Document.1_4794f5",
-   "b": "koltuk_pfd/Document.1_ab2f1a",
+   "a": "koltuk_pfd/Document.1_009e68",
+   "b": "koltuk_pfd/Document.1_1e2ffb",
    "hacim_mm3": 114.9
+  },
+  {
+   "a": "kapi_kolu_cebi_sol",
+   "b": "kapi_kolu_ic_sol",
+   "hacim_mm3": 112.8
+  },
+  {
+   "a": "kapi_kolu_cebi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 112.7
   },
   {
    "a": "isik_bandi",
@@ -382,8 +402,8 @@
    "hacim_mm3": 76.4
   },
   {
-   "a": "koltuk_pfd/Document.1_1c7e60",
-   "b": "koltuk_pfd/Document.1_4794f5",
+   "a": "koltuk_pfd/Document.1_009e68",
+   "b": "koltuk_pfd/Document.1_1931c1",
    "hacim_mm3": 72.7
   },
   {
@@ -417,7 +437,7 @@
    "hacim_mm3": 50.2
   }
  ],
- "temas_sayisi": 351,
+ "temas_sayisi": 347,
  "temaslar": [
   {
    "a": "KM6_MB6_kilit_somunu_on",
@@ -785,16 +805,6 @@
    "hacim_mm3": 8.0
   },
   {
-   "a": "difuzor_kanatcigi_1",
-   "b": "kabuk_arka_panel",
-   "hacim_mm3": 42.7
-  },
-  {
-   "a": "difuzor_kanatcigi_4",
-   "b": "kabuk_arka_panel",
-   "hacim_mm3": 25.4
-  },
-  {
    "a": "direksiyon_kolon_yatagi",
    "b": "sase/B017_mevcut",
    "hacim_mm3": 5.5
@@ -945,16 +955,6 @@
    "hacim_mm3": 8.7
   },
   {
-   "a": "ic_camurluk_arka_sag",
-   "b": "sase/B061_mevcut",
-   "hacim_mm3": 49.6
-  },
-  {
-   "a": "ic_camurluk_arka_sag",
-   "b": "sase/B100_D15",
-   "hacim_mm3": 48.5
-  },
-  {
    "a": "ic_camurluk_on_sol",
    "b": "kabuk_on_clamshell",
    "hacim_mm3": 0.7
@@ -1005,13 +1005,13 @@
    "hacim_mm3": 0.6
   },
   {
-   "a": "koltuk_pfd/Document.1_1c7e60",
-   "b": "koltuk_pfd/Document.1_f237ee",
+   "a": "koltuk_pfd/Document.1_1931c1",
+   "b": "koltuk_pfd/Document.1_a820f6",
    "hacim_mm3": 3.9
   },
   {
-   "a": "koltuk_pfd/Document.1_1c7e60",
-   "b": "koltuk_pfd/Document.2_d065d6",
+   "a": "koltuk_pfd/Document.1_1931c1",
+   "b": "koltuk_pfd/Document.2_b5c2ce",
    "hacim_mm3": 1.8
   },
   {
@@ -2184,8 +2184,8 @@
    ],
    "en_yakin_parca": "difuzor_kanatcigi_2",
    "ana_yapidaki_komsu": "kabuk_arka_panel",
-   "uzaklik_mm": 3.9
+   "uzaklik_mm": 5.1
   }
  ],
- "sure_s": 25
+ "sure_s": 24
 }
