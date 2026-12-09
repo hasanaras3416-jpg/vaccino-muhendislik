@@ -470,9 +470,9 @@ def _parcalar_ham():
             if v2.is_valid and v2.volume > 0.2 * v.volume: v = v2
         v.label, v.color = "arka_valans", KARBON; out.append(v)
         for j, zf in enumerate((-315, -105, 105, 315)):
-            k = kutu(3000, 3055, -20, 12, zf - 3, zf + 3)                         # v10c: valansa 4 mm uzanır, valanstan çıkarılarak oturur
+            k = kutu(3000, 3055, -20, 40, zf - 3, zf + 3)                         # v10e: gövdeye/valansa kadar uzanır, ikisinden çıkarılarak oturur
             try:
-                k2 = k - v; ss = [x for x in k2.solids() if x.volume > 100]
+                k2 = (k - v) - govde_kati(); ss = [x for x in k2.solids() if x.volume > 100]
                 if ss: k = max(ss, key=lambda x: x.volume)
             except Exception: pass
             k.label, k.color = f"difuzor_kanatcigi_{j + 1}", ALT; out.append(k)
@@ -541,7 +541,7 @@ def kapi_kollari(parcalar=()):
         do_max, do_min = max(y[0] for y in Y), min(y[0] for y in Y); di_min, di_max = min(y[1] for y in Y), max(y[1] for y in Y)
         parc = [(f"kapi_kolu_cebi_{t}", (1675, 1795, 492, 518), (do_min - 1.0, do_max + 1.2), IZG),
                 (f"kapi_kolu_dis_{t}", (1690, 1780, 501, 509), (do_max + 1.2, do_max + 4.7), ALTIN),
-                (f"kapi_kolu_ic_{t}", (1700, 1780, 495, 515), (di_min - 12.0, di_max + 1.0), METAL)]
+                (f"kapi_kolu_ic_{t}", (1700, 1780, 495, 515), (di_min - 12.0, di_min + 0.5), METAL)]   # v10e: cebe uzanmasın
         for ad, (x0, x1, y0, y1), (za, zb_), renk in parc:
             q = kutu(x0, x1, y0, y1, *kz(za, zb_, sz))
             if kapi is not None and not ad.startswith("kapi_kolu_dis"):
@@ -582,6 +582,11 @@ def ic_camurluklar():
                     if ss: sonuc = max(ss, key=lambda k: k.volume); break
                 except Exception as e: print("iç çamurluk denemesi", ad, t, e)
             if sonuc is None: print("iç çamurluk atlandı", ad, t); continue
+            if ad == "arka":                                                          # v10e: ön kenar x≥2170 (x=2150 bölme çerçevesi D15 borusu)
+                try:
+                    r = sonuc & kutu(2170, 3500, -400, 2000, -900, 900); ss = [k for k in r.solids() if k.volume > 1000]
+                    if ss: sonuc = max(ss, key=lambda k: k.volume)
+                except Exception as e: print("iç çamurluk ön kenar", e)
             for c in _sase_borulari(sonuc.bounding_box()):                          # v10c: şase borularına çentik (montajda boolean hatalıydı)
                 try:
                     r = sonuc - c; ss = [k for k in r.solids() if k.volume > 1000]
