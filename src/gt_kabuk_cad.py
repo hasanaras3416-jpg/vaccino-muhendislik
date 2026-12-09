@@ -470,7 +470,12 @@ def _parcalar_ham():
             if v2.is_valid and v2.volume > 0.2 * v.volume: v = v2
         v.label, v.color = "arka_valans", KARBON; out.append(v)
         for j, zf in enumerate((-315, -105, 105, 315)):
-            k = kutu(3000, 3055, -20, 8, zf - 3, zf + 3); k.label, k.color = f"difuzor_kanatcigi_{j + 1}", ALT; out.append(k)
+            k = kutu(3000, 3055, -20, 12, zf - 3, zf + 3)                         # v10c: valansa 4 mm uzanır, valanstan çıkarılarak oturur
+            try:
+                k2 = k - v; ss = [x for x in k2.solids() if x.volume > 100]
+                if ss: k = max(ss, key=lambda x: x.volume)
+            except Exception: pass
+            k.label, k.color = f"difuzor_kanatcigi_{j + 1}", ALT; out.append(k)
     except Exception as e: print("difüzör atlandı", e)
     out += v9_ekler(out)
     return out
@@ -521,17 +526,43 @@ def silecek():
     except Exception as e: print("silecek kol–mil", e)
     return [mil, kol, mot, br]
 
-def kapi_kollari():
-    """Madde 30c: dıştan tek hareketle açılan gömme kol (cep + altın kol), içte çekme kolu; ikisi de kapı kabuğuna yapışık."""
+def kapi_kollari(parcalar=()):
+    """Madde 30c: dıştan tek hareketle açılan gömme kol (cep + altın kol), içte çekme kolu. v10c: kapı parçasının KENDİ dış/iç
+    yüzeyine göre yerleşir (govde_kati kapı yüzeyinden ~1,3 mm sapıyordu); cep ve iç kol kapıdan çıkarılarak yüzeye oturur."""
     out = []
     def kz(a, b, sz): return (a, b) if sz > 0 else (-b, -a)
     for sz, t in ((1, "sol"), (-1, "sag")):
-        zs = [z_yan(x, 505.0, sz) for x in (1675.0, 1735.0, 1795.0)]; z0, zmin = max(zs), min(zs)
-        for ad, (x0, x1, y0, y1), (za, zb_), renk in (
-                (f"kapi_kolu_cebi_{t}", (1675, 1795, 492, 518), (z0 + 0.3, z0 + 1.5), IZG),
-                (f"kapi_kolu_dis_{t}", (1690, 1780, 501, 509), (z0 + 1.5, z0 + 5.0), ALTIN),
-                (f"kapi_kolu_ic_{t}", (1700, 1780, 495, 515), (zmin - KAL - 12.3, zmin - KAL - 0.3), METAL)):
-            q = kutu(x0, x1, y0, y1, *kz(za, zb_, sz)); q.label, q.color = ad, renk; out.append(q)
+        kapi = next((p for p in parcalar if (p.label or "") == f"kabuk_kapi_{t}"), None)
+        def yuzler(x):
+            hs = (kapi or govde_kati()).find_intersection_points(bd.Axis((x, 505.0, sz * 2000.0), (0, 0, -sz)))
+            zz = sorted(abs((h[0] if isinstance(h, tuple) else h).Z) for h in hs)
+            return (zz[-1], zz[-2] if len(zz) > 1 else zz[-1] - KAL)
+        Y = [yuzler(x) for x in (1675.0, 1705.0, 1735.0, 1765.0, 1795.0)]
+        do_max, do_min = max(y[0] for y in Y), min(y[0] for y in Y); di_min, di_max = min(y[1] for y in Y), max(y[1] for y in Y)
+        parc = [(f"kapi_kolu_cebi_{t}", (1675, 1795, 492, 518), (do_min - 1.0, do_max + 1.2), IZG),
+                (f"kapi_kolu_dis_{t}", (1690, 1780, 501, 509), (do_max + 1.2, do_max + 4.7), ALTIN),
+                (f"kapi_kolu_ic_{t}", (1700, 1780, 495, 515), (di_min - 12.0, di_max + 1.0), METAL)]
+        for ad, (x0, x1, y0, y1), (za, zb_), renk in parc:
+            q = kutu(x0, x1, y0, y1, *kz(za, zb_, sz))
+            if kapi is not None and not ad.startswith("kapi_kolu_dis"):
+                try:
+                    r = q - kapi; ss = [k for k in r.solids() if k.volume > 50]
+                    if ss: q = max(ss, key=lambda k: k.volume)
+                except Exception as e: print("kapı kolu oturtma", ad, e)
+            q.label, q.color = ad, renk; out.append(q)
+    return out
+
+def _sase_borulari(bb, r=16.0):
+    """Şase boruları (out/v4_graph.json) Ø32 silindir olarak (1 mm boşluk); yalnız bb'ye yakın olanlar."""
+    import json
+    g = json.loads((Path(__file__).resolve().parent.parent / "out/v4_graph.json").read_text())
+    X = np.array(g["nodes"], float); out = []
+    for m in g["members"]:
+        a, b = X[m[0]], X[m[1]]
+        lo, hi = np.minimum(a, b) - r, np.maximum(a, b) + r
+        if np.any(lo > [bb.max.X, bb.max.Y, bb.max.Z]) or np.any(hi < [bb.min.X, bb.min.Y, bb.min.Z]): continue
+        if np.linalg.norm(b - a) < 1: continue
+        out.append(_silindir(tuple(a), tuple(b), r) + bd.Solid.make_sphere(r).moved(bd.Location(tuple(a))) + bd.Solid.make_sphere(r).moved(bd.Location(tuple(b))))
     return out
 
 LINER_R = YUVA_R + 12.0      # v10: iç çamurluk yarıçapı 324 (Madde 48b: tam dönüş + 25 mm yaylanmada lastiğe ≥10 mm; v9'da 3,9 mm)
@@ -551,6 +582,13 @@ def ic_camurluklar():
                     if ss: sonuc = max(ss, key=lambda k: k.volume); break
                 except Exception as e: print("iç çamurluk denemesi", ad, t, e)
             if sonuc is None: print("iç çamurluk atlandı", ad, t); continue
+            for c in _sase_borulari(sonuc.bounding_box()):                          # v10c: şase borularına çentik (montajda boolean hatalıydı)
+                try:
+                    r = sonuc - c; ss = [k for k in r.solids() if k.volume > 1000]
+                    if ss:
+                        r = max(ss, key=lambda k: k.volume)
+                        if r.volume <= sonuc.volume + 1.0: sonuc = r
+                except Exception as e: print("iç çamurluk boru çentiği", ad, t, e)
             sonuc.label, sonuc.color = f"ic_camurluk_{ad}_{t}", ALT; out.append(sonuc)
     return out
 
@@ -582,7 +620,7 @@ def kanatciklar():
 
 def v9_ekler(parcalar):
     ek = []
-    for fn in (silecek, kapi_kollari, ic_camurluklar, kanatciklar):
+    for fn in (silecek, lambda: kapi_kollari(parcalar), ic_camurluklar, kanatciklar):
         try: ek += fn()
         except Exception as e: print("v9 eki atlandı", fn.__name__, e)
     mil = next((q for q in ek if q.label == "silecek_mili"), None)
