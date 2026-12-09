@@ -470,11 +470,14 @@ def _parcalar_ham():
             if v2.is_valid and v2.volume > 0.2 * v.volume: v = v2
         v.label, v.color = "arka_valans", KARBON; out.append(v)
         for j, zf in enumerate((-315, -105, 105, 315)):
-            k = kutu(3000, 3055, -20, 40, zf - 3, zf + 3)                         # v10e: gövdeye/valansa kadar uzanır, ikisinden çıkarılarak oturur
-            try:
-                k2 = (k - v) - govde_kati(); ss = [x for x in k2.solids() if x.volume > 100]
-                if ss: k = max(ss, key=lambda x: x.volume)
-            except Exception: pass
+            k = kutu(3000, 3055, -20, 60, zf - 3, zf + 3)                         # v10f: GERÇEK arka panel kabuğuna/valansa kadar uzanır;
+            try:                                                                   #       ikisinden çıkarılır, alttaki (dış) parça tutulur
+                pan = next((p for p in out if (p.label or "") == "kabuk_arka_panel"), None)
+                k2 = k - v
+                if pan is not None: k2 = k2 - pan
+                ss = [x for x in k2.solids() if x.volume > 100]
+                if ss: k = min(ss, key=lambda x: x.bounding_box().min.Y)
+            except Exception as e: print("difüzör kanatçığı oturtma", e)
             k.label, k.color = f"difuzor_kanatcigi_{j + 1}", ALT; out.append(k)
     except Exception as e: print("difüzör atlandı", e)
     out += v9_ekler(out)
