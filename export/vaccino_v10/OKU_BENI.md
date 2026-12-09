@@ -10,7 +10,7 @@
 | `Vaccino_v10_01d_ic_donanim.step` | PFD koltuk, 5 noktalı kemer, gösterge paneli, pedallar |
 | `Vaccino_v10_01g_surucu_modeli.step` | Ekibin sürücü modeli (174 cm, mesh) — yalnız referans |
 | `Vaccino_v10_01e_baglantilar_sensorler.step` | Kabuk bağlantı ayakları/pedleri, Dzus, menteşe, kilit, bagaj paneli mandalları, ayna kameraları, sensör tacı, LiDAR, kamera |
-| `Vaccino_v10_01f_diger.step` | Yukarıdakilere girmeyen parçalar (varsa) |
+| `Vaccino_v10_01f_diger.step` | Cıvatalar (salıncak, amortisör, toe, jant), kilit somunları, jant 5 kollu merkezleri, toe kolları/kulakları, gaz pedalı + potansiyometre, park freni mandalı, panel butonları |
 | `Vaccino_v10_02a_kabuk_panelleri.step` | Karbon kabuk kalıp parçaları (2,5 mm derzli), iç çamurluklar dahil değil |
 | `Vaccino_v10_02b_camlar.step` | Ön cam (A direkleriyle sınırlı), kapı ve yan camlar, bagaj paneli (arka cam, 4 × Ø9 mandal deliği) |
 | `Vaccino_v10_02c_trim_lamba_aksesuar.step` | Izgara, farlar + ön sinyaller, ışık bandı, amber pençeler, maske, yazı, tampon, plaka, acil durdurma, valans, difüzör, silecek, kapı kolları, iç çamurluklar, teker kanatçıkları |
