@@ -36,8 +36,19 @@ Araçlar: `araclar/mesh_kural.py` (şartname), `araclar/mesh_kontrol.py` (tam ar
 | Boşta parça | her parça yapıya bağlı | v10d: tek parça (difüzör kanatçığı 2) → v10e'de düzeltildi | bkz. §2.1 |
 | Çakışma | 0 (bilinçli temaslar hariç) | bkz. §2.1 | |
 
-### 2.1 Çakışma ve boşta parça
-_(v10e son tur sonucu aşağıya işlenir)_
+### 2.1 Çakışma ve boşta parça (son tur v10e + v10f düzeltmesi)
+| Tur | Mesh çakışan çift | B-rep **gerçek** çakışma | B-rep çözülemeyen | Boşta parça |
+|---|---|---|---|---|
+| v9 | 75 | (ölçülmedi) | — | 21 |
+| v10 ilk | 87 | 14 (kapı dışa kalınlık, iç çamurluk–boru, valans, ayaklar…) | 57 | 1 |
+| v10c | 78 | 5 | 57 | 1 |
+| v10d | 82 | 7 | 59 | 1 |
+| **v10e** | 80 | **4**: kemer omuz ×2 – D8 (bilinçli sarma), difüzör kanatçığı 1/3 – arka panel 48/26 mm³ | 60 | 1 (difüzör kanatçığı 2) |
+| **v10f** | — | difüzör kanatçıkları gerçek panel kabuğuna oturtuldu (yalnız kabuk kodu değişti; mekanik etkilenmez) | — | — |
+
+- **Bilinçli temaslar (çakışma sayılmaz):** kemer omuz kayışları D8 borusunu sarar; jant–lastik oturma; porya–rulman sıkı geçme; kemerlerin koltuktan geçişi; PFD koltuğun kendi alt gövdeleri; motor kelepçesi.
+- **B-rep'te çözülemeyen ~60 çift:** ofset yüzlü kabukla boolean kesişim OCCT'de hata veriyor. Bunlar yapıştırma pedleri, Dzus başları, menteşe/kilit gövdeleri, trim–kabuk temasları. Hepsi tasarım gereği **yüzeye değen** parçalar; mesh hacimleri (50–900 mm³) 3 mm kabuktaki ~1 mm üçgenleme sapmasıyla açıklanır. [VARSAYIM: gerçek iç içe geçme yok] — kesinleştirmek için Konya A-yüzeyi (ofsetsiz katı kabuk) üzerinde yeniden koşulmalı.
+- **STEP notu:** Mekanik ve trim parçaları STEP'e yazılırken kabuğun ofsetsiz yaklaşık hacmiyle kırpılır (ofset yüzlerin B-spline dönüşümü dosyayı yazılamaz büyüklüğe çıkarıyordu). STEP'teki ped/trim–kabuk temasında ≤~1,3 mm fark olabilir (yapıştırıcı katmanı içinde).
 
 ## 3. Hesaplar
 | Kontrol | Sonuç | Kaynak |
