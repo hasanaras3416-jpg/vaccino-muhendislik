@@ -24,24 +24,52 @@ def _ayir():
     kab = set(A10.L(k) for k in GK.parcalar_ham()) | {"bagaj_paneli_cam_arka"}
     return [p for p in P if A10.L(p) not in kab], [p for p in P if A10.L(p) in kab]
 
+GRUPLAR = [
+    ("01a_sase_saclar", ("sase", "taban_saci", "bolme_saci", "cekme_kancasi", "aku_tepsi")),
+    ("01b_suspansiyon_direksiyon_teker", ("alt_salincak", "ust_salincak", "rot_", "coilover", "amortisor", "porya", "rulman", "gobek", "jant",
+                                          "lastik", "fren_disk", "disk_", "kaliper", "kremayer", "direksiyon", "teker_", "salincak", "pinyon", "kolon")),
+    ("01c_tahrik_fren_enerji", ("P", "motor", "aks", "fren", "aku", "BMS", "joulemetre", "ADC", "semg4", "kablolar", "isik_korna", "montaj_braketi", "kontaktor")),
+    ("01d_ic_donanim_surucu", ("koltuk", "kemer", "gosterge", "nextion", "surucu", "pedal", "ADC_", "kask")),
+    ("01e_baglantilar_sensorler", ("baglanti_", "dzus_", "mentese_", "kilit_", "bagaj_mandal", "ayna", "sensor", "lidar", "otonom", "kamera")),
+]
+def _grup(ad):
+    for g, on in GRUPLAR:
+        if ad.startswith(on): return g
+    return "01f_diger"
+
 @model
 def vaccino_v10_step_mekanik():
-    m, _ = _ayir(); return bd.Compound(children=_donustur(m), label="Vaccino_v10_mekanik_kabuksuz")
+    """Mekanik STEP'ler alt sistem başına ayrı dosya, işçinin içinde yazılır (tek dosya 16 GB'a sığmadı). STEP_MODU: kabuğa göre kırpılan
+    bağlantılar ofsetsiz yaklaşık kabuk hacmiyle kırpılır (ofset yüzlerin B-spline dönüşümü devasa dosya üretiyordu; fark ≤ ~1,3 mm)."""
+    import gc
+    A10.STEP_MODU = True
+    try: m, _ = _ayir()
+    finally: A10.STEP_MODU = False
+    m = _donustur(m)
+    gr = {}
+    for p in m: gr.setdefault(_grup(A10.L(p)), []).append(p)
+    OUT.mkdir(parents=True, exist_ok=True); yaz = []
+    for g, L in sorted(gr.items()):
+        f = OUT / f"Vaccino_v10_{g}.step"
+        bd.export_step(bd.Compound(children=L, label=f"Vaccino_v10_{g}"), str(f)); yaz.append(f"{g}: {len(L)} parça"); gc.collect()
+    print("MEKANIK_STEP", yaz)
+    return bd.Box(1, 1, 1)
 
 @model
 def vaccino_v10_step_kabuk():
     _, k = _ayir(); return bd.Compound(children=_donustur(k), label="Vaccino_v10_kabuk_ve_camlar")
 
 if __name__ == "__main__":
-    # Bellek: her dosya ayrı süreçte yazılır → `cad run src/step_v10.py mekanik`, sonra `... kabuk`, sonra `... zip`
+    # Bellek: her aşama ayrı süreçte → `cad run src/step_v10.py mekanik`, `... kabuk`, `... zip`
     OUT.mkdir(parents=True, exist_ok=True)
-    f1, f2 = "Vaccino_v10_01_mekanik_kabuksuz.step", "Vaccino_v10_02_kabuk_ve_camlar.step"
+    f2 = "Vaccino_v10_02_kabuk_ve_camlar.step"
     if "mekanik" in sys.argv:
-        m = vaccino_v10_step_mekanik(); print("mekanik", m.id); m.export(str(OUT / f1))
+        print("mekanik", vaccino_v10_step_mekanik().id)
     if "kabuk" in sys.argv:
         k = vaccino_v10_step_kabuk(); print("kabuk", k.id); k.export(str(OUT / f2))
     if "zip" in sys.argv:
+        dosyalar = sorted(f.name for f in OUT.glob("Vaccino_v10_0*.step"))
         with zipfile.ZipFile(OUT / "Vaccino_v10_STEP.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-            for f in (f1, f2): z.write(OUT / f, f)
-        for f in (f1, f2): (OUT / f).unlink()
-        print("STEP_ZIP", (OUT / "Vaccino_v10_STEP.zip").stat().st_size // 1_000_000, "MB")
+            for f in dosyalar: z.write(OUT / f, f)
+        for f in dosyalar: (OUT / f).unlink()
+        print("STEP_ZIP", dosyalar, (OUT / "Vaccino_v10_STEP.zip").stat().st_size // 1_000_000, "MB")

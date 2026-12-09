@@ -161,6 +161,10 @@ KURAL = [
     (("bagaj_mandal_yuvasi_",), ("SASE",)),
 ]
 
+STEP_MODU = False          # step_v10 (mekanik) True yapar: kabuk/cam kesicileri ofsetsiz yaklaşık kabuk hacmiyle değişir
+def _kabuk_yaklasik():
+    return GK.govde_kati() - GK.govde_kati(GK.KAL)
+
 def tum_parcalar_v10(surucu="adc_hafif"):
     global KABUK
     KABUK = [k for k in GK.parcalar_ham() if L(k).startswith("kabuk_")]          # bağlantılar yalnız karbona (cam sökülebilir)
@@ -190,6 +194,8 @@ def tum_parcalar_v10(surucu="adc_hafif"):
     except Exception as e: print("acil durdurma oturtma atlandı", e)
     for kesilen, kesen in KURAL:
         ks = [q for q in P if L(q).startswith(tuple(x for x in kesen if x != "SASE"))] + (katilar(sase) if "SASE" in kesen else [])
+        if STEP_MODU and kesilen[0] in ("baglanti_pedi_", "baglanti_ayagi_", "ayna_kamerasi", "sensor_taci"):   # mekanik STEP: ofsetsiz kesici
+            ks = [k for k in ks if not L(k).startswith(("kabuk_", "cam_", "bagaj_paneli"))] + [_kabuk_yaklasik()]
         if kesen == ("direksiyon_kolonu",):                                # dönen kolon: 2 mm boşluklu delik
             ks2 = []
             for k in ks:
