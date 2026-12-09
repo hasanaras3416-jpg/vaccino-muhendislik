@@ -7,7 +7,7 @@
 ## 1. v10'da ne değişti
 | Konu | Değişiklik | Neden |
 |---|---|---|
-| Kabuk profili | Kaput (x 700) → tavan (x 1700) tek kübik Hermite eğri; her 100 mm istasyon (`src/kabuk_profil.py`) | Kaptan: kaput–ön cam birleşimindeki çukur ve ön camdaki keskin iniş. Kök neden: x 900–1000'de eğim 0,17→0,60 kırılması ve x=1000'de iki ayrı loft'un buluşması |
+| Kabuk profili | Kaput (x 700) → x 1450 tek kübik Hermite eğri, v9 tavanına teğet (ön cam hiçbir yerde v9’dan alçak değil, kaput–cam birleşimi ≈39 mm yükseldi); her 100 mm istasyon (`src/kabuk_profil.py`) | Kaptan: kaput–ön cam birleşimindeki çukur ve ön camdaki keskin iniş. Kök neden: x 900–1000'de eğim 0,17→0,60 kırılması ve x=1000'de iki ayrı loft'un buluşması |
 | Bağlantılar | Ayak boruya eyer kaynaklı, ped kabuk iç yüzüne, Dzus başı dış yüze, menteşe/kilit iç yüze oturur | v9'da yaklaşık iç gövdeye ışın atıldığı için 5–9 mm boşluk (21 parça "havada") |
 | Montaj braketleri | ADC bilgisayarı, BMS/kontaktör, joulemetre, ışık/korna kutusu, SEM-G4, kablo demeti (3 kelepçe) | Hiçbir yere bağlı değildi |
 | Uydurma | Trim/cam/iç çamurluk/ped/silecek/sinyal/sensör tacı/gösterge kirişi (Ø+2 mm kolon deliği) kesişmeleri giderildi | v9 tam mesh kontrolünde 75 çakışan çift |
