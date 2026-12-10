@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccino sistemleri</title>
+<meta name="claude:search" content="Vaccino elektrikli otonom şehir aracının mekanik ve elektronik sistemlerini anlatan animasyonlu şemalar. Fren hattı ve mekik valf, güç ve acil durdurma zinciri, tahrik ve diferansiyel, direksiyon, süspansiyon ve kontrol ağı; her şemada düğmelerle çalışma modları değiştirilir. Koyu zemin üzerinde altın ve renkli akış çizgileriyle teknik sunum sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atölyede bir mühendisin tahtaya çizip anlattığı gibi; sakin, kesin, gösterişsiz.
+   IDEA: araç servis kılavuzundaki işlev şemaları, ama çalışırken: akışkan, akım ve veri hatlarda akar.
+   PICTURE: her sistem için büyük, animasyonlu SVG şema; mod düğmeleri şemanın altında.
+   COLOUR and TYPE: Vaccino'nun gece paleti (siyah, şampanya altın), akış renkleri anlam taşır: kırmızı ön, yeşil arka devre, amber enerji, mavi veri, mor otonom. Inter.
+   LAYOUT: tek sütun, sistem başına tam genişlik bant; şema, düğmeler, sonra açıklama ve anlatım notları yan yana. */
+:root{color-scheme:dark;--bg:#0b0c0e;--pan:#141519;--pan2:#1b1c21;--line:#2c2d33;--ink:#ecebe6;--mute:#9d9a92;--gold:#cbb98b;--amb:#f59e0b;--red:#ef4444;--grn:#22c55e;--blu:#60a5fa;--vio:#a78bfa}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:18px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.08;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:#c9c7c0;max-width:68ch;margin:0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-block:1px solid var(--line);background:rgba(11,12,14,.92);backdrop-filter:blur(8px)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+section{border-bottom:1px solid var(--line)}
+.alt{color:var(--mute);font-size:15px;margin:0 0 18px;max-width:72ch}
+.fig{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ctl button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#16130b;border-color:var(--gold)}
+.ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.alt2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media(max-width:760px){.alt2{grid-template-columns:minmax(0,1fr)}}
+.cap{background:var(--pan2);border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;min-height:96px}
+.cap b{color:var(--gold)}
+.not h3{font-size:15px;margin:0 0 6px;color:var(--gold);font-weight:600}
+.not ul{margin:0;padding-left:18px;color:#c9c7c0;font-size:15px}.not li{margin:4px 0}
+.kay{font-size:13px;color:var(--mute);margin-top:12px}
+/* SVG ögeleri */
+svg text{fill:var(--ink);font:500 13px Inter,sans-serif}
+svg .m{fill:var(--mute);font-size:11.5px}
+svg .v{font:500 13px "JetBrains Mono",monospace;fill:var(--gold)}
+.k{fill:#1d1e24;stroke:#4a4b52;stroke-width:1.4}
+.kv{fill:#221d33;stroke:#6d5bb0}.kr{fill:#2a1414;stroke:#8a3030}.kg{fill:#12241a;stroke:#2f7a4a}.ka{fill:#2a2110;stroke:#9a7420}.kb{fill:#122033;stroke:#3a6aa0}
+.ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.22;transition:opacity .35s}
+.ln.ince{stroke-width:2.4}
+.ln.on{opacity:1;stroke-dasharray:10 9;animation:ak .75s linear infinite}
+.ln.on.ters{animation-direction:reverse}
+.ln.veri.on{stroke-dasharray:3 9;animation-duration:.6s}
+.r{stroke:var(--red)}.g{stroke:var(--grn)}.a{stroke:var(--amb)}.b{stroke:var(--blu)}.p{stroke:var(--vio)}.w{stroke:#d6d4cd}
+@keyframes ak{to{stroke-dashoffset:-19}}
+.hiz{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.don{animation:don var(--t,1s) linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes don{to{transform:rotate(360deg)}}
+.dur{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ln.on,.don{animation:none}.hiz{transition:none}}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Vaccino nasıl çalışır?</h1>
+<p class="lead">Aracın altı ana sistemi, çalışırken. Her şemanın altındaki düğmelerle modu değiştirin: hidrolik yağ, elektrik akımı ve veri hatlarda akar; bir anahtarı açınca zincirin nasıl koptuğunu görürsünüz. Değerler v10 tasarım verisinden alınmıştır.</p>
+</header>
+<nav class="scroll" aria-label="Sistemler">
+<a href="#fren">Fren</a><a href="#guc">Güç ve acil durdurma</a><a href="#tahrik">Tahrik</a><a href="#direksiyon">Direksiyon</a><a href="#suspansiyon">Süspansiyon</a><a href="#kontrol">Kontrol ağı</a>
+</nav>
+
+<!-- ============ FREN ============ -->
+<section id="fren"><div class="band">
+<h2>Fren: tek pedal, iki basınç kaynağı, yüksek olan kazanır</h2>
+<p class="alt">Pedal ana silindiri rijit itme çubuğuyla sürer. Otonom sürüşte ikinci bir ana silindiri elektrik motoru iter. İki kaynak her devrede bir mekik valfte birleşir; içindeki bilye, basıncı yüksek olan tarafın yolunu açar, diğerini kapatır.</p>
+<div class="fig"><svg id="sv-fren" viewBox="0 0 900 470" role="img" aria-label="Fren devresi: pedal ve motorlu ana silindirler mekik valflerle dört kalipere bağlanır">
+<defs><marker id="uc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9d9a92"/></marker></defs>
+<!-- pedal -->
+<g id="f-pedal" class="hiz" style="transform-origin:62px 60px"><line x1="62" y1="60" x2="62" y2="150" stroke="#d6d4cd" stroke-width="6" stroke-linecap="round"/><rect x="46" y="140" width="32" height="14" rx="4" fill="#d6d4cd"/></g>
+<circle cx="62" cy="60" r="6" fill="#4a4b52"/>
+<text x="40" y="180">Fren pedalı</text><text class="m" x="40" y="196">potansiyometre + stop anahtarı</text>
+<line x1="66" y1="100" x2="150" y2="100" stroke="#d6d4cd" stroke-width="4"/><text class="m" x="86" y="92">rijit itme</text>
+<rect class="k" x="150" y="76" width="140" height="58" rx="8"/><text x="162" y="100">Ana silindir 1</text><text class="m" x="162" y="118">pedal · tandem 5/8"</text>
+<!-- elektrikli kaynak -->
+<rect class="k kv" x="20" y="300" width="96" height="58" rx="8"/><text x="32" y="324">STM32 #2</text><text class="m" x="32" y="342">fren kartı</text>
+<path id="f-sinyal" class="ln ince veri p" d="M116 329H150"/>
+<g id="f-motor"><circle cx="178" cy="329" r="26" class="k kv"/><g class="don dur" style="--t:.5s"><line x1="178" y1="309" x2="178" y2="349" stroke="#a78bfa" stroke-width="3"/><line x1="158" y1="329" x2="198" y2="329" stroke="#a78bfa" stroke-width="3"/></g></g>
+<text x="150" y="376">DC motor</text><text class="m" x="150" y="392">vidalı mil, ≈1 kN itme</text>
+<line x1="204" y1="329" x2="240" y2="329" stroke="#a78bfa" stroke-width="4"/>
+<rect class="k kv" x="240" y="300" width="140" height="58" rx="8"/><text x="252" y="324">Ana silindir 2</text><text class="m" x="252" y="342">motorlu · tandem 5/8"</text>
+<!-- hatlar -->
+<path id="f-p-on" class="ln r" d="M290 92H380V70H470V110"/>
+<path id="f-p-ar" class="ln g" d="M290 118H350V260H470V290"/>
+<path id="f-m-on" class="ln r" d="M380 316H410V220H470V190"/>
+<path id="f-m-ar" class="ln g" d="M380 342H430V400H470V370"/>
+<!-- mekik valfler -->
+<g><rect x="452" y="110" width="36" height="80" rx="6" class="k ka"/><circle id="f-bil-on" class="hiz" cx="470" cy="150" r="12" fill="#cbb98b"/></g>
+<g><rect x="452" y="290" width="36" height="80" rx="6" class="k ka"/><circle id="f-bil-ar" class="hiz" cx="470" cy="330" r="12" fill="#cbb98b"/></g>
+<text x="496" y="132">Mekik valf</text><text class="m" x="496" y="176">ön devre</text><text x="496" y="312">Mekik valf</text><text class="m" x="496" y="356">arka devre</text>
+<path id="f-o-on" class="ln r" d="M488 150H616M616 150V95H640M616 150V205H640"/>
+<path id="f-o-ar" class="ln g" d="M488 330H616M616 330V275H640M616 330V385H640"/>
+<!-- kaliperler -->
+<g id="f-kal">
+<g transform="translate(668 95)"><circle r="24" fill="none" stroke="#6b6d74" stroke-width="5"/><rect class="kal" x="-30" y="-12" width="14" height="24" rx="3" fill="#cbb98b"/></g>
+<g transform="translate(668 205)"><circle r="24" fill="none" stroke="#6b6d74" stroke-width="5"/><rect class="kal" x="-30" y="-12" width="14" height="24" rx="3" fill="#cbb98b"/></g>
+<g transform="translate(668 275)"><circle r="24" fill="none" stroke="#6b6d74" stroke-width="5"/><rect class="kal" x="-30" y="-12" width="14" height="24" rx="3" fill="#cbb98b"/></g>
+<g transform="translate(668 385)"><circle r="24" fill="none" stroke="#6b6d74" stroke-width="5"/><rect class="kal" x="-30" y="-12" width="14" height="24" rx="3" fill="#cbb98b"/></g>
+</g>
+<text x="702" y="100">Ön sol</text><text x="702" y="210">Ön sağ</text><text x="702" y="280">Arka sol</text><text x="702" y="390">Arka sağ</text>
+<text class="m" x="702" y="116">Ø160 disk</text>
+<!-- göstergeler -->
+<rect class="k" x="20" y="420" width="860" height="40" rx="8"/>
+<text x="36" y="445">Pedal hattı</text><rect x="120" y="434" width="120" height="10" rx="5" fill="#2c2d33"/><rect id="f-g1" x="120" y="434" width="0" height="10" rx="5" fill="#ef4444" class="hiz" style="transition:width .6s"/>
+<text x="268" y="445">Motor hattı</text><rect x="356" y="434" width="120" height="10" rx="5" fill="#2c2d33"/><rect id="f-g2" x="356" y="434" width="0" height="10" rx="5" fill="#a78bfa" style="transition:width .6s"/>
+<text x="508" y="445">Otonom:</text><text id="f-oto" class="v" x="568" y="445">bekliyor</text>
+</svg></div>
+<div class="ctl" data-s="fren"><button data-m="bos">Bekleme</button><button data-m="pedal">Sürücü frenliyor</button><button data-m="oto">Otonom frenliyor</button><button data-m="mud">Sürücü müdahalesi</button></div>
+<div class="alt2"><div class="cap" id="cap-fren" aria-live="polite"></div>
+<div class="not"><h3>Anlatırken</h3><ul>
+<li>Şartname brake-by-wire'ı yasaklıyor: pedal ana silindiri her zaman mekanik olarak sürer. Motor, ayrı bir ikinci ana silindiri iter (en fazla iki ana silindire izin var).</li>
+<li>Mekik valf (shuttle valve) içinde serbest bir bilye var. Hangi girişin basıncı yüksekse bilyeyi karşı girişe iter ve o yolu kapatır; yağ geri kaçamaz.</li>
+<li>Ön ve arka iki ayrı devre: biri kaçırsa diğeri aracı durdurur.</li>
+<li>Pedal hattındaki basınç sensörü sürücünün bastığını görür ve otonom modu kapatır.</li>
+</ul></div></div>
+</div></section>
+
+<!-- ============ GÜÇ ============ -->
+<section id="guc"><div class="band">
+<h2>Güç ve acil durdurma: tek bir seri zincir bütün aracı keser</h2>
+<p class="alt">Enerjinin tamamı çekiş aküsünden gelir ve joulemetreden geçer. Kontaktör normalde açıktır; onu kapalı tutan bobin, dört anahtarın seri bağlandığı bir döngüden beslenir. Araya yazılım girmez: anahtarlardan biri açılırsa bobin düşer, güç kesilir. Anahtarlara şema üzerinde de tıklayabilirsiniz.</p>
+<div class="fig"><svg id="sv-guc" viewBox="0 0 900 470" role="img" aria-label="Güç zinciri: akü, sigorta, kontaktör, joulemetre, dağıtım; altta kontaktör bobinini besleyen seri acil durdurma döngüsü">
+<rect class="k ka" x="20" y="96" width="130" height="76" rx="8"/><text x="32" y="120">Akü + BMS</text><text class="m" x="32" y="138">15s3p LiFePO₄</text><text class="m" x="32" y="154">48 V · ≈864 Wh</text>
+<path id="g-1" class="ln a" d="M150 134H190"/>
+<rect class="k kr" x="190" y="118" width="58" height="32" rx="6"/><text x="200" y="139">F1</text><text class="m" x="190" y="166">40 A</text>
+<path id="g-2" class="ln a" d="M248 134H290"/>
+<!-- kontaktör -->
+<circle cx="296" cy="134" r="5" fill="#d6d4cd"/><circle cx="350" cy="134" r="5" fill="#d6d4cd"/>
+<line id="g-kol" class="hiz" x1="296" y1="134" x2="350" y2="134" stroke="#d6d4cd" stroke-width="4" stroke-linecap="round" style="transform-origin:296px 134px"/>
+<text x="292" y="110">K1 kontaktör</text><text id="g-kdur" class="v" x="292" y="166">kapalı</text>
+<path id="g-3" class="ln a" d="M350 134H400"/>
+<rect class="k" x="400" y="112" width="104" height="44" rx="8"/><text x="412" y="139">Joulemetre</text>
+<path id="g-4" class="ln a" d="M504 134H560"/>
+<line x1="560" y1="56" x2="560" y2="280" stroke="#cbb98b" stroke-width="6"/><text class="m" x="534" y="300">48 V bara</text>
+<path id="g-5" class="ln a" d="M560 70H640"/><rect class="k kb" x="640" y="48" width="110" height="44" rx="8"/><text x="652" y="75">SEM-G4</text>
+<path id="g-6" class="ln a" d="M750 70H790"/><circle cx="822" cy="70" r="30" class="k"/><g id="g-mot" class="don dur" style="--t:.6s"><line x1="822" y1="48" x2="822" y2="92" stroke="#f59e0b" stroke-width="3"/><line x1="800" y1="70" x2="844" y2="70" stroke="#f59e0b" stroke-width="3"/></g><text x="800" y="120">Motor</text>
+<path id="g-7" class="ln a ince" d="M560 170H640"/><rect class="k" x="640" y="150" width="110" height="40" rx="8"/><text x="650" y="175">DC-DC 48→12</text>
+<path id="g-8" class="ln a ince" d="M750 170H790"/><text x="796" y="166">kartlar,</text><text x="796" y="182">sensörler</text>
+<path id="g-9" class="ln a ince" d="M560 250H640"/><rect class="k" x="640" y="230" width="110" height="40" rx="8"/><text x="650" y="255">DC-DC 48→19</text>
+<path id="g-10" class="ln a ince" d="M750 250H790"/><text x="796" y="255">Jetson</text>
+<!-- korna -->
+<path id="g-k" class="ln a ince" d="M85 96V50H220"/><rect class="k" x="220" y="32" width="120" height="36" rx="8"/><text x="232" y="55">Korna</text><text class="m" x="350" y="55">kontaktörden önce, ayrı sigorta</text>
+<!-- bobin döngüsü -->
+<rect x="40" y="330" width="760" height="100" rx="16" fill="none" stroke="#2c2d33" stroke-width="1.5"/>
+<path id="g-loop" class="ln b ince" d="M60 380H140M200 380H300M360 380H460M520 380H620M680 380H730V350H323V172"/>
+<g class="anah" data-i="0" tabindex="0" role="button" aria-label="İç acil durdurma"><rect x="140" y="356" width="60" height="48" fill="transparent"/><circle cx="144" cy="380" r="4" fill="#d6d4cd"/><circle cx="196" cy="380" r="4" fill="#d6d4cd"/><line class="kol hiz" x1="144" y1="380" x2="196" y2="380" stroke="#d6d4cd" stroke-width="3.5" style="transform-origin:144px 380px"/><text class="m" x="128" y="420">iç acil stop</text></g>
+<g class="anah" data-i="1" tabindex="0" role="button" aria-label="Dış acil durdurma"><rect x="300" y="356" width="60" height="48" fill="transparent"/><circle cx="304" cy="380" r="4" fill="#d6d4cd"/><circle cx="356" cy="380" r="4" fill="#d6d4cd"/><line class="kol hiz" x1="304" y1="380" x2="356" y2="380" stroke="#d6d4cd" stroke-width="3.5" style="transform-origin:304px 380px"/><text class="m" x="288" y="420">dış acil stop</text></g>
+<g class="anah" data-i="2" tabindex="0" role="button" aria-label="Ana anahtar"><rect x="460" y="356" width="60" height="48" fill="transparent"/><circle cx="464" cy="380" r="4" fill="#d6d4cd"/><circle cx="516" cy="380" r="4" fill="#d6d4cd"/><line class="kol hiz" x1="464" y1="380" x2="516" y2="380" stroke="#d6d4cd" stroke-width="3.5" style="transform-origin:464px 380px"/><text class="m" x="456" y="420">ana anahtar</text></g>
+<g class="anah" data-i="3" tabindex="0" role="button" aria-label="BMS izin kontağı"><rect x="620" y="356" width="60" height="48" fill="transparent"/><circle cx="624" cy="380" r="4" fill="#d6d4cd"/><circle cx="676" cy="380" r="4" fill="#d6d4cd"/><line class="kol hiz" x1="624" y1="380" x2="676" y2="380" stroke="#d6d4cd" stroke-width="3.5" style="transform-origin:624px 380px"/><text class="m" x="614" y="420">BMS izni</text></g>
+<text x="56" y="360">Bobin döngüsü</text><text class="m" x="56" y="400">besleme</text><text class="m" x="335" y="226">bobin</text>
+</svg></div>
+<div class="ctl" data-s="guc"><button data-m="surus">Sürüş</button><button data-m="ic">İç acil stop'a bas</button><button data-m="dis">Dış acil stop'a bas</button><button data-m="bms">BMS ayırıyor</button></div>
+<div class="alt2"><div class="cap" id="cap-guc" aria-live="polite"></div>
+<div class="not"><h3>Anlatırken</h3><ul>
+<li>Aksesuar aküsü yok: ekran, kartlar ve Jetson dahil her şey çekiş aküsünden beslenir ve joulemetreden geçer, yani yarışmada harcanan her joule ölçülür.</li>
+<li>Kontaktör "normalde açık": enerji giderse kendiliğinden açılır. Bozulduğunda güvenli tarafa düşer.</li>
+<li>Bobin döngüsünde mantık devresi yok (Madde 37); sadece seri kontaklar.</li>
+<li>Korna, acil durumda da çalışabilsin diye kontaktörden önce, ayrı sigortalı hattan beslenir.</li>
+</ul></div></div>
+</div></section>
+
+<!-- ============ TAHRİK ============ -->
+<section id="tahrik"><div class="band">
+<h2>Tahrik: motordan arka tekerlere, virajda farklı hızlarla</h2>
+<p class="alt">SEM-G4 aküden gelen doğru akımı üç fazlı akıma çevirir. Diferansiyelli motor ünitesi gücü iki aks miline böler; her mil iki kardan mafsalı ve kayar bir ara milden oluşur, böylece süspansiyon çalışırken de güç aktarılır.</p>
+<div class="fig"><svg id="sv-tahrik" viewBox="0 0 900 440" role="img" aria-label="Tahrik: SEM-G4 üç faz ile motoru sürer, diferansiyel gücü kardanlı akslarla iki arka tekere böler">
+<rect class="k ka" x="30" y="40" width="120" height="56" rx="8"/><text x="42" y="64">Akü</text><text class="m" x="42" y="82">48 V doğru akım</text>
+<path id="t-dc" class="ln a" d="M150 68H230"/>
+<rect class="k kb" x="230" y="40" width="130" height="56" rx="8"/><text x="242" y="64">SEM-G4</text><text class="m" x="242" y="82">üç faz evirici</text>
+<path id="t-f1" class="ln a ince" d="M360 56H430V176H420"/><path id="t-f2" class="ln a ince" d="M360 68H442V190H420" style="animation-delay:-.25s"/><path id="t-f3" class="ln a ince" d="M360 80H454V204H420" style="animation-delay:-.5s"/>
+<text class="m" x="462" y="120">A · B · C fazları</text>
+<!-- motor + diferansiyel -->
+<rect class="k" x="380" y="160" width="140" height="70" rx="10"/><text x="392" y="190">Motor +</text><text x="392" y="208">diferansiyel</text><text class="m" x="392" y="248">48 V · 1 kW</text>
+<!-- akslar -->
+<path id="t-ax-s" class="ln w" d="M380 195H140"/><path id="t-ax-g" class="ln w" d="M520 195H760"/>
+<g fill="#cbb98b"><circle cx="350" cy="195" r="8"/><circle cx="170" cy="195" r="8"/><circle cx="550" cy="195" r="8"/><circle cx="730" cy="195" r="8"/></g>
+<text class="m" x="200" y="182">kayar ara mil</text><text class="m" x="590" y="182">kayar ara mil</text>
+<text class="m" x="320" y="226">kardan</text><text class="m" x="530" y="226">kardan</text>
+<!-- tekerler -->
+<defs><clipPath id="t-cs"><rect x="96" y="140" width="44" height="110" rx="10"/></clipPath><clipPath id="t-cg"><rect x="760" y="140" width="44" height="110" rx="10"/></clipPath></defs>
+<rect x="96" y="140" width="44" height="110" rx="10" fill="#202127" stroke="#4a4b52"/>
+<g clip-path="url(#t-cs)"><path id="t-ts" class="ln w on" d="M118 120V270" style="stroke-width:40;opacity:.35;stroke-dasharray:4 10;animation-duration:var(--t,1s)"/></g>
+<rect x="760" y="140" width="44" height="110" rx="10" fill="#202127" stroke="#4a4b52"/>
+<g clip-path="url(#t-cg)"><path id="t-tg" class="ln w on" d="M782 120V270" style="stroke-width:40;opacity:.35;stroke-dasharray:4 10;animation-duration:var(--t,1s)"/></g>
+<text x="80" y="280">Sol arka</text><text id="t-vs" class="v" x="80" y="300">100</text>
+<text x="744" y="280">Sağ arka</text><text id="t-vg" class="v" x="744" y="300">100</text>
+<text class="m" x="80" y="318">göreli teker hızı</text>
+<!-- viraj göstergesi -->
+<defs><marker id="t-uc" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cbb98b"/></marker></defs><path id="t-yol" d="M450 420 Q450 340 450 300" fill="none" stroke="#cbb98b" stroke-width="5" stroke-linecap="round" marker-end="url(#t-uc)"/><text class="m" x="372" y="436">gidiş yönü</text>
+<text id="t-not" class="v" x="560" y="380"></text>
+</svg></div>
+<div class="ctl" data-s="tahrik"><button data-m="duz">Düz yol</button><button data-m="sol">Sola viraj</button><button data-m="sag">Sağa viraj</button><button data-m="rej">Rejeneratif fren</button></div>
+<div class="alt2"><div class="cap" id="cap-tahrik" aria-live="polite"></div>
+<div class="not"><h3>Anlatırken</h3><ul>
+<li>Virajda dış teker daha uzun yol gider; diferansiyel bu farkı karşılar, lastik sürtmez, enerji boşa gitmez.</li>
+<li>Kardan mafsal merkezleri arası 354 mm, en büyük açı 3,9°: açı küçük olduğu için hız dalgalanması önemsiz.</li>
+<li>Rejeneratif frenlemede motor jeneratör olur, enerji aküye döner. SEM-G4 simülasyonunda frenleme enerjisinin %59'u geri kazanıldı.</li>
+</ul></div></div>
+</div></section>
+
+<!-- ============ DİREKSİYON ============ -->
+<section id="direksiyon"><div class="band">
+<h2>Direksiyon: kremayer-pinyon, Ackermann ve otonom kavrama</h2>
+<p class="alt">Simit kolonu döndürür, pinyon kremayeri yana iter, rotlar tekerleri çevirir. Otonom modda bir step motor kayışla aynı kolonu çevirir; aradaki elektromanyetik kavrama enerjisizken açıktır, yani elektrik kesilince direksiyon tamamen sürücüye kalır.</p>
+<div class="fig"><svg id="sv-dir" viewBox="0 0 900 460" role="img" aria-label="Direksiyon üstten görünüş: kremayer, rotlar, Ackermann açılarıyla dönen ön tekerler, kolon ve step motor kavraması">
+<text class="m" x="430" y="26">aracın önü ↑</text>
+<line x1="300" y1="170" x2="600" y2="170" stroke="#3a3b40" stroke-width="10" stroke-linecap="round"/>
+<g id="d-tsol"><rect x="226" y="120" width="34" height="100" rx="9" fill="#202127" stroke="#cbb98b" stroke-width="1.6"/><line x1="260" y1="170" x2="300" y2="170" stroke="#6b6d74" stroke-width="6"/><line id="d-ksol" x1="300" y1="170" x2="330" y2="214" stroke="#d6d4cd" stroke-width="5" stroke-linecap="round"/></g>
+<g id="d-tsag"><rect x="640" y="120" width="34" height="100" rx="9" fill="#202127" stroke="#cbb98b" stroke-width="1.6"/><line x1="600" y1="170" x2="640" y2="170" stroke="#6b6d74" stroke-width="6"/><line x1="600" y1="170" x2="570" y2="214" stroke="#d6d4cd" stroke-width="5" stroke-linecap="round"/></g>
+<circle cx="300" cy="170" r="6" fill="#cbb98b"/><circle cx="600" cy="170" r="6" fill="#cbb98b"/>
+<line id="d-rs" x1="330" y1="214" x2="390" y2="236" stroke="#d6d4cd" stroke-width="4"/><line id="d-rg" x1="570" y1="214" x2="510" y2="236" stroke="#d6d4cd" stroke-width="4"/>
+<g id="d-kre"><rect x="384" y="228" width="132" height="16" rx="4" fill="#4a4b52"/><g stroke="#202127" stroke-width="2"><line x1="420" y1="230" x2="420" y2="242"/><line x1="430" y1="230" x2="430" y2="242"/><line x1="440" y1="230" x2="440" y2="242"/><line x1="450" y1="230" x2="450" y2="242"/><line x1="460" y1="230" x2="460" y2="242"/><line x1="470" y1="230" x2="470" y2="242"/><line x1="480" y1="230" x2="480" y2="242"/></g></g>
+<text class="m" x="396" y="222">kremayer ±48 mm</text>
+<g id="d-pin" class="hiz" style="transform-origin:450px 256px"><circle cx="450" cy="256" r="12" fill="#cbb98b"/><line x1="450" y1="246" x2="450" y2="266" stroke="#202127" stroke-width="3"/></g>
+<line x1="450" y1="268" x2="450" y2="380" stroke="#6b6d74" stroke-width="8"/><text class="m" x="462" y="300">kolon</text>
+<g id="d-simit" class="hiz" style="transform-origin:450px 400px"><circle cx="450" cy="400" r="40" fill="none" stroke="#d6d4cd" stroke-width="7"/><line x1="412" y1="400" x2="488" y2="400" stroke="#d6d4cd" stroke-width="5"/><circle cx="450" cy="360" r="5" fill="#f59e0b"/></g>
+<text x="372" y="456">Simit Ø320</text>
+<!-- otonom -->
+<rect class="k kv" x="640" y="300" width="120" height="56" rx="8"/><text x="652" y="324">Step motor</text><text class="m" x="652" y="342">NEMA 34</text>
+<g id="d-step" class="don dur" style="--t:.8s"><circle cx="620" cy="328" r="14" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="6 5"/></g>
+<path id="d-kayis" class="ln p ince" d="M606 318H520M606 338H520"/>
+<g id="d-kav"><rect id="d-kav1" class="hiz" x="496" y="308" width="8" height="40" rx="2" fill="#a78bfa"/><rect x="476" y="308" width="8" height="40" rx="2" fill="#6b6d74"/></g>
+<text x="520" y="380">Kavrama:</text><text id="d-kavd" class="v" x="594" y="380">açık</text>
+<text id="d-ac1" class="v" x="210" y="252"></text><text id="d-ac2" class="v" x="630" y="252"></text>
+<text class="m" x="60" y="80">iç teker daha çok döner</text><text class="m" x="60" y="96">(Ackermann ≈%70)</text>
+</svg></div>
+<div class="ctl" data-s="direksiyon"><button data-m="duz">Düz</button><button data-m="sol">Tam sola</button><button data-m="sag">Tam sağa</button><button data-m="oto">Otonom slalom</button></div>
+<div class="alt2"><div class="cap" id="cap-direksiyon" aria-live="polite"></div>
+<div class="not"><h3>Anlatırken</h3><ul>
+<li>Kremayer ±48 mm gittiğinde iç teker 23,6°, dış teker 20,7° döner; dış teker dönüş yarıçapı 5,65 m (şartname en fazla 6 m).</li>
+<li>Ackermann geometrisi iç tekeri daha çok çevirir, tekerler virajda sürtünmeden yuvarlanır.</li>
+<li>Kavrama enerjisizken açık: güç kesilirse step motor kolondan ayrılır, sürücü simidi serbestçe çevirir.</li>
+</ul></div></div>
+</div></section>
+
+<!-- ============ SÜSPANSİYON ============ -->
+<section id="suspansiyon"><div class="band">
+<h2>Süspansiyon: çift salıncak, coilover ve 0,37 kaldıraç oranı</h2>
+<p class="alt">Her köşede iki salıncak tekeri şaseye bağlar. Teker yukarı çıktığında salıncaklar şaseye bağlı mafsallarının etrafında döner ve coilover sıkışır. Amortisör salıncağın ortasına yakın bağlandığı için, teker hareketinin yaklaşık %37'si kadar sıkışır.</p>
+<div class="fig"><svg id="sv-sus" viewBox="0 0 900 430" role="img" aria-label="Ön sağ köşe önden görünüş: alt ve üst salıncak, dingil taşıyıcı, teker ve coilover">
+<rect x="60" y="120" width="170" height="210" rx="10" fill="#17181c" stroke="#3a3b40"/><text x="84" y="150">Şase</text>
+<path d="M190 120 L250 70 L300 70" fill="none" stroke="#3a3b40" stroke-width="8" stroke-linecap="round"/>
+<g id="s-ciz"></g>
+<text class="m" x="300" y="56">coilover üst bağlantısı</text>
+<text x="560" y="40">Teker hareketi</text><text id="s-v1" class="v" x="730" y="40">0 mm</text>
+<text x="560" y="64">Coilover</text><text id="s-v2" class="v" x="730" y="64">0 mm</text>
+</svg></div>
+<div class="ctl" data-s="suspansiyon"><button data-m="dur">Duruş</button><button data-m="tum">Tümsek +25 mm</button><button data-m="cuk">Çukur −25 mm</button><button data-m="yol">Bozuk yol</button></div>
+<div class="alt2"><div class="cap" id="cap-suspansiyon" aria-live="polite"></div>
+<div class="not"><h3>Anlatırken</h3><ul>
+<li>Çift salıncak, teker yukarı-aşağı giderken kamber ve iz değişimini küçük tutar; bump steer ≈0°.</li>
+<li>Coilover: DNM Burner 190×51, ön yay 300, arka 450 lb/in. Kaldıraç oranı ön 0,372, arka 0,367.</li>
+<li>Şekil ölçekli değildir; hareket anlaşılsın diye büyütülmüştür.</li>
+</ul></div></div>
+</div></section>
+
+<!-- ============ KONTROL ============ -->
+<section id="kontrol"><div class="band">
+<h2>Kontrol ağı: bir beyin, üç el, bir donanım freni</h2>
+<p class="alt">Jetson AGX Orin, LiDAR ve kameradan dünyayı görür, CAN hattına komut yollar. Üç STM32 kartı gaz, fren ve direksiyonu sürer. Acil durdurma sinyali ise yazılımı atlayıp doğrudan SEM-G4'e donanım hattından gider.</p>
+<div class="fig"><svg id="sv-kon" viewBox="0 0 900 494" role="img" aria-label="Kontrol ağı: sensörler Jetson'a, Jetson CAN üzerinden üç STM32 kartına, kartlar eyleyicilere bağlanır">
+<rect class="k" x="30" y="40" width="130" height="48" rx="8"/><text x="42" y="69">LiDAR JT128</text>
+<rect class="k" x="30" y="110" width="130" height="48" rx="8"/><text x="42" y="139">ZED 2i kamera</text>
+<path id="k-l" class="ln b ince veri" d="M160 64H330"/><path id="k-z" class="ln b ince veri" d="M160 134H330"/>
+<text class="m" x="200" y="56">Ethernet</text><text class="m" x="200" y="126">USB 3</text>
+<rect class="k kb" x="330" y="40" width="200" height="118" rx="10"/><text x="346" y="70">Jetson AGX Orin</text><text class="m" x="346" y="90">algılama · konum · plan</text>
+<path id="k-j" class="ln b ince veri" d="M430 158V230"/><text class="m" x="438" y="200">HOST_CMD</text>
+<line x1="60" y1="230" x2="840" y2="230" stroke="#60a5fa" stroke-width="5" opacity=".5"/><text class="m" x="720" y="220">CAN 500 kbit/s</text>
+<path id="k-c1" class="ln b ince veri" d="M150 230V290"/><path id="k-c2" class="ln b ince veri" d="M430 230V290"/><path id="k-c3" class="ln b ince veri" d="M710 230V290"/>
+<rect class="k" x="80" y="290" width="140" height="56" rx="8"/><text x="92" y="314">STM32 #1</text><text class="m" x="92" y="332">gaz · araç kartı</text>
+<rect class="k" x="360" y="290" width="140" height="56" rx="8"/><text x="372" y="314">STM32 #2</text><text class="m" x="372" y="332">fren kartı</text>
+<rect class="k" x="640" y="290" width="140" height="56" rx="8"/><text x="652" y="314">STM32 #3</text><text class="m" x="652" y="332">direksiyon kartı</text>
+<path id="k-u" class="ln a ince" d="M150 346V400"/><rect class="k ka" x="80" y="400" width="140" height="44" rx="8"/><text x="92" y="427">SEM-G4 → motor</text><text class="m" x="160" y="378">UART</text>
+<path id="k-f" class="ln p ince" d="M430 346V400"/><rect class="k kv" x="360" y="400" width="140" height="44" rx="8"/><text x="372" y="427">Fren motoru</text>
+<path id="k-d" class="ln p ince" d="M710 346V400"/><rect class="k kv" x="640" y="400" width="140" height="44" rx="8"/><text x="652" y="427">Step + kavrama</text>
+<rect class="k" x="246" y="292" width="96" height="52" rx="8"/><text x="256" y="315">Gaz</text><text class="m" x="256" y="333">pedalı</text><path id="k-p" class="ln w ince" d="M246 318H220"/>
+<rect class="k kr" x="620" y="76" width="160" height="48" rx="8"/><text x="632" y="105">Acil durdurma</text>
+<path id="k-e" class="ln r ince" d="M780 100H866V466H150V444"/><text class="m" x="470" y="484">ESTOP_IN · donanım hattı</text>
+<text x="560" y="200">Otonom lamba:</text><text id="k-lam" class="v" x="672" y="200">kapalı</text>
+</svg></div>
+<div class="ctl" data-s="kontrol"><button data-m="man">Manuel sürüş</button><button data-m="oto">Otonom döngü</button><button data-m="acil">Acil durdurma</button></div>
+<div class="alt2"><div class="cap" id="cap-kontrol" aria-live="polite"></div>
+<div class="not"><h3>Anlatırken</h3><ul>
+<li>Görevler ayrık: Jetson karar verir, STM32 kartları eyleyicileri sürer. Jetson çökse bile kartlar güvenli duruma geçer.</li>
+<li>Manuel sürüşte gaz pedalı potansiyometresi STM32 #1 üzerinden SEM-G4'e gider; Jetson devrede değildir.</li>
+<li>Acil durdurma hiçbir yazılıma sormaz: donanım hattı sürücüyü keser, kontaktör de gücü ayırır.</li>
+<li>STM32 kartlarının kesin modeli henüz seçilmedi; şema işlev düzeyindedir.</li>
+</ul></div></div>
+</div></section>
+
+<footer class="band">Kaynak: Vaccino v10 tasarım verisi (fren devresi v1, güç ve kontrol mimarisi v1, süspansiyon ve direksiyon kinematiği, SEM-G4 rev 0.2). Şemalar işlev şemasıdır, ölçekli değildir. OİB VACCİNO · 2026–2027</footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const on = (ids, v = true) => ids.forEach(i => { const e = document.getElementById(i); if (e) e.classList.toggle("on", v); });
+const cap = (s, h) => { $("#cap-" + s).innerHTML = h; };
+const zam = [];
+const temizle = () => { while (zam.length) clearTimeout(zam.pop()); };
+
+/* ---- FREN ---- */
+const fHat = ["f-p-on", "f-p-ar", "f-m-on", "f-m-ar", "f-o-on", "f-o-ar", "f-sinyal"];
+function fren(m) {
+  on(fHat, false);
+  const ped = $("#f-pedal"), bo = $("#f-bil-on"), ba = $("#f-bil-ar"), mot = $("#f-motor .don");
+  const g1 = $("#f-g1"), g2 = $("#f-g2"), oto = $("#f-oto");
+  const kal = v => $$("#f-kal .kal").forEach(k => k.style.transform = v ? "translateX(8px)" : "");
+  const pedalYolu = () => { on(["f-p-on", "f-p-ar", "f-o-on", "f-o-ar"]); ped.style.transform = "rotate(-14deg)"; bo.style.transform = ba.style.transform = "translateY(26px)"; g1.setAttribute("width", 100); };
+  const motorYolu = () => { on(["f-m-on", "f-m-ar", "f-o-on", "f-o-ar", "f-sinyal"]); mot.classList.remove("dur"); bo.style.transform = ba.style.transform = "translateY(-26px)"; g2.setAttribute("width", 90); };
+  ped.style.transform = ""; bo.style.transform = ba.style.transform = ""; mot.classList.add("dur"); g1.setAttribute("width", 0); g2.setAttribute("width", 0); kal(false);
+  if (m === "bos") { oto.textContent = "bekliyor"; cap("fren", "<b>Bekleme.</b> Hatlarda basınç yok, iki mekik valfin bilyesi ortada serbest. Kaliperler diske dokunmuyor."); }
+  if (m === "pedal") { pedalYolu(); kal(true); oto.textContent = "kapalı · manuel"; cap("fren", "<b>Sürücü frenliyor.</b> Pedal, ana silindir 1'i rijit çubukla iter. Ön (kırmızı) ve arka (yeşil) devrede basınç yükselir; mekik valflerin bilyesi motor tarafına itilir ve o girişi kapatır. Yağ dört kalipere gider."); }
+  if (m === "oto") { motorYolu(); kal(true); oto.textContent = "aktif"; cap("fren", "<b>Otonom frenliyor.</b> STM32 #2 motoru sürer; vidalı mil ana silindir 2'yi iter. Bu kez bilye pedal tarafına itilir: motorun basıncı pedal ana silindirine geri kaçamaz, pedal hareketsiz kalır."); }
+  if (m === "mud") {
+    motorYolu(); kal(true); oto.textContent = "aktif";
+    cap("fren", "<b>Sürücü müdahalesi, 1/2.</b> Araç otonom frenliyor…");
+    zam.push(setTimeout(() => {
+      on(["f-m-on", "f-m-ar", "f-sinyal"], false); mot.classList.add("dur"); g2.setAttribute("width", 0); pedalYolu(); g1.setAttribute("width", 120);
+      oto.textContent = "KAPANDI (412c)";
+      cap("fren", "<b>Sürücü müdahalesi, 2/2.</b> Sürücü pedala daha sert bastı: pedal hattının basıncı motorunkini geçti, bilyeler karşıya kaydı ve fren tamamen pedala geçti. Basınç sensörü bunu gördü; otonom mod kendini kapattı.");
+    }, 1900));
+  }
+}
+
+/* ---- GÜÇ ---- */
+const acik = [false, false, false, false];
+function gucCiz() {
+  const tamam = acik.every(a => !a);
+  $$("#sv-guc .anah").forEach((g, i) => $(".kol", g).style.transform = acik[i] ? "rotate(-32deg)" : "");
+  $("#g-kol").style.transform = tamam ? "" : "rotate(-30deg)";
+  $("#g-kdur").textContent = tamam ? "kapalı · güç var" : "AÇIK · güç kesildi";
+  on(["g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8", "g-9", "g-10"], tamam);
+  on(["g-1", "g-k"], true); on(["g-loop"], tamam);
+  $("#g-mot").classList.toggle("dur", !tamam);
+}
+const anahAd = ["İç acil stop", "Dış acil stop", "Ana anahtar", "BMS izin kontağı"];
+function guc(m) {
+  acik.fill(false);
+  const i = { ic: 0, dis: 1, bms: 3 }[m];
+  if (i !== undefined) acik[i] = true;
+  gucCiz();
+  if (m === "surus") cap("guc", "<b>Sürüş.</b> Dört anahtar da kapalı, bobin döngüsünden akım geçiyor (mavi); kontaktör çekili. Akım sigortadan, kontaktörden ve joulemetreden geçip baraya, oradan SEM-G4'e ve iki DC-DC dönüştürücüye dağılıyor.");
+  else cap("guc", `<b>${anahAd[i]} açıldı.</b> Seri döngü koptu, bobin enerjisiz kaldı ve normalde açık kontaktör kendi yayıyla açıldı. Motor, kartlar ve Jetson'ın gücü aynı anda kesildi. Yalnızca korna hattı canlı. Tekrar sürmek için anahtarı kapatın (şemada anahtara tıklayın).`);
+}
+$$("#sv-guc .anah").forEach(g => {
+  const t = () => { const i = +g.dataset.i; acik[i] = !acik[i]; gucCiz(); secDugme("guc", null);
+    cap("guc", acik.some(Boolean) ? `<b>Zincir açık:</b> ${anahAd.filter((_, k) => acik[k]).join(", ")}. Kontaktör açık, güç kesik.` : "<b>Bütün anahtarlar kapalı.</b> Bobin yeniden enerjilendi, kontaktör çekti, güç geri geldi."); };
+  g.addEventListener("click", t); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+  g.style.cursor = "pointer";
+});
+
+/* ---- TAHRİK ---- */
+function tahrik(m) {
+  const hiz = { duz: [100, 100], sol: [89, 111], sag: [111, 89], rej: [100, 100] }[m];
+  $("#t-ts").style.setProperty("--t", (100 / hiz[0]).toFixed(2) + "s"); $("#t-tg").style.setProperty("--t", (100 / hiz[1]).toFixed(2) + "s");
+  $("#t-vs").textContent = hiz[0]; $("#t-vg").textContent = hiz[1];
+  const ak = ["t-dc", "t-f1", "t-f2", "t-f3", "t-ax-s", "t-ax-g"];
+  on(ak); ak.forEach(i => document.getElementById(i).classList.toggle("ters", m === "rej"));
+  $("#t-yol").setAttribute("d", m === "sol" ? "M450 420 Q450 330 380 300" : m === "sag" ? "M450 420 Q450 330 520 300" : "M450 420 Q450 340 450 300");
+  $("#t-not").textContent = m === "rej" ? "enerji aküye dönüyor" : "";
+  const c = {
+    duz: "<b>Düz yol.</b> SEM-G4 aküdeki doğru akımı üç faza çevirir, motor döner. Diferansiyel gücü iki aksa eşit böler; iki arka teker aynı hızda.",
+    sol: "<b>Sola viraj.</b> Dıştaki sağ teker daha uzun yay çizer: diferansiyel sağ tekere daha çok, sol tekere daha az hız verir (örnek oran). Lastikler sürüklenmez.",
+    sag: "<b>Sağa viraj.</b> Bu kez dıştaki sol teker hızlanır, içteki sağ teker yavaşlar.",
+    rej: "<b>Rejeneratif fren.</b> Akış ters döner: tekerler motoru çevirir, motor jeneratör olur, SEM-G4 üretilen enerjiyi aküye geri basar. Simülasyonda frenleme enerjisinin %59'u geri kazanıldı."
+  }; cap("tahrik", c[m]);
+}
+
+/* ---- DİREKSİYON ---- */
+const D = { sol: [300, 170], sag: [600, 170], kol: [30, 44] };
+const rot = (p, c, a) => { const r = a * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(r) - y * Math.sin(r), c[1] + x * Math.sin(r) + y * Math.cos(r)]; };
+function dirCiz(sol, sag, s, otonom) {
+  $("#d-tsol").style.transform = `rotate(${sol}deg)`; $("#d-tsol").style.transformOrigin = "300px 170px";
+  $("#d-tsag").style.transform = `rotate(${sag}deg)`; $("#d-tsag").style.transformOrigin = "600px 170px";
+  const ks = rot([330, 214], D.sol, sol), kg = rot([570, 214], D.sag, sag);
+  $("#d-kre").setAttribute("transform", `translate(${s} 0)`);
+  const rs = $("#d-rs"), rg = $("#d-rg");
+  rs.setAttribute("x1", ks[0]); rs.setAttribute("y1", ks[1]); rs.setAttribute("x2", 390 + s); rg.setAttribute("x1", kg[0]); rg.setAttribute("y1", kg[1]); rg.setAttribute("x2", 510 + s);
+  $("#d-pin").style.transform = $("#d-simit").style.transform = `rotate(${s * 4}deg)`;
+  $("#d-ac1").textContent = sol ? Math.abs(sol).toFixed(1).replace(".", ",") + "°" : ""; $("#d-ac2").textContent = sag ? Math.abs(sag).toFixed(1).replace(".", ",") + "°" : "";
+  $("#d-kav1").style.transform = otonom ? "translateX(-12px)" : ""; $("#d-kavd").textContent = otonom ? "kapalı · motor bağlı" : "açık · motor ayrık";
+  $("#d-step").classList.toggle("dur", !otonom); on(["d-kayis"], otonom);
+}
+let dirT = null;
+function direksiyon(m) {
+  if (dirT) { clearInterval(dirT); dirT = null; }
+  const durum = { duz: [0, 0, 0], sol: [-23.6, -20.7, -36], sag: [20.7, 23.6, 36] };
+  if (m === "oto") {
+    let k = 0; const adim = () => { const d = [durum.sol, durum.duz, durum.sag, durum.duz][k++ % 4]; dirCiz(d[0] * .6, d[1] * .6, d[2] * .6, true); };
+    adim(); dirT = setInterval(adim, 1300);
+    cap("direksiyon", "<b>Otonom slalom.</b> Kavrama enerjilendi ve kapandı; STM32 #3 step motoru sürüyor, kayış kolonu çeviriyor. Simit de kolonla birlikte döner. Sürücü simidi tutarsa ya da güç kesilirse kavrama açılır.");
+    return;
+  }
+  const d = durum[m]; dirCiz(d[0], d[1], d[2], false);
+  cap("direksiyon", m === "duz" ? "<b>Düz.</b> Kremayer ortada, tekerler paralel. Kavrama açık: step motor kolona bağlı değil, direksiyon tamamen sürücüde."
+    : `<b>Tam ${m === "sol" ? "sola" : "sağa"}.</b> Kremayer 48 mm kaydı. İç teker 23,6°, dış teker 20,7° döndü: Ackermann sayesinde iki teker aynı merkez etrafında yuvarlanır. Dış teker dönüş yarıçapı 5,65 m.`);
+}
+
+/* ---- SÜSPANSİYON ---- */
+const P = { alt: [230, 300], ust: [230, 190], amUst: [300, 70] }, LA = 253, LU = 219, BUY = 2.2;
+function susCiz(h) {   // h: teker hareketi mm (yukarı +); şekil ölçekli değil
+  const dy = -h * BUY;
+  const aAlt = [P.alt[0] + Math.sqrt(LA * LA - dy * dy), P.alt[1] + dy];
+  const aUst = [P.ust[0] + Math.sqrt(LU * LU - dy * dy), P.ust[1] + dy];
+  const am = [P.alt[0] + (aAlt[0] - P.alt[0]) * .62, P.alt[1] + (aAlt[1] - P.alt[1]) * .62];
+  const tx = aAlt[0] + 80, ty = 250 + dy, zem = 345;
+  const L = Math.hypot(am[0] - P.amUst[0], am[1] - P.amUst[1]), ux = (am[0] - P.amUst[0]) / L, uy = (am[1] - P.amUst[1]) / L;
+  const n = 10, yay = Array.from({ length: n + 1 }, (_, i) => { const t = .12 + .62 * i / n, x = P.amUst[0] + (am[0] - P.amUst[0]) * t, y = P.amUst[1] + (am[1] - P.amUst[1]) * t, o = (i % 2 ? 12 : -12); return `${(x - uy * o).toFixed(1)},${(y + ux * o).toFixed(1)}`; }).join(" ");
+  $("#s-ciz").innerHTML = `
+  <path d="M60 ${zem} H${tx - 150} Q${tx} ${zem + 2 * dy} ${tx + 150} ${zem} H860" fill="none" stroke="#6b6d74" stroke-width="3"/>
+  <circle cx="${tx}" cy="${ty}" r="95" fill="#202127" stroke="#4a4b52" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="52" fill="none" stroke="#6b6d74" stroke-width="4"/><circle cx="${tx}" cy="${ty}" r="8" fill="#6b6d74"/>
+  <line x1="${(aAlt[0] + aUst[0]) / 2}" y1="${(aAlt[1] + aUst[1]) / 2}" x2="${tx}" y2="${ty}" stroke="#6b6d74" stroke-width="7"/>
+  <line x1="${aAlt[0]}" y1="${aAlt[1]}" x2="${aUst[0]}" y2="${aUst[1]}" stroke="#cbb98b" stroke-width="11" stroke-linecap="round"/>
+  <line x1="${P.alt[0]}" y1="${P.alt[1]}" x2="${aAlt[0]}" y2="${aAlt[1]}" stroke="#d6d4cd" stroke-width="8" stroke-linecap="round"/>
+  <line x1="${P.ust[0]}" y1="${P.ust[1]}" x2="${aUst[0]}" y2="${aUst[1]}" stroke="#d6d4cd" stroke-width="7" stroke-linecap="round"/>
+  <line x1="${P.amUst[0]}" y1="${P.amUst[1]}" x2="${P.amUst[0] + ux * L * .78}" y2="${P.amUst[1] + uy * L * .78}" stroke="#3d3e45" stroke-width="16" stroke-linecap="round"/>
+  <line x1="${P.amUst[0] + ux * L * .5}" y1="${P.amUst[1] + uy * L * .5}" x2="${am[0]}" y2="${am[1]}" stroke="#8a8c93" stroke-width="7" stroke-linecap="round"/>
+  <polyline points="${yay}" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="${P.alt[0]}" cy="${P.alt[1]}" r="7" fill="#cbb98b"/><circle cx="${P.ust[0]}" cy="${P.ust[1]}" r="7" fill="#cbb98b"/><circle cx="${P.amUst[0]}" cy="${P.amUst[1]}" r="7" fill="#cbb98b"/>
+  <circle cx="${aAlt[0]}" cy="${aAlt[1]}" r="6" fill="#cbb98b"/><circle cx="${aUst[0]}" cy="${aUst[1]}" r="6" fill="#cbb98b"/><circle cx="${am[0]}" cy="${am[1]}" r="6" fill="#f59e0b"/>
+  <text x="${tx + 108}" y="${ty + 5}">Teker</text>
+  <text class="m" x="250" y="${P.alt[1] + dy * .4 + 34}">alt salıncak 230 mm</text><text class="m" x="440" y="${P.ust[1] + dy * .7 - 18}">üst salıncak 199 mm</text>
+  <text class="m" x="${aUst[0] + 14}" y="${aUst[1] - 14}">dingil taşıyıcı</text>`;
+  $("#s-v1").textContent = (h > 0 ? "+" : "") + Math.round(h) + " mm";
+  $("#s-v2").textContent = h >= 0 ? `${Math.round(h * .37)} mm sıkışma` : `${Math.round(-h * .37)} mm uzama`;
+}
+let susRaf = null;
+function suspansiyon(m) {
+  if (susRaf) { cancelAnimationFrame(susRaf); susRaf = null; }
+  const hedef = { dur: 0, tum: 25, cuk: -25 }[m];
+  const azalt = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (m === "yol") {
+    const t0 = performance.now(); const f = t => { const s = (t - t0) / 1000; susCiz(18 * Math.sin(s * 3.1) + 7 * Math.sin(s * 7.3)); if (!azalt) susRaf = requestAnimationFrame(f); }; f(t0);
+    cap("suspansiyon", "<b>Bozuk yol.</b> Teker yol yüzeyini izler, şase sakin kalır. Yay enerjiyi depolar, amortisör onu ısıya çevirerek salınımı söndürür.");
+    return;
+  }
+  let h0 = parseFloat($("#s-v1").textContent) || 0; const t0 = performance.now();
+  const f = t => { const k = Math.min(1, (t - t0) / 600), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; susCiz(h0 + (hedef - h0) * e); if (k < 1 && !azalt) susRaf = requestAnimationFrame(f); else susCiz(hedef); }; f(t0);
+  cap("suspansiyon", m === "dur" ? "<b>Duruş.</b> Araç ağırlığı yayları önceden sıkıştırmış durumda; teker yolun ortalama yüksekliğinde."
+    : m === "tum" ? "<b>Tümsek, +25 mm.</b> Teker yukarı çıktı, iki salıncak şase mafsalları etrafında döndü. Coilover salıncağın ortasına yakın bağlı olduğu için yalnızca ≈9 mm sıkıştı: kaldıraç oranı 0,37."
+    : "<b>Çukur, −25 mm.</b> Teker aşağı indi, coilover uzadı ve tekeri yolla temasta tuttu.");
+}
+
+/* ---- KONTROL ---- */
+const kHat = ["k-l", "k-z", "k-j", "k-c1", "k-c2", "k-c3", "k-u", "k-f", "k-d", "k-p", "k-e"];
+function kontrol(m) {
+  on(kHat, false);
+  if (m === "man") { on(["k-p", "k-c1", "k-u"]); $("#k-lam").textContent = "kapalı"; cap("kontrol", "<b>Manuel sürüş.</b> Gaz pedalının potansiyometresi STM32 #1'e gider; kart UART üzerinden SEM-G4'e tork komutu yollar. Fren ve direksiyon tamamen mekanik; Jetson izler ama komut vermez."); }
+  if (m === "oto") { on(["k-l", "k-z", "k-j", "k-c1", "k-c2", "k-c3", "k-u", "k-f", "k-d"]); $("#k-lam").textContent = "yanıyor"; cap("kontrol", "<b>Otonom döngü.</b> LiDAR ve kamera verisi Jetson'a akar; Jetson aracın yerini bulur, yolu planlar ve CAN hattına HOST_CMD yollar. Üç kart komutu alır: #1 gazı, #2 fren motorunu, #3 step motoru sürer. Turuncu otonom lamba yanar."); }
+  if (m === "acil") { on(["k-e"]); $("#k-lam").textContent = "söndü"; cap("kontrol", "<b>Acil durdurma.</b> Butona basıldı: kırmızı donanım hattı SEM-G4'ün ESTOP girişini doğrudan keser, hiçbir yazılımı beklemez. Aynı anda kontaktör de açılır. Veri akışı durur."); }
+}
+
+/* ---- düğmeler ---- */
+const F = { fren, guc, tahrik, direksiyon, suspansiyon, kontrol };
+function secDugme(s, m) { $$(`.ctl[data-s="${s}"] button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); }
+$$(".ctl").forEach(c => c.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const s = c.dataset.s; if (s === "fren") temizle();
+  secDugme(s, b.dataset.m); F[s](b.dataset.m);
+}));
+const bas = { fren: "pedal", guc: "surus", tahrik: "duz", direksiyon: "sol", suspansiyon: "tum", kontrol: "oto" };
+for (const s in bas) { secDugme(s, bas[s]); F[s](bas[s]); }
+}
+</script>
+</body>
+</html>
