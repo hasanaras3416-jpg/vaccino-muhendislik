@@ -126,3 +126,33 @@ then stops while the car drives away.
 
 ## Dürüstlük notu
 Bu video yapay zekâ ile üretilmiş bir **görselleştirmedir**, aracın fotoğrafı değildir. Sponsorlara ya da sosyal medyada paylaşırken "yapay zekâ ile üretilmiş tasarım görselleştirmesi" diye belirtin. Yarışma raporlarında gerçek fotoğraf yerine kullanmayın. Görüntülerdeki malzeme, yansıma ve ölçek modelin yorumudur; ölçülü tasarım verisi için `export/vaccino_v10/` geçerlidir.
+
+---
+
+## 8. Far patlaması → lens parlaması → sahne ışıkları (11 Ara)
+Dosyalar: `cekim_8_far_patlamasi/`. İlk Flow videosunun son karesi (`bitis_karesi_aydinlik.png`) ve onun karartılmış hâli (`baslangic_karesi_karanlik.png`).
+
+**Yol A (önerilen): Frames to Video, başlangıç + bitiş karesi.** Başlangıç = karanlık kare, bitiş = aydınlık kare. Araç iki karede birebir aynı olduğu için tasarım kaymaz.
+
+```
+Static camera, low front three-quarter close-up of the car, exactly as in the frames. Timeline, 8 seconds:
+0.0–1.5 s: almost total darkness, only a faint silhouette of the car and a soft hum.
+1.5 s: the slim claw-shaped LED headlights ignite instantly with a sharp white flash and a thin amber strip. The beam
+hits the lens: a strong cinematic anamorphic lens flare, a long horizontal blue-white streak across the whole frame with
+soft bloom and ghosts, which then settles to a steady glow over about one second.
+3.0–7.0 s: the ceiling LED light strips switch on one by one, row after row from the back of the room towards the
+camera, each with a crisp click, progressively revealing the carbon-fiber body, the gold grille and the reflections on
+the floor.
+7.0–8.0 s: fully lit showroom, headlights still on, the camera holds still.
+Keep the car exactly the same as in the frames: same grille, headlights, wheels and roof sensor.
+Photorealistic live-action, cinema camera, 35 mm anamorphic lens, film grain, 24 fps.
+Audio: silence, then a deep bass hit with an electric whoosh when the headlights ignite, then rhythmic metallic clicks of
+the ceiling lights, a low cinematic drone underneath. No music, no voice.
+Avoid: changing the car, extra lights on the car, the car moving, text, logos, flicker of the whole image.
+```
+
+**Yol B: Ingredients / Text to Video** (kare kullanmadan). Başına "Araç tanımı" bloğunu ekleyip yukarıdaki istemin "exactly as in the frames" ifadelerini "as in the reference images" yapın. Referans: `07_koyu_on_uc_ceyrek.jpg`, `01_on_uc_ceyrek.jpg`, `04_on.jpg`.
+
+**Daha güçlü parlama için tam ön açı:** Farlar doğrudan lense baktığında parlama en etkili olur. Bunun için Adım 1'de `04_on.jpg`'den gece showroom fotoğrafı üretip bitiş karesi olarak kullanın, istemde "low front three-quarter" yerine "low head-on front view" yazın.
+
+İpucu: Parlama ya da ışık sırası tutmazsa zaman çizelgesini sadeleştirin (yalnızca 0–2 s, 2–3 s, 3–8 s). Model kısa ve net zaman cümlelerini daha iyi izliyor.
