@@ -204,7 +204,7 @@ def corner(ad, side, teker=True):
     add(alt, f"alt_salincak_{tag}", "#d97706")
     ust = cyl(h["UF"], UBJc, 10) + cyl(h["UR"], UBJc, 10)
     ust += yuva(h["UF"]) + yuva(h["UR"]) + catal(h["UBJ"], (h["UF"] + h["UR"]) / 2) + takviye(UBJc, h["UF"], h["UR"], 45.0)
-    ri_alt = 9.5 if ad == "on" else 10.0                           # B3 (12 Ara, kaptan onayı): ön alt bacaklar Ø25×3 (arka Ø25×2,5)
+    ri_alt = 9.0 if ad == "on" else 10.0                           # B3 (12 Ara, kaptan kararı a): ön alt bacaklar Ø25×3,5 (arka Ø25×2,5)
     alt = alt - bosalt(h["LF"], LBJc, ri_alt) - bosalt(h["LR"], LBJc, ri_alt) - bosalt(Pf, Pr, 8, 0.15, 0.15)
     ust = ust - bosalt(h["UF"], UBJc, 8) - bosalt(h["UR"], UBJc, 8)
     for k in ("LF", "LR", "UF", "UR"):                              # yuvalarda M10 geçiş deliği

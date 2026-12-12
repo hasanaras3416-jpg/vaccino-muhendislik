@@ -70,5 +70,27 @@
   ],
   "not_birlesim": "düz taban plakası yuvarlak boruya çizgi temasla oturuyor; gerçek köşe kaynağı (a≥4) bu çentiği yumuşatır, model bunu göstermiyor",
   "sonuc": "İyileşti ama hedef 2'ye ulaşmadı (boru 1,84, kulak çevresi ≈1,7). Seçenekler kaptana: (a) Ø25×3,5 boru [Hesap: kesit modülü ×1,10 → boru SF ≈2,0]; (b) düz taban plakası yerine boruyu saran 3 mm sarma levha (A2'deki gibi); (c) olduğu gibi, 3 g + 0,8 g aşırı yük senaryosunda SF 1,7–1,8 kabul."
+ },
+ "alt_salincak_v11_B3a": {
+  "degisiklik": "B3 kaptan kararı a (12 Ara akşam): ön alt salıncak bacakları Ø25×3,5 (+ R5 taban plakası köşeleri, B2 kulak ekseni)",
+  "calisma": "alt_salincak_calisma_B3a_h.json (aynı yük ve sınır koşulu; 4,5 mm → 3,88 mm otomatik inceltme)",
+  "tepe_MPa": 644.9,
+  "tepe_konumu": "kulak plakası–taban plakası keskin kenarı (kaynak dikişi yok, tekillik)",
+  "boru_govdesi_MPa": 155,
+  "boru_SF": 2.29,
+  "kulak_cevresi_10_25mm_MPa": [
+   179,
+   199
+  ],
+  "kulak_cevresi_SF": [
+   1.78,
+   1.98
+  ],
+  "taban_plakasi_boru_birlesimi_MPa": [
+   213,
+   225
+  ],
+  "taban_birlesimi_SF": 1.6,
+  "sonuc": "Boru gövdesi hedef 2'yi sağlıyor (SF 2,29). Kulak çevresi ≈1,8–2,0. Taban plakası–boru birleşiminde düz plaka yuvarlak boruya çizgi temasla oturduğu için 1,6 görünüyor; gerçek köşe kaynağı (a4, sürekli) bunu yumuşatır, model göstermiyor. İmalatta: a4 sürekli dikiş, kaynak ucu taşlanır, penetrant."
  }
 }

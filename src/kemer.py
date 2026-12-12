@@ -69,9 +69,9 @@ def omuz(sz):
 def bel(sz):
     yar = KL.olcu(R_[int(np.argmin(np.abs(R_[:, 0] - 1545) + 1000 * (R_[:, 0] > 1590)))])
     w = yar[0] + 5.0
-    anc = np.array([1150 + (600 - 215) / 1200 * 1000.0, BEL_DELIK_Y, sz * 214.0])     # A2 kulağının deliği, kayış plakanın iç yüzünde
+    anc = np.array([1150 + (600 - 215) / 1200 * 1000.0, BEL_DELIK_Y, sz * 215.5])     # A2 kulağının deliği; kayış ucu düz, plakanın iç yüzüne yaslı (kalınlık z'de)
     ys = 69.0; xs = 1534.0
-    pts = [(anc, [1, 0, 0]), (np.array([xs, ys - 25, sz * (w + 24)]), [0, 1, 0]), (np.array([xs, ys, sz * (w + 16)]), [0, 1, 0]),
+    pts = [(anc, [0, 1, 0]), (np.array([xs, ys - 25, sz * (w + 24)]), [0, 1, 0]), (np.array([xs, ys, sz * (w + 16)]), [0, 1, 0]),
            (np.array([xs, ys, sz * (w - 4)]), [0, 1, 0])]
     p, n = yuzey(1520); pts.append((np.r_[p, sz * (w - 25)], [1, 0, 0]))
     p, n = yuzey(TOKA_X + 15); pts.append((np.r_[p, sz * 120.0], [1, 0, 0])); p, n = yuzey(TOKA_X + 5); pts.append((np.r_[p, sz * 45.0], [1, 0, 0]))
@@ -95,7 +95,7 @@ def toka():
     s.label = "kemer_toka_doner_kilit"; s.color = "#9ca3af"; return s
 
 KULAK = dict(t=6.0, R=20.0, delik=11.0, takviye=3.0, takviye_boy=60.0)   # A2 (12 Ara, kaptan onayı): 6 mm 6061-T6 + 3 mm takviye
-BEL_DELIK_Y, BACAK_DELIK_Y = 35.0, 32.0                                    # delik merkezleri (somun/baş boruya değmez)
+BEL_DELIK_Y, BACAK_DELIK_Y = 42.0, 32.0                                    # delik merkezleri (somun/baş boruya değmez)
 
 def _takviye(p, u, yon_kes):
     """Boruyu saran 3 mm takviye levhası (boru Ø30): p boru ekseninde, u eksen; yon_kes: levhanın kaldığı yarım uzay kutusu."""

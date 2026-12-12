@@ -35,7 +35,7 @@ def sec(ad, tol=0.05):
     L = [temiz(p, tol) for p in PAR[ad]]
     s = L[0] if len(L) == 1 else bd.Compound(L)
     return s.rotate(bd.Axis.X, 90)
-REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3 + R5, B2 KULAK EKSENİ (KAPTAN ONAYI)")]
+REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3,5 + R5, B2 KULAK EKSENİ (KAPTAN KARARI)")]
 ORT = dict(author="OİB VACCİNO", revision="B", revisions=REV, general_tolerance="ISO 2768-m")
 ORTAK = ["SOL PARÇA; SAĞ PARÇA AYNA (Z → −Z). 2 SOL + 2 SAĞ.",
          "İÇ PİVOTLAR v5 HARDPOINT (out/susp_kinematik_v5.json); DIŞ UÇ GE 10 E ROTİL YUVASI Ø19 H7 (v11, DEVIR/14).",
@@ -57,10 +57,10 @@ def salincak(ad, no, baslik, malz, ek, pts, tol=0.05, gizli=True):
         return s
     f.__name__ = ad
     return f
-alt = salincak("alt_salincak_v11_on_sol", "210", "ALT SALINCAK ÖN SOL (v11)", "E355+N Ø25×3 / Ø20×2 BORU, S355 KULAK",
-               ["B3: BACAK BORULARI Ø25×3 EN 10305-1 E355+N; BAĞ BORUSU Ø20×2. KULAK TABAN PLAKASI 6 mm, KÖŞELER R5; DİK KULAKLAR 4 mm S355.",
+alt = salincak("alt_salincak_v11_on_sol", "210", "ALT SALINCAK ÖN SOL (v11)", "E355+N Ø25×3,5 / Ø20×2 BORU, S355 KULAK",
+               ["B3: BACAK BORULARI Ø25×3,5 EN 10305-1 E355+N; BAĞ BORUSU Ø20×2. KULAK TABAN PLAKASI 6 mm, KÖŞELER R5; DİK KULAKLAR 4 mm S355.",
                 "B2: AMORTİSÖR KULAĞI DELİK EKSENİ COILOVER EKSENİNE DİK (x EKSENİNDEN 4,4°), FİKSTÜR PİMİYLE.",
-                "FEA (3 g + 0,8 g FREN, out/fea_v11/ozet.json): BORU SF 1,84, KULAK ÇEVRESİ ≈1,7; HEDEF 2'NİN ALTINDA, KAPTAN KARARI (DEVIR/14 §F)."], ("LF", "LR", "LBJ"))
+                "FEA (3 g + 0,8 g FREN, out/fea_v11/ozet.json): BORU SF 2,29; KULAK ÇEVRESİ 1,8–2,0. KULAK TABANI a4 SÜREKLİ KÖŞE DİKİŞİ, UÇLAR TAŞLANIR."], ("LF", "LR", "LBJ"))
 ust = salincak("ust_salincak_v11_on_sol", "220", "ÜST SALINCAK ÖN SOL (v11)", "E355+N DİKİŞSİZ ÇELİK BORU",
                ["BORULAR Ø20×2 EN 10305-1 E355+N.", "YÜK KÜÇÜK (UBJ 0,51 kN); FEA YAPILMADI, EL HESABI SF >50 (DEVIR/13).", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ (BORU KESİŞİM KENARLARI ÇİZİMİ BOZUYOR)."], ("UF", "UR", "UBJ"), gizli=False)
 
