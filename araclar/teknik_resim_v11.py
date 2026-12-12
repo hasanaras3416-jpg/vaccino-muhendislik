@@ -35,7 +35,7 @@ def sec(ad, tol=0.05):
     L = [temiz(p, tol) for p in PAR[ad]]
     s = L[0] if len(L) == 1 else bd.Compound(L)
     return s.rotate(bd.Axis.X, 90)
-REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3,5 + R5, B2 KULAK EKSENİ (KAPTAN KARARI)")]
+REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3,5+R5, B2 KULAK EKSENİ")]
 ORT = dict(author="OİB VACCİNO", revision="B", revisions=REV, general_tolerance="ISO 2768-m")
 ORTAK = ["SOL PARÇA; SAĞ PARÇA AYNA (Z → −Z). 2 SOL + 2 SAĞ.",
          "İÇ PİVOTLAR v5 HARDPOINT (out/susp_kinematik_v5.json); DIŞ UÇ GE 10 E ROTİL YUVASI Ø19 H7 (v11, DEVIR/14).",
