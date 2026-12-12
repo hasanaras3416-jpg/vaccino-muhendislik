@@ -1,0 +1,28 @@
+{
+ "aciklama": "Ön köşe v11 birleşik yaylanma × direksiyon çakışma taraması (12 Ara 2026, 08 madde 5 kalan işi).",
+ "poz_sayisi": 110,
+ "yaylanma_mm": [
+  -25,
+  25
+ ],
+ "kremayer_mm": [
+  -54.2,
+  47.6
+ ],
+ "cift_sayisi": 444,
+ "statik_temaslar": {
+  "GE10E_dis_bilezik_alt | GE10E_ic_bilezik_alt": 1.6,
+  "GE10E_dis_bilezik_ust | GE10E_ic_bilezik_ust": 1.6
+ },
+ "cakisma_sayisi": 1,
+ "cakismalar": {
+  "porya_v11_on | rot_on": {
+   "artis_mm3": 80.1,
+   "yaylanma_mm": 25.0,
+   "kremayer_mm": 47.6,
+   "donus_derece": 24.1
+  }
+ },
+ "sure_s": 12,
+ "yorum": "Tek bulgu porya–rot (80 mm³, +25 mm ve tam dönüş): rot başı gövdesinin üst yüzü porya kolunun alt yüzüne yaslı modellenmiş; mafsal eğimi (rot_dis 10,4°, out/mafsal_aci_v11.json) gövde kenarını ≈2 mm kaldırınca kola değiyor. Gerçek parçada iç bilezik gövdeden yan başına 1,25 mm taşar (≈6° serbest); 10,4° için ≥2,5 mm yüksek açılı ara burç gerekli. Bump steer kararıyla birlikte çözülecek (rot gözünü TRo'ya taşıma + iki yanda ara burç). Porya cebi yaylanma×direksiyon doğrultularıyla genişletildi (v11 ilk sürüm yalnız direksiyonu tarıyordu)."
+}

@@ -81,13 +81,29 @@ def porya_v11(ad="on"):
         ust = J + n * 21 + K * sg * 40                                  # köprüden somunun üstünden porya koluna
         p = p + cyl(J + n * 21 + K * sg * 12, ust, 9.0) + cyl(ust, J + d * 56, 9.0) + bd.Solid.make_sphere(9.0).moved(bd.Location(tuple(ust)))
         p = p - cyl(J - K * 40, J + K * 40, 5.2)                        # M10 cıvata deliği (eksen K)
-    # rot gövdesi geçişi: direksiyon aralığında rotun poryaya göre açısı değişir → boşluğu ±30° tara
-    from scipy.spatial.transform import Rotation
-    tro = H["TRo"]; re_ = tro - [0, 13.0, 0]; dtr = (H["TRi"] - tro) / np.linalg.norm(H["TRi"] - tro)
-    for a in range(-30, 31, 5):
-        dd = Rotation.from_rotvec(np.radians(a) * K).as_matrix() @ dtr
+    # rot gövdesi geçişi: rotun poryaya göre doğrultusu direksiyon VE yaylanmayla değişir (v11 ilk sürüm yalnız direksiyonu ±30°
+    # tarıyordu → +25 mm ve tam dönüşte rot cep kenarına değdi, araclar/kose_tarama_v11.py). Cep, yaylanma ±25 × tam dönüş
+    # ızgarasındaki gerçek rot doğrultularıyla (porya çatısında) açılır.
+    re_ = H["TRo"] - [0, 13.0, 0]
+    for dd in rot_dogrultulari():
         p = p - cyl(re_, re_ + dd * 45, 9.5)
     p = tek(p); return p
+
+def rot_dogrultulari():
+    """Porya çatısında rot doğrultusu (gözden kremayere), yaylanma {−25, 0, +25} × kremayer 9 konum (±23,6° ve %3 pay)."""
+    sys.path.insert(0, str(ROOT / "araclar"))
+    import mafsal_aci as MA
+    from scipy.optimize import brentq
+    k = MA.Kose("on"); t0 = k.poz(0.0, 0.0)["toe"]
+    r1 = brentq(lambda r: k.poz(0.0, r)["toe"] - (t0 - 1.03 * MA.DONUS_IC), -88, 88)
+    r2 = brentq(lambda r: k.poz(0.0, r)["toe"] - (t0 + 1.03 * MA.DONUS_IC), -88, 88)
+    out = []
+    for dy in (-25.0, 0.0, 25.0):
+        for r in np.linspace(min(r1, r2), max(r1, r2), 9):
+            try: q = k.poz_yay(dy, r)
+            except ValueError: continue                                  # kinematik sınır dışı (rot boyu yetmiyor)
+            d = q["R"].T @ (q["TRi"] - q["re"]); out.append(d / np.linalg.norm(d))
+    return out
 
 def civata(J):
     return (cyl(J - K * (CATAL_G / 2 + PLAKA_T + 6.4), J + K * (CATAL_G / 2 + PLAKA_T + 12), 5.0)
