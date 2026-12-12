@@ -119,9 +119,10 @@ for w, h in ((800, 500), (500, 800)):
                 pay = float(st.query(np.array(sp))[0].min())
                 if en_iyi is None or pay > en_iyi["sase_payi_mm"]: en_iyi = dict(yon="yatay" if w > h else "dikey", merkez=[float(cx), float(cy)], sase_payi_mm=round(pay, 1))
 R["46d_kapi_sablonu"] = dict(sonuc=en_iyi, gecti=en_iyi is not None, not_="Şablon hem kabuk kapı çizgisinin (derz dahil) içinde hem de yan şase borularının (|Z|>400) yan izdüşümüyle kesişmeden; pay = şablon kenarı ile en yakın boru yüzeyi")
-# ---- 46h bagaj 500×400×200 (x2167–2667, y316–716, z±100): boş mu, yukarı çıkış yolu
-bag = trimesh.creation.box(extents=[500, 400, 200]); bag.apply_translation([2417, 516, 0])
-yol = trimesh.creation.box(extents=[500, 400, 200]); yol.apply_translation([2417, 516 + 500, 0])
+# ---- 46h bagaj 500 (uzunluk x) × 400 (yükseklik y) × 200 (genişlik z): v11 A1 yeri x2265–2765, y320–720, z±100
+# (src/bagaj_46h.py BAG); boş mu, yukarı çıkış yolu. Sökülebilir boru (sase_46h_sokulebilir_boru) ve M8 cıvataları sökülü sayılır.
+bag = trimesh.creation.box(extents=[500, 400, 200]); bag.apply_translation([2515, 520, 0])
+yol = trimesh.creation.box(extents=[500, 400, 200]); yol.apply_translation([2515, 520 + 500, 0])
 def kesisen(m, haric=()):
     out = []
     for a in hepsi:
@@ -135,9 +136,11 @@ def kesisen(m, haric=()):
             elif np.any(m.contains(P[a].vertices)): out.append((a, "kapalı değil, köşe içeride"))
         except Exception as e: out.append((a, "ölçülemedi"))
     return out
-R["46h_bagaj"] = dict(hacimde_parca=kesisen(bag), yukari_cikis_yolunda=kesisen(yol, ("bagaj_", "cam_arka")),
-                      not_="Yol = bagaj kutusunun 500 mm yukarısı; bagaj paneli (arka cam) ve mandalları sökülmüş sayılır")
-R["46h_bagaj"]["gecti"] = bool(not R["46h_bagaj"]["hacimde_parca"] and not R["46h_bagaj"]["yukari_cikis_yolunda"])
+SOKULU = ("sase_46h_sokulebilir_boru", "civata_M8_46h")
+R["46h_bagaj"] = dict(hacimde_parca=kesisen(bag, SOKULU), yukari_cikis_yolunda=kesisen(yol, ("bagaj_", "cam_arka") + SOKULU),
+                      taban_ve_yan_duvar=bool(bas("bagaj_kabi_46h")),
+                      not_="Yol = bagaj kutusunun 500 mm yukarısı; bagaj paneli (arka cam), mandalları ve sökülebilir boru (A1) sökülmüş sayılır")
+R["46h_bagaj"]["gecti"] = bool(not R["46h_bagaj"]["hacimde_parca"] and not R["46h_bagaj"]["yukari_cikis_yolunda"] and R["46h_bagaj"]["taban_ve_yan_duvar"])
 # ---- 46j çeki kancası gövde altında
 k = bas("cekme_kancasi")
 if k:

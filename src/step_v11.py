@@ -25,7 +25,7 @@ def _ayir():
     return [p for p in P if A10.L(p) not in kab], [p for p in P if A10.L(p) in kab]
 
 GRUPLAR = [
-    ("01a_sase_saclar", ("sase", "taban_saci", "bolme_saci", "cekme_kancasi", "aku_tepsi")),
+    ("01a_sase_saclar", ("sase", "taban_saci", "bolme_saci", "cekme_kancasi", "aku_tepsi", "bagaj_kabi")),
     ("01b_suspansiyon_direksiyon_teker", ("alt_salincak", "ust_salincak", "rot_", "coilover", "amortisor", "porya", "rulman", "gobek", "jant",
                                           "lastik", "fren_disk", "disk_", "kaliper", "kremayer", "direksiyon", "teker_", "salincak", "pinyon", "kolon", "rotil_")),
     ("01c_tahrik_fren_enerji", ("P", "motor", "aks", "fren", "aku", "BMS", "joulemetre", "ADC", "semg4", "kablolar", "isik_korna", "montaj_braketi", "kontaktor")),

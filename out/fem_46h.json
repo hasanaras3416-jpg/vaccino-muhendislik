@@ -1,0 +1,310 @@
+{
+ "takili": {
+  "boru_m": 54.01,
+  "durumlar": [
+   {
+    "durum": "Tam araç 1g statik",
+    "vm_maks": 26.2,
+    "SF_min": 3.93,
+    "kritik": "kaynak @ [2150.0, 0.0, -505.0] ([1850.0, 0.0, -240.0]→[2150.0, 0.0, -505.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 26.2,
+    "u_maks": 3.08,
+    "koltuk_cokme": 2.82
+   },
+   {
+    "durum": "Tam araç 3g çukur",
+    "vm_maks": 78.5,
+    "SF_min": 1.31,
+    "kritik": "kaynak @ [2150.0, 0.0, -505.0] ([1850.0, 0.0, -240.0]→[2150.0, 0.0, -505.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 78.5,
+    "u_maks": 9.24,
+    "koltuk_cokme": 8.47
+   },
+   {
+    "durum": "1g + 0.8g fren",
+    "vm_maks": 25.0,
+    "SF_min": 4.12,
+    "kritik": "kaynak @ [2150.0, 0.0, 505.0] ([2150.0, 0.0, 505.0]→[1850.0, 0.0, 240.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 25.0,
+    "u_maks": 3.01
+   },
+   {
+    "durum": "1g + 0.8g viraj",
+    "vm_maks": 30.2,
+    "SF_min": 3.41,
+    "kritik": "kaynak @ [2150.0, 0.0, 505.0] ([2150.0, 0.0, 505.0]→[1850.0, 0.0, 240.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 30.2,
+    "u_maks": 3.09
+   },
+   {
+    "durum": "Burulma 500 N·m (tek teker kalkması ≈ ön aks yükü × iz/2)",
+    "vm_maks": 47.6,
+    "SF_min": 2.16,
+    "kritik": "kaynak @ [770.0, 0.0, -250.0] ([770.0, 0.0, -250.0]→[838.0, 0.0, -313.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 47.6,
+    "u_maks": 5.53,
+    "K_burulma": 706.0,
+    "aci": 0.709
+   },
+   {
+    "durum": "Eğilme 1000 N koltukta",
+    "vm_maks": 27.2,
+    "SF_min": 3.79,
+    "kritik": "kaynak @ [2150.0, 0.0, -505.0] ([1850.0, 0.0, -240.0]→[2150.0, 0.0, -505.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 27.2,
+    "u_maks": 3.24,
+    "K_egilme": 395.0
+   },
+   {
+    "durum": "Madde 26d 700 N arka halka tepe ortası ↓",
+    "vm_maks": 50.0,
+    "SF_min": 3.35,
+    "kritik": "kaynak @ [2150.0, 885.0, -250.0] ([2150.0, 885.0, -250.0]→[2150.0, 885.0, 0.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 30.8,
+    "u_maks": 0.97,
+    "yuk_sehim": 0.97
+   },
+   {
+    "durum": "Madde 26d 700 N ön halka tepe ortası ↓",
+    "vm_maks": 60.1,
+    "SF_min": 3.08,
+    "kritik": "kaynak @ [1560.0, 850.0, -300.0] ([1560.0, 850.0, 0.0]→[1560.0, 850.0, -300.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 33.5,
+    "u_maks": 3.47,
+    "yuk_sehim": 3.47
+   },
+   {
+    "durum": "Madde 26d 700 N çatı X düğümü ↓",
+    "vm_maks": 37.7,
+    "SF_min": 2.73,
+    "kritik": "kaynak @ [1680.0, 871.0, 0.0] ([1560.0, 850.0, -300.0]→[1680.0, 871.0, 0.0])",
+    "kritik_grup": "D13 çatı ön yarı X (B paketi)",
+    "vm_kritik": 37.7,
+    "u_maks": 2.85,
+    "yuk_sehim": 2.85
+   },
+   {
+    "durum": "Madde 26d 700 N çatı ortası (X yok) ↓",
+    "vm_maks": 60.6,
+    "SF_min": 1.7,
+    "kritik": "kaynak @ [1800.0, 892.0, 300.0] ([1800.0, 892.0, 300.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 60.6,
+    "u_maks": 2.79,
+    "yuk_sehim": 2.79
+   },
+   {
+    "durum": "Madde 26d 700 N çatı yan rayı ortası ↓",
+    "vm_maks": 60.6,
+    "SF_min": 1.7,
+    "kritik": "kaynak @ [1800.0, 892.0, 300.0] ([1800.0, 892.0, 300.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 60.6,
+    "u_maks": 2.79,
+    "yuk_sehim": 2.79
+   },
+   {
+    "durum": "Madde 26d 700 N arka halka köşe → yanal",
+    "vm_maks": 31.3,
+    "SF_min": 3.29,
+    "kritik": "kaynak @ [2680.0, 722.0, 225.0] ([2680.0, 722.0, -225.0]→[2680.0, 722.0, 225.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 31.3,
+    "u_maks": 3.43,
+    "yuk_sehim": 3.43
+   },
+   {
+    "durum": "Madde 26d 700 N ön halka köşe → yanal",
+    "vm_maks": 33.0,
+    "SF_min": 3.12,
+    "kritik": "kaynak @ [2150.0, 885.0, -250.0] ([1800.0, 892.0, -300.0]→[2150.0, 885.0, -250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 33.0,
+    "u_maks": 5.66,
+    "yuk_sehim": 5.66
+   },
+   {
+    "durum": "Madde 26d 700 N arka halka köşe → boyuna",
+    "vm_maks": 25.9,
+    "SF_min": 3.98,
+    "kritik": "kaynak @ [2150.0, 885.0, 250.0] ([1800.0, 892.0, 300.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 25.9,
+    "u_maks": 1.97,
+    "yuk_sehim": 1.2
+   },
+   {
+    "durum": "Madde 26d 700 N ön halka köşe → boyuna",
+    "vm_maks": 31.3,
+    "SF_min": 3.29,
+    "kritik": "kaynak @ [1560.0, 850.0, 300.0] ([1560.0, 850.0, 300.0]→[1800.0, 892.0, 300.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 31.3,
+    "u_maks": 2.29,
+    "yuk_sehim": 2.29
+   }
+  ]
+ },
+ "sokulu": {
+  "boru_m": 53.56,
+  "durumlar": [
+   {
+    "durum": "Tam araç 1g statik",
+    "vm_maks": 26.0,
+    "SF_min": 3.97,
+    "kritik": "kaynak @ [2150.0, 0.0, -505.0] ([1850.0, 0.0, -240.0]→[2150.0, 0.0, -505.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 26.0,
+    "u_maks": 3.11,
+    "koltuk_cokme": 2.85
+   },
+   {
+    "durum": "Tam araç 3g çukur",
+    "vm_maks": 77.9,
+    "SF_min": 1.32,
+    "kritik": "kaynak @ [2150.0, 0.0, -505.0] ([1850.0, 0.0, -240.0]→[2150.0, 0.0, -505.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 77.9,
+    "u_maks": 9.33,
+    "koltuk_cokme": 8.55
+   },
+   {
+    "durum": "1g + 0.8g fren",
+    "vm_maks": 24.8,
+    "SF_min": 4.16,
+    "kritik": "kaynak @ [2150.0, 0.0, 505.0] ([2150.0, 0.0, 505.0]→[1850.0, 0.0, 240.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 24.8,
+    "u_maks": 3.04
+   },
+   {
+    "durum": "1g + 0.8g viraj",
+    "vm_maks": 30.0,
+    "SF_min": 3.44,
+    "kritik": "kaynak @ [2150.0, 0.0, 505.0] ([2150.0, 0.0, 505.0]→[1850.0, 0.0, 240.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 30.0,
+    "u_maks": 3.12
+   },
+   {
+    "durum": "Burulma 500 N·m (tek teker kalkması ≈ ön aks yükü × iz/2)",
+    "vm_maks": 47.3,
+    "SF_min": 2.18,
+    "kritik": "kaynak @ [770.0, 0.0, 250.0] ([770.0, 0.0, 250.0]→[838.0, 0.0, 313.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 47.3,
+    "u_maks": 5.66,
+    "K_burulma": 667.0,
+    "aci": 0.749
+   },
+   {
+    "durum": "Eğilme 1000 N koltukta",
+    "vm_maks": 27.0,
+    "SF_min": 3.82,
+    "kritik": "kaynak @ [2150.0, 0.0, -505.0] ([1850.0, 0.0, -240.0]→[2150.0, 0.0, -505.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 27.0,
+    "u_maks": 3.27,
+    "K_egilme": 392.0
+   },
+   {
+    "durum": "Madde 26d 700 N arka halka tepe ortası ↓",
+    "vm_maks": 50.0,
+    "SF_min": 3.36,
+    "kritik": "kaynak @ [2150.0, 885.0, 250.0] ([2150.0, 885.0, 0.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 30.7,
+    "u_maks": 0.97,
+    "yuk_sehim": 0.97
+   },
+   {
+    "durum": "Madde 26d 700 N ön halka tepe ortası ↓",
+    "vm_maks": 59.9,
+    "SF_min": 3.09,
+    "kritik": "kaynak @ [1560.0, 850.0, 300.0] ([1560.0, 850.0, 300.0]→[1560.0, 850.0, 0.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 33.4,
+    "u_maks": 3.51,
+    "yuk_sehim": 3.51
+   },
+   {
+    "durum": "Madde 26d 700 N çatı X düğümü ↓",
+    "vm_maks": 37.8,
+    "SF_min": 2.73,
+    "kritik": "kaynak @ [1680.0, 871.0, 0.0] ([1560.0, 850.0, 300.0]→[1680.0, 871.0, 0.0])",
+    "kritik_grup": "D13 çatı ön yarı X (B paketi)",
+    "vm_kritik": 37.8,
+    "u_maks": 2.88,
+    "yuk_sehim": 2.88
+   },
+   {
+    "durum": "Madde 26d 700 N çatı ortası (X yok) ↓",
+    "vm_maks": 61.4,
+    "SF_min": 1.68,
+    "kritik": "kaynak @ [1800.0, 892.0, 300.0] ([1800.0, 892.0, 300.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 61.4,
+    "u_maks": 2.91,
+    "yuk_sehim": 2.91
+   },
+   {
+    "durum": "Madde 26d 700 N çatı yan rayı ortası ↓",
+    "vm_maks": 61.4,
+    "SF_min": 1.68,
+    "kritik": "kaynak @ [1800.0, 892.0, 300.0] ([1800.0, 892.0, 300.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 61.4,
+    "u_maks": 2.91,
+    "yuk_sehim": 2.91
+   },
+   {
+    "durum": "Madde 26d 700 N arka halka köşe → yanal",
+    "vm_maks": 30.8,
+    "SF_min": 3.34,
+    "kritik": "kaynak @ [2150.0, 885.0, 250.0] ([2150.0, 885.0, 0.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 30.8,
+    "u_maks": 4.07,
+    "yuk_sehim": 4.07
+   },
+   {
+    "durum": "Madde 26d 700 N ön halka köşe → yanal",
+    "vm_maks": 34.0,
+    "SF_min": 3.03,
+    "kritik": "kaynak @ [2150.0, 885.0, -250.0] ([2150.0, 885.0, -250.0]→[2150.0, 885.0, 0.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 34.0,
+    "u_maks": 5.89,
+    "yuk_sehim": 5.89
+   },
+   {
+    "durum": "Madde 26d 700 N arka halka köşe → boyuna",
+    "vm_maks": 26.7,
+    "SF_min": 3.85,
+    "kritik": "kaynak @ [2150.0, 885.0, 250.0] ([1800.0, 892.0, 300.0]→[2150.0, 885.0, 250.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 26.7,
+    "u_maks": 2.08,
+    "yuk_sehim": 1.27
+   },
+   {
+    "durum": "Madde 26d 700 N ön halka köşe → boyuna",
+    "vm_maks": 32.1,
+    "SF_min": 3.21,
+    "kritik": "kaynak @ [1560.0, 850.0, 300.0] ([1560.0, 850.0, 300.0]→[1800.0, 892.0, 300.0])",
+    "kritik_grup": "mevcut",
+    "vm_kritik": 32.1,
+    "u_maks": 2.39,
+    "yuk_sehim": 2.39
+   }
+  ]
+ }
+}
