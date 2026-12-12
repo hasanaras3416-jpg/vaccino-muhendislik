@@ -1,0 +1,271 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v11/porya_v11.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "303036 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 303,036 degrees of freedom at 3 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved porya_v11_on of porya_v11.step: peak 178.8291 MPa, safety factor 2.812",
+ "measurements": {
+  "max_von_mises_MPa": 178.8291,
+  "max_von_mises_gauss_MPa": 170.6201,
+  "max_von_mises_at_mm": [
+   470.922,
+   162.826,
+   506.0
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.646,
+  "max_displacement_at_mm": [
+   489.052,
+   287.938,
+   462.632
+  ],
+  "applied_force_N": [
+   -591.4,
+   -2217.6,
+   -16.7
+  ],
+  "reaction_force_N": [
+   591.4,
+   2217.6001,
+   16.7
+  ],
+  "deformation_scale": 31.0,
+  "safety_factor": 2.812,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 178.8291,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.355619,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "porya_v11/f:porya_v11.p_hihanp_fuse2~06b455748c59",
+     "at": [
+      470.922,
+      162.826,
+      506.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 61799,
+   "straightened": 4,
+   "nodes": 101012,
+   "dofs": 303036,
+   "size_mm": 3.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 7.231,
+   "solve_s": 31.21,
+   "stress_s": 0.099
+  },
+  "study": {
+   "material": {
+    "name": "custom",
+    "E_MPa": 71700,
+    "nu": 0.33,
+    "yield_MPa": 503,
+    "density_t_per_mm3": 2.81e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "porya_v11/f:porya_v11.p_hihanp_fuse2~06b455748c59"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "porya_v11/f:cyl.s24.1;M:porya_v11.p_fppedp"
+     ],
+     "type": "force",
+     "vector_N": [
+      -520.3,
+      -1123.05,
+      -125.95
+     ]
+    },
+    {
+     "faces": [
+      "porya_v11/f:cyl.s24.1;M2:porya_v11.p_fppedp"
+     ],
+     "type": "force",
+     "vector_N": [
+      -520.3,
+      -1123.05,
+      -125.95
+     ]
+    },
+    {
+     "faces": [
+      "porya_v11/f:cyl.s29.1;M:porya_v11.p_fppedp2"
+     ],
+     "type": "force",
+     "vector_N": [
+      224.6,
+      14.25,
+      117.6
+     ]
+    },
+    {
+     "faces": [
+      "porya_v11/f:cyl.s29.1;M2:porya_v11.p_fppedp2"
+     ],
+     "type": "force",
+     "vector_N": [
+      224.6,
+      14.25,
+      117.6
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 3.0
+   }
+  },
+  "material": {
+   "name": "custom",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 2.81e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "porya_v11/f:porya_v11.p_hihanp_fuse2~06b455748c59"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     591.4,
+     2217.6001,
+     16.7
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "porya_v11/f:porya_v11.p_hihanp_fuse2~06b455748c59": {
+    "ref": "porya_v11/f:porya_v11.p_hihanp_fuse2~06b455748c59",
+    "ordinal": 41,
+    "area": 11154.482401613768,
+    "center": [
+     473.3625425373096,
+     115.38367639395159,
+     528.5116817512564
+    ]
+   },
+   "porya_v11/f:cyl.s24.1;M:porya_v11.p_fppedp": {
+    "ref": "porya_v11/f:cyl.s24.1;M:porya_v11.p_fppedp",
+    "ordinal": 108,
+    "area": 196.0353815840016,
+    "center": [
+     471.1746179299559,
+     31.827391693252846,
+     509.88832731691133
+    ]
+   },
+   "porya_v11/f:cyl.s24.1;M2:porya_v11.p_fppedp": {
+    "ref": "porya_v11/f:cyl.s24.1;M2:porya_v11.p_fppedp",
+    "ordinal": 119,
+    "area": 196.03538158400127,
+    "center": [
+     468.8253820700343,
+     -1.827391693253353,
+     514.1116726830669
+    ]
+   },
+   "porya_v11/f:cyl.s29.1;M:porya_v11.p_fppedp2": {
+    "ref": "porya_v11/f:cyl.s29.1;M:porya_v11.p_fppedp2",
+    "ordinal": 10,
+    "area": 196.0353815837423,
+    "center": [
+     488.9746179299563,
+     286.8273916932487,
+     477.8883273169106
+    ]
+   },
+   "porya_v11/f:cyl.s29.1;M2:porya_v11.p_fppedp2": {
+    "ref": "porya_v11/f:cyl.s29.1;M2:porya_v11.p_fppedp2",
+    "ordinal": 23,
+    "area": 196.03538158406556,
+    "center": [
+     486.62538207003485,
+     253.17260830674448,
+     482.1116726830659
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "porya_v11_on",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v11/porya_sonuc_3mm/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v11/porya_sonuc_3mm/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v11/porya_sonuc_3mm/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

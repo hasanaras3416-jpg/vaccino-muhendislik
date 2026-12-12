@@ -1,0 +1,264 @@
+{
+ "ok": false,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_v11.step",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The alt_salincak_v11 yields: peak stress 488 MPa is above the 355 MPa yield strength of custom",
+   "location": "alt_salincak_v11/f:salincak_ucu.s_ojfhba2~59fac143b9a9",
+   "hint": "safety factor 0.7",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "mesh_not_converged",
+   "message": "The peak kept rising on a finer mesh (441 to 488 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
+   "location": "alt_salincak_v11/f:salincak_ucu.s_ojfhba2~59fac143b9a9",
+   "hint": "half the mesh size moved the nodal peak 10.8%",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved alt_salincak_v11/alt_salincak_v11 of alt_salincak_v11.step: peak 488.0506 MPa, safety factor 0.727",
+ "measurements": {
+  "max_von_mises_MPa": 488.0506,
+  "max_von_mises_gauss_MPa": 537.1561,
+  "max_von_mises_at_mm": [
+   487.3,
+   24.396,
+   388.0
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.838526,
+  "max_displacement_at_mm": [
+   467.551,
+   6.889,
+   526.507
+  ],
+  "applied_force_N": [
+   1040.6,
+   2246.1,
+   251.9
+  ],
+  "reaction_force_N": [
+   -1040.6,
+   -2246.1002,
+   -251.8999
+  ],
+  "deformation_scale": 19.0,
+  "safety_factor": 0.727,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 488.0506,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 1.375516,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "alt_salincak_v11/f:salincak_ucu.s_ojfhba2~59fac143b9a9",
+     "at": [
+      487.3,
+      24.396,
+      388.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 22150,
+   "straightened": 1,
+   "nodes": 43356,
+   "dofs": 130068,
+   "size_mm": 3.5706,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 2.874,
+   "solve_s": 6.776,
+   "stress_s": 0.049
+  },
+  "study": {
+   "material": {
+    "name": "custom",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+      "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2"
+     ],
+     "type": "fixed"
+    },
+    {
+     "faces": [
+      "alt_salincak_v11/f:corner.lug_enmgeh~e8d6061e735b",
+      "alt_salincak_v11/f:corner.lug_enmgeh~0771167c7bd6"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q"
+     ],
+     "type": "force",
+     "vector_N": [
+      1040.6,
+      2246.1,
+      251.9
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 4
+   }
+  },
+  "material": {
+   "name": "custom",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+     "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     333.4589,
+     1926.0942,
+     -5590.9928
+    ]
+   },
+   {
+    "faces": [
+     "alt_salincak_v11/f:corner.lug_enmgeh~e8d6061e735b",
+     "alt_salincak_v11/f:corner.lug_enmgeh~0771167c7bd6"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -1374.0588,
+     -4172.1944,
+     5339.0929
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 4.0,
+   "from_max_von_mises_MPa": 440.6475,
+   "size_mm": 3.5706,
+   "max_von_mises_MPa": 488.0506
+  },
+  "named_faces": {
+   "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom": {
+    "ref": "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+    "ordinal": 37,
+    "area": 1176.2122895040957,
+    "center": [
+     395.0,
+     15.0,
+     282.00000000000034
+    ]
+   },
+   "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2": {
+    "ref": "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2",
+    "ordinal": 58,
+    "area": 1176.2122895040957,
+    "center": [
+     525.0,
+     15.0,
+     282.00000000000034
+    ]
+   },
+   "alt_salincak_v11/f:corner.lug_enmgeh~e8d6061e735b": {
+    "ref": "alt_salincak_v11/f:corner.lug_enmgeh~e8d6061e735b",
+    "ordinal": 52,
+    "area": 130.69025438932678,
+    "center": [
+     489.3,
+     41.0,
+     374.99999999999966
+    ]
+   },
+   "alt_salincak_v11/f:corner.lug_enmgeh~0771167c7bd6": {
+    "ref": "alt_salincak_v11/f:corner.lug_enmgeh~0771167c7bd6",
+    "ordinal": 59,
+    "area": 130.69025438932678,
+    "center": [
+     516.3,
+     41.0,
+     374.99999999999966
+    ]
+   },
+   "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q": {
+    "ref": "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q",
+    "ordinal": 48,
+    "area": 1193.8052083641687,
+    "center": [
+     469.99999999999267,
+     15.000000000000496,
+     511.99999999998965
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "alt_salincak_v11/alt_salincak_v11",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_sonuc/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_sonuc/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_sonuc/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

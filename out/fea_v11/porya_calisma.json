@@ -1,0 +1,64 @@
+{
+ "material": {
+  "name": "custom",
+  "E_MPa": 71700,
+  "nu": 0.33,
+  "yield_MPa": 503,
+  "density_t_per_mm3": 2.81e-09
+ },
+ "margin": 2,
+ "fixtures": [
+  {
+   "faces": [
+    "porya_v11/f:porya_v11.p_hihanp_fuse2~06b455748c59"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "porya_v11/f:cyl.s24.1;M:porya_v11.p_fppedp"
+   ],
+   "type": "force",
+   "vector_N": [
+    -520.3,
+    -1123.05,
+    -125.95
+   ]
+  },
+  {
+   "faces": [
+    "porya_v11/f:cyl.s24.1;M2:porya_v11.p_fppedp"
+   ],
+   "type": "force",
+   "vector_N": [
+    -520.3,
+    -1123.05,
+    -125.95
+   ]
+  },
+  {
+   "faces": [
+    "porya_v11/f:cyl.s29.1;M:porya_v11.p_fppedp2"
+   ],
+   "type": "force",
+   "vector_N": [
+    224.6,
+    14.25,
+    117.6
+   ]
+  },
+  {
+   "faces": [
+    "porya_v11/f:cyl.s29.1;M2:porya_v11.p_fppedp2"
+   ],
+   "type": "force",
+   "vector_N": [
+    224.6,
+    14.25,
+    117.6
+   ]
+  }
+ ]
+}
