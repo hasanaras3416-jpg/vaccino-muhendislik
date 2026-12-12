@@ -5,7 +5,7 @@ Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** va
 ## Tam araç (v10, son STEP)
 | Dosya | Açıklama | Durum |
 |---|---|---|
-| `export/vaccino_v10/Vaccino_v10_TAM_STEP.zip` | v10 tam araç tek STEP (543 ürün, 397 MB açılmış) | v10 geçerli. Ön köşe v11'de değişti (aşağı bkz.) |
+| `export/vaccino_v10/Vaccino_v10_TAM_STEP.zip` | v10 tam araç tek STEP (543 ürün, 397 MB açılmış) | **Hatalı parça var:** ön alt salıncaklarda yalnız çatal var, borular yok. Arka salıncak çatalları salıncağa bağlı değil (CAD boolean hatası, 12 Ara'da düzeltildi). Yerine `export/vaccino_v11/` kullanın |
 | `export/vaccino_v10/Vaccino_v10_STEP_1_mekanik.zip`, `..._2_kabuk.zip` | Aynı araç, alt sistemlere bölünmüş | v10 geçerli |
 | `export/vaccino_v10/OKU_BENI.md` | STEP notları (ofset yüzler, kırpma toleransı) | — |
 | `export/vaccino_v10/goruntu/v10_*.png` | v10 CAD görüntüleri: ön, arka, yan, üst, 3/4 açılar, ön cam ve kanatçık detayları | v10 geçerli (en güncel dış görünüş) |
@@ -17,8 +17,8 @@ v10 için ayrı teknik pafta üretilmedi. En son paftalar v8 STEP'inden çıkar�
 |---|---|---|
 | `rapor/plan/cizim/VCN-v8-000_genel.pdf` | Genel görünüş, A3, 3 görünüş + ana ölçüler | **Eski:** v10'da kabuk profili değişti (kaput–ön cam). Ana ölçüler ancak yakın: 3240 × 1222 × 1210. Yeniden çıkarılmalı |
 | `rapor/plan/cizim/VCN-v8-100_sase.pdf` | Şase (6061 Ø30×2 kafes), A3 | Şase v4, v10'da değişmedi. **Geçerli.** 46h kararı (sökülebilir boru) şaseyi değiştirirse güncellenecek |
-| `rapor/plan/cizim/VCN-v8-210_alt_salincak_on_sol.pdf` | Ön sol alt salıncak | **Arka için geçerli, ön için eski:** v11'de ön salıncak ucu çataldan GE 10 E yuvasına geçti |
-| `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Aynı not (ön eski) |
+| `rapor/plan/cizim/VCN-v8-210_alt_salincak_on_sol.pdf` | Ön sol alt salıncak | **GEÇERSİZ:** hatalı modelden çıktığı için yalnız 31×30 mm'lik çatalı gösteriyor (7 Ara'da fark edilmedi). Kullanmayın |
+| `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Ön için eski (v11 yuvası). Boru kesiti B3 kararına bağlı |
 | `rapor/plan/cizim/VCN-v8-510_P1_asma_plaka_sag.pdf` | Motor asma plakası (sağ) | **Taslak:** motor delik çemberi (PCD62) ölçülmeden kesilmeyecek |
 | `cizim/asma_plaka_sol.dxf`, `asma_plaka_sag.dxf` | Asma plakası lazer kesim DXF | Aynı not (PCD ölçülmeden kesim yok) |
 | `cizim/Gobek_CNC_Siparis.pdf`, `gobek_cnc_parcalari.pdf` | Göbek, porya, jant merkezi, disk taşıyıcı CNC paketi | Göbek ve jant merkezi geçerli. **Ön porya v11'de değişti** (çatal). Disk delik çemberi ticari disk seçilince teyit edilecek |
