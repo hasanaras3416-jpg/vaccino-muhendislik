@@ -1,0 +1,81 @@
+{
+ "aciklama": "Ön köşe v11 rotil yükleri [Hesap]: 3 g çukur + 0,8 g fren birlikte (görev: 08 madde 5). v5 sert noktaları, v11 kütlesi",
+ "kutle_kg": 246.3,
+ "AM_zeminden_mm": 429.6,
+ "Fz0_N": 531.7,
+ "Fz_fren_N": 739.3,
+ "durumlar": {
+  "3g_cukur_0.8g_fren": {
+   "teker_N": [
+    591.4,
+    2217.9,
+    0.0
+   ],
+   "LBJ_dikmeye_N": [
+    -1040.6,
+    -2246.1,
+    -251.9
+   ],
+   "LBJ_buyukluk_N": 2488.3,
+   "UBJ_dikmeye_N": [
+    449.2,
+    28.5,
+    235.2
+   ],
+   "UBJ_buyukluk_N": 507.8,
+   "rot_dikmeye_N": [
+    -0.0,
+    -0.3,
+    16.7
+   ]
+  },
+  "3g_cukur": {
+   "teker_N": [
+    0.0,
+    1595.1,
+    0.0
+   ],
+   "LBJ_dikmeye_N": [
+    -32.9,
+    -1614.3,
+    -196.3
+   ],
+   "LBJ_buyukluk_N": 1626.5,
+   "UBJ_dikmeye_N": [
+    32.9,
+    19.8,
+    163.2
+   ],
+   "UBJ_buyukluk_N": 167.7,
+   "rot_dikmeye_N": [
+    -0.0,
+    -0.6,
+    33.1
+   ]
+  },
+  "fren_0.8g": {
+   "teker_N": [
+    591.4,
+    739.3,
+    0.0
+   ],
+   "LBJ_dikmeye_N": [
+    -1010.1,
+    -749.7,
+    -69.9
+   ],
+   "LBJ_buyukluk_N": 1259.9,
+   "UBJ_dikmeye_N": [
+    418.7,
+    10.2,
+    83.9
+   ],
+   "UBJ_buyukluk_N": 427.1,
+   "rot_dikmeye_N": [
+    0.0,
+    0.2,
+    -14.0
+   ]
+  }
+ }
+}

@@ -211,7 +211,7 @@ S.append(sayfa(f'''
 <tr><td>Göbek ve porya</td><td>SF ≥ 2,2</td><td>Katı FEA</td></tr>
 <tr><td>Tekerlek açıklığı, tam dönüş + 25 mm yaylanma</td><td>en az 14,5 mm</td><td>Kinematik süpürme</td></tr>
 <tr><td>Tam araç çakışma ve bağlantı kontrolü</td><td>539 parça, boşta parça yok</td><td>Mesh + B-rep tarama</td></tr>
-<tr><td>Şartname geometri kontrolleri</td><td>12 kontrolün 12'si</td><td>Otomatik kontrol betikleri</td></tr>
+<tr><td>Şartname geometri kontrolleri</td><td>11/12 · 46h (bagaj) üzerinde çalışılıyor</td><td>Otomatik kontrol betikleri</td></tr>
 </table>
 <p style="margin-top:6mm">Dürüstlük ilkemiz: raporlarımızda ölçüm, hesap ve varsayımı ayrı etiketlerle yazarız. Henüz doğrulanmamış bir değer, doğrulanmış gibi sunulmaz.</p>
 ''', 6, "Mühendislik"))
