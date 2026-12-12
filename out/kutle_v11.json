@@ -1,6 +1,6 @@
 {
  "aciklama": "Vaccino v11 kütle tablosu ve ağırlık merkezi (12 Ara 2026): gerçek kabuk kütlesiyle.",
- "kabuk_AM_kaynagi": "VARSAYIM (eski tablo AM'si; GLB verilmedi)",
+ "kabuk_AM_kaynagi": "Ölçüm (v11 GLB, yüzey alanı ağırlıklı merkez)",
  "onceki": {
   "toplam_kg": 224.4,
   "surucusuz_kg": 154.4,
@@ -16,22 +16,22 @@
    "senaryo": "sandviç",
    "kabuk_kg": 30.5,
    "kabuk_AM_mm": [
-    1450.0,
-    420.0,
-    0.0
+    1522.5,
+    492.5,
+    2.1
    ],
    "toplam_kg": 235.2,
    "surucusuz_kg": 165.2,
    "madde_45h": "✓ (≤225, pay 59.8 kg)",
    "AM_mm": [
-    1601.4,
-    263.5,
-    2.1
+    1610.8,
+    272.9,
+    2.4
    ],
-   "AM_zeminden_mm": 422.5,
-   "on_aks_kg": 102.7,
-   "arka_aks_kg": 132.5,
-   "on_yuzde": 43.7,
+   "AM_zeminden_mm": 431.9,
+   "on_aks_kg": 101.6,
+   "arka_aks_kg": 133.6,
+   "on_yuzde": 43.2,
    "yaylanan_kg": 196.8,
    "yaysiz_kg": 38.4,
    "yay_frekansi": {
@@ -41,10 +41,10 @@
      "MR": 0.3724,
      "tekerlek_orani_N_mm": 8.5,
      "surus_orani_N_mm": 7.83,
-     "yaylanan_kose_kg": 42.6,
-     "f_tekerlek_Hz": 2.25,
-     "f_surus_Hz": 2.16,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 49.2
+     "yaylanan_kose_kg": 42.0,
+     "f_tekerlek_Hz": 2.26,
+     "f_surus_Hz": 2.17,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 48.5
     },
     "arka": {
      "yay_lb_in": 475,
@@ -52,10 +52,10 @@
      "MR": 0.3666,
      "tekerlek_orani_N_mm": 11.18,
      "surus_orani_N_mm": 10.06,
-     "yaylanan_kose_kg": 55.8,
-     "f_tekerlek_Hz": 2.25,
-     "f_surus_Hz": 2.14,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 48.9
+     "yaylanan_kose_kg": 56.3,
+     "f_tekerlek_Hz": 2.24,
+     "f_surus_Hz": 2.13,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 49.4
     }
    }
   },
@@ -63,22 +63,22 @@
    "senaryo": "3 mm monolitik",
    "kabuk_kg": 41.61,
    "kabuk_AM_mm": [
-    1450.0,
-    420.0,
-    0.0
+    1626.2,
+    524.3,
+    1.4
    ],
    "toplam_kg": 246.3,
    "surucusuz_kg": 176.3,
    "madde_45h": "✓ (≤225, pay 48.7 kg)",
    "AM_mm": [
-    1594.6,
-    270.6,
-    2.1
+    1624.3,
+    288.2,
+    2.3
    ],
-   "AM_zeminden_mm": 429.6,
-   "on_aks_kg": 108.4,
-   "arka_aks_kg": 137.9,
-   "on_yuzde": 44.0,
+   "AM_zeminden_mm": 447.2,
+   "on_aks_kg": 104.8,
+   "arka_aks_kg": 141.5,
+   "on_yuzde": 42.5,
    "yaylanan_kg": 207.9,
    "yaysiz_kg": 38.4,
    "yay_frekansi": {
@@ -88,10 +88,10 @@
      "MR": 0.3724,
      "tekerlek_orani_N_mm": 8.5,
      "surus_orani_N_mm": 7.83,
-     "yaylanan_kose_kg": 45.4,
-     "f_tekerlek_Hz": 2.18,
-     "f_surus_Hz": 2.09,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 52.4
+     "yaylanan_kose_kg": 43.6,
+     "f_tekerlek_Hz": 2.22,
+     "f_surus_Hz": 2.13,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 50.3
     },
     "arka": {
      "yay_lb_in": 475,
@@ -99,10 +99,10 @@
      "MR": 0.3666,
      "tekerlek_orani_N_mm": 11.18,
      "surus_orani_N_mm": 10.06,
-     "yaylanan_kose_kg": 58.5,
-     "f_tekerlek_Hz": 2.2,
-     "f_surus_Hz": 2.09,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 51.3
+     "yaylanan_kose_kg": 60.3,
+     "f_tekerlek_Hz": 2.17,
+     "f_surus_Hz": 2.05,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 52.9
     }
    }
   }
