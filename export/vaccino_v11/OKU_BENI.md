@@ -34,7 +34,7 @@
 | Kontrol | Sonuç |
 |---|---|
 | Boşta parça | 0 (578 parça, tek bileşen) [Ölçüm, mesh] |
-| Çakışma | 81 mesh çifti → B-rep: BREP_SONUC |
+| Çakışma | 81 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
 | Şartname | 45 a–h, 26b, 46b/d/h/j, 48b, 50g ✓ (46h: B066 sökülünce 500×400×200 kutu ve yukarı çıkış yolu açık) [Ölçüm, mesh] |
 | Mafsal açıları | ön rotil 5,8 / 6,8° ✓, rot başı dış 10,6°, coilover gözleri ≤1,4°, bump steer ≈0 (`out/mafsal_aci_v11.json`) |
 | Parça hacmi | salıncaklar tek katı, hacim kontrolü ✓ (`out/parca_hacim_v11.json`) |

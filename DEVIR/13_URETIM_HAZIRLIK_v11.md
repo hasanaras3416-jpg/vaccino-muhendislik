@@ -14,7 +14,7 @@ Kaptan `DEVIR/14`'teki A1–A3 ve B1–B3 önerilerinin tamamını onayladı. B3
 | B1 rot gözü | Göz TRo'ya taşındı + 42CrMo4 konik ara burç + rot başı küresel yuvası (ön ve arka toe) | Bump steer ±0,6° → ±0,001°; rot başı dış 10,58° (sınır 13° [VARSAYIM]) |
 | B2 coilover gözü | Cıvatalar coilover eksenine dik (kulak ve üst braket döndürüldü) | Ön 0,42/0,54°, arka 1,36/1,22° (önce arka 17°) |
 | B3 ön alt salıncak | Ø25×3,5 E355+N boru, kulak taban köşeleri R5 | FEA (3 g + 0,8 g): boru 155 MPa **SF 2,29 ✓**; kulak 10–25 mm 179–199 MPa SF 1,8–2,0; taban–boru geçişi 213–225 MPa SF ≈1,6 [Ölçüm, FEA, 3,9 mm ağ] |
-Paftalar: `VCN-v11-210/220` **Rev B (imalat)**. Ürün aday listeleri (rot başı, fren, kremayer): `DEVIR/15_URUN_ADAYLARI_v11.md` (seçim kaptanda).
+Zincir (12 Ara akşam): 578 parça, boşta 0, şartname 46h dahil ✓, 81 mesh çiftinden B-rep'te 2 gerçek (bilinen kemer–D8 sarması). Paftalar: `VCN-v11-210/220` **Rev B (imalat)**. Ürün aday listeleri (rot başı, fren, kremayer): `DEVIR/15_URUN_ADAYLARI_v11.md` (seçim kaptanda).
 
 ## 1. v11'de ne değişti
 ### 1.1 Ön köşe v11 (kaptan onayı 12 Ara)
