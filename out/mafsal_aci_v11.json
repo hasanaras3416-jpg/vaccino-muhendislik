@@ -134,7 +134,9 @@
      "+12": 0.001,
      "+25": 0.001
     }
-   }
+   },
+   "bump_steer_hedef_derece": 0.15,
+   "bump_steer_sonuc": "✗ hedef aşıldı (kaptan kararı: rot gözü TRo'ya ya da TRi −13 mm)"
   },
   "arka": {
    "kremayer_tarama_mm": [
@@ -246,7 +248,9 @@
      "+12": -0.0,
      "+25": -0.001
     }
-   }
+   },
+   "bump_steer_hedef_derece": 0.15,
+   "bump_steer_sonuc": "✗ hedef aşıldı (kaptan kararı: rot gözü TRo'ya ya da TRi −13 mm)"
   }
  },
  "gecti": true
