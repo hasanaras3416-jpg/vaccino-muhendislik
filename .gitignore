@@ -5,3 +5,4 @@ __pycache__/
 pr/is_dosyasi/*.html
 out/fea_v11/*/
 out/fea_v11/*.log
+export/vaccino_v11/*.step
