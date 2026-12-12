@@ -1,0 +1,508 @@
+{
+ "not_": "mesh_mm3: GLB üçgen ağı kesişimi · brep_mm3: CAD katı kesişimi (gerçek). >1 mm³ gerçek çakışma sayılır.",
+ "cift": 79,
+ "gercek_cakisma": 2,
+ "gercekler": [
+  {
+   "a": "kemer_omuz_sag",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 168.2,
+   "brep_mm3": 192.3
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 168.2,
+   "brep_mm3": 192.3
+  }
+ ],
+ "hepsi": [
+  {
+   "a": "koltuk_pfd/Document.1_9303ee",
+   "b": "koltuk_pfd/Document.2_deb6f0",
+   "hacim_mm3": 124551.5,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "koltuk_pfd/Document.1_5b0d59",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 40221.9,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kemer_bacak_arasi",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 5015.2,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "jant_arka",
+   "b": "lastik_arka",
+   "hacim_mm3": 3281.3,
+   "brep_mm3": null
+  },
+  {
+   "a": "jant_arka_sag",
+   "b": "lastik_arka_sag",
+   "hacim_mm3": 3281.3,
+   "brep_mm3": null
+  },
+  {
+   "a": "jant_on",
+   "b": "lastik_on",
+   "hacim_mm3": 3280.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "jant_on_sag",
+   "b": "lastik_on_sag",
+   "hacim_mm3": 3280.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "arka_maske",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 2104.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "kemer_toka_doner_kilit",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 2040.0,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kabuk_kabin_ust",
+   "b": "mentese_kapi_mentese_ust_sol",
+   "hacim_mm3": 1906.2,
+   "brep_mm3": null
+  },
+  {
+   "a": "kemer_omuz_sag",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 1664.1,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 1331.7,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "porya_v11_on_sag",
+   "b": "rulman_DAC35720033_on_sag",
+   "hacim_mm3": 970.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "porya_v11_on_sol",
+   "b": "rulman_DAC35720033_on",
+   "hacim_mm3": 970.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_on_tampon_ust_sag",
+   "b": "kabuk_on_tampon",
+   "hacim_mm3": 923.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "porya_arka",
+   "b": "rulman_DAC35720033_arka",
+   "hacim_mm3": 877.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "porya_arka_sag",
+   "b": "rulman_DAC35720033_arka_sag",
+   "hacim_mm3": 877.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "arka_maske",
+   "b": "maske_altin_cizgi",
+   "hacim_mm3": 835.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_arka_panel",
+   "b": "kabuk_arka_tampon",
+   "hacim_mm3": 711.7,
+   "brep_mm3": 0
+  },
+  {
+   "a": "baglanti_pedi_arka_clamshell_on_sag",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 693.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_ic_sag",
+   "hacim_mm3": 688.3,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_orta_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 685.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "kapi_kolu_ic_sol",
+   "hacim_mm3": 676.2,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "mentese_on_clamshell_mentese_sag",
+   "hacim_mm3": 658.8,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_arka_clamshell_on_sol",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 641.1,
+   "brep_mm3": null
+  },
+  {
+   "a": "cam_on",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 566.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "koltuk_pfd/Document.1_c6de92",
+   "hacim_mm3": 547.3,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kemer_omuz_sag",
+   "b": "koltuk_pfd/Document.1_c6de92",
+   "hacim_mm3": 547.1,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kabuk_kabin_ust",
+   "b": "sensor_taci",
+   "hacim_mm3": 530.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_on_tampon_ust_sol",
+   "b": "kabuk_on_tampon",
+   "hacim_mm3": 488.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "kilit_on_clamshell_kilit_sol",
+   "hacim_mm3": 462.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "kemer_kulagi_bacak",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 448.6,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "mentese_on_clamshell_mentese_sol",
+   "hacim_mm3": 444.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "far_sag_insert",
+   "b": "sinyal_on_sag",
+   "hacim_mm3": 441.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_arka_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 430.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "koltuk_pfd/Document.1_330766",
+   "b": "koltuk_pfd/Document.1_9303ee",
+   "hacim_mm3": 419.7,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "hava_girisi_sol_insert",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 378.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kemer_bacak_arasi",
+   "b": "koltuk_pfd/Document.2_deb6f0",
+   "hacim_mm3": 369.8,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "far_sol_insert",
+   "b": "sinyal_on_sol",
+   "hacim_mm3": 369.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "kapi_kolu_cebi_sol",
+   "hacim_mm3": 357.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "kapi_kolu_cebi_sag",
+   "hacim_mm3": 350.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kabin_ust",
+   "b": "mentese_kapi_mentese_ust_sag",
+   "hacim_mm3": 341.2,
+   "brep_mm3": null
+  },
+  {
+   "a": "cam_arka_yan_sol_2",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 331.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_marspiyel_on_sag",
+   "b": "kabuk_marspiyel_sag",
+   "hacim_mm3": 295.6,
+   "brep_mm3": null
+  },
+  {
+   "a": "cam_arka_yan_sag_2",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 286.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "ayna_kamerasi_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 284.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_arka_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 258.6,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_on_sag",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 234.3,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_orta_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 228.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "hava_girisi_sag_insert",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 216.6,
+   "brep_mm3": null
+  },
+  {
+   "a": "arka_maske",
+   "b": "sinyal_pence_sol_2",
+   "hacim_mm3": 193.9,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_arka_clamshell",
+   "b": "teker_arkasi_kanatcik_sol",
+   "hacim_mm3": 190.0,
+   "brep_mm3": 0
+  },
+  {
+   "a": "baglanti_pedi_marspiyel_arka_sol",
+   "b": "kabuk_marspiyel_sol",
+   "hacim_mm3": 187.8,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_arka_clamshell",
+   "b": "teker_arkasi_kanatcik_sag",
+   "hacim_mm3": 180.0,
+   "brep_mm3": 0
+  },
+  {
+   "a": "baglanti_pedi_marspiyel_arka_sag",
+   "b": "kabuk_marspiyel_sag",
+   "hacim_mm3": 177.6,
+   "brep_mm3": null
+  },
+  {
+   "a": "kemer_omuz_sag",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 168.2,
+   "brep_mm3": 192.3
+  },
+  {
+   "a": "kemer_omuz_sol",
+   "b": "sase/B102_D8",
+   "hacim_mm3": 168.2,
+   "brep_mm3": 192.3
+  },
+  {
+   "a": "ayna_kamerasi_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 156.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "bagaj_paneli_cam_arka",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 148.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_on_clamshell",
+   "b": "kilit_on_clamshell_kilit_sag",
+   "hacim_mm3": 147.1,
+   "brep_mm3": null
+  },
+  {
+   "a": "P3_motor_kelepcesi_aski",
+   "b": "motor_diferansiyel",
+   "hacim_mm3": 125.2,
+   "brep_mm3": null
+  },
+  {
+   "a": "difuzor_kanatcigi_1",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 116.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "koltuk_pfd/Document.1_330766",
+   "b": "koltuk_pfd/Document.1_5b0d59",
+   "hacim_mm3": 114.9,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "isik_bandi",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 107.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_ayagi_arka_clamshell_arka_sag",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 105.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_ayagi_arka_clamshell_arka_sol",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 103.5,
+   "brep_mm3": null
+  },
+  {
+   "a": "hava_girisi_sag_insert",
+   "b": "hava_girisi_sag_yuva_ceperi",
+   "hacim_mm3": 89.1,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "mentese_kapi_mentese_ust_sol",
+   "hacim_mm3": 78.0,
+   "brep_mm3": null
+  },
+  {
+   "a": "kabuk_kapi_sag",
+   "b": "mentese_kapi_mentese_ust_sag",
+   "hacim_mm3": 77.8,
+   "brep_mm3": null
+  },
+  {
+   "a": "dzus_on_clamshell_orta_sol",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 76.7,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_marspiyel_on_sol",
+   "b": "kabuk_marspiyel_sol",
+   "hacim_mm3": 76.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "dzus_on_clamshell_orta_sag",
+   "b": "kabuk_on_clamshell",
+   "hacim_mm3": 76.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "koltuk_pfd/Document.1_5b0d59",
+   "b": "koltuk_pfd/Document.1_c6de92",
+   "hacim_mm3": 72.7,
+   "brep_mm3": null,
+   "not_": "parça bulunamadı (alt gövde)"
+  },
+  {
+   "a": "kabuk_kapi_sol",
+   "b": "mentese_kapi_mentese_alt_sol",
+   "hacim_mm3": 72.1,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_kabin_ust_on_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 67.6,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_arka_tampon_ust_sol",
+   "b": "kabuk_arka_panel",
+   "hacim_mm3": 67.4,
+   "brep_mm3": null
+  },
+  {
+   "a": "cam_arka_yan_sol",
+   "b": "kabuk_kabin_ust",
+   "hacim_mm3": 56.1,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_arka_clamshell_arka_sol",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 50.3,
+   "brep_mm3": null
+  },
+  {
+   "a": "baglanti_pedi_arka_clamshell_arka_sag",
+   "b": "kabuk_arka_clamshell",
+   "hacim_mm3": 50.2,
+   "brep_mm3": null
+  }
+ ]
+}
