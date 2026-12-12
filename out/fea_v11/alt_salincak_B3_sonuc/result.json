@@ -1,0 +1,249 @@
+{
+ "ok": false,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_v11_B3.step",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The alt_salincak_v11_B3 yields: peak stress 699 MPa is above the 355 MPa yield strength of custom",
+   "location": "alt_salincak_v11/f:salincak_ucu.s_ojfhba2~59fac143b9a9",
+   "hint": "safety factor 0.5",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved alt_salincak_v11/alt_salincak_v11 of alt_salincak_v11_B3.step: peak 699.1441 MPa, safety factor 0.507",
+ "measurements": {
+  "max_von_mises_MPa": 699.1441,
+  "max_von_mises_gauss_MPa": 744.3448,
+  "max_von_mises_at_mm": [
+   492.02,
+   27.033,
+   389.158
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.738639,
+  "max_displacement_at_mm": [
+   467.202,
+   6.907,
+   526.454
+  ],
+  "applied_force_N": [
+   1040.6,
+   2246.1,
+   251.9
+  ],
+  "reaction_force_N": [
+   -1040.6,
+   -2246.1,
+   -251.9002
+  ],
+  "deformation_scale": 21.0,
+  "safety_factor": 0.507,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 699.1441,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 1.972387,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "alt_salincak_v11/f:salincak_ucu.s_ojfhba2~59fac143b9a9",
+     "at": [
+      492.02,
+      27.033,
+      389.158
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 18970,
+   "straightened": 3,
+   "nodes": 36919,
+   "dofs": 110757,
+   "size_mm": 4.1404,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 2.631,
+   "solve_s": 5.629,
+   "stress_s": 0.03
+  },
+  "study": {
+   "material": {
+    "name": "custom",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+      "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2"
+     ],
+     "type": "fixed"
+    },
+    {
+     "faces": [
+      "alt_salincak_v11/f:corner.lug_anhoei~f1e05955abba",
+      "alt_salincak_v11/f:corner.lug_anhoei~eed96fc327df"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q"
+     ],
+     "type": "force",
+     "vector_N": [
+      1040.6,
+      2246.1,
+      251.9
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 5
+   }
+  },
+  "material": {
+   "name": "custom",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+     "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     196.5733,
+     1920.2559,
+     -5587.9132
+    ]
+   },
+   {
+    "faces": [
+     "alt_salincak_v11/f:corner.lug_anhoei~f1e05955abba",
+     "alt_salincak_v11/f:corner.lug_anhoei~eed96fc327df"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -1237.1733,
+     -4166.3559,
+     5336.013
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 5.0,
+   "from_max_von_mises_MPa": 700.9296,
+   "size_mm": 4.1404,
+   "max_von_mises_MPa": 699.1441
+  },
+  "named_faces": {
+   "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom": {
+    "ref": "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+    "ordinal": 47,
+    "area": 1176.2122895040957,
+    "center": [
+     395.0,
+     15.0,
+     282.00000000000034
+    ]
+   },
+   "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2": {
+    "ref": "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2",
+    "ordinal": 70,
+    "area": 1176.2122895040957,
+    "center": [
+     525.0,
+     15.0,
+     282.00000000000034
+    ]
+   },
+   "alt_salincak_v11/f:corner.lug_anhoei~f1e05955abba": {
+    "ref": "alt_salincak_v11/f:corner.lug_anhoei~f1e05955abba",
+    "ordinal": 64,
+    "area": 130.69025438908966,
+    "center": [
+     489.36691096385044,
+     39.98780644004267,
+     375.8818067499249
+    ]
+   },
+   "alt_salincak_v11/f:corner.lug_anhoei~eed96fc327df": {
+    "ref": "alt_salincak_v11/f:corner.lug_anhoei~eed96fc327df",
+    "ordinal": 75,
+    "area": 130.69025438941756,
+    "center": [
+     516.2330890361354,
+     42.012193559955406,
+     374.11819325007554
+    ]
+   },
+   "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q": {
+    "ref": "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q",
+    "ordinal": 58,
+    "area": 1193.8052083641687,
+    "center": [
+     469.99999999999267,
+     15.000000000000496,
+     511.99999999998965
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "alt_salincak_v11/alt_salincak_v11",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_B3_sonuc/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_B3_sonuc/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v11/alt_salincak_B3_sonuc/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

@@ -3,20 +3,72 @@
  "porya_v11": {
   "malzeme": "7075-T651, akma 503 MPa [VARSAYIM katalog]",
   "sinir_kosullari": "rulman yuvası (Ø72) sabit; LBJ ve UBJ kuvvetleri çatal plakalarının M10 deliklerine ikiye bölünerek",
-  "ag_10mm": {"tepe_MPa": 116.6, "SF": 4.31},
-  "ag_3mm": {"tepe_MPa": 178.8, "tepe_konumu": "rulman yuvası kenarı (sabitleme kenarı, tekillik)", "SF_genel": 2.81,
-             "alt_catal_plakalari_MPa": [120.2, 113.9], "ust_catal_plakalari_MPa": [29.1, 15.6], "SF_catal": 4.2, "maks_yer_degistirme_mm": 0.65},
+  "ag_10mm": {
+   "tepe_MPa": 116.6,
+   "SF": 4.31
+  },
+  "ag_3mm": {
+   "tepe_MPa": 178.8,
+   "tepe_konumu": "rulman yuvası kenarı (sabitleme kenarı, tekillik)",
+   "SF_genel": 2.81,
+   "alt_catal_plakalari_MPa": [
+    120.2,
+    113.9
+   ],
+   "ust_catal_plakalari_MPa": [
+    29.1,
+    15.6
+   ],
+   "SF_catal": 4.2,
+   "maks_yer_degistirme_mm": 0.65
+  },
   "sonuc": "✓ (çatal plakaları SF ≈4,2; genel SF 2,8 sabitleme kenarında)"
  },
  "alt_salincak_v11": {
   "malzeme": "E355+N / S355, akma 355 MPa (HAZ düşüşü dahil değil)",
   "sinir_kosullari": "iç pivot M10 delikleri ve amortisör alt kulak delikleri sabit; LBJ kuvveti GE 10 E yuvasına",
   "ag": "4 mm → 3,57 mm otomatik inceltme (2,5 mm'de ağ örücü küçük yüzlerde başarısız)",
-  "tepe_MPa": 488.0, "tepe_konumu": "amortisör kulağı taban plakası köşesi (keskin iç köşe + sabitleme yakını, ağla artıyor: tekillik)",
-  "tepeden_10_25mm_MPa": 257, "boru_govdesi_MPa": 225, "saplama_boru_gecisi_MPa": 199, "GE_yuvasi_MPa": 79.9,
-  "SF": {"yuva": 4.4, "saplama_gecisi": 1.78, "boru": 1.58, "kulak_cevresi_10mm_uzakta": 1.38},
+  "tepe_MPa": 488.0,
+  "tepe_konumu": "amortisör kulağı taban plakası köşesi (keskin iç köşe + sabitleme yakını, ağla artıyor: tekillik)",
+  "tepeden_10_25mm_MPa": 257,
+  "boru_govdesi_MPa": 225,
+  "saplama_boru_gecisi_MPa": 199,
+  "GE_yuvasi_MPa": 79.9,
+  "SF": {
+   "yuva": 4.4,
+   "saplama_gecisi": 1.78,
+   "boru": 1.58,
+   "kulak_cevresi_10mm_uzakta": 1.38
+  },
   "sonuc": "✗ hedef 2'nin altında (v11 yuvası değil, v10 boru kesiti ve amortisör kulağı): öneri Ø25×3 boru ya da kulak bölgesine takviye + plaka köşelerine R5; kaptan kararı (DEVIR/14 B3)"
  },
- "ust_salincak_v11": {"not": "UBJ kuvveti 0,51 kN (alt rotilin beşte biri); FEA yapılmadı. El hesabı: M10 çift kesme 3 MPa, GE 10 E C0 40,5 kN → SF >50 [Hesap]"},
- "el_hesabi": {"M10_cift_kesme_alt_MPa": 21.0, "GE10E_statik_SF": 16.3, "plaka_yatak_basinci_MPa": 21.0}
+ "ust_salincak_v11": {
+  "not": "UBJ kuvveti 0,51 kN (alt rotilin beşte biri); FEA yapılmadı. El hesabı: M10 çift kesme 3 MPa, GE 10 E C0 40,5 kN → SF >50 [Hesap]"
+ },
+ "el_hesabi": {
+  "M10_cift_kesme_alt_MPa": 21.0,
+  "GE10E_statik_SF": 16.3,
+  "plaka_yatak_basinci_MPa": 21.0
+ },
+ "alt_salincak_v11_B3": {
+  "degisiklik": "B3 (12 Ara, kaptan onayı): bacaklar Ø25×3 (eski Ø25×2,5), amortisör kulağı taban plakası köşeleri R5; B2 ile kulak plakaları coilover'a dik döndü",
+  "calisma": "alt_salincak_calisma_B3_h.json (aynı yük ve sınır koşulu; 4 mm'de ağ örücü başarısız, 5 mm → 4,14 mm otomatik inceltme)",
+  "tepe_MPa": 699.1,
+  "tepe_konumu": "kulak plakası–taban plakası birleşme kenarı (keskin iç köşe, kaynak dikişi modelde yok: tekillik)",
+  "boru_govdesi_MPa": 193,
+  "boru_SF": 1.84,
+  "onceki_boru_SF": 1.58,
+  "kulak_cevresi_10_25mm_MPa": [
+   192,
+   212
+  ],
+  "kulak_cevresi_SF": 1.67,
+  "onceki_kulak_SF": 1.38,
+  "taban_plakasi_boru_birlesimi_MPa": [
+   252,
+   225
+  ],
+  "not_birlesim": "düz taban plakası yuvarlak boruya çizgi temasla oturuyor; gerçek köşe kaynağı (a≥4) bu çentiği yumuşatır, model bunu göstermiyor",
+  "sonuc": "İyileşti ama hedef 2'ye ulaşmadı (boru 1,84, kulak çevresi ≈1,7). Seçenekler kaptana: (a) Ø25×3,5 boru [Hesap: kesit modülü ×1,10 → boru SF ≈2,0]; (b) düz taban plakası yerine boruyu saran 3 mm sarma levha (A2'deki gibi); (c) olduğu gibi, 3 g + 0,8 g aşırı yük senaryosunda SF 1,7–1,8 kabul."
+ }
 }

@@ -1,0 +1,42 @@
+{
+ "material": {
+  "name": "custom",
+  "E_MPa": 210000,
+  "nu": 0.3,
+  "yield_MPa": 355,
+  "density_t_per_mm3": 7.85e-09
+ },
+ "margin": 2,
+ "fixtures": [
+  {
+   "faces": [
+    "alt_salincak_v11/f:cyl.s19.1;M:corner.alt_njegom",
+    "alt_salincak_v11/f:cyl.s20.1;M:corner.alt_njegom2"
+   ],
+   "type": "fixed"
+  },
+  {
+   "faces": [
+    "alt_salincak_v11/f:corner.lug_anhoei~f1e05955abba",
+    "alt_salincak_v11/f:corner.lug_anhoei~eed96fc327df"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "alt_salincak_v11/f:cyl.s24.1;M:sabit_parcalar.q"
+   ],
+   "type": "force",
+   "vector_N": [
+    1040.6,
+    2246.1,
+    251.9
+   ]
+  }
+ ],
+ "mesh": {
+  "size_mm": 4
+ }
+}
