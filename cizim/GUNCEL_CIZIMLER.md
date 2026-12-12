@@ -1,0 +1,34 @@
+# Güncel çizimler ve görüntüler: dizin (12 Ara 2026)
+
+Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** var. Tek gerçek kaynak bu depodur. Bir çizim ile STEP çelişirse STEP geçerlidir.
+
+## Tam araç (v10, son STEP)
+| Dosya | Açıklama | Durum |
+|---|---|---|
+| `export/vaccino_v10/Vaccino_v10_TAM_STEP.zip` | v10 tam araç tek STEP (543 ürün, 397 MB açılmış) | v10 geçerli. Ön köşe v11'de değişti (aşağı bkz.) |
+| `export/vaccino_v10/Vaccino_v10_STEP_1_mekanik.zip`, `..._2_kabuk.zip` | Aynı araç, alt sistemlere bölünmüş | v10 geçerli |
+| `export/vaccino_v10/OKU_BENI.md` | STEP notları (ofset yüzler, kırpma toleransı) | — |
+| `export/vaccino_v10/goruntu/v10_*.png` | v10 CAD görüntüleri: ön, arka, yan, üst, 3/4 açılar, ön cam ve kanatçık detayları | v10 geçerli (en güncel dış görünüş) |
+| `tasarim/gt3d/render/v10/karsilastirma_yan_v9_v10.png` | v9–v10 yan profil karşılaştırması (kaput–ön cam geçişi) | Bilgi amaçlı |
+
+## Teknik paftalar (ölçülendirilmiş)
+v10 için ayrı teknik pafta üretilmedi. En son paftalar v8 STEP'inden çıkarıldı (`rapor/plan/cizim/`).
+| Dosya | Açıklama | v10/v11 için durum |
+|---|---|---|
+| `rapor/plan/cizim/VCN-v8-000_genel.pdf` | Genel görünüş, A3, 3 görünüş + ana ölçüler | **Eski:** v10'da kabuk profili değişti (kaput–ön cam). Ana ölçüler ancak yakın: 3240 × 1222 × 1210. Yeniden çıkarılmalı |
+| `rapor/plan/cizim/VCN-v8-100_sase.pdf` | Şase (6061 Ø30×2 kafes), A3 | Şase v4, v10'da değişmedi. **Geçerli.** 46h kararı (sökülebilir boru) şaseyi değiştirirse güncellenecek |
+| `rapor/plan/cizim/VCN-v8-210_alt_salincak_on_sol.pdf` | Ön sol alt salıncak | **Arka için geçerli, ön için eski:** v11'de ön salıncak ucu çataldan GE 10 E yuvasına geçti |
+| `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Aynı not (ön eski) |
+| `rapor/plan/cizim/VCN-v8-510_P1_asma_plaka_sag.pdf` | Motor asma plakası (sağ) | **Taslak:** motor delik çemberi (PCD62) ölçülmeden kesilmeyecek |
+| `cizim/asma_plaka_sol.dxf`, `asma_plaka_sag.dxf` | Asma plakası lazer kesim DXF | Aynı not (PCD ölçülmeden kesim yok) |
+| `cizim/Gobek_CNC_Siparis.pdf`, `gobek_cnc_parcalari.pdf` | Göbek, porya, jant merkezi, disk taşıyıcı CNC paketi | Göbek ve jant merkezi geçerli. **Ön porya v11'de değişti** (çatal). Disk delik çemberi ticari disk seçilince teyit edilecek |
+| `cizim/tahrik_parcalari.pdf` | Tahrik parçaları | Motor ölçüsü bekliyor |
+| `cizim/Malzeme_Sartnamesi.pdf` | Malzeme şartnamesi | Geçerli |
+
+## v11 (12 Ara): ön köşe, çalışma sürüyor
+| Dosya | Açıklama | Durum |
+|---|---|---|
+| `rapor/on_rotil_v11/on_rotil_v11.pdf` | Ön rotil v11 açıklama sayfası: GE 10 E salıncak ucunda, M10 cıvata kingpin yönünde, porya çatalı | Konsept, kaptan onaylı. Üretim çizimi, rot gözü kararından sonra (`DEVIR/14` B1) |
+| `src/on_kose_v11.py`, `src/arac_v11.py` | v11 ön köşe ve tam araç CAD | v11 STEP zinciri çalışıyor: `export/vaccino_v11/` |
+| `out/mafsal_aci_v11.json` | Tüm mafsalların eğim açısı (yaylanma ±25 × tam dönüş) | Ön rotil 5,8 / 6,8° (sınır 12°) ✓ |
+| `out/kose_tarama_v11.json` | Ön köşe birleşik yaylanma × direksiyon çakışma taraması | Tek bulgu: rot başı porya koluna yaslı → ara burç (`DEVIR/14` B1) |
