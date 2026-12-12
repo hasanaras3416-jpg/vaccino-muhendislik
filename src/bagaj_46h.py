@@ -24,6 +24,13 @@ def _delikler(z0, z1):
         h = _cyl(c + [0, 0, z0], c + [0, 0, z1], 4.25); out = h if out is None else out + h
     return out
 
+def _dugum_borulari(n):
+    """Düğüm n'ye bağlı (33–35 hariç) boruların dolu gövdeleri (out/v4_graph.json)."""
+    import json
+    from pathlib import Path
+    G = json.loads((Path(__file__).resolve().parent.parent / "out/v4_graph.json").read_text()); X = np.array(G["nodes"], float)
+    return [_cyl(X[a], X[b], 15.0) for a, b in G["members"] if n in (a, b) and {a, b} != {33, 35}]
+
 def parcalar():
     out = []
     def ekle(s, ad, renk): s.label = ad; s.color = renk; out.append(s)
@@ -32,6 +39,7 @@ def parcalar():
         za, zb, zc = sg * ZN, sg * (ZN - MANSON), sg * (ZN - MANSON - FL_T)
         sabit = _cyl([X0, Y0, za], [X0, Y0, zb], 15.0, 13.0) + _cyl([X0, Y0, zb], [X0, Y0, zc], FL_R)
         sabit = sabit - _delikler(min(zb, zc) - 1, max(zb, zc) + 1)
+        for b_ in _dugum_borulari(33 if sg < 0 else 35): sabit = sabit - b_        # kaynaklı parça düğümdeki borulara göre kesilir
         ekle(sabit, f"sase_46h_manson_flans_{yan}", "#9aa1aa")
         for d in ((1, 1), (-1, -1)):
             c = np.array([X0 + d[0] * DELIK_R / np.sqrt(2), Y0 + d[1] * DELIK_R / np.sqrt(2), zc])

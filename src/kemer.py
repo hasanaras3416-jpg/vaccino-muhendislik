@@ -69,7 +69,7 @@ def omuz(sz):
 def bel(sz):
     yar = KL.olcu(R_[int(np.argmin(np.abs(R_[:, 0] - 1545) + 1000 * (R_[:, 0] > 1590)))])
     w = yar[0] + 5.0
-    anc = np.array([1150 + (600 - 215) / 1200 * 1000.0, BEL_DELIK_Y, sz * 220.5])     # A2 kulağının deliği
+    anc = np.array([1150 + (600 - 215) / 1200 * 1000.0, BEL_DELIK_Y, sz * 214.0])     # A2 kulağının deliği, kayış plakanın iç yüzünde
     ys = 69.0; xs = 1534.0
     pts = [(anc, [1, 0, 0]), (np.array([xs, ys - 25, sz * (w + 24)]), [0, 1, 0]), (np.array([xs, ys, sz * (w + 16)]), [0, 1, 0]),
            (np.array([xs, ys, sz * (w - 4)]), [0, 1, 0])]
