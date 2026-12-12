@@ -7,10 +7,10 @@
     Gaz pedalını (hall, 3 kablo, 5 V) bölücü üzerinden GPIO34'ten okur, MCP4725 ile sürücüye analog gaz verir.
     Modlar (seri monitör 115200, "Satır sonu: Yeni satır"):
       p        pedal modu (varsayılan)
-      s 40     seri mod: gaz %40 (pedal yok sayılır)
-      t        test profili: %25×5 s → %75×5 s → %100×2 s → dur
+      s 40     seri mod: gaz %40 (pedal yok sayılır). Başka moddan geçişte önce kilitlenir; "HAZIR" sonrası tekrar yazın
+      t        test profili: %25×5 s → %75×5 s → %100×2 s → dur. Yalnız SERI modda ve kilit açıkken başlar
       0        gaz sıfır (seri modda kalır)
-      x        anında gaz sıfır (Enter beklemez)
+      x        anında gaz sıfır + KİLİT, mod SERI'ye geçer (Enter beklemez; test profili de durur)
       k        kalibrasyon: pedal gerilimini canlı yazar (tekrar k ile kapanır)
       ?        durum
 
@@ -20,7 +20,8 @@
     2. İlk açılışta MCP4725'in EEPROM'una rölanti değeri yazılır (fabrika değeri yarım skala ≈ 2,5 V = yarım gaz!).
     3. Pedal kablosu koparsa / kısa devre olursa gaz sıfır ve kilit.
     4. Açılışta ve her hatadan sonra pedal rölantide görülmeden gaz verilmez (kilit).
-    5. STOP butonu (GPIO32) kilitler; çözmek için butonu bırakıp pedalı 1 s rölantide tutun.
+    5. STOP butonu (GPIO32) ve "x" kilitler. Kilit YALNIZ şu koşul 1 s kesintisiz sağlanınca açılır: STOP bırakılmış ve
+       pedal modunda pedal rölantide/sağlam, seri modda hedef %0. Hiçbir seri komut kilidi doğrudan açamaz.
     6. Gaz artışı rampalı (%60/s), azalışı hızlı (%300/s). Görev bekçisi (task watchdog) 300 ms, I2C zaman aşımı.
 
   KALİBRASYON: V_REF, V_BOS / V_TAM (sürücünün gaz aralığı) ve P_BOS / P_TAM (pedalın aralığı) değerlerini
@@ -91,6 +92,7 @@ void kelepce(bool kapali) { digitalWrite(PIN_KELEPCE, kapali ? HIGH : LOW); }   
 void kilitle(const char *neden) {
   if (!kilit) { Serial.print(F("KILIT: ")); Serial.println(neden); }
   kilit = true; kilitNedeni = neden; cikis = 0; hedef = 0; kelepce(true); dacYaz(yuzdeKod(0));
+  rolantiBas = millis();                         // 1 s bekleme kilitlenme anından başlar
 }
 
 void durumYaz(float pv) {
@@ -104,16 +106,21 @@ void komutOku() {
   static char satir[16]; static uint8_t n = 0;
   while (Serial.available()) {
     char c = Serial.read();
-    if (c == 'x') { seriHedef = 0; hedef = 0; cikis = 0; dacYaz(yuzdeKod(0)); Serial.println(F("GAZ SIFIR")); n = 0; continue; }
+    if (c == 'x') { mod = SERI; seriHedef = 0; kilitle("x"); Serial.println(F("GAZ SIFIR + KILIT (seri mod)")); n = 0; continue; }
     if (c != '\n' && c != '\r') { if (n < sizeof(satir) - 1) satir[n++] = c; continue; }
     if (n == 0) continue;
     satir[n] = 0; n = 0;
     switch (satir[0]) {
       case 'p': mod = PEDAL; kilitle("mod degisti"); Serial.println(F("PEDAL modu; pedali birakin")); break;
-      case 's': { int y = atoi(satir + 1); seriHedef = constrain(y, 0, 100);
-                  if (mod != SERI) { mod = SERI; kilit = false; } Serial.print(F("SERI hedef %")); Serial.println(seriHedef, 0); } break;
+      case 's': { int y = atoi(satir + 1);
+                  if (mod != SERI) { mod = SERI; seriHedef = 0; kilitle("mod degisti"); Serial.println(F("SERI moda gecildi; HAZIR yazinca tekrar 's N'")); break; }
+                  if (kilit) { Serial.println(F("Kilitli: STOP birakili ve hedef %0 iken 1 s sonra HAZIR; sonra tekrar 's N'")); break; }
+                  seriHedef = constrain(y, 0, 100); Serial.print(F("SERI hedef %")); Serial.println(seriHedef, 0); } break;
       case '0': seriHedef = 0; Serial.println(F("GAZ SIFIR")); break;
-      case 't': mod = TEST; kilit = false; testBas = millis(); Serial.println(F("TEST: %25x5s, %75x5s, %100x2s")); break;
+      case 't': if (mod != SERI || kilit) {
+                  if (mod != SERI) { mod = SERI; seriHedef = 0; kilitle("mod degisti"); }
+                  Serial.println(F("Test icin once SERI modda HAZIR olmali; HAZIR yazinca tekrar 't'")); break; }
+                mod = TEST; testBas = millis(); Serial.println(F("TEST: %25x5s, %75x5s, %100x2s")); break;
       case 'k': kalibrasyon = !kalibrasyon; break;
       case '?': durumYaz(pedalVolt()); break;
       default: Serial.println(F("komutlar: p | s 40 | t | 0 | x | k | ?"));
@@ -171,11 +178,12 @@ void loop() {
   if (digitalRead(PIN_STOP) == LOW) { kilitle("STOP"); rolantiBas = simdi; }
   else if (mod == PEDAL && pedalHatali) { kilitle("pedal kablosu"); rolantiBas = simdi; }
 
-  if (kilit) {                                  // kilit çözme: pedal rölantide (ve sağlam) 1 s
-    if (mod == PEDAL && !pedalHatali && pedalYuzde == 0 && digitalRead(PIN_STOP) == HIGH) {
-      if (simdi - rolantiBas > 1000) { kilit = false; Serial.println(F("HAZIR")); }
-    } else rolantiBas = simdi;
-    if (mod != PEDAL && digitalRead(PIN_STOP) == HIGH && simdi - rolantiBas > 1000) { kilit = false; mod = SERI; seriHedef = 0; Serial.println(F("HAZIR (seri, %0)")); }
+  if (kilit) {                                  // kilit çözme: TEK yol, koşul 1 s kesintisiz
+    if (mod == TEST) { mod = SERI; seriHedef = 0; }   // kilitliyken test profili sürmez
+    bool kosul = digitalRead(PIN_STOP) == HIGH &&
+                 (mod == PEDAL ? (!pedalHatali && pedalYuzde == 0) : (seriHedef == 0));
+    if (!kosul) rolantiBas = simdi;
+    else if (simdi - rolantiBas > 1000) { kilit = false; Serial.println(mod == PEDAL ? F("HAZIR") : F("HAZIR (seri, %0)")); }
     hedef = 0;
   } else {
     hedef = (mod == PEDAL) ? pedalYuzde : (mod == SERI) ? seriHedef : testHedef(simdi - testBas);

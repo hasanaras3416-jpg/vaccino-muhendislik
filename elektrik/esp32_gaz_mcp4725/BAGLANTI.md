@@ -61,6 +61,9 @@ Uno sürümü: `../arduino_gaz_mcp4725/` (aynı mantık, aynı komutlar).
   Sürücü GAZ GND ---- ESP32 GND (ortak toprak)      Sürücü GAZ +5V ---- BOŞTA
 ```
 
+## Önemli not: seri direnç gazı ≈%9 düşürür
+MCP4725 çıkışındaki 1 kΩ seri direnç ile gaz hattındaki 10 kΩ tutma direnci bir gerilim bölücü oluşturur: sürücüye giden gerilim DAC çıkışının 10/11'i, yani **≈%9 daha düşük** olur (sürücünün kendi giriş direnci de eklenir). Bu yüzden `V_BOS`/`V_TAM` kalibrasyonunu **DAC çıkışında değil, sürücünün gaz sinyal pininde** (her şey bağlıyken) multimetreyle yapın; ölçtüğünüz gerçek gerilimlere göre değerleri düzeltin.
+
 ## İlk çalıştırma
 1. **Sürücüyü bağlamadan** yükleyin. Seri monitörü 115200 baud ve "Yeni satır" ile açın: `MCP4725 @0x60` benzeri bir satır görmelisiniz. İlk açılışta EEPROM'a rölanti bir kez yazılır.
 2. `k` yazın; pedalı bırakıp ve sonuna kadar basıp okunan pedal gerilimini (bölücüden önceki gerçek değer) `P_BOS` ve `P_TAM`'a yazın. Multimetreyle pedal sinyalini ölçüp karşılaştırın; ESP32 ADC'si ±%2–3 sapabilir.
@@ -70,9 +73,13 @@ Uno sürümü: `../arduino_gaz_mcp4725/` (aynı mantık, aynı komutlar).
 6. Tekerler havada, akü şalteri elinizdeyken sürücüyü bağlayın. Pedal 1 s rölantide durunca "HAZIR" yazar.
 
 ## Seri komutlar
-`p` pedal modu · `s 40` gaz %40 · `t` test profili (%25×5 s, %75×5 s, %100×2 s) · `0` gaz sıfır · `x` anında sıfır · `k` pedal kalibrasyonu · `?` durum
+`p` pedal modu · `s 40` gaz %40 · `t` test profili (%25×5 s, %75×5 s, %100×2 s) · `0` gaz sıfır · `x` anında sıfır **ve kilit** · `k` pedal kalibrasyonu · `?` durum
+
+**Kilit kuralı (12 Ara düzeltmesi):** Kilit yalnız tek bir koşulla açılır: STOP bırakılmış ve pedal modunda pedal rölantide (sağlam), seri modda hedef %0, **1 s kesintisiz**. `x` her modda (test ve pedal dahil) gazı keser, kilitler ve seri moda geçer; test profili kaldığı yerden devam etmez. `s N` ve `t` kilidi açamaz: başka moddan geçişte önce kilitlenir, "HAZIR" yazınca komutu tekrarlayın. `t` yalnız seri modda kilit açıkken başlar.
 
 ## Durum
-- [Ölçüm değil] Kod ESP32 için derlenmedi: bu ortamdan Arduino-ESP32 araç zinciri indirilemedi. Yalnızca sahte başlıklarla g++ yazım/tip kontrolünden (çekirdek 2.x ve 3.x yolları) geçti. İlk derlemede hata çıkarsa çıktıyı gönderin.
+- (12 Ara) Güvenlik düzeltmeleri: `x` kalıcı kilit + seri mod, `s`/`t` kilidi açamaz, kilit açma koşulu tek yerde (önceden seri modda 1 s koşulu hiç sağlanamıyordu: bekleme sayacı her döngüde sıfırlanıyordu, kilidi yalnız `s`/`t` zorla açıyordu).
+- (12 Ara) [Ölçüm] arduino-cli 1.6.0 + esp32:esp32 4.0.0, kart `esp32:esp32:esp32`, `--warnings all`: derlendi, uyarı yok (program 328 309 B / %25, RAM 24 760 B / %7). 2.x çekirdek yolu (WDT) bu derlemede denenmedi.
+- **Donanımda denenmedi.** İlk denemede sürücü bağlanmadan önce DAC çıkışını multimetreyle izleyin: `x`, STOP ve reset sonrasında 0 V, kilit 1 s koşuldan önce açılmamalı.
 - Asıl güvenlik akü (+) hattındaki şalter ve tekerlerin havada olmasıdır.
 - Wi-Fi ve Bluetooth bilerek kapalı: kablosuz gaz, kopma anında güvenli duruma geçmeyi garanti edemez. İstenirse yalnızca izleme (telemetri) için eklenebilir.
