@@ -55,6 +55,18 @@ Coilover yan görünüşte eğik, göz cıvataları ise x ekseninde. Bu yüzden 
 - **Öneri:** Üst braket ve alt kulak cıvatalarını coilover eksenine dik yap. Gereken eğim önde 0,5°, arkada 1,4°'ye iner. Değişiklik yalnız braket ve kulak plakalarında, kinematik değişmez.
 - Alternatif: Ürün seçerken göz eğim şartı ≥17° (arka). Bu, rod-end üst gözlü amortisör demek.
 
+
+### B3. Ön alt salıncak boru kesiti [Ölçüm FEA, `out/fea_v11/ozet.json`]
+3 g çukur + 0,8 g fren birlikte (monolitik kabuklu kütle) yükünde ön alt salıncakta Ø25×2,5 E355 boru ve amortisör kulağı çevresi
+SF 1,4–1,8. Hedef 2. Sorun v11 yuvasında değil (yuva SF 4,4), v10'dan gelen boru kesiti ve kulak taban plakasının keskin köşesinde.
+(Not: v8–v10 CAD'inde bu salıncak modelden düşmüştü, ayrıntı `DEVIR/13_URETIM_HAZIRLIK_v11.md` §1. Bu yüzden ilk kez katı FEA ile görüldü.)
+
+| Seçenek | Etki | Kütle |
+|---|---|---|
+| **a. Alt salıncak boruları Ø25×3 + kulak taban plakası köşelerine R5, sürekli dikiş (önerilen)** | SF ≈1,9–2,1 [Hesap: kesit modülü ×1,15; köşe tekilliği kalkar] → onaydan sonra FEA ile doğrulanacak | +≈0,15 kg/salıncak |
+| b. Kulak bölgesine 3 mm takviye sargı levhası | Kulak çevresi düzelir, boru gövdesi (SF 1,58) aynı kalır | +≈0,05 kg |
+| c. Olduğu gibi | 3 g + 0,8 g aşırı yükte akma riski (kalıcı şekil değişimi, kırılma değil) | 0 |
+
 ## C. Kütle ve ağırlık merkezi (v11) → `out/kutle_v11.json`, ayrıntı §C tablo `DEVIR/13_URETIM_HAZIRLIK_v11.md`
 
 ## D. Temsili parçalar: ürün adayları ve ölçüm talimatları

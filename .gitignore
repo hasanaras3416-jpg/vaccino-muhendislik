@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 *.blend1
 pr/is_dosyasi/*.html
+out/fea_v11/*/
+out/fea_v11/*.log
