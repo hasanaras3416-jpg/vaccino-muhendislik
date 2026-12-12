@@ -1,6 +1,7 @@
 # 14 — v11: kaptan kararları ve temsili parçalar için ürün adayları (12 Ara 2026, Hesap A)
 
-> Bu belgede yalnızca seçenekler, etkileri ve öneriler var. **Kaptan onayı gelmeden hiçbirinde CAD değişikliği yapılmadı.**
+> **12 Ara akşam: kaptan altı önerinin tamamını onayladı (A1–A3, B1–B3, önerilen seçenekler) ve CAD'e uygulandı → §F.** Ürün seçimi yapılmadı: karşılaştırmalı adaylar `DEVIR/15_URUN_ADAYLARI_v11.md`.
+> Aşağıdaki A–E bölümleri karar öncesi seçenek notudur (kayıt için duruyor).
 > Etiketler: [Ölçüm] CAD veya kinematikten ölçülen · [Hesap] el ya da betik hesabı · [VARSAYIM] · [Beyan] ekipten · [Ürün] katalog/dağıtıcı verisi.
 
 ## A. Onay bekleyen üç öneri (dış göz 12 Ara)
@@ -85,3 +86,14 @@ SF 1,4–1,8. Hedef 2. Sorun v11 yuvasında değil (yuva SF 4,4), v10'dan gelen 
 | **Motor asma delik çemberi (PCD62)** | 4×M8, PCD62 [VARSAYIM] | — | — | **Ölçüm talimatı:** (1) Motor flanşındaki 4 deliğin karşılıklı iki çifti arasındaki merkez uzaklığını kumpasla ölç (delik kenarından kenara + bir delik çapı). (2) Diyagonal ölçüm = PCD. (3) Delik çapı ve diş (M8 mi M6 mı) kontrol. (4) Merkezleme çapı (pilot) ölç. (5) Fotoğraf ve ölçüleri `girdiler/motor_olcu/` klasörüne koy. | **Asma plakası PCD ölçülmeden kesilmeyecek** (`cizim/asma_plaka_*.dxf` taslaktır). |
 
 ## E. Organizatöre soru (taslak, GÖNDERİLMEDİ) → `pr/organizator_soru_mekik_valf_TASLAK.md`
+
+
+## F. Kaptan onayı (12 Ara akşam) ve uygulama sonuçları
+| Karar | Uygulama (dosya) | Sonuç |
+|---|---|---|
+| **A1** 46h sökülebilir boru | `src/bagaj_46h.py`, `src/arac_v11.py`: B066 (düğüm 33–35, **devrilme barı değil**, o x 2150'de) iki uçta kaynaklı manşon + Ø64×6 flanş, 2×M8 10.9/uç; sökülür boru + flanşlar. Bagaj kabı 1 mm Al (taban + 4 duvar, y 695'e kadar), ayaklar B074/B088'e. | Madde 46h metni **500 uzunluk × 400 yükseklik × 200 genişlik**. Voksel araması (`araclar/bagaj_46h_ara.py`) [Ölçüm, mesh 5 mm]: boru takılıyken içeride yer yok; sökülünce x 2265–2765, y 320–720, z ±100 boş ve yukarı yol açık. FEM (`src/fem_46h.py`, `out/fem_46h.json`) [Hesap]: sökülü hâlde burulma 706 → 667 N·m/° (−%5,5), 3 g SF 1,31 → 1,32, çatı 700 N SF 1,70 → 1,68; takılı hâl v4 ile aynı (flanş rijit kabul). Kural kontrolü: zincir sonucu `out/mesh_kural_v11.json`. |
+| **A2** kemer kulakları | `src/kemer.py`: 6 mm 6061-T6, üstü R20, Ø11 delik, 3 mm takviye levhası (boruyu saran yarım kabuk, 60 mm). | Eski bel kulağında delik plaka kenarını taşıyordu (merkez y 21, plaka y 26), düzeltildi; kemer ankrajı yeni deliğe taşındı. El hesabı `out/kemer_kulagi_v11.json` [Hesap, HAZ akma 103 / kopma 165 MPa]: 10 kN'de SF akma 1,02, kopma 1,63 (eski 0,6); kural 200 N SF 51. Omuz kemerleri D8'e sarılı (kulak yok). |
+| **A3** sandviç kabuk | Kütle tablosunda sandviç senaryosu esas alınır (`out/kutle_v11.json`): sürücüsüz 165,2 kg, 45h ✓. | Kabuk CAD'i değişmedi (laminat planı Konya'nın). Kesin kütle laminat planından sonra. |
+| **B1** rot başı çift kesme | `src/gobek.py` (`ROT_CATAL`, `y_levha`), `src/suspansiyon_cad.py` (`rot_basi`, `rot_burc_civata`), `src/on_kose_v11.py`: rot gözü TRo'da, porya kolunda 8 mm iki plaka / 28 mm aralık, konik yüksek açılı ara burçlar, küresel iç bilezik; ön ve arka. | Bump steer ±0,6° → **±0,001°** (ön ve arka). Rot dış eğim ön 10,6°, arka 8,1° (SIKAC 13° [VARSAYIM]). Kremayer stroku ihtiyacı −55…+48 mm, iç rot mafsalı ≥13,2°. Köşe taraması (110 poz): porya–rot teması (80 mm³) kalktı; tek iz: tam dönüş + −25 mm'de burç–rot 1,1 mm³ (ağ düzeyi). |
+| **B2** coilover cıvatası coilover'a dik | `src/suspansiyon_cad.py` (`goz_ekseni`, `x_den_e`): coilover gözleri, salıncak alt kulakları, üst braket kulakları ve cıvatalar ön ve arkada döndürüldü. | Statik göz eğimi ön 6,1° → 0,4–0,5°, arka 17,1° → 1,2–1,4°. Kinematik değişmedi. |
+| **B3** ön alt salıncak Ø25×3 + R5 | `src/suspansiyon_cad.py`: ön alt bacaklar Ø25×3, kulak taban plakası köşeleri R5. | FEA (`out/fea_v11/ozet.json`, aynı yük ve ağ): boru SF 1,58 → **1,84**, kulak çevresi 1,38 → **≈1,7**. **Hedef 2'ye ulaşılmadı.** Tepe 699 MPa kulak plakası–taban plakası keskin kenarında (kaynak dikişi modelde yok, tekillik). Kaptana yeni seçenek: (a) Ø25×3,5 [Hesap: boru SF ≈2,0], (b) düz taban plakası yerine boruyu saran 3 mm sarma levha, (c) 3 g + 0,8 g aşırı yükte SF 1,7–1,8 kabul. |

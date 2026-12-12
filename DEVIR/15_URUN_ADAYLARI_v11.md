@@ -1,0 +1,63 @@
+# 15 — Ürün adayları: rot başı, fren seti, kremayer (12 Ara 2026, Hesap A)
+
+> **Seçim kaptanındır.** Bu belge yalnız karşılaştırma verir; hiçbir ürün seçilmedi, CAD'de bu parçalar [VARSAYIM] ölçülerle temsilidir.
+> Fiyat, stok ve teslim süresi bu turda doğrulanmadı. Katalog verisi dağıtıcı sayfalarından okundu: [Ürün: kaynak]. Kaynak listesi en altta.
+> Şartlar bizim v11 geometrimizden: `out/mafsal_aci_v11.json` (12 Ara, B1/B2 sonrası) [Ölçüm, kinematik].
+
+## 1. Rot başı (ön rot dış ucu + arka toe kolu dış ucu, ×4)
+
+**Şart (v11 B1 sonrası):** M10 cıvata, çift kesme (porya çatalı 28 mm aralık), iç bilezik ≤14 mm genişlik [model]; gereken eğim ön 10,6°, arka 8,1° (yaylanma ±25 × tam dönüş). Yüksek açılı ara burçlar (konik, 7 mm/yan) bizde CNC'de yapılır, ürüne bağlı değil. Rot gövdesine dişli bağlantı: ön rot ve arka toe kolu boru, uçlarında sağ/sol diş (toe ayarı).
+
+| Aday | Tip | Delik / diş | İç bilezik | Eğim (katalog) | Yük | Artı | Eksi |
+|---|---|---|---|---|---|---|---|
+| **SKF SIKAC 10 M** (modeldeki) | dişi, sağ, bakımlı (yağdanlık) | 10 / M10×1,5 | 14 mm | 13° (aynı aileden SIKB 10 F listesi; bu kod için doğrulanmadı) | dinamik 10 kN, statik 12,2 kN | Avrupa'da kolay bulunur (RS), DIN 71412 / ISO 8139 | Eğim değeri bu kod için teyitsiz; sol dişli eşi (SILKAC) ayrı sipariş |
+| SKF SALKAC 10 M | erkek, sağ | 10 / M10×1,5 | 14 mm | ≈13° (aile) | ≈SIKAC | Rot borusuna somunla kontra | Rot borusu içten dişli olmalı |
+| Aurora CM-M10 | erkek, ekonomik seri | 10 / M10×1,5 | — (doğrulanmadı) | **26°** (dağıtıcı listesi) | — | Yüksek eğim: ara burçsuz bile yeterli | Ekonomik seri (boşluk/ömür), metrik stok Türkiye'de belirsiz |
+| Timken/IES MM-M10 | erkek, hassas | 10 / M10×1,5 | 14 mm (bilye) | 17° (çatal montajlı) | — | Hassas seri, gövde 10,5 mm | Bulunabilirlik teyitsiz |
+
+**Karar için:** (1) Eğim 13° olan ürünle bizim 10,6° payı yalnız 2,4°; ara burçlar bunu artırır ama katalog değeri teyit edilmeli. (2) İç bilezik genişliği 14 mm değilse porya çatal aralığı (28) ve burç boyu yeniden çizilir (`src/gobek.py` `ROT_CATAL`).
+
+## 2. Fren seti (madde 51: 4 disk, ticari disk/kaliper/ana silindir, disk ≥3 mm, bağımsız ya da X devre, en çok 2 ana silindir)
+
+**Şart:** 4 kaliper, disk Ø160 (porya kaliper kulağı mevcut), MC1 pedal + MC2 motorlu = 2 ana silindir → **her ikisi tandem olmalı** (51d bağımsız devre + 51e en çok 2 ana silindir). Mekik valf ×2 (organizatör sorusu taslakta, gönderilmedi).
+
+### 2a. Kaliper (×4)
+| Aday | Piston | Disk | Kütle | Bağlantı | Not |
+|---|---|---|---|---|---|
+| **Wilwood PS-1** | 2 piston, Ø1,00" ya da Ø1,12" | 0,15–0,20" (3,8–5,1 mm), disk çapı 6–9" (152–229 mm) → **Ø160 uyar** | 0,93 lb (0,42 kg) | 2,50" (63,5 mm) bağlantı aralığı, 1,22" yükseklik | Sol/sağ ayrı kod; 0,19" disk için ayrı kod; Türkiye stoku teyitsiz |
+| Wilwood billet kart kaliperi | 2 piston, 1,00" | 0,18–0,19" | — | — | Kart pazarı, PS-1'e benzer |
+| Ticari kart kaliperi (CRG / OTK / Righetti) | 2–4 piston | kart diski (genelde 4–5 mm, Ø150–206) | — | marka özel | Yedek parça kolay; bağlantı ölçüleri ürüne göre çizilir |
+
+### 2b. Disk (×4)
+- Ticari kart diski Ø160–180 × 4–5 mm; ya da Wilwood PS-1 ile uyumlu 0,19" (4,8 mm) disk. **Modeldeki Ø160 × 3,5 disk değişir** (51c ≥3 mm sağlanıyor; ama kaliper 3,8 mm altı disk kabul etmiyor). Delik çemberi ürüne göre: disk taşıyıcı CNC'den önce.
+
+### 2c. Ana silindir (MC1 pedal, MC2 motorlu; ikisi de tandem)
+| Aday | Tip | Çap | Strok | Not |
+|---|---|---|---|---|
+| **Wilwood compact tandem 260-14957** | tandem, 2 çıkış, Al | 7/8" (alan 0,600 in² = 3,87 cm²) | 1,10" (27,9 mm) | 6,55" boy, itme çubuklu; fiyat listeleri 320–590 $ arası (doğrulanmadı) |
+| Wilwood tandem, daha küçük çap (aynı seri "dört çap") | tandem | doğrulanmadı | 1,10" | Küçük çap = aynı pedal kuvvetiyle daha yüksek basınç; varsa tercih |
+| Tilton 78 serisi (5/8"–1") | **tek çıkış** | 5/8"… | 1,1" | **Uygun değil:** tek çıkışlı; 51d + 51e ile bizim mimaride 3 silindir gerekir |
+
+**Karar için:** pedal oranı ve basınç hesabı seçilen MC çapına göre yeniden yapılacak (7/8" ile ≈53 bar ön [Hesap, DEVIR/14]). MC2 aktüatörü ve mekik valf, organizatör cevabından önce alınmamalı.
+
+## 3. Direksiyon kremayeri
+
+**Şart (v11):** toplam strok **≥103 mm** (sol tam dönüşte −55, sağda +48; Ackermann iç 23,6° / dış 20,7°, madde 47 R ≤ 6 m, bizde 5,65 m), iç rot mafsalı eksenel bilyeli ≥13,2° sapma (`out/mafsal_aci_v11.json` rot_ic), merkez çıkışlı (rot iç noktaları TRi z ±333).
+
+| Aday | Toplam strok | Hız | Not |
+|---|---|---|---|
+| Kaz Technologies FSAE rack | 3,25" = **82,6 mm** | 4,71"/tur | 1/4-28 rot ucu; **strok yetmez** |
+| Pegasus kart/formula rack (9 diş pinyon) | ≈3" = **76 mm** | 2,54"/tur (7 diş: 50 mm/tur) | Ara burçla strok sınırlanabilir, artırılamaz; **strok yetmez** |
+| NARRco Mk II | doğrulanmadı (kılavuz s. 6–9) | — | Kılavuzdan okunmalı |
+| Kendi üretim: ticari pinyon + kremayer dişli (m1,5–2) | serbest (≥110 mm) | seçilen pinyona göre | Gövde, yatak ve iç mafsal bizde; TEKNOFEST özgün araç puanına artı |
+
+**Önemli [Hesap, yaklaşık]:** 76–83 mm stroklu hazır kremayerlerle mevcut porya kolu boyunda iç teker ≈17–18°'ye çıkar, dış teker dönüş yarıçapı ≈7,5 m olur → **madde 47 (≤6 m) sağlanmaz.** Hazır kremayer seçilirse porya direksiyon kolu kısaltılmalı (rot gözü TRo kingpine yaklaşır; bump steer, mafsal açıları ve kremayer kuvveti yeniden hesaplanır) ya da strok uzatılmış sürüm istenmeli.
+
+## Kaynaklar (dağıtıcı/üretici sayfaları, 12 Ara 2026'da arandı)
+- SKF SIKAC/SALKAC M10: https://uk.rs-online.com/web/p/rod-ends/2322776 · https://uk.rs-online.com/web/p/rod-ends/2322775 · SIKB 10 F (13°): https://uk.rs-online.com/web/p/rod-ends/2322781
+- Aurora CM-M10: https://www.applied.com/c-brands/c-aurora-bearing-co-/cm-m10/CM-M-Series-General-Purpose-Economy-Male-Rod-End/p/102088859
+- Timken MM-M10: https://cad.timken.com/item/metric-rod-ends/ies-male-rod-ends-metric-general-purpose-precision/mm-m10
+- Wilwood PS-1: https://www.wilwood.com/PDF/Flyers/fl40.pdf · https://www.kartek.com/parts/ps-1-two-piston-brake-caliper-left-hand-019-rotor-width-uses-18-27-npt-fittings.html
+- Wilwood compact tandem: https://wilwood.com/PDF/Flyers/fl467.pdf · https://shop.wilwood.com/blogs/news/tandem-master-cylinders-from-wilwood
+- Tilton 78: https://tiltonracing.com/?p=9432 · https://www.pegasusautoracing.com/2019/127.pdf
+- Kaz rack: https://kaztechnologies.com/steering-rack · Pegasus rack: https://www.pegasusautoracing.com/productdetails.asp?RecID=3091 · NARRco: https://cdn.shopify.com/s/files/1/0368/1989/files/NARRco_Rack_Mk_II_11.4_T15_191221.pdf
