@@ -1,0 +1,424 @@
+{
+ "45abc_boyut": {
+  "uzunluk": 3239.6,
+  "genislik_aynalar_haric": 1222.0,
+  "yukseklik": 1210.0,
+  "gecti": true
+ },
+ "45d_iz_45e_dingil": {
+  "on_iz": 1080.0,
+  "dingil": 2000.0,
+  "gecti": true
+ },
+ "45g_yerden_yukseklik": {
+  "en_alcak": "kabuk_arka_clamshell",
+  "mm": 114.0,
+  "gecti": true,
+  "not_": "Statik tasarım konumu (sürücülü). Tekerlekler ve tekerlek göbeği grubu hariç."
+ },
+ "45f_surucu_bolmesi": {
+  "taban_y": -15.5,
+  "tavan_ic_y": 911.4,
+  "yukseklik": 926.9,
+  "omuz_y": 518.7,
+  "omuz_genislik": 1178.7,
+  "not_": "Ölçüm kesiti: kask merkezinin 250 mm önü (yükseklik) / 150 mm önü (genişlik); omuz = kask tepesi −330 mm [VARSAYIM]",
+  "gecti": true
+ },
+ "26b_kask_boslugu": {
+  "en_yakin": [
+   {
+    "parca": "bolme_saci_ust",
+    "mm": 93.9
+   },
+   {
+    "parca": "kabuk_kabin_ust",
+    "mm": 102.4
+   },
+   {
+    "parca": "sensor_taci",
+    "mm": 105.9
+   },
+   {
+    "parca": "sase/B120_D13",
+    "mm": 109.1
+   },
+   {
+    "parca": "sase/B119_D13",
+    "mm": 110.7
+   },
+   {
+    "parca": "sase/B102_D8",
+    "mm": 125.8
+   }
+  ],
+  "gecti": true
+ },
+ "46b_ortme": {
+  "ustten_acik": [],
+  "ustten_acik_sayisi": 0,
+  "onden_arkadan_acik": [],
+  "onden_arkadan_acik_sayisi": 0,
+  "gecti": true
+ },
+ "46d_kapi_sablonu": {
+  "sonuc": {
+   "yon": "yatay",
+   "merkez": [
+    1635.0,
+    355.0
+   ],
+   "sase_payi_mm": 73.4
+  },
+  "gecti": true,
+  "not_": "Şablon hem kabuk kapı çizgisinin (derz dahil) içinde hem de yan şase borularının (|Z|>400) yan izdüşümüyle kesişmeden; pay = şablon kenarı ile en yakın boru yüzeyi"
+ },
+ "46h_bagaj": {
+  "hacimde_parca": [
+   [
+    "kemer_omuz_sag",
+    0.2
+   ],
+   [
+    "kemer_omuz_sol",
+    0.2
+   ],
+   [
+    "sase/B066_mevcut",
+    0.1
+   ]
+  ],
+  "yukari_cikis_yolunda": [
+   [
+    "kabuk_arka_clamshell",
+    4.9
+   ],
+   [
+    "kabuk_kabin_ust",
+    41.3
+   ]
+  ],
+  "not_": "Yol = bagaj kutusunun 500 mm yukarısı; bagaj paneli (arka cam) ve mandalları sökülmüş sayılır",
+  "gecti": false
+ },
+ "46j_ceki_kancasi": {
+  "ust_kabuk": true,
+  "kabuk_on_ucu_x": -118.5,
+  "kanca_on_x": -65.0,
+  "gecti": true
+ },
+ "50g_lambalar": {
+  "far_sol": 7.2,
+  "far_sag": 7.2,
+  "isik_bandi": 90.6,
+  "sinyal_on_sol": 13.4,
+  "sinyal_pence_sol": 142.8,
+  "gecti": true
+ },
+ "28a_gorus": {
+  "goz": [
+   1831,
+   734,
+   0
+  ],
+  "kapali_derece": [
+   -49,
+   -48,
+   -47,
+   -46,
+   -45,
+   -44,
+   -43,
+   -42,
+   -41,
+   -40,
+   -39,
+   -38,
+   -37,
+   -36,
+   -35,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "toplam": 30,
+  "not_": "1° adım, tek göz noktası, göz hizası [VARSAYIM: kask tepesi −115, merkez −60]. Madde 28a baş hareketine izin verir."
+ },
+ "48b_teker_acikligi": {
+  "en_kotu": {
+   "kose": "on_sol",
+   "direksiyon": -12,
+   "yaylanma": -25,
+   "en_kucuk_mm": 15.0,
+   "parca": "kabuk_on_clamshell"
+  },
+  "durumlar": [
+   {
+    "kose": "on_sol",
+    "direksiyon": -25,
+    "yaylanma": -25,
+    "en_kucuk_mm": 30.9,
+    "parca": "ic_camurluk_on_sol"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": -25,
+    "yaylanma": 0,
+    "en_kucuk_mm": 38.1,
+    "parca": "ic_camurluk_on_sol"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": -25,
+    "yaylanma": 25,
+    "en_kucuk_mm": 15.9,
+    "parca": "ic_camurluk_on_sol"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": -12,
+    "yaylanma": -25,
+    "en_kucuk_mm": 15.0,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": -12,
+    "yaylanma": 0,
+    "en_kucuk_mm": 26.9,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": -12,
+    "yaylanma": 25,
+    "en_kucuk_mm": 17.1,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 0,
+    "yaylanma": -25,
+    "en_kucuk_mm": 21.9,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 0,
+    "yaylanma": 0,
+    "en_kucuk_mm": 32.9,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 0,
+    "yaylanma": 25,
+    "en_kucuk_mm": 18.4,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 12,
+    "yaylanma": -25,
+    "en_kucuk_mm": 16.2,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 12,
+    "yaylanma": 0,
+    "en_kucuk_mm": 27.2,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 12,
+    "yaylanma": 25,
+    "en_kucuk_mm": 18.8,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 25,
+    "yaylanma": -25,
+    "en_kucuk_mm": 31.4,
+    "parca": "ic_camurluk_on_sol"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 25,
+    "yaylanma": 0,
+    "en_kucuk_mm": 38.4,
+    "parca": "ic_camurluk_on_sol"
+   },
+   {
+    "kose": "on_sol",
+    "direksiyon": 25,
+    "yaylanma": 25,
+    "en_kucuk_mm": 17.1,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "arka_sol",
+    "direksiyon": 0,
+    "yaylanma": -25,
+    "en_kucuk_mm": 22.4,
+    "parca": "kabuk_arka_clamshell"
+   },
+   {
+    "kose": "arka_sol",
+    "direksiyon": 0,
+    "yaylanma": 0,
+    "en_kucuk_mm": 32.4,
+    "parca": "teker_arkasi_kanatcik_sol"
+   },
+   {
+    "kose": "arka_sol",
+    "direksiyon": 0,
+    "yaylanma": 25,
+    "en_kucuk_mm": 18.3,
+    "parca": "kabuk_arka_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": -25,
+    "yaylanma": -25,
+    "en_kucuk_mm": 31.5,
+    "parca": "ic_camurluk_on_sag"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": -25,
+    "yaylanma": 0,
+    "en_kucuk_mm": 38.1,
+    "parca": "ic_camurluk_on_sag"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": -25,
+    "yaylanma": 25,
+    "en_kucuk_mm": 17.3,
+    "parca": "ic_camurluk_on_sag"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": -12,
+    "yaylanma": -25,
+    "en_kucuk_mm": 16.9,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": -12,
+    "yaylanma": 0,
+    "en_kucuk_mm": 27.4,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": -12,
+    "yaylanma": 25,
+    "en_kucuk_mm": 18.5,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 0,
+    "yaylanma": -25,
+    "en_kucuk_mm": 22.3,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 0,
+    "yaylanma": 0,
+    "en_kucuk_mm": 33.1,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 0,
+    "yaylanma": 25,
+    "en_kucuk_mm": 18.9,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 12,
+    "yaylanma": -25,
+    "en_kucuk_mm": 15.7,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 12,
+    "yaylanma": 0,
+    "en_kucuk_mm": 27.4,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 12,
+    "yaylanma": 25,
+    "en_kucuk_mm": 17.7,
+    "parca": "kabuk_on_clamshell"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 25,
+    "yaylanma": -25,
+    "en_kucuk_mm": 30.8,
+    "parca": "ic_camurluk_on_sag"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 25,
+    "yaylanma": 0,
+    "en_kucuk_mm": 38.1,
+    "parca": "ic_camurluk_on_sag"
+   },
+   {
+    "kose": "on_sag",
+    "direksiyon": 25,
+    "yaylanma": 25,
+    "en_kucuk_mm": 15.8,
+    "parca": "ic_camurluk_on_sag"
+   },
+   {
+    "kose": "arka_sag",
+    "direksiyon": 0,
+    "yaylanma": -25,
+    "en_kucuk_mm": 22.3,
+    "parca": "kabuk_arka_clamshell"
+   },
+   {
+    "kose": "arka_sag",
+    "direksiyon": 0,
+    "yaylanma": 0,
+    "en_kucuk_mm": 31.4,
+    "parca": "teker_arkasi_kanatcik_sag"
+   },
+   {
+    "kose": "arka_sag",
+    "direksiyon": 0,
+    "yaylanma": 25,
+    "en_kucuk_mm": 17.8,
+    "parca": "kabuk_arka_clamshell"
+   }
+  ],
+  "gecti": true,
+  "not_": "Lastik+jant; ön: kingpin ekseni (LBJ→UBJ, v5) etrafında döndürme + düşey öteleme (kamber değişimi ihmal). Kabul ≥10 mm [mühendislik ölçütü]"
+ }
+}
