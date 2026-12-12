@@ -1,5 +1,7 @@
 # 13 — Üretime hazırlık değerlendirmesi (v10, 8–9 Aralık 2026)
 
+> **12 Ara: Bu belgenin yerine `13_URETIM_HAZIRLIK_v11.md` geçti.** Buradaki "Süspansiyon salıncakları, rotlar: Hazır" kararı yanlıştı (ön rotil açısı, ön alt salıncak CAD hatası).
+
 > Kaptanın sorusu: "STEP ile ilgili hiç soru işareti kalmamalı; tamam dersen üretim proseslerine geçeceğiz."
 > Bu belge v10 tam aracının **ölçülen** kontrol sonuçlarını, açık kalanları ve alt sistem bazında **üretime hazır mı** kararını verir.
 > Etiketler: [Ölçüm, CAD] B-rep geometriden · [Ölçüm, mesh] GLB üçgen ağından (sapma <1 mm) · [Hesap] el hesabı · [VARSAYIM].
