@@ -1,6 +1,14 @@
-# Vaccino v11 — STEP paketi (12 Aralık 2026)
+# Vaccino v11 — STEP paketi (12 Aralık 2026 akşam, altı karar işlenmiş)
 
-**Tek zip:** `Vaccino_v11_STEP.zip` (88,5 MB; açılmış 390 MB, 10 dosya). Bütün dosyalar **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v11 aracı oluşur. Tek parça birleşik STEP bu turda üretilmedi (v10'daki `step_birlestir.py` ile yapılabilir).
+**Tek zip:** `Vaccino_v11_STEP.zip` (89 MB; açılmış 394 MB, 10 dosya). Bütün dosyalar **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v11 aracı oluşur. Tek parça birleşik STEP bu turda üretilmedi (v10'daki `step_birlestir.py` ile yapılabilir).
+
+**12 Ara akşam (kaptan kararları A1–B3, `DEVIR/14` §F)**
+- A1 46h: arka üst çapraz boru B066 (x 2680) iki mansonlu flanşla (4×M8) sökülebilir; 1 mm AL5754 bagaj kabı (taban + yan duvar) ve 4 ayak. Parçalar `sase_46h_*`, `bagaj_kabi_*` (01a).
+- A2 kemer kulakları 6 mm + 3 mm takviye; bel kayışı yassı, delik y 42.
+- B1 rot gözü TRo'da; 42CrMo4 konik ara burç, M10 cıvata, rot başı iç bileziği (ön rot ve arka toe kolu).
+- B2 coilover göz cıvataları coilover eksenine dik (alt kulaklar ve üst braketler döndürüldü).
+- B3 ön alt salıncak Ø25×3,5 boru (arka Ø25×2,5 aynı), kulak tabanı köşeleri R5.
+- Difüzör kanatçıkları arka panele uzatıldı (sol iç kanatçık 3,2 mm boştaydı).
 
 **v10'dan farkı**
 - Ön köşe v11: porya çatalı + GE 10 E küresel yatak salıncak ucunda, M10 cıvata kingpin yönünde (`DEVIR/14`, `src/on_kose_v11.py`).
@@ -22,19 +30,21 @@
 
 **Ölçüler [Ölçüm, mesh_kural_v11]:** 3239,6 × 1222 × 1210 mm · iz 1080 · dingil 2000 · yerden 114 mm.
 
-## Kontroller (12 Ara zinciri, `araclar/v11_zincir.sh`)
+## Kontroller (12 Ara akşam zinciri, `araclar/v11_zincir.sh`)
 | Kontrol | Sonuç |
 |---|---|
-| Boşta parça | 0 (555 parça, tek bileşen) [Ölçüm, mesh] |
-| Çakışma | 79 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, kemerin boruya sarılması; v10'dan beri bilinen, bilinçli) [Ölçüm, CAD] |
-| Şartname | 45 a–g, 26b, 46b/d/j, 48b, 50g ✓; **46h (bagaj) ✗**, kaptan kararı bekliyor (`DEVIR/14` A1) |
-| Mafsal açıları | `out/mafsal_aci_v11.json`: ön rotil 5,8 / 6,8° (sınır 12°) ✓ |
+| Boşta parça | 0 (578 parça, tek bileşen) [Ölçüm, mesh] |
+| Çakışma | 81 mesh çifti → B-rep: BREP_SONUC |
+| Şartname | 45 a–h, 26b, 46b/d/h/j, 48b, 50g ✓ (46h: B066 sökülünce 500×400×200 kutu ve yukarı çıkış yolu açık) [Ölçüm, mesh] |
+| Mafsal açıları | ön rotil 5,8 / 6,8° ✓, rot başı dış 10,6°, coilover gözleri ≤1,4°, bump steer ≈0 (`out/mafsal_aci_v11.json`) |
+| Parça hacmi | salıncaklar tek katı, hacim kontrolü ✓ (`out/parca_hacim_v11.json`) |
+| Bilinen | Kemer bacak kulağı ↔ koltuk modeli alt çerçevesi 5930 mm³ (mesh): koltuk ürünü/montajı belli olunca kulak konumu teyit edilecek |
 
 ## Bilinmesi gerekenler
 - Büyük kabuk ve cam parçaları **dış yüzey + kenar şeridi** olarak yazıldı (3 mm et STEP'te yok, `DEVIR/07` madde 12).
 - Kabuğa değen bağlantı/trim parçaları kabuğun ofsetsiz yaklaşık hacmine göre kırpıldı (≤~1,3 mm fark).
 - Temsili (ürün seçilmemiş) parçalar [VARSAYIM]: fren bileşenleri, elektronik kutuları, motor bağlantı deliği, kremayer, rot başları, menteşe/kilit/Dzus. Ürün adayları: `DEVIR/14` §D. Üretim durumu: `DEVIR/13_URETIM_HAZIRLIK_v11.md`.
-- Ön salıncak boru kesiti kaptan kararı B3'e bağlı (FEA SF 1,4–1,6 < 2); rot başı ara burcu B1'e bağlı.
+- Rot başı, fren ve kremayer temsilidir; aday listesi `DEVIR/15_URUN_ADAYLARI_v11.md`, seçim kaptanda.
 
 ## Paftalar
-`rapor/plan/cizim/VCN-v11-000_genel.pdf` (genel görünüş), `VCN-v11-210` / `-220` (ön alt / üst salıncak, ön yayın).
+`rapor/plan/cizim/VCN-v11-000_genel.pdf` (genel görünüş), `VCN-v11-210` / `-220` (ön alt / üst salıncak, **Rev B, imalat**).
