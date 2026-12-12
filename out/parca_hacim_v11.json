@@ -1,0 +1,160 @@
+{
+ "aciklama": "Eksik parça kontrolü (12 Ara 2026, 07 ders 14): çakışma ve boşta parça kontrolleri boolean'da düşen parçayı bulmaz.",
+ "parcalar": {
+  "alt_salincak_arka_sag": {
+   "hacim_cm3": 151.8,
+   "alt_sinir_cm3": 100,
+   "gecti": true
+  },
+  "alt_salincak_arka_sol": {
+   "hacim_cm3": 151.8,
+   "alt_sinir_cm3": 100,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "alt_salincak_v11_on_sag": {
+   "hacim_cm3": 140.1,
+   "alt_sinir_cm3": 100,
+   "gecti": true
+  },
+  "alt_salincak_v11_on_sol": {
+   "hacim_cm3": 140.1,
+   "alt_sinir_cm3": 100,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "coilover_arka_sag": {
+   "hacim_cm3": 124.6,
+   "alt_sinir_cm3": 60,
+   "gecti": true
+  },
+  "coilover_arka_sol": {
+   "hacim_cm3": 124.6,
+   "alt_sinir_cm3": 60,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "coilover_on_sag": {
+   "hacim_cm3": 124.7,
+   "alt_sinir_cm3": 60,
+   "gecti": true
+  },
+  "coilover_on_sol": {
+   "hacim_cm3": 124.7,
+   "alt_sinir_cm3": 60,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "jant_arka": {
+   "hacim_cm3": 502.7,
+   "alt_sinir_cm3": 300,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "jant_arka_sag": {
+   "hacim_cm3": 502.7,
+   "alt_sinir_cm3": 300,
+   "gecti": true
+  },
+  "jant_on": {
+   "hacim_cm3": 502.7,
+   "alt_sinir_cm3": 300,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "jant_on_sag": {
+   "hacim_cm3": 502.7,
+   "alt_sinir_cm3": 300,
+   "gecti": true
+  },
+  "lastik_arka": {
+   "hacim_cm3": 2534.9,
+   "alt_sinir_cm3": 1000,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "lastik_arka_sag": {
+   "hacim_cm3": 2534.9,
+   "alt_sinir_cm3": 1000,
+   "gecti": true
+  },
+  "lastik_on": {
+   "hacim_cm3": 2534.9,
+   "alt_sinir_cm3": 1000,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "lastik_on_sag": {
+   "hacim_cm3": 2534.9,
+   "alt_sinir_cm3": 1000,
+   "gecti": true
+  },
+  "porya_arka": {
+   "hacim_cm3": 299.5,
+   "alt_sinir_cm3": 150,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "porya_arka_sag": {
+   "hacim_cm3": 299.5,
+   "alt_sinir_cm3": 150,
+   "gecti": true
+  },
+  "porya_v11_on_sag": {
+   "hacim_cm3": 307.4,
+   "alt_sinir_cm3": 150,
+   "gecti": true
+  },
+  "porya_v11_on_sol": {
+   "hacim_cm3": 307.4,
+   "alt_sinir_cm3": 150,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "rot_on_sag": {
+   "hacim_cm3": 37.2,
+   "alt_sinir_cm3": 25,
+   "gecti": true
+  },
+  "rot_on_sol": {
+   "hacim_cm3": 37.2,
+   "alt_sinir_cm3": 25,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "toe_kolu_arka_sag": {
+   "hacim_cm3": 41.5,
+   "alt_sinir_cm3": 25,
+   "gecti": true
+  },
+  "toe_kolu_arka_sol": {
+   "hacim_cm3": 41.5,
+   "alt_sinir_cm3": 25,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "ust_salincak_arka_sag": {
+   "hacim_cm3": 100.3,
+   "alt_sinir_cm3": 70,
+   "gecti": true
+  },
+  "ust_salincak_arka_sol": {
+   "hacim_cm3": 100.3,
+   "alt_sinir_cm3": 70,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  },
+  "ust_salincak_v11_on_sag": {
+   "hacim_cm3": 95.7,
+   "alt_sinir_cm3": 70,
+   "gecti": true
+  },
+  "ust_salincak_v11_on_sol": {
+   "hacim_cm3": 95.7,
+   "alt_sinir_cm3": 70,
+   "gecti": true,
+   "sag_sol_orani": 1.0
+  }
+ },
+ "gecti": true
+}
