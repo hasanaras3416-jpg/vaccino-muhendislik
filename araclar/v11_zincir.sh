@@ -43,6 +43,7 @@ adim 2_glb glb || exit 1
 adim 4_mesh_kontrol python3 -I araclar/mesh_kontrol.py "$GLB" out/mesh_kontrol_v11.json && { ADIM="tam araç mesh çakışma ve boşta parça kontrolü"; gonder out/mesh_kontrol_v11.json; }
 adim 5_mesh_kural python3 -I araclar/mesh_kural.py "$GLB" out/mesh_kural_v11.json && { ADIM="şartname ve üretim kontrolleri"; gonder out/mesh_kural_v11.json; }
 adim 4b_brep_dogrulama cad run src/cakisma_dogrula_v11.py && { ADIM="çakışmaların B-rep doğrulaması"; gonder out/cakisma_brep_v11.json; }
+adim 5b_parca_hacim python3 -I araclar/parca_hacim.py "$GLB" out/parca_hacim_v11.json
 yeniden() { cad server stop >/dev/null 2>&1; sleep 2; cad server start >/dev/null 2>&1; }   # her STEP dosyası temiz bellekle
 adim 6a_step_mekanik bash -c "$(declare -f yeniden); yeniden; cad run src/step_v11.py mekanik"
 adim 6b_step_kabuk bash -c "$(declare -f yeniden); yeniden; cad run src/step_v11.py kabuk"

@@ -41,7 +41,7 @@
 | Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta; mafsal açıları ✓. **Üretime hazır değil:** B1 rot gözü, B2 coilover gözü, B3 alt salıncak borusu (`DEVIR/14`) | **v5** kinematik + `src/on_kose_v11.py` |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
-| Tam araç STEP | v10: 539 parça, 3240 × 1222 × 1210; iki dosya (mekanik + kabuk) | `export/vaccino_v10/Vaccino_v10_STEP_1_mekanik.zip` + `_2_kabuk.zip` |
+| Tam araç STEP | v11 (12 Ara): 555 parça, 3240 × 1222 × 1210; tek zip, 10 dosya. Ön köşe v11 + borulu salıncaklar (v10 STEP'inde ön alt salıncak boruları eksikti) | `export/vaccino_v11/Vaccino_v11_STEP.zip`, `OKU_BENI.md` |
 | Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
 | Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
 | Web sitesi | PR #9 (6 Ara): yazılım bölümü + v8 tasarım galerisi; 3B araç hâlâ v3.1 mekanik | GitHub `hasanaras3416-jpg/vaccino-showcase` |

@@ -48,7 +48,10 @@
 | Mafsal açıları | ürün sınırı | §3 | ✓ / ürün şartı |
 
 ### 2.1 B-rep doğrulama ve STEP
-Durum zincir bitince güncellenir: `out/cakisma_brep_v11.json`, `export/vaccino_v11/`.
+Zincir 15:59'da bitti.
+- **B-rep [Ölçüm, CAD]:** 79 mesh çiftinden 2'si gerçek çakışma: omuz kemeri sol/sağ ↔ `B102_D8` 192 mm³ (kemerin omuz borusuna sarılması; v10'da da aynı, bilinçli). v10'daki difüzör kanatçığı ↔ arka panel çakışmaları v11'de yok. `out/cakisma_brep_v11.json`.
+- **STEP:** `export/vaccino_v11/Vaccino_v11_STEP.zip` (88,5 MB, 10 dosya, 390 MB açılmış), notlar `export/vaccino_v11/OKU_BENI.md`. Tek birleşik dosya üretilmedi.
+- **Paftalar:** `rapor/plan/cizim/VCN-v11-000_genel.pdf`, `VCN-v11-210_alt_salincak_v11_on_sol.pdf`, `VCN-v11-220_ust_salincak_v11_on_sol.pdf` (ön yayın; B3 kararından önce imalata verilmez).
 
 ## 3. Mafsal açısı tablosu [Hesap, `out/mafsal_aci_v11.json`]
 Yaylanma −25…+25 mm (2,5 mm adım) × kremayer −54,2…+47,6 mm (tam dönüş ±23,6°, iki yön).

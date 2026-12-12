@@ -11,7 +11,7 @@ P = json.loads((D / "parcalar.json").read_text())
 B = lambda X, Y, Z: Vector((-X / 1000.0, Z / 1000.0, (Y + 164.0) / 1000.0))
 SETLER = {
     "genel": (["B[0-9]*", "*salincak_*", "coilover*", "jant*", "lastik*", "porya*", "kollu_merkez*", "motor_diferansiyel*", "kremayer*", "toe_kolu*",
-               "rot_*", "direksiyon*", "koltuk*", "*saci*", "fren_diski*", "kaliper*", "aku_*", "semg4_kutu*", "P1_*", "P5_*", "P6_*", "P7_*", "P8_*"], []),
+               "rot_*", "rotil_*", "direksiyon*", "koltuk*", "*saci*", "fren_diski*", "kaliper*", "aku_*", "semg4_kutu*", "P1_*", "P5_*", "P6_*", "P7_*", "P8_*"], []),
     "sase": (["B[0-9]*", "salincak_kulagi*", "amortisor_ust_braketi*", "P2_*"], []),
 }
 GORUNUS = {  # ad: (kamera konumu, dönüş (derece), çözünürlük)
