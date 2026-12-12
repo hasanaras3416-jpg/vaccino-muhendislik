@@ -57,6 +57,13 @@ def hesap(kabuk_kg, kabuk_am, etiket):
                      grup="yaylanan", kaynak="Ölçüm alan + VARSAYIM laminat (out/kabuk_kutle_v9.json)"))
     for z in (1, -1):
         rows.append(dict(ad=f"on_kose_v11_farki_{'sol' if z > 0 else 'sag'}", kg=DELTA_ON_KOSE, AM_mm=[475.0, 140.0, 500.0 * z], grup="yari", kaynak="VARSAYIM"))
+    # 12 Ara kaptan kararları (DEVIR/14 §F) [Hesap: CAD hacmi × yoğunluk]
+    for ad_, kg_, am_, g_ in (("A1_bagaj_kabi_46h (1 mm Al, 639 cm³) + ayaklar", 1.73 + 0.05, [2515.0, 420.0, 0.0], "yaylanan"),
+                              ("A1_46h_flans_manson_civata (eski boruya göre net)", 0.20, [2680.0, 722.0, 0.0], "yaylanan"),
+                              ("A2_kemer_kulaklari_farki (6 mm + takviye, 3 kulak)", 0.10, [1460.0, 20.0, 0.0], "yaylanan"),
+                              ("B3_on_alt_salincak_Ø25x3_farki (2 salıncak)", 0.15, [475.0, 15.0, 0.0], "yari"),
+                              ("B1_rot_cata_burc_civata_farki (4 köşe)", 0.16, [1475.0, 100.0, 0.0], "yari")):
+        rows.append(dict(ad=ad_, kg=kg_, AM_mm=am_, grup=g_, kaynak="Hesap (12 Ara kararları)"))
     m = np.array([r["kg"] for r in rows]); c = np.array([r["AM_mm"] for r in rows])
     mT = m.sum(); cT = (m[:, None] * c).sum(0) / mT
     yay = np.array([r["kg"] * (1.0 if r["grup"] == "yaylanan" else 0.5 if r["grup"] == "yari" else 0.0) for r in rows])

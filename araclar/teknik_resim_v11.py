@@ -1,4 +1,4 @@
-"""Vaccino v11 ön salıncak paftaları — v11 STEP'inden (01b süspansiyon) eng_drawing projeksiyonuyla.
+"""Vaccino v11 ön salıncak paftaları (Rev B 12 Ara: B3/B2 sonrası imalat revizyonu) — v11 STEP'inden (01b süspansiyon) eng_drawing projeksiyonuyla.
 Araç koordinatı (X geri, Y yukarı, Z sola) build123d'de Z yukarı olacak şekilde döndürülür.
 Çalıştır: cad run araclar/teknik_resim_v11.py .../Vaccino_v11_01b_suspansiyon_direksiyon_teker.step  →  rapor/plan/cizim/VCN-v11-2x0_*.pdf
 Not: v8-210 hatalı modelden çıkmıştı (yalnız çatal). v11 salıncakları tek katı, borular dahil (12 Ara düzeltmesi)."""
@@ -35,13 +35,13 @@ def sec(ad, tol=0.05):
     L = [temiz(p, tol) for p in PAR[ad]]
     s = L[0] if len(L) == 1 else bd.Compound(L)
     return s.rotate(bd.Axis.X, 90)
-REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)")]
-ORT = dict(author="OİB VACCİNO", revision="A", revisions=REV, general_tolerance="ISO 2768-m")
-ORTAK = ["SOL PARÇA; SAĞ PARÇA AYNA (Z → −Z).",
-         "İÇ PİVOTLAR v5 HARDPOINT (out/susp_kinematik_v5.json); DIŞ UÇ GE 10 E ROTİL YUVASI (v11, DEVIR/14).",
-         "ÖLÇÜLER HARDPOINT (PİVOT / ROTİL MERKEZİ) ARASI, ±0,5.", "ÖN YAYIN: BORU KESİTİ VE KÖŞE RADYUSLARI KAPTAN KARARI B3'E BAĞLI (FEA SF 1,4–1,6 < 2). B3 ÖNCESİ İMALATA VERİLMEZ.",
-         "KAYNAKTAN SONRA ROTİL YUVASI EKSENİ ±0,3 mm; FİKSTÜRDE KAYNAK."]
-
+REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3 + R5, B2 KULAK EKSENİ (KAPTAN ONAYI)")]
+ORT = dict(author="OİB VACCİNO", revision="B", revisions=REV, general_tolerance="ISO 2768-m")
+ORTAK = ["SOL PARÇA; SAĞ PARÇA AYNA (Z → −Z). 2 SOL + 2 SAĞ.",
+         "İÇ PİVOTLAR v5 HARDPOINT (out/susp_kinematik_v5.json); DIŞ UÇ GE 10 E ROTİL YUVASI Ø19 H7 (v11, DEVIR/14).",
+         "ÖLÇÜLER HARDPOINT (PİVOT / ROTİL MERKEZİ) ARASI, ±0,5. KAYNAK FİKSTÜRDE; KAYNAK SONRASI PİVOT EKSENLERİ PARALELLİĞİ ≤0,3 mm.",
+         "KAYNAK: TIG, SÜREKLİ KÖŞE DİKİŞİ a≥3 (YUVA VE KULAK ÇEVRESİ a4); KAYNAK SONRASI GERİLİM GİDERME YOK, PENETRANT MUAYENESİ.",
+         "M10 GEÇİŞLER Ø10,2 H9 KAYNAKTAN SONRA RAYBALANIR. YÜZEY: ASTAR + BOYA (İÇ YÜZEY DAHİL, BORU UÇLARI KAPALI)."]
 def salincak(ad, no, baslik, malz, ek, pts, tol=0.05, gizli=True):
     @eng_drawing(out=str(OUT / f"VCN-v11-{no}_{ad}.pdf"))
     def f():
@@ -57,10 +57,12 @@ def salincak(ad, no, baslik, malz, ek, pts, tol=0.05, gizli=True):
         return s
     f.__name__ = ad
     return f
-alt = salincak("alt_salincak_v11_on_sol", "210", "ALT SALINCAK ÖN SOL (v11)", "E355+N DİKİŞSİZ ÇELİK BORU",
-               ["BORULAR Ø25×2,5 (ÖN/ARKA KOL), BAĞ BORUSU Ø20×2; COILOVER ALT KULAĞI SALINCAKTA.", "FEA: out/fea_v11/ozet.json (3 g + 0,8 g FREN)."], ("LF", "LR", "LBJ"))
+alt = salincak("alt_salincak_v11_on_sol", "210", "ALT SALINCAK ÖN SOL (v11)", "E355+N Ø25×3 / Ø20×2 BORU, S355 KULAK",
+               ["B3: BACAK BORULARI Ø25×3 EN 10305-1 E355+N; BAĞ BORUSU Ø20×2. KULAK TABAN PLAKASI 6 mm, KÖŞELER R5; DİK KULAKLAR 4 mm S355.",
+                "B2: AMORTİSÖR KULAĞI DELİK EKSENİ COILOVER EKSENİNE DİK (x EKSENİNDEN 4,4°), FİKSTÜR PİMİYLE.",
+                "FEA (3 g + 0,8 g FREN, out/fea_v11/ozet.json): BORU SF 1,84, KULAK ÇEVRESİ ≈1,7; HEDEF 2'NİN ALTINDA, KAPTAN KARARI (DEVIR/14 §F)."], ("LF", "LR", "LBJ"))
 ust = salincak("ust_salincak_v11_on_sol", "220", "ÜST SALINCAK ÖN SOL (v11)", "E355+N DİKİŞSİZ ÇELİK BORU",
-               ["BORULAR Ø20×2.", "YÜK KÜÇÜK (UBJ 0,51 kN); FEA YAPILMADI.", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ (BORU KESİŞİM KENARLARI ÇİZİMİ BOZUYOR)."], ("UF", "UR", "UBJ"), gizli=False)
+               ["BORULAR Ø20×2 EN 10305-1 E355+N.", "YÜK KÜÇÜK (UBJ 0,51 kN); FEA YAPILMADI, EL HESABI SF >50 (DEVIR/13).", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ (BORU KESİŞİM KENARLARI ÇİZİMİ BOZUYOR)."], ("UF", "UR", "UBJ"), gizli=False)
 
 if __name__ == "__main__":
     print({k: len(v) for k, v in PAR.items() if "salincak_v11_on_sol" in k}, flush=True)

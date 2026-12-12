@@ -35,6 +35,13 @@ M = {
 
 # etiket öneki → (malzeme anahtarı, imalat, not)
 KURAL = [
+    # 12 Ara kaptan kararları (A1, B1): özel desenler genel desenlerden önce
+    (r"^(rot|toe)_ara_burc", "42CRMO4_QT", "Yüksek açılı konik ara burç (CNC, Ø17→Ø12 × 7), rot başı çift kesme (B1)", "Rot başı ara burcu"),
+    (r"^(rot|toe)_basi_ic_bilezik", "KATALOG", "Rot başı iç bileziği (SIKAC 10 M ürününün parçası, temsili)", "Rot başı bileziği"),
+    (r"^civata_M8_46h", "KATALOG", "ISO 4017 M8 10.9 + ISO 10511 nyloc, 46h flanşı (A1); yarış öncesi tork kontrol listesi", "Cıvata takımı"),
+    (r"^sase_46h", "AL6061_T6_BORU", "Ø30×2 boru + Ø64×6 6061-T651 flanş; manşon şaseye, flanşlar boruya TIG (A1, madde 46h)", "46h sökülebilir boru"),
+    (r"^bagaj_kabi_ayagi", "AL6061_T651_LEVHA", "20×20×2 Al köşebent, boruya perçinli kelepçe", "Bagaj kabı ayağı"),
+    (r"^bagaj_kabi", "AL5754_H22_SAC", "1 mm sac, bükülmüş tava + perçin (madde 46h taban ve yan duvar)", "Bagaj kabı"),
     (r"^B\d{3}", "AL6061_T6_BORU", "Kesim (balık ağzı) + TIG kaynak", "Şase borusu"),
     (r"^(alt|ust)_salincak", "E355_N_BORU", "Boru kesim + fikstürde MAG/TIG kaynak; çatal/kulaklar S355J2", "Salıncak"),
     (r"^(rot|toe_kolu)", "E355_N_BORU", "Boru + kaynaklı dişli uç; SIKAC 10 M rot başı katalog", "Rot / toe kolu"),
@@ -49,7 +56,7 @@ KURAL = [
     (r"^panel_butonu", "KATALOG", "Ø22 IP65 basmalı buton (korna / sayfa / mod; kırmızı: acil durdurma tekrarlayıcı yeri)", "Panel butonu"),
     (r"^gosterge_kirisi", "AL6061_T6_BORU", "Ø20×1,5 6061-T6 boru, uçlar kelepçe soketine 2× M5", "Gösterge kirişi"),
     (r"^gosterge_(kelepcesi|braketi)", "AL6061_T651_LEVHA", "İki parçalı cıvatalı dikme kelepçesi (talaşlı) / 3 mm lazer braket; ŞASEYE KAYNAK YOK", "Gösterge bağlantısı"),
-    (r"^kemer_kulagi", "AL6061_T651_LEVHA", "5 mm lazer + taban borusuna TIG kaynak, 7/16\"-20 UNF / M10 kemer cıvatası", "Kemer bağlantı kulağı"),
+    (r"^kemer_kulagi", "AL6061_T651_LEVHA", "6 mm lazer, üstü R20, Ø11 delik + 3 mm takviye levhasıyla taban borusuna TIG (A2, 12 Ara), 7/16\"-20 UNF kemer cıvatası", "Kemer bağlantı kulağı"),
     (r"^kemer_", "KATALOG", "5 noktalı yarış kemeri, FIA 8853-2016, 2\" kayışlar, döner kilitli toka (Madde 29)", "5 noktalı kemer"),
     (r"^civata_M10", "KATALOG", "ISO 4017 M10 10.9 çinko lamel + ISO 10511 nyloc; iç mafsallarda 2× ara burç (S355, Zn)", "Cıvata takımı"),
     (r"^coilover", "KATALOG", "DNM Burner RCP2S 190×51 + çelik yay (ön 250 / arka 350 lb/in)", "Coilover"),
