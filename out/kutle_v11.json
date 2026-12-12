@@ -20,20 +20,20 @@
     492.5,
     2.1
    ],
-   "toplam_kg": 237.6,
-   "surucusuz_kg": 167.6,
-   "madde_45h": "✓ (≤225, pay 57.4 kg)",
+   "toplam_kg": 237.9,
+   "surucusuz_kg": 167.9,
+   "madde_45h": "✓ (≤225, pay 57.1 kg)",
    "AM_mm": [
-    1617.6,
-    274.0,
+    1616.2,
+    273.7,
     2.4
    ],
-   "AM_zeminden_mm": 433.0,
-   "on_aks_kg": 101.8,
+   "AM_zeminden_mm": 432.7,
+   "on_aks_kg": 102.1,
    "arka_aks_kg": 135.7,
    "on_yuzde": 42.9,
-   "yaylanan_kg": 199.0,
-   "yaysiz_kg": 38.6,
+   "yaylanan_kg": 199.1,
+   "yaysiz_kg": 38.7,
    "yay_frekansi": {
     "on": {
      "yay_lb_in": 350,
@@ -41,10 +41,10 @@
      "MR": 0.3724,
      "tekerlek_orani_N_mm": 8.5,
      "surus_orani_N_mm": 7.83,
-     "yaylanan_kose_kg": 42.1,
+     "yaylanan_kose_kg": 42.2,
      "f_tekerlek_Hz": 2.26,
      "f_surus_Hz": 2.17,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 48.6
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 48.7
     },
     "arka": {
      "yay_lb_in": 475,
@@ -67,20 +67,20 @@
     524.3,
     1.4
    ],
-   "toplam_kg": 248.7,
-   "surucusuz_kg": 178.7,
-   "madde_45h": "✓ (≤225, pay 46.3 kg)",
+   "toplam_kg": 249.0,
+   "surucusuz_kg": 179.0,
+   "madde_45h": "✓ (≤225, pay 46.0 kg)",
    "AM_mm": [
-    1630.7,
-    289.1,
+    1629.4,
+    288.8,
     2.3
    ],
-   "AM_zeminden_mm": 448.1,
-   "on_aks_kg": 105.0,
+   "AM_zeminden_mm": 447.8,
+   "on_aks_kg": 105.3,
    "arka_aks_kg": 143.7,
-   "on_yuzde": 42.2,
-   "yaylanan_kg": 210.1,
-   "yaysiz_kg": 38.6,
+   "on_yuzde": 42.3,
+   "yaylanan_kg": 210.2,
+   "yaysiz_kg": 38.7,
    "yay_frekansi": {
     "on": {
      "yay_lb_in": 350,
@@ -91,7 +91,7 @@
      "yaylanan_kose_kg": 43.7,
      "f_tekerlek_Hz": 2.22,
      "f_surus_Hz": 2.13,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 50.4
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 50.5
     },
     "arka": {
      "yay_lb_in": 475,
