@@ -26,7 +26,8 @@
 | `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |
 | `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |
 | `10_YENI_SOHBET_BASLANGIC_METINLERI.md` | Konu bazında yeni sohbete yapıştırılacak hazır başlangıç metinleri |
-| `13_URETIM_HAZIRLIK_v10.md` | v10 kontrol sonuçları (şartname, çakışma, boşta parça, hesaplar) ve alt sistem bazında üretime hazır mı kararı |
+| `13_URETIM_HAZIRLIK_v11.md` | **Güncel** v11 kontrol sonuçları (şartname, çakışma, boşta parça, mafsal açıları, FEA, kütle) ve alt sistem bazında üretime hazır mı kararı (`13_..._v10.md` arşiv) |
+| `14_V11_KARARLAR_VE_URUNLER.md` | Kaptan kararı bekleyen seçenekler (46h, kemer, laminat, rot gözü, coilover gözü, salıncak borusu) ve temsili parçalar için ürün adayları |
 | `12_V9_KABUK_TASARIM_NOTU.md` | v9 kabuk kapsamı: tasarım değişiklikleri, kural/üretim/kütle işleri, kabul ölçütleri |
 | `11_DIS_GOZ_ANALIZ.md` | 6 Ara proje bütünü dış göz analizi: süreç, kural, takvim riskleri |
 | `KRONOLOJI.md` | Gün gün ne istendi, ne yapıldı, ne karar verildi |
@@ -37,7 +38,7 @@
 | Konu | Durum | Son sürüm |
 |---|---|---|
 | Şase | Bitti; GT kabuğa uyduruldu, FEM geçti | **v4** (`out/v4_graph.json`) |
-| Süspansiyon / direksiyon | İz 1080'e göre yeniden çözüldü | **v5** (`out/susp_kinematik_v5.json`) |
+| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta; mafsal açıları ✓. **Üretime hazır değil:** B1 rot gözü, B2 coilover gözü, B3 alt salıncak borusu (`DEVIR/14`) | **v5** kinematik + `src/on_kose_v11.py` |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
 | Tam araç STEP | v10: 539 parça, 3240 × 1222 × 1210; iki dosya (mekanik + kabuk) | `export/vaccino_v10/Vaccino_v10_STEP_1_mekanik.zip` + `_2_kabuk.zip` |
