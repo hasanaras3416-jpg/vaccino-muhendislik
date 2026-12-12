@@ -8,15 +8,15 @@
  "kose": {
   "on": {
    "kremayer_tarama_mm": [
-    -54.2,
-    47.6
+    -55.0,
+    48.1
    ],
    "mafsallar": {
     "ic_pivot_alt (GE 10 E, cıvata x)": {
      "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
-     "kremayer_mm": -54.2,
-     "dönüş_derece": -24.4,
+     "kremayer_mm": -55.0,
+     "dönüş_derece": -23.8,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
@@ -24,119 +24,119 @@
     "ic_pivot_ust (GE 10 E, cıvata x)": {
      "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
-     "kremayer_mm": -54.2,
-     "dönüş_derece": -24.4,
+     "kremayer_mm": -55.0,
+     "dönüş_derece": -23.8,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "dis_rotil_alt v11 (GE 10 E, cıvata kingpin)": {
-     "maks_derece": 5.77,
+     "maks_derece": 5.76,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 48.1,
+     "dönüş_derece": 23.3,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "dis_rotil_ust v11 (GE 10 E, cıvata kingpin)": {
-     "maks_derece": 6.76,
+     "maks_derece": 6.74,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 48.1,
+     "dönüş_derece": 23.3,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "[v10 karşılaştırma] dis_rotil_alt (cıvata x)": {
-     "maks_derece": 24.54,
+     "maks_derece": 23.98,
      "yaylanma_mm": -25.0,
-     "kremayer_mm": -54.2,
-     "dönüş_derece": -24.4,
+     "kremayer_mm": -55.0,
+     "dönüş_derece": -23.8,
      "sinir_derece": null,
-     "sinir_kaynak": "karşılaştırma (v10, kullanılmıyor)",
+     "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
     },
     "[v10 karşılaştırma] dis_rotil_ust (cıvata x)": {
-     "maks_derece": 24.54,
+     "maks_derece": 23.98,
      "yaylanma_mm": -25.0,
-     "kremayer_mm": -54.2,
-     "dönüş_derece": -24.4,
+     "kremayer_mm": -55.0,
+     "dönüş_derece": -23.8,
      "sinir_derece": null,
-     "sinir_kaynak": "karşılaştırma (v10, kullanılmıyor)",
+     "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
     },
-    "coilover_ust_goz (cıvata x, mevcut)": {
+    "[eski] coilover_ust_goz (cıvata x)": {
      "maks_derece": 6.05,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 43.8,
+     "dönüş_derece": 21.1,
      "sinir_derece": null,
-     "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 6.0°"
+     "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
+     "sonuc": "—"
     },
-    "coilover_alt_goz (cıvata x, mevcut)": {
+    "[eski] coilover_alt_goz (cıvata x)": {
      "maks_derece": 6.05,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 43.8,
+     "dönüş_derece": 21.1,
      "sinir_derece": null,
-     "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 6.0°"
+     "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
+     "sonuc": "—"
     },
-    "[öneri] coilover_ust_goz (cıvata coilover'a dik)": {
+    "coilover_ust_goz (cıvata coilover'a dik, B2)": {
      "maks_derece": 0.42,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 48.1,
+     "dönüş_derece": 23.3,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 0.4°"
     },
-    "[öneri] coilover_alt_goz (cıvata coilover'a dik)": {
+    "coilover_alt_goz (cıvata coilover'a dik, B2)": {
      "maks_derece": 0.54,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 48.1,
+     "dönüş_derece": 23.3,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 0.5°"
     },
     "rot_dis (SIKAC 10 M, cıvata porya y)": {
-     "maks_derece": 10.35,
-     "yaylanma_mm": -25.0,
-     "kremayer_mm": -54.2,
-     "dönüş_derece": -24.4,
+     "maks_derece": 10.58,
+     "yaylanma_mm": 25.0,
+     "kremayer_mm": 48.1,
+     "dönüş_derece": 23.3,
      "sinir_derece": 13.0,
      "sinir_kaynak": "SIKAC 10 M 13° [VARSAYIM, doğrulanacak]",
      "sonuc": "✓"
     },
     "rot_ic (kremayer eksenel mafsal, sapma)": {
-     "maks_derece": 11.15,
+     "maks_derece": 13.23,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 47.6,
-     "dönüş_derece": 24.1,
+     "kremayer_mm": 48.1,
+     "dönüş_derece": 23.3,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (kremayer seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 11.2°"
+     "sonuc": "ÜRÜN ŞARTI ≥ 13.2°"
     }
    },
    "bump_steer_derece": {
-    "goz_TRo-13y (CAD)": {
-     "-25": -0.6,
-     "-12": -0.297,
-     "+12": 0.294,
-     "+25": 0.585
-    },
-    "TRo (v5 hesap)": {
+    "goz (CAD)": {
      "-25": -0.001,
      "-12": -0.001,
      "+12": 0.001,
      "+25": 0.001
+    },
+    "[eski] goz_TRo-13y": {
+     "-25": -0.6,
+     "-12": -0.297,
+     "+12": 0.294,
+     "+25": 0.585
     }
    },
    "bump_steer_hedef_derece": 0.15,
-   "bump_steer_sonuc": "✗ hedef aşıldı (kaptan kararı: rot gözü TRo'ya ya da TRi −13 mm)"
+   "bump_steer_sonuc": "✓"
   },
   "arka": {
    "kremayer_tarama_mm": [
@@ -148,7 +148,7 @@
      "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": 0.0,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
@@ -157,100 +157,100 @@
      "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": 0.0,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "dis_rotil_alt (GE 10 E, cıvata x)": {
-     "maks_derece": 0.56,
-     "yaylanma_mm": -25.0,
+     "maks_derece": 0.0,
+     "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": -0.0,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "dis_rotil_ust (GE 10 E, cıvata x)": {
-     "maks_derece": 0.56,
-     "yaylanma_mm": -25.0,
+     "maks_derece": 0.0,
+     "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": -0.0,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
-    "coilover_ust_goz (cıvata x, mevcut)": {
+    "[eski] coilover_ust_goz (cıvata x)": {
      "maks_derece": 17.14,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": -0.5,
+     "dönüş_derece": -0.0,
      "sinir_derece": null,
-     "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 17.1°"
+     "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
+     "sonuc": "—"
     },
-    "coilover_alt_goz (cıvata x, mevcut)": {
+    "[eski] coilover_alt_goz (cıvata x)": {
      "maks_derece": 17.14,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": -0.5,
+     "dönüş_derece": -0.0,
      "sinir_derece": null,
-     "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 17.1°"
+     "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
+     "sonuc": "—"
     },
-    "[öneri] coilover_ust_goz (cıvata coilover'a dik)": {
+    "coilover_ust_goz (cıvata coilover'a dik, B2)": {
      "maks_derece": 1.36,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": -0.5,
+     "dönüş_derece": -0.0,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 1.4°"
     },
-    "[öneri] coilover_alt_goz (cıvata coilover'a dik)": {
+    "coilover_alt_goz (cıvata coilover'a dik, B2)": {
      "maks_derece": 1.22,
      "yaylanma_mm": -25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": 0.0,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 1.2°"
     },
     "toe_kolu_dis (SIKAC 10 M, cıvata porya y)": {
-     "maks_derece": 7.04,
-     "yaylanma_mm": -25.0,
+     "maks_derece": 8.06,
+     "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": -0.0,
      "sinir_derece": 13.0,
      "sinir_kaynak": "SIKAC 10 M 13° [VARSAYIM, doğrulanacak]",
      "sonuc": "✓"
     },
     "toe_kolu_ic (SIKAC 10 M, cıvata x)": {
-     "maks_derece": 0.01,
+     "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.6,
+     "dönüş_derece": 0.0,
      "sinir_derece": 13.0,
      "sinir_kaynak": "SIKAC 10 M 13° [VARSAYIM, doğrulanacak]",
      "sonuc": "✓"
     }
    },
    "bump_steer_derece": {
-    "goz_TRo-13y (CAD)": {
-     "-25": 0.554,
-     "-12": 0.273,
-     "+12": -0.268,
-     "+25": -0.533
-    },
-    "TRo (v5 hesap)": {
+    "goz (CAD)": {
      "-25": 0.001,
      "-12": 0.0,
      "+12": -0.0,
      "+25": -0.001
+    },
+    "[eski] goz_TRo-13y": {
+     "-25": 0.554,
+     "-12": 0.273,
+     "+12": -0.268,
+     "+25": -0.533
     }
    },
    "bump_steer_hedef_derece": 0.15,
-   "bump_steer_sonuc": "✗ hedef aşıldı (kaptan kararı: rot gözü TRo'ya ya da TRi −13 mm)"
+   "bump_steer_sonuc": "✓"
   }
  },
  "gecti": true

@@ -84,7 +84,7 @@ def porya_v11(ad="on"):
     # rot gövdesi geçişi: rotun poryaya göre doğrultusu direksiyon VE yaylanmayla değişir (v11 ilk sürüm yalnız direksiyonu ±30°
     # tarıyordu → +25 mm ve tam dönüşte rot cep kenarına değdi, araclar/kose_tarama_v11.py). Cep, yaylanma ±25 × tam dönüş
     # ızgarasındaki gerçek rot doğrultularıyla (porya çatısında) açılır.
-    re_ = H["TRo"] - [0, 13.0, 0]
+    re_ = H["TRo"].copy()                                               # B1 (12 Ara): rot başı gözü TRo'da (çift kesme)
     for dd in rot_dogrultulari():
         p = p - cyl(re_, re_ + dd * 45, 9.5)
     p = tek(p); return p
@@ -144,6 +144,9 @@ def donen_parcalar():
         _, ic = yatak(J)
         out += [etiket(ic, f"GE10E_ic_bilezik_{ad}", "#e5e7eb"), etiket(ara_burclar(J), f"ara_burc_{ad}", "#a3a3a3"),
                 etiket(civata(J), f"civata_M10_rotil_{ad}", "#52525b")]
+    burc, cv = SC.rot_burc_civata(H["TRo"])                             # B1: rot başı çift kesme (poryayla döner)
+    out += [etiket(burc, "rot_ara_burc", "#a3a3a3"), etiket(cv, "civata_M10_rot", "#52525b"),
+            etiket(SC.rot_basi(H["TRo"], [0, 1, 0])[1], "rot_basi_ic_bilezik", "#e5e7eb")]
     return out
 
 def dondur(s, aci):
@@ -154,8 +157,8 @@ def rot_konumu(aci):
     """Rot: TRo poryayla döner; TRi kremayerde z boyunca kayar, rot boyu sabit. Döner: (TRi', re', kremayer stroku)."""
     from scipy.spatial.transform import Rotation
     Rm = Rotation.from_rotvec(np.radians(aci) * K).as_matrix()
-    tro = H["LBJ"] + Rm @ (H["TRo"] - H["LBJ"]); re = H["LBJ"] + Rm @ (H["TRo"] - [0, 13.0, 0] - H["LBJ"])
-    L = np.linalg.norm(H["TRo"] - [0, 13.0, 0] - H["TRi"])
+    tro = H["LBJ"] + Rm @ (H["TRo"] - H["LBJ"]); re = tro                              # B1: göz TRo'da
+    L = np.linalg.norm(H["TRo"] - H["TRi"])
     dx, dy = re[0] - H["TRi"][0], re[1] - H["TRi"][1]
     tri = np.array([H["TRi"][0], H["TRi"][1], re[2] - np.sqrt(L * L - dx * dx - dy * dy)])
     return tri, re, tri[2] - H["TRi"][2]
@@ -164,7 +167,7 @@ def rot(aci):
     tri, re, _ = rot_konumu(aci); d = (re - tri) / np.linalg.norm(re - tri)
     from scipy.spatial.transform import Rotation
     eksen = Rotation.from_rotvec(np.radians(aci) * K).as_matrix() @ np.array([0, 1.0, 0])   # rot başı cıvatası poryayla döner
-    s = cyl(tri + d * 14, re, 7) + SC.housing(re, eksen, 12, 13)
+    s = cyl(tri + d * 14, re - d * 10.5, 7) + SC.rot_basi(re, eksen)[0]                    # gövde küresel yuvalı (B1)
     x, y = H["TRi"][0], H["TRi"][1]
     mil = cyl([x, y, -H["TRi"][2] + (tri[2] - H["TRi"][2])], [x, y, tri[2]], 10)       # kremayer mili (strokla kayar)
     return [etiket(s, "rot_on", "#64748b"), etiket(mil, "kremayer_mili", "#334155")]

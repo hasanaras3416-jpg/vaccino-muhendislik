@@ -69,7 +69,7 @@ def omuz(sz):
 def bel(sz):
     yar = KL.olcu(R_[int(np.argmin(np.abs(R_[:, 0] - 1545) + 1000 * (R_[:, 0] > 1590)))])
     w = yar[0] + 5.0
-    anc = np.array([1150 + (600 - 215) / 1200 * 1000.0, 15.0 + 10.0, sz * 215.0])      # B025/B026 üstü (kulak)
+    anc = np.array([1150 + (600 - 215) / 1200 * 1000.0, BEL_DELIK_Y, sz * 220.5])     # A2 kulağının deliği
     ys = 69.0; xs = 1534.0
     pts = [(anc, [1, 0, 0]), (np.array([xs, ys - 25, sz * (w + 24)]), [0, 1, 0]), (np.array([xs, ys, sz * (w + 16)]), [0, 1, 0]),
            (np.array([xs, ys, sz * (w - 4)]), [0, 1, 0])]
@@ -82,7 +82,7 @@ def bel(sz):
     s.label = f"kemer_bel_{'sol' if sz > 0 else 'sag'}"; s.color = "#1e3a8a"; return s
 
 def bacak():
-    anc = np.array([1426.0, 20.0, 0.0])                                  # D11 rayının önündeki kulağa
+    anc = np.array([1426.0, BACAK_DELIK_Y, 0.0])                         # A2 kulağının deliği (önünde)
     p0, n0 = yuzey(1428)
     pts = [(anc, [0, 0, 1]), (np.r_[p0 - n0 * 28, 0.0], [0, 0, 1]), (np.r_[p0 - n0 * 4, 0.0], [0, 0, 1]), (np.r_[p0, 0.0], [0, 0, 1])]
     for x in (1450, 1475): p, _ = yuzey(x); pts.append((np.r_[p, 0.0], [0, 0, 1]))
@@ -94,15 +94,39 @@ def toka():
         bd.Solid.make_cylinder(16.0, 6.0, bd.Plane(origin=tuple(c + n * 12), z_dir=tuple(n)))
     s.label = "kemer_toka_doner_kilit"; s.color = "#9ca3af"; return s
 
+KULAK = dict(t=6.0, R=20.0, delik=11.0, takviye=3.0, takviye_boy=60.0)   # A2 (12 Ara, kaptan onayı): 6 mm 6061-T6 + 3 mm takviye
+BEL_DELIK_Y, BACAK_DELIK_Y = 35.0, 32.0                                    # delik merkezleri (somun/baş boruya değmez)
+
+def _takviye(p, u, yon_kes):
+    """Boruyu saran 3 mm takviye levhası (boru Ø30): p boru ekseninde, u eksen; yon_kes: levhanın kaldığı yarım uzay kutusu."""
+    s = cyl_(p - u * KULAK["takviye_boy"] / 2, p + u * KULAK["takviye_boy"] / 2, 15.0 + KULAK["takviye"], 15.0)
+    return s.intersect(yon_kes)
+
+def cyl_(a, b, r, ri=0.0):
+    a, b = np.asarray(a, float), np.asarray(b, float); d = b - a; L = float(np.linalg.norm(d))
+    s = bd.Solid.make_cylinder(r, L, bd.Plane(origin=tuple(a), z_dir=tuple(d / L)))
+    return s - bd.Solid.make_cylinder(ri, L, bd.Plane(origin=tuple(a), z_dir=tuple(d / L))) if ri else s
+
 def kulaklar():
-    out = []
+    """A2: kulak 6 mm 6061-T6, üstü R20 (delikten kenara 20), delik Ø11 (7/16"-20 UNF kemer cıvatası); boruya 3 mm takviye levhası
+    (yarım kabuk, 60 mm) ile TIG. Kulak düzlemi kayış çekme doğrultusunu içerir (düzlem dışı eğilme yok). Hesap: out/kemer_kulagi_v11.json."""
+    out, t, R = [], KULAK["t"], KULAK["R"]
     for sz in (1, -1):
-        x = 1150 + (600 - 215) / 1200 * 1000.0
-        k = bd.Box(40, 26, 5, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x, 0.0, sz * (215 + 5.5)))).solid()
-        k = k - bd.Solid.make_cylinder(5.2, 20, bd.Plane(origin=(x, 15 + 6, sz * 210.0), z_dir=(0, 0, sz)))
+        x = 1150 + (600 - 215) / 1200 * 1000.0                          # B138 (77–48) çaprazı üstü, z = ±215
+        z0, z1 = sz * 217.5, sz * (217.5 + t)
+        zl, zh = min(z0, z1), max(z0, z1)
+        k = bd.Box(2 * R, BEL_DELIK_Y - 8.0, zh - zl, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x, 8.0, zl))).solid()
+        k = k + cyl_([x, BEL_DELIK_Y, zl], [x, BEL_DELIK_Y, zh], R)
+        u = np.array([200.0, 0, -240.0 * sz]); u /= np.linalg.norm(u)
+        k = k + _takviye(np.array([x, 0.0, sz * 215.0]), u, bd.Box(200, 40, 200, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x, -3.0, sz * 215.0))).solid())
+        k = k - cyl_([x, BEL_DELIK_Y, zl - 1], [x, BEL_DELIK_Y, zh + 1], KULAK["delik"] / 2)
         k.label = f"kemer_kulagi_bel_{'sol' if sz > 0 else 'sag'}"; k.color = "#94a3b8"; out.append(k)
-    k = bd.Box(5, 26, 40, align=(bd.Align.MAX, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((1450 - 12.0, 0.0, 0.0))).solid()
-    k = k - bd.Solid.make_cylinder(5.2, 20, bd.Plane(origin=(1430.0, 18.0, 0.0), z_dir=(1, 0, 0)))
+    x0, x1 = 1450.0 - 15.0 - t, 1450.0 - 15.0                           # B139 (x 1450, z boyunca) önü
+    k = bd.Box(t, BACAK_DELIK_Y + 6.0, 2 * R, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0, -6.0, 0.0))).solid()
+    k = k + cyl_([x0, BACAK_DELIK_Y, 0], [x1, BACAK_DELIK_Y, 0], R)
+    k = k + _takviye(np.array([1450.0, 0.0, 0.0]), np.array([0, 0, 1.0]),
+                     bd.Box(40, 60, 80, align=(bd.Align.MAX, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((1452.0, -8.0, 0.0))).solid())
+    k = k - cyl_([x0 - 1, BACAK_DELIK_Y, 0], [x1 + 1, BACAK_DELIK_Y, 0], KULAK["delik"] / 2)
     k.label = "kemer_kulagi_bacak"; k.color = "#94a3b8"; out.append(k)
     return out
 

@@ -6,22 +6,22 @@
   25
  ],
  "kremayer_mm": [
-  -54.2,
-  47.6
+  -55.0,
+  48.1
  ],
- "cift_sayisi": 444,
+ "cift_sayisi": 504,
  "statik_temaslar": {
   "GE10E_dis_bilezik_alt | GE10E_ic_bilezik_alt": 1.6,
   "GE10E_dis_bilezik_ust | GE10E_ic_bilezik_ust": 1.6
  },
  "cakisma_sayisi": 1,
  "cakismalar": {
-  "porya_v11_on | rot_on": {
-   "artis_mm3": 80.1,
-   "yaylanma_mm": 25.0,
-   "kremayer_mm": 47.6,
-   "donus_derece": 24.1
+  "rot_ara_burc | rot_on": {
+   "artis_mm3": 1.1,
+   "yaylanma_mm": -25.0,
+   "kremayer_mm": -55.0,
+   "donus_derece": -23.8
   }
  },
- "sure_s": 14
+ "sure_s": 13
 }

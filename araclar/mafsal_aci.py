@@ -31,7 +31,8 @@ SINIR = {"GE 10 E": 12.0, "SIKAC 10 M": 13.0}
 DONUS_IC, DONUS_DIS = 23.6, 20.7          # Ackermann tam dönüş [Hesap, 02/on_kose_v11]
 YAY = np.arange(-25.0, 25.01, 2.5)
 BS_HEDEF = 0.15                            # ±25 mm yaylanmada toe değişimi hedefi [VARSAYIM tasarım hedefi; v5 tasarım ≈0]
-GOZ_DY = 13.0                              # rot başı gözü TRo'nun altında (suspansiyon_cad / on_kose_v11)
+GOZ_DY = 0.0                               # B1 (12 Ara, kaptan onayı): rot başı gözü TRo'da (çift kesme); önceden TRo − 13 y
+GOZ_DY_ESKI = 13.0
 
 def aci(a, b):
     """İki eksen (doğru) arası açı, derece."""
@@ -48,7 +49,7 @@ class Kose:
         self.ad = ad
         self.h = {k: np.array(v, float) for k, v in D[ad]["hardpoint"].items()}
         h = self.h
-        self.re = h["TRo"] - [0, GOZ_DY, 0] if rot_goz else h["TRo"].copy()
+        self.re = h["TRo"] - [0, (GOZ_DY if rot_goz is True else float(rot_goz or 0.0)), 0]
         self.d_kp = np.linalg.norm(h["UBJ"] - h["LBJ"]); self.L = np.linalg.norm(self.re - h["TRi"])
         self.K = birim(h["UBJ"] - h["LBJ"])
 
@@ -117,10 +118,10 @@ def tara(ad):
                 yaz("dis_rotil_ust (GE 10 E, cıvata x)", aci(R @ X, Rb @ X), dy, r, toe)
             u = birim(h["SH_U"] - p["SH_L"])
             t1, t2, _ = iki_uclu(u0_co, u, e_co, e_co_alt, X, Ra @ X)
-            yaz("coilover_ust_goz (cıvata x, mevcut)", t1, dy, r, toe); yaz("coilover_alt_goz (cıvata x, mevcut)", t2, dy, r, toe)
+            yaz("[eski] coilover_ust_goz (cıvata x)", t1, dy, r, toe); yaz("[eski] coilover_alt_goz (cıvata x)", t2, dy, r, toe)
             t1, t2, _ = iki_uclu(u0_co, u, e_co, e_co_alt, b_co_dik, Ra @ b_co_dik)
-            yaz("[öneri] coilover_ust_goz (cıvata coilover'a dik)", t1, dy, r, toe)
-            yaz("[öneri] coilover_alt_goz (cıvata coilover'a dik)", t2, dy, r, toe)
+            yaz("coilover_ust_goz (cıvata coilover'a dik, B2)", t1, dy, r, toe)
+            yaz("coilover_alt_goz (cıvata coilover'a dik, B2)", t2, dy, r, toe)
             d = birim(p["re"] - p["TRi"])
             if ad == "on":
                 yaz("rot_dis (SIKAC 10 M, cıvata porya y)", aci(R @ Y, dik_en_yakin(R @ Y, d)), dy, r, toe)
@@ -129,15 +130,15 @@ def tara(ad):
                 t1, t2, _ = iki_uclu(u0_r, d, e_r_dis, e_r_ic, R @ Y, X)
                 yaz("toe_kolu_dis (SIKAC 10 M, cıvata porya y)", t1, dy, r, toe)
                 yaz("toe_kolu_ic (SIKAC 10 M, cıvata x)", t2, dy, r, toe)
-    # bump steer: gerçek rot gözü (TRo − 13 y) ile v5 kinematik noktası (TRo) karşılaştırması
+    # bump steer: CAD rot gözü (B1 sonrası TRo) ve eski göz (TRo − 13 y) karşılaştırması
     bs = {}
-    for etiket_, goz in (("goz_TRo-13y (CAD)", True), ("TRo (v5 hesap)", False)):
+    for etiket_, goz in (("goz (CAD)", True), ("[eski] goz_TRo-13y", GOZ_DY_ESKI)):
         kk = Kose(ad, goz); t0 = kk.poz_yay(0.0, 0.0)["toe"]
         bs[etiket_] = {f"{dy:+.0f}": round(kk.poz_yay(dy, 0.0)["toe"] - t0, 3) for dy in (-25, -12.5, 12.5, 25)}
     return J, bs, (float(RACK.min()), float(RACK.max()))
 
 def sinif(ad_):
-    if ad_.startswith("[v10"): return None, "karşılaştırma (v10, kullanılmıyor)"
+    if ad_.startswith(("[v10", "[eski]")): return None, "karşılaştırma (eski, kullanılmıyor)"
     if "GE 10 E" in ad_: return SINIR["GE 10 E"], "GE 10 E 12° [Ürün]"
     if "SIKAC" in ad_: return SINIR["SIKAC 10 M"], "SIKAC 10 M 13° [VARSAYIM, doğrulanacak]"
     if "coilover" in ad_: return None, "ürün şartı (coilover seçilmedi)"
@@ -156,7 +157,7 @@ if __name__ == "__main__":
             v["sonuc"] = "—" if kaynak.startswith("karş") else ("ÜRÜN ŞARTI ≥ %.1f°" % v["maks_derece"] if lim is None else ("✓" if v["maks_derece"] <= lim else "✗ AŞIYOR"))
             if lim is not None and v["maks_derece"] > lim: hata = True
             satir[n] = v
-        bmax = max(abs(v) for v in bs["goz_TRo-13y (CAD)"].values())
+        bmax = max(abs(v) for v in bs["goz (CAD)"].values())
         bs_s = "✓" if bmax <= BS_HEDEF else "✗ hedef aşıldı (kaptan kararı: rot gözü TRo'ya ya da TRi −13 mm)"
         sonuc["kose"][ad] = dict(kremayer_tarama_mm=[round(rr[0], 1), round(rr[1], 1)], mafsallar=satir, bump_steer_derece=bs,
                                  bump_steer_hedef_derece=BS_HEDEF, bump_steer_sonuc=bs_s)

@@ -1,0 +1,55 @@
+{
+ "aciklama": "A2 kemer kulağı el hesabı (12 Ara 2026, kaptan onayı sonrası). Kulak: 6061-T6 6 mm, üstü R20, delik Ø11, 3 mm takviye levhasıyla",
+ "olcu": {
+  "t": 6.0,
+  "R": 20.0,
+  "delik": 11.0,
+  "W": 40.0
+ },
+ "malzeme_MPa": {
+  "akma": 103.0,
+  "kopma": 165.0
+ },
+ "kural_29d_200N": {
+  "yuk_N": 200.0,
+  "net_cekme": {
+   "MPa": 1.1,
+   "SF_akma": 89.61,
+   "SF_kopma": 143.55
+  },
+  "kesme_yirtilma": {
+   "MPa": 1.1,
+   "SF_akma": 53.77,
+   "SF_kopma": 86.13
+  },
+  "ezilme": {
+   "MPa": 3.0,
+   "SF_akma": 50.98,
+   "SF_kopma": 81.67
+  }
+ },
+ "muhendislik_10kN": {
+  "yuk_N": 10000.0,
+  "net_cekme": {
+   "MPa": 57.5,
+   "SF_akma": 1.79,
+   "SF_kopma": 2.87
+  },
+  "kesme_yirtilma": {
+   "MPa": 57.5,
+   "SF_akma": 1.08,
+   "SF_kopma": 1.72
+  },
+  "ezilme": {
+   "MPa": 151.5,
+   "SF_akma": 1.02,
+   "SF_kopma": 1.63
+  }
+ },
+ "ozet": {
+  "en_dusuk_SF_akma_10kN": 1.02,
+  "en_dusuk_SF_kopma_10kN": 1.63,
+  "eski_5mm_kulak_SF": 0.6,
+  "kural_200N_en_dusuk_SF": 50.98
+ }
+}

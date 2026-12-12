@@ -27,6 +27,9 @@ P = dict(
     lastik_r=(203.0, 279.0), lastik_gen=95.0,
 )
 
+# B1 rot başı çatalı [VARSAYIM: SIKAC 10 M iç bilezik genişliği 14, ara burç 7 mm/yan; ürün seçilince teyit]
+ROT_CATAL = dict(aralik=28.0, plaka=8.0, kok=34.0, bilezik=14.0)
+
 def cyl(a, b, r, ri=0.0):
     a, b = np.asarray(a, float), np.asarray(b, float); d = b - a; L = float(np.linalg.norm(d))
     pl = bd.Plane(origin=tuple(a), z_dir=tuple(d / L)); s = bd.Solid.make_cylinder(r, L, pl)
@@ -44,6 +47,13 @@ def kose(ad):
     h = {k: np.array(v, float) for k, v in HP[ad]["hardpoint"].items()}
     wc = h["WC"]; return h, wc
 
+def y_levha(o, d, s0, s1, gen, y0, y1, uc=True):
+    """Y'ye dik levha (B1 çatalı): xz düzleminde o'dan d yönünde s0…s1 boyunca, gen genişliğinde dikdörtgen; y0…y1 arasında."""
+    dx = np.array([d[0], 0.0, d[2]]); dx /= np.linalg.norm(dx); px = np.array([-dx[2], 0.0, dx[0]])
+    pts = [o + dx * s0 + px * gen / 2, o + dx * s1 + px * gen / 2, o + dx * s1 - px * gen / 2, o + dx * s0 - px * gen / 2]
+    pl = bd.Plane(origin=(0.0, float(y0), 0.0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))      # yerel (u, v) = (x, −z)
+    return bd.extrude(pl * bd.Polygon(*[(float(q[0]), float(-q[2])) for q in pts], align=None), float(y1 - y0)).solid()
+
 def porya(ad):
     h, wc = kose(ad); x0, y0 = wc[0], wc[1]; zb = P["zb"]
     ax0 = np.array([x0, y0, P["yuva_z0"]]); ax1 = np.array([x0, y0, P["yuva_z1"]])
@@ -58,7 +68,16 @@ def porya(ad):
     body = body + cyl(h["UBJ"] - [P["goz_boy"] / 2, 0, 0], h["UBJ"] + [P["goz_boy"] / 2, 0, 0], P["gozdis"] / 2)
     # rot/toe kolu
     tro = h["TRo"]
-    body = body + kol(tro, "y") + cyl(tro - [0, P["rot_goz_boy"] / 2, 0], tro + [0, P["rot_goz_boy"] / 2, 0], P["rot_goz_dis"] / 2)
+    # B1 (12 Ara, kaptan onayı): rot başı gözü TRo'da, çift kesmeli çatal. Eski: göz TRo'nun 13 mm altında, tek kesme
+    # (bump steer ±0,6° / ±25 mm). Yeni: SIKAC 10 M iç bileziği iki yüksek açılı ara burç arasında, çatal plakaları 8 mm.
+    body = body + kol(tro, "y")
+    v_ = tro - np.array([x0, y0, tro[2]]); v2_ = v_[:2] / np.linalg.norm(v_[:2])
+    st_ = np.array([x0 + v2_[0] * (P["yuva_dis"] / 2 - 6), y0 + v2_[1] * (P["yuva_dis"] / 2 - 6), np.clip(tro[2], P["yuva_z0"] + 8, P["yuva_z1"] - 8)])
+    d_ = (st_ - tro) / np.linalg.norm(st_ - tro); Y_ = np.array([0, 1.0, 0])
+    g2, tp = ROT_CATAL["aralik"] / 2, ROT_CATAL["plaka"]
+    body = body + y_levha(tro, d_, -12.0, ROT_CATAL["kok"] + 12, 24.0, tro[1] - g2 - tp, tro[1] + g2 + tp, uc=False)  # çatal kökü bölgesi
+    body = body - y_levha(tro, d_, -20.0, ROT_CATAL["kok"], 44.0, tro[1] - g2, tro[1] + g2, uc=False)                # plakalar arası boşluk
+    body = body + cyl(tro - Y_ * (g2 + tp), tro - Y_ * g2, P["rot_goz_dis"] / 2) + cyl(tro + Y_ * g2, tro + Y_ * (g2 + tp), P["rot_goz_dis"] / 2)
     # kaliper kulakları (+x tarafı, disk içeri tarafında): plaka + 2 delik (M8), eksen z
     zk = P["disk_z0"] + P["disk_t"] / 2 + 20.5          # kaliper gövdesinin dış yüzü; kulak bunun dışında
     sx = 1 if ad == "on" else -1       # ön: kaliper arkada (+x); arka: toe kolu arkada olduğu için kaliper önde (−x)
@@ -71,7 +90,7 @@ def porya(ad):
     body = body - cyl([x0, y0, zr + 0.5], [x0, y0, zr + 0.5 + 2.65], 75.5 / 2)                       # DIN 472 72×2,5 segman kanalı (d2 75,5, m 2,65)
     body = body - cyl(h["LBJ"] - [10, 0, 0], h["LBJ"] + [10, 0, 0], P["goz_ic"] / 2)
     body = body - cyl(h["UBJ"] - [10, 0, 0], h["UBJ"] + [10, 0, 0], P["goz_ic"] / 2)
-    body = body - cyl(tro - [0, 10, 0], tro + [0, 10, 0], P["rot_delik"] / 2)
+    body = body - cyl(tro - Y_ * (g2 + tp + 2), tro + Y_ * (g2 + tp + 2), P["rot_delik"] / 2)
     for s in (+1, -1):
         hc = np.array([x0 + sx * 70, y0 + s * 26, 0.0])
         body = body - cyl([hc[0], hc[1], zk - 5], [hc[0], hc[1], zk + 20], 4.2)
@@ -79,8 +98,7 @@ def porya(ad):
     for e in (h["LBJ"], h["UBJ"]):
         for sxx in (-1, 1):
             body = body - cyl(e + [sxx * 6.25, 0, 0], e + [sxx * 13.5, 0, 0], 16.5)
-    body = body - cyl(tro - [0, 6.2, 0], tro - [0, 30, 0], 15.0)
-    tri = h["TRi"]; dtr = (tri - tro) / np.linalg.norm(tri - tro); re_ = tro - [0, 13.0, 0]
+    tri = h["TRi"]; dtr = (tri - tro) / np.linalg.norm(tri - tro); re_ = tro.copy()     # B1: göz TRo'da
     body = body - cyl(re_, re_ + dtr * 45, 9.0)                                       # rot/toe kolu gövdesi geçişi
     # disk için boşluk: disk zarfının (R+4, disk ±4 mm) porya ile kesişmesini kaldır
     zc = P["disk_z0"] + P["disk_t"] / 2
