@@ -1,0 +1,8 @@
+no,parca,malzeme,adet,olcu,not
+A1-1,sokulebilir_boru (sase_46h_sokulebilir_boru),EN AW-6061-T6 boru Ø30×2,1,eksen 396 mm (z −198…+198),"Şasedeki düğüm 33–35 borusunun (CAD etiketi B066, x 2680, y 722) yerine; iki ucuna Ø64×6 flanş TIG"
+A1-2,sokulur_flans,EN AW-6061-T651 levha 6 mm,2,Ø64×6; 2× Ø8,5 delik r24 (45° çaprazda),"Boru ucuna TIG; delikler sabit flanşla birlikte delinir (eşleşme)"
+A1-3,sabit_manson (sase_46h_manson_flans),EN AW-6061-T6 boru Ø30×2,2,15 mm (z ±225…±210),"Düğüm 33 ve 35'e TIG, uç düğüm borularına göre balık ağzı"
+A1-4,sabit_flans,EN AW-6061-T651 levha 6 mm,2,Ø64×6; 2× Ø8,5 delik,"Manşona TIG; düğüm borularına göre kesilir"
+A1-5,civata,ISO 4017 M8×30 10.9 + ISO 10511 nyloc,4,—,"Tork 25 N·m [VARSAYIM, Al flanş]; yarış öncesi kontrol listesi"
+A1-6,bagaj_kabi_46h,EN AW-5754-H22 sac 1 mm,1,taban 500×210 + 2 yan 500×377 + ön/arka 210×377,"Bükülmüş tava, köşeler perçin; iç ölçü 500 (x) × 200 (z), duvar y 695'e kadar"
+A1-7,bagaj_kabi_ayagi,Al köşebent 20×20×2,4,ön 3 mm (B074 üstü) / arka 57 mm (B088 üstü),"Boruya perçinli kelepçe"
