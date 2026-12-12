@@ -23,6 +23,5 @@
    "donus_derece": 24.1
   }
  },
- "sure_s": 12,
- "yorum": "Tek bulgu porya–rot (80 mm³, +25 mm ve tam dönüş): rot başı gövdesinin üst yüzü porya kolunun alt yüzüne yaslı modellenmiş; mafsal eğimi (rot_dis 10,4°, out/mafsal_aci_v11.json) gövde kenarını ≈2 mm kaldırınca kola değiyor. Gerçek parçada iç bilezik gövdeden yan başına 1,25 mm taşar (≈6° serbest); 10,4° için ≥2,5 mm yüksek açılı ara burç gerekli. Bump steer kararıyla birlikte çözülecek (rot gözünü TRo'ya taşıma + iki yanda ara burç). Porya cebi yaylanma×direksiyon doğrultularıyla genişletildi (v11 ilk sürüm yalnız direksiyonu tarıyordu)."
+ "sure_s": 14
 }

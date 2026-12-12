@@ -25,16 +25,31 @@ def mirror(p, side):
 def catal(eye, arm_from, gap=13.0, tab_t=5.0, r=15.0):
     """Salıncak ucu çatalı: porya gözünü (x ekseni) iki taraftan saran plakalar + M10 cıvata.
     eye: göz merkezi; arm_from: kolların geldiği yön için referans nokta (sadece görsel bağ)."""
+    # 12 Ara düzeltmesi: köprü göz merkezinden 17 mm'de başlıyor, plakalar r 15 → 2 mm boşluk; çatal ayrı katı (Compound) olarak
+    # dönüyor, salıncağa eklenince boolean bozuluyordu (önde salıncak boruları kayboluyor, arkada çatal havada kalıyordu).
+    # Plakalar köprüye doğru uzatıldı (kapsül), parça tek katı döner.
     eye = np.asarray(eye, float); parts = None
+    v = np.asarray(arm_from, float) - eye; v[0] = 0; v /= np.linalg.norm(v)
     for sx in (-1, 1):
         x = eye[0] + sx * (gap / 2 + tab_t / 2)
-        tab = cyl([x - tab_t / 2, eye[1], eye[2]], [x + tab_t / 2, eye[1], eye[2]], r)
+        a, b = np.array([x - tab_t / 2, eye[1], eye[2]]), np.array([x + tab_t / 2, eye[1], eye[2]])
+        tab = cyl(a, b, r) + cyl(a + v * 24, b + v * 24, 10.0)
+        tab = tab + _serit(a, b, v, 24.0, 10.0)
         parts = tab if parts is None else parts + tab
     bolt = cyl(eye - [gap / 2 + tab_t + 4, 0, 0], eye + [gap / 2 + tab_t + 4, 0, 0], 5.0)
-    # çatal gövdesi: gözden kollara doğru 28 mm'lik köprü
-    v = np.asarray(arm_from, float) - eye; v[0] = 0; v /= np.linalg.norm(v)
-    kopru = cyl(eye + v * 17, eye + v * 30, 10)            # göz (r16) dışından başlar
-    return parts + bolt + kopru
+    kopru = cyl(eye + v * 17, eye + v * 30, 10)            # göz (r16) dışından başlar; plaka uzantılarıyla kaynaşır
+    out = parts + bolt + kopru
+    ss = out.solids()
+    if len(ss) > 1:                                         # güvenlik: tek katı değilse tek tek kaynaştır
+        out = ss[0]
+        for x_ in ss[1:]: out = out.fuse(x_)
+    return out
+
+def _serit(a, b, v, L, w):
+    """a→b (plaka kalınlığı ekseni) kesitli, v yönünde L uzunlukta, w yarı genişlikte dikdörtgen şerit (kapsülün gövdesi)."""
+    t = float(np.linalg.norm(b - a)); n = (b - a) / t; m = np.cross(n, v); m /= np.linalg.norm(m)
+    pl = bd.Plane(origin=tuple(map(float, a)), x_dir=tuple(map(float, v)), z_dir=tuple(map(float, n)))
+    return bd.extrude(pl * bd.Rectangle(L, 2 * w, align=(bd.Align.MIN, bd.Align.CENTER)), t).solid()
 
 # ---------------- bağlantı elemanları ve detay yardımcıları (v2, 2 Ara 2026)
 H_YUVA = 18.0        # salıncak iç mafsal yuvası yarı boyu (36 mm): bacak boruları yuva içinde biter
@@ -130,7 +145,11 @@ def corner(ad, side, teker=True):
         return bd.extrude(pl * bd.Polygon(*[(v.X, v.Y) for v in loc], align=None), t).solid()
     def yuva(p):    # iç mafsal yuvası: Ø30 × 36, M10 geçiş (yuvada pres GE10E küresel mafsal; ara burçlarla kulağa)
         return housing(p, [1, 0, 0], 15, 2 * H_YUVA)
-    alt = cyl(h["LF"], LBJc, 12.5, 10) + cyl(h["LR"], LBJc, 12.5, 10) + cyl(Pf, Pr, 10, 8)
+    # 12 Ara: borular önce DOLU kaynaştırılır, iç boşluk en sonda çıkarılır (içi boş borular uçlardan kapanınca kapalı iç kabuk
+    # oluşuyor, sonraki birleştirme salıncağı siliyordu: v8–v10 ön alt salıncakta yalnız çatal kalmıştı).
+    def bosalt(a, b, ri, k0=0.08, k1=0.05):
+        a, b = np.asarray(a, float), np.asarray(b, float); return cyl(a + (b - a) * k0, b - (b - a) * k1, ri)
+    alt = cyl(h["LF"], LBJc, 12.5) + cyl(h["LR"], LBJc, 12.5) + cyl(Pf, Pr, 10)
     alt += yuva(h["LF"]) + yuva(h["LR"]) + catal(h["LBJ"], (h["LF"] + h["LR"]) / 2)
     # amortisör alt kulakları: göz (x ekseni) iki yanında 4 mm S355 plaka, salıncağın en yakın borusuna kapsül profil
     shl = h["SH_L"]
@@ -143,8 +162,10 @@ def corner(ad, side, teker=True):
     lug -= cyl(shl - [17, 0, 0], shl + [17, 0, 0], 5.2) + cyl(shl - [11.5, 0, 0], shl + [11.5, 0, 0], 12.0)
     alt += lug + takviye(LBJc, h["LF"], h["LR"])
     add(alt, f"alt_salincak_{tag}", "#d97706")
-    ust = cyl(h["UF"], UBJc, 10, 8) + cyl(h["UR"], UBJc, 10, 8)
+    ust = cyl(h["UF"], UBJc, 10) + cyl(h["UR"], UBJc, 10)
     ust += yuva(h["UF"]) + yuva(h["UR"]) + catal(h["UBJ"], (h["UF"] + h["UR"]) / 2) + takviye(UBJc, h["UF"], h["UR"], 45.0)
+    alt = alt - bosalt(h["LF"], LBJc, 10) - bosalt(h["LR"], LBJc, 10) - bosalt(Pf, Pr, 8, 0.15, 0.15)
+    ust = ust - bosalt(h["UF"], UBJc, 8) - bosalt(h["UR"], UBJc, 8)
     for k in ("LF", "LR", "UF", "UR"):                              # yuvalarda M10 geçiş deliği
         p = h[k]; c_ = cyl(p - [H_YUVA + 1, 0, 0], p + [H_YUVA + 1, 0, 0], 5.2)
         if k[0] == "L": alt = alt - c_
