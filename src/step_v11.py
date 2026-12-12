@@ -87,6 +87,11 @@ if __name__ == "__main__":
     if "kabuk" in sys.argv:
         print("kabuk", vaccino_v11_step_kabuk().id)
     if "zip" in sys.argv:
+        eski = OUT / "Vaccino_v11_STEP.zip"                                # 12 Ara: yalnız bir aşama yeniden üretildiyse
+        if eski.exists():                                                   # diğer aşamanın dosyaları eski zip'ten taşınır
+            with zipfile.ZipFile(eski) as z:                                # (önce zip, yeni üretilmeyen 01 dosyalarını düşürüyordu)
+                for n in z.namelist():
+                    if not (OUT / n).exists(): z.extract(n, OUT)
         dosyalar = sorted(f.name for f in OUT.glob("Vaccino_v11_0*.step"))
         with zipfile.ZipFile(OUT / "Vaccino_v11_STEP.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for f in dosyalar: z.write(OUT / f, f)
