@@ -1,7 +1,16 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**v11 (12 Ara, Hesap A) — üretim kararı `DEVIR/13_URETIM_HAZIRLIK_v11.md` §6, seçenekler `DEVIR/14`.** Kaptanın kararını bekleyenler: A1 46h bagaj, A2 kemer kulağı, A3 laminat, **B1 rot gözü (bump steer ±0,6°, rot başı porya koluna değiyor), B2 coilover gözü (arka 17°), B3 ön alt salıncak boru kesiti (3 g + 0,8 g'de SF 1,4–1,8)**. Ürünler: coilover, fren, kremayer (≥±54 mm), BMS, menteşe/kilit/Dzus; motor PCD ölçümü. Organizatör mekik valf sorusu taslağı hazır, gönderilmedi.
+**v11.1 (12 Ara akşam, Hesap A) — altı karar uygulandı** (A1 46h sökülebilir boru + bagaj kabı, A2 kemer kulakları, A3 sandviç, B1 rot gözü + ara burç, B2 coilover gözü, B3 Ø25×3,5). Sonuçlar `DEVIR/13` §0, `DEVIR/14` §F; salıncak paftaları Rev B. **Açık kalanlar:**
+1. **Ürün seçimi (kaptan):** rot başı, fren seti, kremayer. Karşılaştırmalı adaylar `DEVIR/15_URUN_ADAYLARI_v11.md`.
+2. **Kremayer stroku ve R47 [Hesap]:** hazır kremayerlerin stroku 76–83 mm; ≤6 m dönüş yarıçapı için ≥103 mm gerekir, hazır kremayerle R ≈ 7,5 m ✗. Seçenek: özel kremayer ya da direksiyon kolu/hardpoint değişikliği.
+3. **Fren diski:** seçilecek kalipere göre disk 3,5 mm'den ≈4,8 mm'ye çıkabilir (`DEVIR/15` §2); disk ve göbek delik çemberi teyidi.
+4. **Kemer bacak kulağı ↔ koltuk alt çerçevesi** mesh'te 5930 mm³ çakışıyor (koltuk modeli alt çerçevesi x 1410–1430'da y≈6'ya iniyor). Koltuk ürünü ve montajı belli olunca kulak konumu teyit edilecek.
+5. **Göbek CNC paketi:** porya sayfaları (ön/arka) B1 çatalına göre güncellenmedi. VCN-v8-100 şase paftası 46h flanşlarını göstermiyor.
+6. Kesim listesi: 46h parçaları ayrı ek dosyada (`export/kesim_46h_ek.csv`), ana listeye numaralı işlenmedi.
+7. Organizatör mekik valf sorusu: taslak, gönderilmedi.
+
+**v11 (12 Ara, Hesap A) — üretim kararı `DEVIR/13_URETIM_HAZIRLIK_v11.md` §6, seçenekler `DEVIR/14`.** ✅ (12 Ara akşam: aşağıdaki altı kararın hepsi verildi ve uygulandı, bkz. v11.1 maddesi.) Kaptanın kararını bekleyenlerdi: A1 46h bagaj, A2 kemer kulağı, A3 laminat, **B1 rot gözü (bump steer ±0,6°, rot başı porya koluna değiyor), B2 coilover gözü (arka 17°), B3 ön alt salıncak boru kesiti (3 g + 0,8 g'de SF 1,4–1,8)**. Ürünler: coilover, fren, kremayer (≥±54 mm), BMS, menteşe/kilit/Dzus; motor PCD ölçümü. Organizatör mekik valf sorusu taslağı hazır, gönderilmedi.
 - ✅ (12 Ara) **CAD hatası düzeltildi:** ön alt salıncak v8–v10 STEP'lerinde yalnız çataldı, arka çatallar havadaydı (`src/suspansiyon_cad.py`; `07` ders 14). v10 STEP'i ve VCN-v8-210 paftası bu yüzden hatalı.
 **v10 (9 Ara gece, Hesap B) — üretim kararı `DEVIR/13` §4.** Kaptanın kararını bekleyenler:
 1. **Madde 46h bagaj:** 500×400×200 kutu bu şasede yerine konup çıkarılamıyor (arka cam açıklığı x 2259–2665 = 406 mm < 500; x=2680/y=722 üst çapraz boru düğüm 33–35). Seçenek: boruyu geri/aşağı taşı · sökülebilir boru · bagajı başka yere al. **Şase kaynağından önce.** Ayrıca bagaj tabanı ve yan duvarları modelde yok.

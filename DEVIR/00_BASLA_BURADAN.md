@@ -27,7 +27,8 @@
 | `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |
 | `10_YENI_SOHBET_BASLANGIC_METINLERI.md` | Konu bazında yeni sohbete yapıştırılacak hazır başlangıç metinleri |
 | `13_URETIM_HAZIRLIK_v11.md` | **Güncel** v11 kontrol sonuçları (şartname, çakışma, boşta parça, mafsal açıları, FEA, kütle) ve alt sistem bazında üretime hazır mı kararı (`13_..._v10.md` arşiv) |
-| `14_V11_KARARLAR_VE_URUNLER.md` | Kaptan kararı bekleyen seçenekler (46h, kemer, laminat, rot gözü, coilover gözü, salıncak borusu) ve temsili parçalar için ürün adayları |
+| `14_V11_KARARLAR_VE_URUNLER.md` | A1–B3 kararları (12 Ara'da hepsi onaylandı ve uygulandı, §F) ve temsili parçalar için ürün adayları |
+| `15_URUN_ADAYLARI_v11.md` | Rot başı, fren seti, kremayer için karşılaştırmalı aday listesi (seçim kaptanda) |
 | `12_V9_KABUK_TASARIM_NOTU.md` | v9 kabuk kapsamı: tasarım değişiklikleri, kural/üretim/kütle işleri, kabul ölçütleri |
 | `11_DIS_GOZ_ANALIZ.md` | 6 Ara proje bütünü dış göz analizi: süreç, kural, takvim riskleri |
 | `KRONOLOJI.md` | Gün gün ne istendi, ne yapıldı, ne karar verildi |
@@ -37,11 +38,11 @@
 ## 3. Güncel durum (5 Aralık 2026 itibarıyla)
 | Konu | Durum | Son sürüm |
 |---|---|---|
-| Şase | Bitti; GT kabuğa uyduruldu, FEM geçti | **v4** (`out/v4_graph.json`) |
-| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta; mafsal açıları ✓. **Üretime hazır değil:** B1 rot gözü, B2 coilover gözü, B3 alt salıncak borusu (`DEVIR/14`) | **v5** kinematik + `src/on_kose_v11.py` |
+| Şase | Bitti; 46h için B066 sökülebilir boru (12 Ara, A1), FEM yeniden koşuldu (sökülü 3 g SF 1,32) | **v4** (`out/v4_graph.json`) |
+| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta. 12 Ara akşam B1/B2/B3 uygulandı: bump steer ≈0, ön alt salıncak Ø25×3,5 (FEA boru SF 2,29), paftalar VCN-v11-210/220 **Rev B**. Ürün seçimi (rot başı, fren, kremayer) bekliyor; kremayer stroku R47 için yetmiyor (`DEVIR/15`) | **v5** kinematik + `src/on_kose_v11.py` |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
-| Tam araç STEP | v11 (12 Ara): 555 parça, 3240 × 1222 × 1210; tek zip, 10 dosya. Ön köşe v11 + borulu salıncaklar (v10 STEP'inde ön alt salıncak boruları eksikti) | `export/vaccino_v11/Vaccino_v11_STEP.zip`, `OKU_BENI.md` |
+| Tam araç STEP | v11 (12 Ara akşam): 578 parça, 3240 × 1222 × 1210; tek zip, 10 dosya. Altı karar (A1–B3) işlenmiş; şartname kontrolleri 46h dahil ✓ | `export/vaccino_v11/Vaccino_v11_STEP.zip`, `OKU_BENI.md` |
 | Elektrik mimarisi | v1 (akü 15s3p LiFePO₄, Jetson AGX Orin) | `elektrik/` |
 | Robotaksi TYF + KTR | Taslak hazır (2027 şablonları) | `robotaksi/` |
 | Web sitesi | PR #9 (6 Ara): yazılım bölümü + v8 tasarım galerisi; 3B araç hâlâ v3.1 mekanik | GitHub `hasanaras3416-jpg/vaccino-showcase` |

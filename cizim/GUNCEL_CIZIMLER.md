@@ -1,11 +1,11 @@
-# Güncel çizimler ve görüntüler: dizin (12 Ara 2026)
+# Güncel çizimler ve görüntüler: dizin (12 Ara 2026 akşam)
 
 Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** var. Tek gerçek kaynak bu depodur. Bir çizim ile STEP çelişirse STEP geçerlidir.
 
 ## Tam araç (v11, son STEP)
 | Dosya | Açıklama | Durum |
 |---|---|---|
-| `export/vaccino_v11/Vaccino_v11_STEP.zip` | v11 tam araç, 10 STEP (390 MB açılmış), ön köşe v11 + borulu salıncaklar | **Güncel.** Notlar: `export/vaccino_v11/OKU_BENI.md` |
+| `export/vaccino_v11/Vaccino_v11_STEP.zip` | v11 tam araç, 10 STEP, 578 parça. A1–B3 kararları işlenmiş (46h sökülebilir boru + bagaj kabı, kemer kulakları, rot gözü + ara burç, coilover gözleri, Ø25×3,5 ön alt salıncak) | **Güncel.** Notlar: `export/vaccino_v11/OKU_BENI.md` |
 
 ## Tam araç (v10, önceki STEP)
 | Dosya | Açıklama | Durum |
@@ -21,29 +21,29 @@ Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** va
 | Dosya | Açıklama | Durum |
 |---|---|---|
 | `rapor/plan/cizim/VCN-v11-000_genel.pdf` (+ `.png`) | Genel görünüş, A3 1:15, yan/üst/ön + dingil, iz, toplam ölçüler (kabuksuz) | **Güncel** (v11 CAD'inden, borulu salıncaklarla) |
-| `rapor/plan/cizim/VCN-v11-210_alt_salincak_v11_on_sol.pdf` | Ön sol alt salıncak, A3 1:3; pivot arası 130, pivot ekseni–rotil 230, rotil X 75 (±0,5) | **Ön yayın:** boru kesiti B3 kararına bağlı, imalata verilmez |
-| `rapor/plan/cizim/VCN-v11-220_ust_salincak_v11_on_sol.pdf` | Ön sol üst salıncak; 130 / 198 / 92,8, rotil 24 yukarıda | Ön yayın (aynı not); gizli çizgiler kapalı |
+| `rapor/plan/cizim/VCN-v11-210_alt_salincak_v11_on_sol.pdf` | Ön sol alt salıncak, A3 1:3; pivot arası 130, pivot ekseni–rotil 230, rotil X 75 (±0,5); Ø25×3,5 bacaklar, R5 kulak tabanı, kulak ekseni coilover'a dik (4,4°); kaynak a≥3 / a4, Ø10,2 H9 raybalama; FEA SF notu | **Rev B, imalat için** (12 Ara akşam) |
+| `rapor/plan/cizim/VCN-v11-220_ust_salincak_v11_on_sol.pdf` | Ön sol üst salıncak; 130 / 198 / 92,8, rotil 24 yukarıda; Ø20×2 | **Rev B, imalat için**; gizli çizgiler kapalı |
 
 Eski v8 paftaları:
 | Dosya | Açıklama | v10/v11 için durum |
 |---|---|---|
 | `rapor/plan/cizim/VCN-v8-000_genel.pdf` | Genel görünüş, A3, 3 görünüş + ana ölçüler | **Eski, yerine VCN-v11-000:** v10'da kabuk profili değişti (kaput–ön cam). Ana ölçüler ancak yakın: 3240 × 1222 × 1210. |
-| `rapor/plan/cizim/VCN-v8-100_sase.pdf` | Şase (6061 Ø30×2 kafes), A3 | Şase v4, v10'da değişmedi. **Geçerli.** 46h kararı (sökülebilir boru) şaseyi değiştirirse güncellenecek |
+| `rapor/plan/cizim/VCN-v8-100_sase.pdf` | Şase (6061 Ø30×2 kafes), A3 | Şase v4. **46h (A1) sonrası eksik:** B066 artık iki flanşlı sökülebilir boru; pafta bunu göstermiyor. Ek kesim listesi `export/kesim_46h_ek.csv`. Kaynak öncesi güncellenmeli |
 | `rapor/plan/cizim/VCN-v8-210_alt_salincak_on_sol.pdf` | Ön sol alt salıncak | **GEÇERSİZ (yerine VCN-v11-210):** hatalı modelden çıktığı için yalnız 31×30 mm'lik çatalı gösteriyor (7 Ara'da fark edilmedi). Kullanmayın |
-| `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Eski, yerine VCN-v11-220. Boru kesiti B3 kararına bağlı |
+| `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Eski, yerine VCN-v11-220 Rev B |
 | `rapor/plan/cizim/VCN-v8-510_P1_asma_plaka_sag.pdf` | Motor asma plakası (sağ) | **Taslak:** motor delik çemberi (PCD62) ölçülmeden kesilmeyecek |
 | `cizim/asma_plaka_sol.dxf`, `asma_plaka_sag.dxf` | Asma plakası lazer kesim DXF | Aynı not (PCD ölçülmeden kesim yok) |
-| `cizim/Gobek_CNC_Siparis.pdf`, `gobek_cnc_parcalari.pdf` | Göbek, porya, jant merkezi, disk taşıyıcı CNC paketi | Göbek ve jant merkezi geçerli. **Ön porya v11'de değişti** (çatal). Disk delik çemberi ticari disk seçilince teyit edilecek |
+| `cizim/Gobek_CNC_Siparis.pdf`, `gobek_cnc_parcalari.pdf` | Göbek, porya, jant merkezi, disk taşıyıcı CNC paketi | Göbek ve jant merkezi geçerli. **Porya sayfaları eski:** ön porya v11 çatalı ve B1 rot çatalı (ön + arka) pakete işlenmedi. Disk delik çemberi ticari disk seçilince teyit edilecek |
 | `cizim/tahrik_parcalari.pdf` | Tahrik parçaları | Motor ölçüsü bekliyor |
 | `cizim/Malzeme_Sartnamesi.pdf` | Malzeme şartnamesi | Geçerli |
 
 ## v11 (12 Ara): ön köşe, çalışma sürüyor
 | Dosya | Açıklama | Durum |
 |---|---|---|
-| `rapor/on_rotil_v11/on_rotil_v11.pdf` | Ön rotil v11 açıklama sayfası: GE 10 E salıncak ucunda, M10 cıvata kingpin yönünde, porya çatalı | Konsept, kaptan onaylı. Üretim çizimi, rot gözü kararından sonra (`DEVIR/14` B1) |
+| `rapor/on_rotil_v11/on_rotil_v11.pdf` | Ön rotil v11 açıklama sayfası: GE 10 E salıncak ucunda, M10 cıvata kingpin yönünde, porya çatalı | Konsept, kaptan onaylı. B1 (rot gözü TRo'da, ara burç) 12 Ara akşam uygulandı; bu sayfa B1 öncesini gösterir |
 | `src/on_kose_v11.py`, `src/arac_v11.py` | v11 ön köşe ve tam araç CAD | v11 STEP hazır: `export/vaccino_v11/` |
-| `out/mafsal_aci_v11.json` | Tüm mafsalların eğim açısı (yaylanma ±25 × tam dönüş) | Ön rotil 5,8 / 6,8° (sınır 12°) ✓ |
-| `out/kose_tarama_v11.json` | Ön köşe birleşik yaylanma × direksiyon çakışma taraması | Tek bulgu: rot başı porya koluna yaslı → ara burç (`DEVIR/14` B1) |
+| `out/mafsal_aci_v11.json` | Tüm mafsalların eğim açısı (yaylanma ±25 × tam dönüş) | Ön rotil 5,8 / 6,8° ✓; bump steer ≈0 (B1); coilover gözleri ≤1,4° (B2) |
+| `out/kose_tarama_v11.json` | Ön köşe birleşik yaylanma × direksiyon çakışma taraması | B1 sonrası: yalnız ara burç ↔ rot 1,1 mm³ (model artığı) |
 
 ## Pafta üretimi (yeniden çalıştırmak için)
 - Genel: `python3 araclar/glb_parcala.py v11.glb KLASOR` → `cad run araclar/cizim_gorunus.py KLASOR GORUNUS` → `python3 araclar/cizim_pafta_v11.py GORUNUS KLASOR/parcalar.json rapor/plan/cizim`. GLB: `cad run src/arac_v11.py` + `cad model export`.
