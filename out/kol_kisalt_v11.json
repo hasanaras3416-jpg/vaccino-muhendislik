@@ -1,0 +1,325 @@
+{
+ "aciklama": "Porya direksiyon kolu kısaltma (13 Ara 2026, kaptan kararı: hazır kremayer + kısa kol, DEVIR/15 §3 ikinci yol).",
+ "yontem": "- Kinematik: araclar/mafsal_aci.py Kose (kingpin LBJ–UBJ, salıncaklar pivot eksenleri etrafında, rot boyu sabit).\n- Kol kısaltma: rot gözü TRo, kingpin ekseninin aynı yükseklikteki noktası P'ye doğru kol vektörü boyunca çekilir:\n  TRo' = P + k (TRo − P). Kol açısı (Ackermann kaynağı) korunur, kremayer konumu (TRi) değişmez.\n- Hedef: kullanılabilir yarım stroklarda dış teker 20,7° (bugünkü tasarım, R = 5,65 m). Kural sınırı: madde 47, dış teker\n  R ≤ 6 m → dingil 2000 mm ile dış teker ≥ 19,47° (R = L / sin δ_dış; düşük hızda kayma yok [VARSAYIM, 02 ile aynı yöntem]).\n- Kullanılabilir strok = katalog strok − 2 mm (her uçta 1 mm stoper payı) [VARSAYIM].\n- Bump steer: ±25 mm yaylanmada toe değişimi (kremayer ortada). Kremayer yüksekliği (TRi y) aynı; gerekirse ayar önerisi verilir.\n- Kremayer kuvveti: sanal iş, F_rot = M_kp · dδ/dx_kremayer. Simit torku T = ΣF · c (c = kremayer mm / pinyon rad).\n  Simit çevre kuvveti = T / 160 mm (Ø320 simit, 02).\n  M_kp iki durum [VARSAYIM]:\n    (a) yerinde çevirme (dry park, en ağır): M = μ/3 · Fz^1,5 / √p, μ = 1,0, p = 5 bar;\n    (b) yürürken 0,5 g yanal: M = Fy · (mekanik iz 17,2 + pnömatik iz 10 mm).\n  Fz: ön aks 102,1 kg / 2 (sandviç, sürücülü, out/kutle_v11.json).",
+ "girdi": {
+  "Fz_N": 500.8,
+  "M_kingpin_yerinde_Nm": 5.28,
+  "M_kingpin_yururken_Nm": 6.81,
+  "dis_teker_hedef": 20.7,
+  "dis_teker_kural_siniri": 19.47,
+  "stoper_mm": 1.0
+ },
+ "adaylar": {
+  "kaz": {
+   "urun": "Kaz Technologies FSAE rack",
+   "kaynak": "kaztechnologies.com/steering-rack",
+   "katalog_strok_mm": 82.55,
+   "pinyon_mm_tur": 119.6,
+   "c_mm_rad": 19.04,
+   "simit_kilitten_kilide_derece": 242.0,
+   "direksiyon_orani_ortada": 5.7,
+   "bugunku_kol": {
+    "etiket": "bugünkü kol, bu kremayerle",
+    "kol_olcegi_k": 1.0,
+    "kol_boyu_mm": 140.0,
+    "TRo": [
+     350.4,
+     100.0,
+     563.3
+    ],
+    "TRi": [
+     350.4,
+     91.1,
+     333.0
+    ],
+    "rot_boyu_mm": 230.5,
+    "yarim_strok_mm": 40.27,
+    "dis_teker_derece": 17.49,
+    "ic_teker_derece": 19.5,
+    "donus_yaricapi_m": 6.653,
+    "madde_47": "✗",
+    "ackermann_yuzde": 60.8,
+    "bump_steer_derece": {
+     "-25.0": -0.001,
+     "-12.5": -0.001,
+     "+12.5": 0.001,
+     "+25.0": 0.001
+    },
+    "bump_steer_maks": 0.001,
+    "dteker_dkremayer_rad_mm": {
+     "+0.0": 0.015876,
+     "+20.1": 0.015995,
+     "+40.3": 0.016343
+    },
+    "kremayer_kuvveti_N": {
+     "yerinde_cevirme": 86.0,
+     "yururken_0_5g": 108.0
+    },
+    "simit_torku_Nm": {
+     "yerinde_cevirme": 1.64,
+     "yururken_0_5g": 2.06
+    },
+    "simit_cevre_kuvveti_N": {
+     "yerinde_cevirme": 10.3,
+     "yururken_0_5g": 12.9
+    }
+   },
+   "kisa_kol": {
+    "etiket": "kısa kol (R 5,65 m)",
+    "kol_olcegi_k": 0.8135,
+    "kol_boyu_mm": 113.9,
+    "TRo": [
+     373.81,
+     100.0,
+     551.75
+    ],
+    "TRi": [
+     350.4,
+     91.1,
+     333.0
+    ],
+    "rot_boyu_mm": 220.2,
+    "yarim_strok_mm": 40.27,
+    "dis_teker_derece": 20.7,
+    "ic_teker_derece": 22.61,
+    "donus_yaricapi_m": 5.658,
+    "madde_47": "✓",
+    "ackermann_yuzde": 40.6,
+    "bump_steer_derece": {
+     "-25.0": -0.008,
+     "-12.5": 0.003,
+     "+12.5": -0.019,
+     "+25.0": -0.054
+    },
+    "bump_steer_maks": 0.054,
+    "dteker_dkremayer_rad_mm": {
+     "+0.0": 0.018536,
+     "+20.1": 0.018709,
+     "+40.3": 0.019232
+    },
+    "kremayer_kuvveti_N": {
+     "yerinde_cevirme": 102.0,
+     "yururken_0_5g": 126.0
+    },
+    "simit_torku_Nm": {
+     "yerinde_cevirme": 1.93,
+     "yururken_0_5g": 2.4
+    },
+    "simit_cevre_kuvveti_N": {
+     "yerinde_cevirme": 12.1,
+     "yururken_0_5g": 15.0
+    }
+   },
+   "kural_siniri_kol": {
+    "etiket": "en uzun izinli kol (R = 6,00 m, pay yok)",
+    "kol_olcegi_k": 0.8756,
+    "kol_boyu_mm": 122.6,
+    "TRo": [
+     366.01,
+     100.0,
+     555.59
+    ],
+    "TRi": [
+     350.4,
+     91.1,
+     333.0
+    ],
+    "rot_boyu_mm": 223.3,
+    "yarim_strok_mm": 40.27,
+    "dis_teker_derece": 19.47,
+    "ic_teker_derece": 21.43,
+    "donus_yaricapi_m": 6.0,
+    "madde_47": "✓",
+    "ackermann_yuzde": 47.3,
+    "bump_steer_derece": {
+     "-25.0": -0.005,
+     "-12.5": 0.002,
+     "+12.5": -0.011,
+     "+25.0": -0.033
+    },
+    "bump_steer_maks": 0.033,
+    "dteker_dkremayer_rad_mm": {
+     "+0.0": 0.017525,
+     "+20.1": 0.017673,
+     "+40.3": 0.018119
+    },
+    "kremayer_kuvveti_N": {
+     "yerinde_cevirme": 96.0,
+     "yururken_0_5g": 119.0
+    },
+    "simit_torku_Nm": {
+     "yerinde_cevirme": 1.82,
+     "yururken_0_5g": 2.27
+    },
+    "simit_cevre_kuvveti_N": {
+     "yerinde_cevirme": 11.4,
+     "yururken_0_5g": 14.2
+    }
+   },
+   "kremayer_yukseklik_ayari": {
+    "TRi_dy_mm": 0.38,
+    "bump_steer_maks": 0.031,
+    "dis_teker_derece": 20.7,
+    "ic_teker_derece": 22.61
+   }
+  },
+  "pegasus": {
+   "urun": "Pegasus kart/formula rack, 9 diş pinyon",
+   "kaynak": "pegasusautoracing.com RecID=3091",
+   "katalog_strok_mm": 76.2,
+   "pinyon_mm_tur": 64.5,
+   "c_mm_rad": 10.27,
+   "simit_kilitten_kilide_derece": 414.0,
+   "direksiyon_orani_ortada": 9.8,
+   "bugunku_kol": {
+    "etiket": "bugünkü kol, bu kremayerle",
+    "kol_olcegi_k": 1.0,
+    "kol_boyu_mm": 140.0,
+    "TRo": [
+     350.4,
+     100.0,
+     563.3
+    ],
+    "TRi": [
+     350.4,
+     91.1,
+     333.0
+    ],
+    "rot_boyu_mm": 230.5,
+    "yarim_strok_mm": 37.1,
+    "dis_teker_derece": 16.16,
+    "ic_teker_derece": 17.87,
+    "donus_yaricapi_m": 7.185,
+    "madde_47": "✗",
+    "ackermann_yuzde": 61.0,
+    "bump_steer_derece": {
+     "-25.0": -0.001,
+     "-12.5": -0.001,
+     "+12.5": 0.001,
+     "+25.0": 0.001
+    },
+    "bump_steer_maks": 0.001,
+    "dteker_dkremayer_rad_mm": {
+     "+0.0": 0.015876,
+     "+18.6": 0.015977,
+     "+37.1": 0.016274
+    },
+    "kremayer_kuvveti_N": {
+     "yerinde_cevirme": 86.0,
+     "yururken_0_5g": 108.0
+    },
+    "simit_torku_Nm": {
+     "yerinde_cevirme": 0.88,
+     "yururken_0_5g": 1.11
+    },
+    "simit_cevre_kuvveti_N": {
+     "yerinde_cevirme": 5.5,
+     "yururken_0_5g": 6.9
+    }
+   },
+   "kisa_kol": {
+    "etiket": "kısa kol (R 5,65 m)",
+    "kol_olcegi_k": 0.7396,
+    "kol_boyu_mm": 103.5,
+    "TRo": [
+     383.09,
+     100.0,
+     547.17
+    ],
+    "TRi": [
+     350.4,
+     91.1,
+     333.0
+    ],
+    "rot_boyu_mm": 216.8,
+    "yarim_strok_mm": 37.1,
+    "dis_teker_derece": 20.7,
+    "ic_teker_derece": 22.25,
+    "donus_yaricapi_m": 5.658,
+    "madde_47": "✓",
+    "ackermann_yuzde": 33.0,
+    "bump_steer_derece": {
+     "-25.0": -0.012,
+     "-12.5": 0.006,
+     "+12.5": -0.029,
+     "+25.0": -0.084
+    },
+    "bump_steer_maks": 0.084,
+    "dteker_dkremayer_rad_mm": {
+     "+0.0": 0.019961,
+     "+18.6": 0.020143,
+     "+37.1": 0.020702
+    },
+    "kremayer_kuvveti_N": {
+     "yerinde_cevirme": 109.0,
+     "yururken_0_5g": 136.0
+    },
+    "simit_torku_Nm": {
+     "yerinde_cevirme": 1.12,
+     "yururken_0_5g": 1.4
+    },
+    "simit_cevre_kuvveti_N": {
+     "yerinde_cevirme": 7.0,
+     "yururken_0_5g": 8.7
+    }
+   },
+   "kural_siniri_kol": {
+    "etiket": "en uzun izinli kol (R = 6,00 m, pay yok)",
+    "kol_olcegi_k": 0.7949,
+    "kol_boyu_mm": 111.3,
+    "TRo": [
+     376.14,
+     100.0,
+     550.59
+    ],
+    "TRi": [
+     350.4,
+     91.1,
+     333.0
+    ],
+    "rot_boyu_mm": 219.3,
+    "yarim_strok_mm": 37.1,
+    "dis_teker_derece": 19.47,
+    "ic_teker_derece": 21.08,
+    "donus_yaricapi_m": 6.0,
+    "madde_47": "✓",
+    "ackermann_yuzde": 38.9,
+    "bump_steer_derece": {
+     "-25.0": -0.009,
+     "-12.5": 0.004,
+     "+12.5": -0.021,
+     "+25.0": -0.061
+    },
+    "bump_steer_maks": 0.061,
+    "dteker_dkremayer_rad_mm": {
+     "+0.0": 0.01887,
+     "+18.6": 0.019024,
+     "+37.1": 0.019491
+    },
+    "kremayer_kuvveti_N": {
+     "yerinde_cevirme": 103.0,
+     "yururken_0_5g": 129.0
+    },
+    "simit_torku_Nm": {
+     "yerinde_cevirme": 1.06,
+     "yururken_0_5g": 1.32
+    },
+    "simit_cevre_kuvveti_N": {
+     "yerinde_cevirme": 6.6,
+     "yururken_0_5g": 8.2
+    }
+   },
+   "kremayer_yukseklik_ayari": {
+    "TRi_dy_mm": 0.53,
+    "bump_steer_maks": 0.048,
+    "dis_teker_derece": 20.71,
+    "ic_teker_derece": 22.25
+   }
+  }
+ },
+ "bugunku_kol": {
+  "gerekli_yarim_strok_mm": 47.97,
+  "gerekli_toplam_strok_mm": 95.9,
+  "not_": "DEVIR/15'teki ≥103 mm, iki yönü de iç teker açısıyla (23,6°) taramaktan geliyordu (mafsal_aci tarama aralığı); gerçek ihtiyaç dış teker 20,7° için ±48.0 mm."
+ }
+}

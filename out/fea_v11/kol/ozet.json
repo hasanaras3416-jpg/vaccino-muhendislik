@@ -1,0 +1,72 @@
+{
+ "aciklama": "Porya direksiyon kolu FEA, kısa kol varyantları (13 Ara 2026) [Ölçüm, FEA]. 7075-T651 akma 503 MPa [VARSAYIM katalog]. Rulman yuvası (Ø72) sabit, rot kuvveti rot doğrultusunda çatal deliklerine; 1000 N ile çözülüp doğrusal ölçeklendi. 3 mm ağ, C3D10.",
+ "durum_D": "Simit kötüye kullanım: teker bloke, sürücü simite 250 N çevre kuvveti (Ø320) [VARSAYIM] → T = 40 N·m, rot kuvveti = T / c (tek rot taşır).",
+ "durum_K": "Aynı kingpin momenti 100 N·m [VARSAYIM, karşılaştırma için]: rot kuvveti = M / etkin kol.",
+ "durum_3g": "3 g çukur + 0,8 g fren: rot kuvveti 17 N (out/fea_v11/rotil_yukleri.json); kısa kolda ≈21 N → ihmal. Rotil çatal plakaları değişmedi, önceki FEA (SF ≈4,2) geçerli.",
+ "varyantlar": {
+  "taban": {
+   "tepe_1kN": 98.1,
+   "temsili_1kN": 73,
+   "tepe_konumu": "kol kökü, rulman yuvası birleşimi (gerçek eğilme bölgesi)",
+   "sonuc_klasoru": "out/fea_v11/kol/sonuc_taban"
+  },
+  "kaz": {
+   "tepe_1kN": 73.8,
+   "temsili_1kN": 59,
+   "tepe_konumu": "çatal kökü iç köşesi (tekil: 4–8 mm'de 29 MPa); temsili bölge kol–yuva birleşimi",
+   "sonuc_klasoru": "out/fea_v11/kol/sonuc_kaz"
+  },
+  "pegasus": {
+   "tepe_1kN": 164.8,
+   "temsili_1kN": 44,
+   "tepe_konumu": "çatal bloğu–rulman yuvası keskin iç köşe (tekil: 4–8 mm'de 33 MPa); kısa kolda çatal kökü yuvaya dayanıyor",
+   "sonuc_klasoru": "out/fea_v11/kol/sonuc_pegasus"
+  }
+ },
+ "karsilastirma": {
+  "kaz": {
+   "bugunku_kol": {
+    "rot_kuvveti_D_N": 2101,
+    "temsili_D_MPa": 153,
+    "SF_D": 3.28,
+    "kose_tepesi_D_MPa": 206,
+    "SF_kose_D": 2.44,
+    "rot_kuvveti_K_N": 794,
+    "temsili_K_MPa": 58,
+    "SF_K": 8.68
+   },
+   "kisa_kol": {
+    "rot_kuvveti_D_N": 2101,
+    "temsili_D_MPa": 124,
+    "SF_D": 4.06,
+    "kose_tepesi_D_MPa": 155,
+    "SF_kose_D": 3.24,
+    "rot_kuvveti_K_N": 927,
+    "temsili_K_MPa": 55,
+    "SF_K": 9.2
+   }
+  },
+  "pegasus": {
+   "bugunku_kol": {
+    "rot_kuvveti_D_N": 3895,
+    "temsili_D_MPa": 284,
+    "SF_D": 1.77,
+    "kose_tepesi_D_MPa": 382,
+    "SF_kose_D": 1.32,
+    "rot_kuvveti_K_N": 794,
+    "temsili_K_MPa": 58,
+    "SF_K": 8.68
+   },
+   "kisa_kol": {
+    "rot_kuvveti_D_N": 3895,
+    "temsili_D_MPa": 171,
+    "SF_D": 2.94,
+    "kose_tepesi_D_MPa": 642,
+    "SF_kose_D": 0.78,
+    "rot_kuvveti_K_N": 998,
+    "temsili_K_MPa": 44,
+    "SF_K": 11.45
+   }
+  }
+ }
+}

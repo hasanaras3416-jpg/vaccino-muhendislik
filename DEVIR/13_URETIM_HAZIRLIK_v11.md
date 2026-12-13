@@ -112,7 +112,7 @@ Kabuk ağırlık merkezi v11 GLB'den, yüzey alanı ağırlıklı [Ölçüm]. Ka
 | **Göbek, jant merkezi** | Hazır | CNC paketi. Disk delik çemberi ticari disk seçilince teyit |
 | **Porya (ön)** | Bekle | B1 çatalı modelde; **CNC paketindeki porya sayfası güncellenmedi**. Rot başı ürünü seçilmedi |
 | **Porya (arka)** | Bekle | B1 toe çatalı modelde; aynı CNC notu |
-| **Direksiyon kremayeri** | **HAYIR** | Hazır kremayerlerin stroku 76–83 mm; R47 (≤6 m) için ≥103 mm toplam strok gerekir (`DEVIR/15` §3) |
+| **Direksiyon kremayeri** | **Seçim bekliyor** | Kaptan kararı (13 Ara): hazır kremayer + kısa porya kolu. Kaz (kol 113,9) ve Pegasus (kol 103,5) karşılaştırması `DEVIR/16`; seçimden sonra porya ve sert noktalar güncellenecek |
 | **Tahrik** | Ürün ölçüsü bekliyor | Motor PCD ölçülmeden asma plakası kesilmez |
 | **Fren** | HAYIR | Ürün seçilmedi; disk kalınlığı seçilecek kalipere göre değişecek (`DEVIR/15` §2). Organizatör sorusu taslak, gönderilmedi |
 | **Kabuk** | Konya'ya referans | Sandviç (A3) |

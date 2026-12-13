@@ -26,9 +26,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from suspansiyon import rot, rot_mat, align, kok
 
 D = json.loads((ROOT / "out/susp_kinematik_v5.json").read_text())
+import hp_yama; hp_yama.uygula(D)                                 # 13 Ara: analiz varyantı (VACCINO_HP_YAMA)
 X, Y, Z = np.eye(3)
 SINIR = {"GE 10 E": 12.0, "SIKAC 10 M": 13.0}
 DONUS_IC, DONUS_DIS = 23.6, 20.7          # Ackermann tam dönüş [Hesap, 02/on_kose_v11]
+_Y = hp_yama.yama() or {}; DONUS_IC, DONUS_DIS = _Y.get("donus_ic", DONUS_IC), _Y.get("donus_dis", DONUS_DIS)
 YAY = np.arange(-25.0, 25.01, 2.5)
 BS_HEDEF = 0.15                            # ±25 mm yaylanmada toe değişimi hedefi [VARSAYIM tasarım hedefi; v5 tasarım ≈0]
 GOZ_DY = 0.0                               # B1 (12 Ara, kaptan onayı): rot başı gözü TRo'da (çift kesme); önceden TRo − 13 y
@@ -88,8 +90,10 @@ def tara(ad):
     if ad == "on":                                  # kremayer: statikte toe ±23,6° (iki yön de iç teker açısı → muhafazakâr)
         f = lambda r, hedef: k.poz(0.0, r)["toe"] - hedef
         r0 = k.poz(0.0, 0.0)["toe"]
-        rmin, rmax = sorted((brentq(lambda r: f(r, r0 - DONUS_IC), -90, 90), brentq(lambda r: f(r, r0 + DONUS_IC), -90, 90)))
-        RACK = np.linspace(rmin, rmax, 25)
+        if _Y.get("kremayer_yarim"): RACK = np.linspace(-_Y["kremayer_yarim"], _Y["kremayer_yarim"], 25)   # 13 Ara varyant: gerçek strok
+        else:
+            rmin, rmax = sorted((brentq(lambda r: f(r, r0 - DONUS_IC), -90, 90), brentq(lambda r: f(r, r0 + DONUS_IC), -90, 90)))
+            RACK = np.linspace(rmin, rmax, 25)
     else:
         RACK = np.array([0.0])
     s0 = k.poz_yay(0.0, 0.0)

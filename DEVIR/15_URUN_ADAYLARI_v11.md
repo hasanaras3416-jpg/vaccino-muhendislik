@@ -42,7 +42,7 @@
 
 ## 3. Direksiyon kremayeri
 
-**Şart (v11):** toplam strok **≥103 mm** (sol tam dönüşte −55, sağda +48; Ackermann iç 23,6° / dış 20,7°, madde 47 R ≤ 6 m, bizde 5,65 m), iç rot mafsalı eksenel bilyeli ≥13,2° sapma (`out/mafsal_aci_v11.json` rot_ic), merkez çıkışlı (rot iç noktaları TRi z ±333).
+**Şart (v11, bugünkü kol):** toplam strok **≈96 mm** (±48; Ackermann iç 23,6° / dış 20,7°, madde 47 R ≤ 6 m, bizde 5,65 m). *13 Ara düzeltmesi: ilk yazılan ≥103 mm, mafsal taramasının iki yönü de iç teker açısıyla taramasından geliyordu; gerçek ihtiyaç dış teker 20,7° için ±48,0 mm [Hesap, `out/kol_kisalt_v11.json`]. Kaptan kararı (13 Ara): hazır kremayer + kısa kol → `DEVIR/16_KREMAYER_KISA_KOL_v11.md`.*, iç rot mafsalı eksenel bilyeli ≥13,2° sapma (`out/mafsal_aci_v11.json` rot_ic), merkez çıkışlı (rot iç noktaları TRi z ±333).
 
 | Aday | Toplam strok | Hız | Not |
 |---|---|---|---|

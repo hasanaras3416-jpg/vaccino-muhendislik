@@ -1,0 +1,45 @@
+{
+ "material": {
+  "name": "custom",
+  "E_MPa": 71700,
+  "nu": 0.33,
+  "yield_MPa": 503,
+  "density_t_per_mm3": 2.81e-09
+ },
+ "margin": 2,
+ "fixtures": [
+  {
+   "faces": [
+    "porya_v11/f:porya.body_anfmfn~d7679f9f8c61"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "porya_v11/f:cyl.s11.1;M:porya.body_ooilac"
+   ],
+   "type": "force",
+   "vector_N": [
+    -53.16,
+    -20.21,
+    -496.75
+   ]
+  },
+  {
+   "faces": [
+    "porya_v11/f:cyl.s11.1;M2:porya.body_ooilac"
+   ],
+   "type": "force",
+   "vector_N": [
+    -53.16,
+    -20.21,
+    -496.75
+   ]
+  }
+ ],
+ "mesh": {
+  "size_mm": 3.0
+ }
+}

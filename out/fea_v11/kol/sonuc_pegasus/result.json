@@ -1,0 +1,214 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v11/kol/porya_pegasus.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "303051 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved porya_v11 of porya_pegasus.step: peak 164.753 MPa, safety factor 3.053",
+ "measurements": {
+  "max_von_mises_MPa": 164.753,
+  "max_von_mises_gauss_MPa": 205.1935,
+  "max_von_mises_at_mm": [
+   429.641,
+   99.299,
+   548.871
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.12314,
+  "max_displacement_at_mm": [
+   372.635,
+   86.0,
+   560.538
+  ],
+  "applied_force_N": [
+   -150.76,
+   -41.04,
+   -987.72
+  ],
+  "reaction_force_N": [
+   150.76,
+   41.04,
+   987.7201
+  ],
+  "deformation_scale": 150.0,
+  "safety_factor": 3.053,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 164.753,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.327547,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "porya_v11/f:porya_v11.p_hihanp_fuse2~26399861642f",
+     "at": [
+      429.641,
+      99.299,
+      548.871
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 61621,
+   "straightened": 0,
+   "nodes": 101017,
+   "dofs": 303051,
+   "size_mm": 3.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 6.429,
+   "solve_s": 35.458,
+   "stress_s": 0.099
+  },
+  "study": {
+   "material": {
+    "name": "custom",
+    "E_MPa": 71700,
+    "nu": 0.33,
+    "yield_MPa": 503,
+    "density_t_per_mm3": 2.81e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "porya_v11/f:porya.body_anfmfn~d7679f9f8c61"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "porya_v11/f:cyl.s11.1;M:porya.body_ooilac"
+     ],
+     "type": "force",
+     "vector_N": [
+      -75.38,
+      -20.52,
+      -493.86
+     ]
+    },
+    {
+     "faces": [
+      "porya_v11/f:cyl.s11.1;M2:porya.body_ooilac"
+     ],
+     "type": "force",
+     "vector_N": [
+      -75.38,
+      -20.52,
+      -493.86
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 3.0
+   }
+  },
+  "material": {
+   "name": "custom",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 2.81e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "porya_v11/f:porya.body_anfmfn~d7679f9f8c61"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     150.76,
+     41.04,
+     987.7201
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "porya_v11/f:porya.body_anfmfn~d7679f9f8c61": {
+    "ref": "porya_v11/f:porya.body_anfmfn~d7679f9f8c61",
+    "ordinal": 48,
+    "area": 7803.716151516532,
+    "center": [
+     474.9999999999976,
+     115.0,
+     526.75
+    ]
+   },
+   "porya_v11/f:cyl.s11.1;M:porya.body_ooilac": {
+    "ref": "porya_v11/f:cyl.s11.1;M:porya.body_ooilac",
+    "ordinal": 30,
+    "area": 256.35396053294403,
+    "center": [
+     383.09,
+     118.0,
+     547.1700000000003
+    ]
+   },
+   "porya_v11/f:cyl.s11.1;M2:porya.body_ooilac": {
+    "ref": "porya_v11/f:cyl.s11.1;M2:porya.body_ooilac",
+    "ordinal": 32,
+    "area": 256.35396053294403,
+    "center": [
+     383.09,
+     82.0,
+     547.1700000000003
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "porya_v11",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v11/kol/sonuc_pegasus/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v11/kol/sonuc_pegasus/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v11/kol/sonuc_pegasus/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

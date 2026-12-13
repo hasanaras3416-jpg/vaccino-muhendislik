@@ -29,6 +29,7 @@
 | `13_URETIM_HAZIRLIK_v11.md` | **Güncel** v11 kontrol sonuçları (şartname, çakışma, boşta parça, mafsal açıları, FEA, kütle) ve alt sistem bazında üretime hazır mı kararı (`13_..._v10.md` arşiv) |
 | `14_V11_KARARLAR_VE_URUNLER.md` | A1–B3 kararları (12 Ara'da hepsi onaylandı ve uygulandı, §F) ve temsili parçalar için ürün adayları |
 | `15_URUN_ADAYLARI_v11.md` | Rot başı, fren seti, kremayer için karşılaştırmalı aday listesi (seçim kaptanda) |
+| `16_KREMAYER_KISA_KOL_v11.md` | Hazır kremayer + kısa porya kolu: Kaz ve Pegasus için kol boyu, R47, mafsal açıları, simit kuvveti, FEA, kayıplar (seçim kaptanda) |
 | `12_V9_KABUK_TASARIM_NOTU.md` | v9 kabuk kapsamı: tasarım değişiklikleri, kural/üretim/kütle işleri, kabul ölçütleri |
 | `11_DIS_GOZ_ANALIZ.md` | 6 Ara proje bütünü dış göz analizi: süreç, kural, takvim riskleri |
 | `KRONOLOJI.md` | Gün gün ne istendi, ne yapıldı, ne karar verildi |
@@ -39,7 +40,7 @@
 | Konu | Durum | Son sürüm |
 |---|---|---|
 | Şase | Bitti; 46h için B066 sökülebilir boru (12 Ara, A1), FEM yeniden koşuldu (sökülü 3 g SF 1,32) | **v4** (`out/v4_graph.json`) |
-| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta. 12 Ara akşam B1/B2/B3 uygulandı: bump steer ≈0, ön alt salıncak Ø25×3,5 (FEA boru SF 2,29), paftalar VCN-v11-210/220 **Rev B**. Ürün seçimi (rot başı, fren, kremayer) bekliyor; kremayer stroku R47 için yetmiyor (`DEVIR/15`) | **v5** kinematik + `src/on_kose_v11.py` |
+| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta. 12 Ara akşam B1/B2/B3 uygulandı: bump steer ≈0, ön alt salıncak Ø25×3,5 (FEA boru SF 2,29), paftalar VCN-v11-210/220 **Rev B**. Ürün seçimi (rot başı, fren, kremayer) bekliyor; kremayer için kısa kol hesabı hazır, Kaz/Pegasus seçimi kaptanda (`DEVIR/16`) | **v5** kinematik + `src/on_kose_v11.py` |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
 | Tam araç STEP | v11 (12 Ara akşam): 578 parça, 3240 × 1222 × 1210; tek zip, 10 dosya. Altı karar (A1–B3) işlenmiş; şartname kontrolleri 46h dahil ✓ | `export/vaccino_v11/Vaccino_v11_STEP.zip`, `OKU_BENI.md` |

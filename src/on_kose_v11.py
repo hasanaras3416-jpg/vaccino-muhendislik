@@ -25,6 +25,7 @@ import gobek as GB
 
 ROOT = Path(__file__).resolve().parent.parent
 SC.D = json.loads((ROOT / "out/susp_kinematik_v5.json").read_text())
+import hp_yama; hp_yama.uygula(SC.D); hp_yama.uygula(GB.HP, -35.0)   # 13 Ara: analiz varyantı (VACCINO_HP_YAMA); gobek json'u v5 − 35 z
 H = {k: np.array(v, float) for k, v in SC.D["on"]["hardpoint"].items()}
 IZ_EK = 35.0
 K = (H["UBJ"] - H["LBJ"]) / np.linalg.norm(H["UBJ"] - H["LBJ"])        # kingpin ekseni (alt → üst)
@@ -95,8 +96,11 @@ def rot_dogrultulari():
     import mafsal_aci as MA
     from scipy.optimize import brentq
     k = MA.Kose("on"); t0 = k.poz(0.0, 0.0)["toe"]
-    r1 = brentq(lambda r: k.poz(0.0, r)["toe"] - (t0 - 1.03 * MA.DONUS_IC), -88, 88)
-    r2 = brentq(lambda r: k.poz(0.0, r)["toe"] - (t0 + 1.03 * MA.DONUS_IC), -88, 88)
+    h_ = getattr(MA, "KREMAYER_YARIM", None)                             # 13 Ara: kısa kol varyantı → gerçek strok (+%3)
+    if h_: r1, r2 = -1.03 * h_, 1.03 * h_
+    else:
+        r1 = brentq(lambda r: k.poz(0.0, r)["toe"] - (t0 - 1.03 * MA.DONUS_IC), -88, 88)
+        r2 = brentq(lambda r: k.poz(0.0, r)["toe"] - (t0 + 1.03 * MA.DONUS_IC), -88, 88)
     out = []
     for dy in (-25.0, 0.0, 25.0):
         for r in np.linspace(min(r1, r2), max(r1, r2), 9):

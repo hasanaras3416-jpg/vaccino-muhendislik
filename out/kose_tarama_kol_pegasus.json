@@ -1,0 +1,27 @@
+{
+ "aciklama": "Ön köşe v11 birleşik yaylanma × direksiyon çakışma taraması (12 Ara 2026, 08 madde 5 kalan işi).",
+ "poz_sayisi": 110,
+ "yaylanma_mm": [
+  -25,
+  25
+ ],
+ "kremayer_mm": [
+  -37.1,
+  37.1
+ ],
+ "cift_sayisi": 504,
+ "statik_temaslar": {
+  "GE10E_dis_bilezik_alt | GE10E_ic_bilezik_alt": 1.6,
+  "GE10E_dis_bilezik_ust | GE10E_ic_bilezik_ust": 1.6
+ },
+ "cakisma_sayisi": 1,
+ "cakismalar": {
+  "fren_diski_on | rot_on": {
+   "artis_mm3": 11.5,
+   "yaylanma_mm": -25.0,
+   "kremayer_mm": 37.1,
+   "donus_derece": 22.4
+  }
+ },
+ "sure_s": 14
+}

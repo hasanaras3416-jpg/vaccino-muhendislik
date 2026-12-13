@@ -41,7 +41,9 @@ k = MA.Kose("on"); h = k.h
 f = lambda r, hedef: k.poz(0.0, r)["toe"] - hedef
 from scipy.optimize import brentq
 r0 = k.poz(0.0, 0.0)["toe"]
-RACK = np.r_[0.0, np.linspace(brentq(lambda r: f(r, r0 - MA.DONUS_IC), -90, 90), brentq(lambda r: f(r, r0 + MA.DONUS_IC), -90, 90), 9)]
+_Y = MA._Y
+if _Y.get("kremayer_yarim"): RACK = np.r_[0.0, np.linspace(-_Y["kremayer_yarim"], _Y["kremayer_yarim"], 9)]   # 13 Ara: varyant, gerçek strok
+else: RACK = np.r_[0.0, np.linspace(brentq(lambda r: f(r, r0 - MA.DONUS_IC), -90, 90), brentq(lambda r: f(r, r0 + MA.DONUS_IC), -90, 90), 9)]
 RACK.sort()
 
 def donusumler(p):
