@@ -13,7 +13,7 @@ Rot noktası CAD'deki gerçek göz merkezi: TRo − 13 mm y (rot başı gözü p
 - Ön iç rot mafsalı (kremayer ucu) eksenel bilyeli mafsal [VARSAYIM ürün]: rot ekseninin kremayer ekseninden sapması verilir.
 Sınırlar: GE 10 E 12° [Ürün: RS 213-1905], SIKAC 10 M 13° [VARSAYIM: SKF aynı boy kardeş ürünler SALKAC/SAKAC 10 M 13°;
 SKF veri sayfasıyla doğrulanmalı]. Coilover gözü: ürün seçilmedi → gereken açı ürün şartı olarak yazılır.
-Sağ köşe sol köşenin aynası; direksiyon taraması iki yönü de en büyük açıya (23,6°) kadar kapsadığı için sağ köşe de kapsanır.
+Sağ köşe sol köşenin aynası; kremayer simetrik olduğundan sol köşenin ±strok taraması sağ köşeyi de kapsar (13 Ara: Kaz ±40,27 mm).
 
 Çalıştır: python3 araclar/mafsal_aci.py [out/mafsal_aci_v11.json]   (çıkış kodu 1 = sınır aşıldı)"""
 import json, sys
@@ -29,8 +29,10 @@ D = json.loads((ROOT / "out/susp_kinematik_v5.json").read_text())
 import hp_yama; hp_yama.uygula(D)                                 # 13 Ara: analiz varyantı (VACCINO_HP_YAMA)
 X, Y, Z = np.eye(3)
 SINIR = {"GE 10 E": 12.0, "SIKAC 10 M": 13.0}
-DONUS_IC, DONUS_DIS = 23.6, 20.7          # Ackermann tam dönüş [Hesap, 02/on_kose_v11]
+DONUS_IC, DONUS_DIS = 22.6, 20.7          # 13 Ara, Kaz kremayeri + kısa kol: tam dönüş iç/dış [Hesap, DEVIR/16] (önce 23,6 / 20,7)
+KREMAYER_YARIM = 40.27                     # Kaz 82,55 mm strok, her uçta 1 mm stoper payı [VARSAYIM] → tarama ±40,27 mm
 _Y = hp_yama.yama() or {}; DONUS_IC, DONUS_DIS = _Y.get("donus_ic", DONUS_IC), _Y.get("donus_dis", DONUS_DIS)
+KREMAYER_YARIM = _Y.get("kremayer_yarim", KREMAYER_YARIM)
 YAY = np.arange(-25.0, 25.01, 2.5)
 BS_HEDEF = 0.15                            # ±25 mm yaylanmada toe değişimi hedefi [VARSAYIM tasarım hedefi; v5 tasarım ≈0]
 GOZ_DY = 0.0                               # B1 (12 Ara, kaptan onayı): rot başı gözü TRo'da (çift kesme); önceden TRo − 13 y
@@ -87,13 +89,10 @@ def iki_uclu(u0, u, e1_0, e2_0, b1, b2):
 
 def tara(ad):
     k = Kose(ad); h = k.h
-    if ad == "on":                                  # kremayer: statikte toe ±23,6° (iki yön de iç teker açısı → muhafazakâr)
+    if ad == "on":                                  # kremayer: gerçek strok aralığı
         f = lambda r, hedef: k.poz(0.0, r)["toe"] - hedef
         r0 = k.poz(0.0, 0.0)["toe"]
-        if _Y.get("kremayer_yarim"): RACK = np.linspace(-_Y["kremayer_yarim"], _Y["kremayer_yarim"], 25)   # 13 Ara varyant: gerçek strok
-        else:
-            rmin, rmax = sorted((brentq(lambda r: f(r, r0 - DONUS_IC), -90, 90), brentq(lambda r: f(r, r0 + DONUS_IC), -90, 90)))
-            RACK = np.linspace(rmin, rmax, 25)
+        RACK = np.linspace(-KREMAYER_YARIM, KREMAYER_YARIM, 25)   # 13 Ara: kremayerin gerçek stroku (sağ köşe aynası aynı aralık)
     else:
         RACK = np.array([0.0])
     s0 = k.poz_yay(0.0, 0.0)

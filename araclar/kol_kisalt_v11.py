@@ -17,6 +17,7 @@ Yöntem
     (a) yerinde çevirme (dry park, en ağır): M = μ/3 · Fz^1,5 / √p, μ = 1,0, p = 5 bar;
     (b) yürürken 0,5 g yanal: M = Fy · (mekanik iz 17,2 + pnömatik iz 10 mm).
   Fz: ön aks 102,1 kg / 2 (sandviç, sürücülü, out/kutle_v11.json).
+13 Ara (kaptan seçimi Kaz): v5 json'da TRo artık Kaz kolu; "bugünkü kol" tabanı json'daki kremayer.TRo_onceki'den okunur.
 Çalıştır: python3 araclar/kol_kisalt_v11.py → out/kol_kisalt_v11.json + out/kol_yama_{kaz,pegasus}.json (VACCINO_HP_YAMA için)"""
 import json, sys
 from pathlib import Path
@@ -45,7 +46,7 @@ SIMIT_R = 160.0
 def kose(k=1.0, tri=None):
     """k: kol ölçeği (1 = bugünkü). Döner: Kose nesnesi (TRo yamalı)."""
     q = MA.Kose("on"); h = q.h
-    tro = h["TRo"]; t = (tro[1] - h["LBJ"][1]) / (h["UBJ"][1] - h["LBJ"][1]); P = h["LBJ"] + t * (h["UBJ"] - h["LBJ"])
+    tro = np.array(MA.D["on"].get("kremayer", {}).get("TRo_onceki", h["TRo"]), float); t = (tro[1] - h["LBJ"][1]) / (h["UBJ"][1] - h["LBJ"][1]); P = h["LBJ"] + t * (h["UBJ"] - h["LBJ"])
     h["TRo"] = P + k * (tro - P)
     if tri is not None: h["TRi"] = np.array(tri, float)
     q.re = h["TRo"].copy(); q.L = np.linalg.norm(q.re - h["TRi"])

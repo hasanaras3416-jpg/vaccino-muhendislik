@@ -10,7 +10,7 @@ Porya üst ve alt kolunda kingpin eksenine dik iki plakalı çatal + M10 cıvata
 ekseni etrafında dönüş (sınırsız); yatak yalnız yaylanmada eğilir (≈ ±6–7°, sınır 12°).
 Kaster, KPI, rotil noktaları (LBJ, UBJ) v10 ile aynı: kinematik değişmez.
 
-Modeller: on_kose_v11_duz, on_kose_v11_sol (iç teker 23,6°), on_kose_v11_sag (dış teker 20,7°), on_rotil_detay.
+Modeller: on_kose_v11_duz, on_kose_v11_sol (iç teker 22,6°), on_kose_v11_sag (dış teker 20,7°); 13 Ara: Kaz kremayeri, kol 113,9 mm, on_rotil_detay.
 Çalıştır: cad run src/on_kose_v11.py   ·   Kontrol: cad model interference <id>"""
 import json, sys
 from pathlib import Path
@@ -91,7 +91,7 @@ def porya_v11(ad="on"):
     p = tek(p); return p
 
 def rot_dogrultulari():
-    """Porya çatısında rot doğrultusu (gözden kremayere), yaylanma {−25, 0, +25} × kremayer 9 konum (±23,6° ve %3 pay)."""
+    """Porya çatısında rot doğrultusu (gözden kremayere), yaylanma {−25, 0, +25} × kremayer 9 konum (gerçek strok +%3 pay)."""
     sys.path.insert(0, str(ROOT / "araclar"))
     import mafsal_aci as MA
     from scipy.optimize import brentq
@@ -203,14 +203,14 @@ def gorsel(aci):
 @model
 def gorsel_on_kose_duz(): return gorsel(0.0)
 @model
-def gorsel_on_kose_sol(): return gorsel(23.6)
+def gorsel_on_kose_sol(): return gorsel(22.6)
 @model
 def gorsel_on_kose_sag(): return gorsel(-20.7)
 
 @model
 def on_kose_v11_duz(): return kose(0.0)
 @model
-def on_kose_v11_sol(): return kose(23.6)      # sola dönüş: sol teker içte
+def on_kose_v11_sol(): return kose(22.6)      # sola dönüş: sol teker içte (13 Ara: Kaz + kısa kol)
 @model
 def on_kose_v11_sag(): return kose(-20.7)     # sağa dönüş: sol teker dışta
 @model
@@ -227,7 +227,7 @@ def on_rotil_detay():
     return bd.Compound(children=out)
 
 if __name__ == "__main__":
-    for a in (0.0, 23.6, -20.7):
+    for a in (0.0, 22.6, -20.7):
         print("dönüş", a, "kremayer stroku (mm):", round(float(rot_konumu(a)[2]), 1))
     on_kose_v11_duz(); on_kose_v11_sol(); on_kose_v11_sag(); on_rotil_detay()
     gorsel_on_kose_duz(); gorsel_on_kose_sol(); gorsel_on_kose_sag()

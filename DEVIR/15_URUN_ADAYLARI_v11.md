@@ -42,6 +42,14 @@
 
 ## 3. Direksiyon kremayeri
 
+> **SEÇİLDİ (13 Ara, kaptan): Kaz Technologies FSAE rack** (strok 82,6 mm, 4,71"/tur). Porya direksiyon kolu 113,9 mm'ye kısaltıldı (`DEVIR/16`).
+> **Ürün şartları (sipariş öncesi ürün sayfasından teyit):**
+> - **Kremayer uç mafsalı (iç rot mafsalı) en az 16,7° sapma vermeli** [Hesap, `out/mafsal_aci_v11.json` rot_ic: +25 mm yaylanma, tam dönüş]. Hazır uç bunu vermiyorsa yüksek açılı rot başı ya da ara burç.
+> - Kullanılabilir strok ≥ 80,5 mm (±40,27; her uçta 1 mm stoper payı) [VARSAYIM pay].
+> - Rot ucu dişi 1/4-28 UNF (Kaz) → rot ve SIKAC 10 M (M10) arasında adaptör ya da uygun rot başı seçimi.
+> - Kötüye kullanım yükü: rot / kremayer ≈2,1 kN (simite 250 N [VARSAYIM]); rot başı ve kremayer kapasitesi bundan büyük olmalı.
+> - Rot dış ucu (SIKAC 10 M sınıfı) ≥ 11,0° (sınır 13° [VARSAYIM]).
+
 **Şart (v11, bugünkü kol):** toplam strok **≈96 mm** (±48; Ackermann iç 23,6° / dış 20,7°, madde 47 R ≤ 6 m, bizde 5,65 m). *13 Ara düzeltmesi: ilk yazılan ≥103 mm, mafsal taramasının iki yönü de iç teker açısıyla taramasından geliyordu; gerçek ihtiyaç dış teker 20,7° için ±48,0 mm [Hesap, `out/kol_kisalt_v11.json`]. Kaptan kararı (13 Ara): hazır kremayer + kısa kol → `DEVIR/16_KREMAYER_KISA_KOL_v11.md`.*, iç rot mafsalı eksenel bilyeli ≥13,2° sapma (`out/mafsal_aci_v11.json` rot_ic), merkez çıkışlı (rot iç noktaları TRi z ±333).
 
 | Aday | Toplam strok | Hız | Not |

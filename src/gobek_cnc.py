@@ -14,7 +14,13 @@ ZB = GB.P["zb"]
 def yerel(sh, ad):
     h, wc = GB.kose(ad); m = sh.moved(bd.Location((-wc[0], -wc[1], -ZB))); m.label = sh.label; return m
 
-def porya(ad): return yerel(GB.porya(ad), ad)
+def porya(ad):
+    """13 Ara: ön porya v11 (salıncak uçlarında GE 10 E, poryada kingpin'e dik rotil çatalları, B1 rot çatalı, Kaz kısa kolu 113,9 mm)
+    src/on_kose_v11.porya_v11'den; o v5 koordinatında (gobek + 35 z) olduğu için −35 z ile gobek koordinatına alınır."""
+    if ad == "on":
+        import on_kose_v11 as OK
+        p = OK.porya_v11().moved(bd.Location((0, 0, -OK.IZ_EK))); p.label = "porya_on"; return yerel(p, ad)
+    return yerel(GB.porya(ad), ad)
 def flans(ad): return yerel(GB.gobek_flansi(ad), ad)
 def kollu(): return yerel(GB.kollu_merkez("on"), "on")
 def tasiyici(ad): return yerel(GB.disk_tasiyici(ad), ad)
@@ -47,11 +53,14 @@ def en10083_42crmo4(d):   # 42CrMo4 +QT, EN 10083-3
 
 PARCALAR = [
     # kod, ad, fonksiyon, malzeme türü, adet, kritik toleranslar, notlar
-    ("VAC-GBK-PO-F", "Porya ön (sol; sağ ayna)", lambda: porya("on"), "7075", "1 sol + 1 sağ",
-     ["Rulman yuvası Ø72 M7, derinlik 37 (iç omuz Ø66)", "DIN 472 72×2,5 segman kanalı: Ø75,5 H12 × 2,65 H13", "Rotil gözleri Ø19 K7 (SKF GE 10 E pres), göz boyu 12 −0,1",
-      "Rot başı deliği Ø10,2 (SIKAC 10 M, M10 cıvata)", "Kaliper kulağı 2× M8 (kaliper seçilince teyit)", "Yuva ekseni ↔ rotil gözleri konumu ±0,05"]),
+    ("VAC-GBK-PO-F", "Porya ön v11 (sol; sağ ayna)", lambda: porya("on"), "7075", "1 sol + 1 sağ",
+     ["Rulman yuvası Ø72 M7, derinlik 37 (iç omuz Ø66)", "DIN 472 72×2,5 segman kanalı: Ø75,5 H12 × 2,65 H13",
+      "Rotil çatalları (alt/üst): plakalar kingpin eksenine dik, aralık 28 +0,1/0; M10 delik Ø10,2 H9 kingpin ekseninde (GE 10 E salıncak ucunda)",
+      "Rot başı çatalı (B1): aralık 28 +0,1/0, plaka 8; Ø10,2 H9 delik y ekseninde (SIKAC 10 M sınıfı + 2 konik ara burç)",
+      "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
+      "Kaliper kulağı 2× M8 (kaliper seçilince teyit)", "Yuva ekseni ↔ çatal delikleri konumu ±0,05"]),
     ("VAC-GBK-PO-R", "Porya arka (sol; sağ ayna)", lambda: porya("arka"), "7075", "1 sol + 1 sağ",
-     ["Ön porya ile aynı yuva/segman/göz toleransları", "Toe kolu deliği Ø10,2"]),
+     ["Ön porya ile aynı yuva/segman/göz toleransları", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
     ("VAC-GBK-FL-F", "Göbek flanşı ön (dönen)", lambda: flans("on"), "42CrMo4", "2",
      ["Rulman mili Ø35 k5, Ra 0,4 (taşlama)", "Kilit somunu dişi M30×1,5-6g, boy 14 (SKF KM 6 + MB 6)", "Kama kanalı 10 P9 × t1 5,0 +0,2, boy 22 (DIN 6885 A 10×8×20)",
       "Merkezleme çıkıntısı Ø40 g6 (kollu merkez Ø40 H7)", "4× Ø10 H8 PCD 80 ±0,05 (M10×1,25 tırtıllı teker saplaması pres)", "Flanş 9 mm (Rev B), boyun–flanş R6, rulman omzu R0,8 (zorunlu; FEA)"]),
@@ -66,7 +75,7 @@ PARCALAR = [
 ]
 
 STOK = {   # parça başına ham parça (işleme payı dahil) ve o yarı mamulün standart en küçük dayanımı
-    "VAC-GBK-PO-F": ("Levha/blok EN AW-7075-T651, 120 × 250 × 300 mm", "≥ 360 (t 100–120 mm, EN 485-2 sınırında; sertifika ile teyit)", "≥ 460", "5 eksen"),
+    "VAC-GBK-PO-F": ("Levha/blok EN AW-7075-T651, 110 × 230 × 315 mm (13 Ara: v11 porya 215 × 301 × 103)", "≥ 360 (t 100–120 mm, EN 485-2 sınırında; sertifika ile teyit)", "≥ 460", "5 eksen"),
     "VAC-GBK-PO-R": ("Levha EN AW-7075-T651, 90 × 265 × 300 mm", "≥ 390 (t 80–90 mm)", "≥ 490", "5 eksen"),
     "VAC-GBK-FL-F": ("Çubuk 42CrMo4 +QT, Ø105 × 130 mm", "≥ 550 (Ø100–160); sertifikada ≥ 650 istenir", "800–950", "Torna + freze (kama kanalı), mil taşlama"),
     "VAC-GBK-FL-R": ("Çubuk 42CrMo4 +QT, Ø105 × 116 mm", "≥ 550 (Ø100–160); sertifikada ≥ 650 istenir", "800–950", "Torna + kama açma (6×23×28, 25 mm), mil taşlama"),

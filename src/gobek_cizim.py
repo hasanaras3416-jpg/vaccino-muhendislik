@@ -8,6 +8,7 @@ import gobek_cnc as GC, gobek as GB
 
 def tr(s):   # başlık bloğu fontu için Türkçe harfleri sadeleştir
     a, b = "çğıöşüÇĞİÖŞÜ×Ø±≥→—–", "cgiosuCGIOSUxD+>---"
+    s = s.replace("±", "+/-").replace("≥", ">=").replace("≤", "<=")      # 13 Ara: ± önce "+" oluyordu (tolerans anlamı bozuluyordu)
     return s.translate(str.maketrans(a, b)).replace("µ", "u")
 
 def sayfa(kod, boyut="A3", olcek=1.0):
@@ -15,8 +16,9 @@ def sayfa(kod, boyut="A3", olcek=1.0):
     notlar = [tr(f"MALZEME: {st['malzeme']}"), tr(f"HAM PARCA: {st['stok']}  (Rp0,2 min {st['Rp02_min']} MPa)"),
               tr(f"ISIL ISLEM: {st['isil_islem']}"), tr(f"YUZEY: {st['yuzey']}"), tr(f"ISLEME: {st['islem']}; ADET {st['adet']}; KUTLE {st['kutle_kg']} kg")]
     notlar += [tr("KRITIK: " + k) for k in st["kritik"]]
+    notlar += ([tr("REV C (13 Ara 2026): v11 rotil catallari, B1 rot catali, Kaz kremayeri icin kisa direksiyon kolu 113,9 mm")] if kod.startswith("VAC-GBK-PO") else [])
     notlar += ["CAM ICIN YEREL KOORDINATLI STEP ESASTIR (ORIJIN RULMAN MERKEZI, +Z DINGIL DISA).", "KESKIN KENARLAR 0,3x45 KIRILACAK."]
-    s = Sheet(boyut, scale=olcek, title=tr(p[1]).upper()[:60], part_number=kod, material=tr(st["malzeme"])[:40], revision="B",
+    s = Sheet(boyut, scale=olcek, title=tr(p[1]).upper()[:60], part_number=kod, material=tr(st["malzeme"])[:40], revision=("C" if kod.startswith("VAC-GBK-PO") else "B"),
               general_tolerance="ISO 2768-mK", notes=notlar)
     ust, on, sag, iso = s.three_views(sh_, iso=True)
     ust.overall()

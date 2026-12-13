@@ -37,9 +37,9 @@
     505.0
    ],
    "TRo": [
-    350.4,
+    373.81,
     100.0,
-    528.3
+    516.75
    ],
    "TRi": [
     350.4,
@@ -264,7 +264,8 @@
     60.0,
     29.54
    ]
-  ]
+  ],
+  "not_kremayer": "13 Ara: TRo Kaz kısa koluna göre (v5 − 35 z). Kinematik tablolar eski; güncel kinematik out/susp_kinematik_v5.json"
  },
  "arka": {
   "hardpoint": {

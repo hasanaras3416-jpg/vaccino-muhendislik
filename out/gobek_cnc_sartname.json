@@ -1,29 +1,30 @@
 [
  {
   "kod": "VAC-GBK-PO-F",
-  "ad": "Porya ön (sol; sağ ayna)",
+  "ad": "Porya ön v11 (sol; sağ ayna)",
   "adet": "1 sol + 1 sağ",
   "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
-  "stok": "Levha/blok EN AW-7075-T651, 120 × 250 × 300 mm",
+  "stok": "Levha/blok EN AW-7075-T651, 110 × 230 × 315 mm (13 Ara: v11 porya 215 × 301 × 103)",
   "Rp02_min": "≥ 360 (t 100–120 mm, EN 485-2 sınırında; sertifika ile teyit)",
   "Rm_min": "≥ 460",
   "islem": "5 eksen",
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.827,
+  "kutle_kg": 0.855,
   "olcu_mm": [
-   236.6,
-   287.0,
-   112.8
+   215.1,
+   300.8,
+   103.1
   ],
   "kritik": [
    "Rulman yuvası Ø72 M7, derinlik 37 (iç omuz Ø66)",
    "DIN 472 72×2,5 segman kanalı: Ø75,5 H12 × 2,65 H13",
-   "Rotil gözleri Ø19 K7 (SKF GE 10 E pres), göz boyu 12 −0,1",
-   "Rot başı deliği Ø10,2 (SIKAC 10 M, M10 cıvata)",
+   "Rotil çatalları (alt/üst): plakalar kingpin eksenine dik, aralık 28 +0,1/0; M10 delik Ø10,2 H9 kingpin ekseninde (GE 10 E salıncak ucunda)",
+   "Rot başı çatalı (B1): aralık 28 +0,1/0, plaka 8; Ø10,2 H9 delik y ekseninde (SIKAC 10 M sınıfı + 2 konik ara burç)",
+   "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
    "Kaliper kulağı 2× M8 (kaliper seçilince teyit)",
-   "Yuva ekseni ↔ rotil gözleri konumu ±0,05"
+   "Yuva ekseni ↔ çatal delikleri konumu ±0,05"
   ]
  },
  {
@@ -38,15 +39,15 @@
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.841,
+  "kutle_kg": 0.864,
   "olcu_mm": [
-   252.0,
+   253.4,
    287.0,
    85.0
   ],
   "kritik": [
    "Ön porya ile aynı yuva/segman/göz toleransları",
-   "Toe kolu deliği Ø10,2"
+   "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"
   ]
  },
  {
