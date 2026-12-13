@@ -1,6 +1,10 @@
-# Vaccino v11 — STEP paketi (12 Aralık 2026 akşam, altı karar işlenmiş)
+# Vaccino v11 — STEP paketi (13 Aralık 2026, Kaz kremayeri ve kısa porya kolu işlenmiş)
 
 **Tek zip:** `Vaccino_v11_STEP.zip` (89 MB; açılmış 394 MB, 10 dosya). Bütün dosyalar **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v11 aracı oluşur. Tek parça birleşik STEP bu turda üretilmedi (v10'daki `step_birlestir.py` ile yapılabilir).
+
+**13 Ara (kaptan kararı: Kaz kremayeri, `DEVIR/16`)**
+- Porya direksiyon kolu 140 → 113,9 mm; TRo (373,81; 100; 551,75) (v5 koord.). Kremayer temsili modeli Kaz stroku ±40,3 mm. Dış teker 20,7° → R 5,66 m (madde 47 ✓), iç 22,6°.
+- Ön köşe modelleri düz / sol 22,6° / sağ 20,7°. Kremayer uç mafsalı ≥16,7° sapma vermeli (ürün notu, `DEVIR/15` §3).
 
 **12 Ara akşam (kaptan kararları A1–B3, `DEVIR/14` §F)**
 - A1 46h: arka üst çapraz boru B066 (x 2680) iki mansonlu flanşla (4×M8) sökülebilir; 1 mm AL5754 bagaj kabı (taban + yan duvar) ve 4 ayak. Parçalar `sase_46h_*`, `bagaj_kabi_*` (01a).
@@ -30,13 +34,14 @@
 
 **Ölçüler [Ölçüm, mesh_kural_v11]:** 3239,6 × 1222 × 1210 mm · iz 1080 · dingil 2000 · yerden 114 mm.
 
-## Kontroller (12 Ara akşam zinciri, `araclar/v11_zincir.sh`)
+## Kontroller (13 Ara zinciri, Kaz kolu; `araclar/v11_zincir.sh`)
 | Kontrol | Sonuç |
 |---|---|
 | Boşta parça | 0 (578 parça, tek bileşen) [Ölçüm, mesh] |
-| Çakışma | 81 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
+| Çakışma | 80 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
 | Şartname | 45 a–h, 26b, 46b/d/h/j, 48b, 50g ✓ (46h: B066 sökülünce 500×400×200 kutu ve yukarı çıkış yolu açık) [Ölçüm, mesh] |
-| Mafsal açıları | ön rotil 5,8 / 6,8° ✓, rot başı dış 10,6°, coilover gözleri ≤1,4°, bump steer ≈0 (`out/mafsal_aci_v11.json`) |
+| Mafsal açıları | ön rotil 5,7 / 6,7° ✓, rot başı dış 11,0°, rot iç 16,7°, coilover gözleri ≤1,4°, bump steer 0,05° (`out/mafsal_aci_v11.json`) |
+| Ön köşe taraması | 110 poz (yaylanma × direksiyon, Kaz stroku) 0 çakışma (`out/kose_tarama_v11.json`) |
 | Parça hacmi | salıncaklar tek katı, hacim kontrolü ✓ (`out/parca_hacim_v11.json`) |
 | Bilinen | Kemer bacak kulağı ↔ koltuk modeli alt çerçevesi 5930 mm³ (mesh): koltuk ürünü/montajı belli olunca kulak konumu teyit edilecek |
 

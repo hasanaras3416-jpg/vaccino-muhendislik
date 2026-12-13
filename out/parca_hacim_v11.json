@@ -101,23 +101,23 @@
    "gecti": true
   },
   "porya_v11_on_sag": {
-   "hacim_cm3": 315.8,
+   "hacim_cm3": 304.4,
    "alt_sinir_cm3": 150,
    "gecti": true
   },
   "porya_v11_on_sol": {
-   "hacim_cm3": 315.8,
+   "hacim_cm3": 304.4,
    "alt_sinir_cm3": 150,
    "gecti": true,
    "sag_sol_orani": 1.0
   },
   "rot_on_sag": {
-   "hacim_cm3": 34.1,
+   "hacim_cm3": 32.6,
    "alt_sinir_cm3": 25,
    "gecti": true
   },
   "rot_on_sol": {
-   "hacim_cm3": 34.1,
+   "hacim_cm3": 32.6,
    "alt_sinir_cm3": 25,
    "gecti": true,
    "sag_sol_orani": 1.0
