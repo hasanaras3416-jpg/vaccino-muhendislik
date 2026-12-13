@@ -33,7 +33,7 @@ Eski v8 paftaları:
 | `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Eski, yerine VCN-v11-220 Rev B |
 | `rapor/plan/cizim/VCN-v8-510_P1_asma_plaka_sag.pdf` | Motor asma plakası (sağ) | **Taslak:** motor delik çemberi (PCD62) ölçülmeden kesilmeyecek |
 | `cizim/asma_plaka_sol.dxf`, `asma_plaka_sag.dxf` | Asma plakası lazer kesim DXF | Aynı not (PCD ölçülmeden kesim yok) |
-| `cizim/Gobek_CNC_Siparis.pdf`, `gobek_cnc_parcalari.pdf` | Göbek, porya, jant merkezi, disk taşıyıcı CNC paketi | Göbek ve jant merkezi geçerli. **Porya sayfaları eski:** ön porya v11 çatalı ve B1 rot çatalı (ön + arka) pakete işlenmedi. Disk delik çemberi ticari disk seçilince teyit edilecek |
+| `cizim/Gobek_CNC_Siparis.pdf`, `gobek_cnc_parcalari.pdf` | Göbek, porya, jant merkezi, disk taşıyıcı CNC paketi | **Rev C (13 Ara):** ön porya v11 (rotil çatalları, B1 rot çatalı, Kaz kremayeri için direksiyon kolu 113,9 mm), arka porya B1 toe çatalı; toleranslarda ± işareti düzeltildi. Göbek ve jant merkezi geçerli. Disk delik çemberi ticari disk seçilince teyit edilecek |
 | `cizim/tahrik_parcalari.pdf` | Tahrik parçaları | Motor ölçüsü bekliyor |
 | `cizim/Malzeme_Sartnamesi.pdf` | Malzeme şartnamesi | Geçerli |
 

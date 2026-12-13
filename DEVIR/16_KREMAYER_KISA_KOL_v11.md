@@ -1,7 +1,7 @@
 # 16 — Hazır kremayer + kısa porya direksiyon kolu: Kaz ve Pegasus karşılaştırması (13 Aralık 2026, Hesap A)
 
 > **Kaptan kararı (13 Ara):** Kremayeri kendimiz yapmıyoruz. Hazır kremayer kullanılacak, porya direksiyon kolu kısaltılacak (`DEVIR/15` §3, ikinci yol).
-> **Hangi kremayerin seçileceğine kaptan karar verecek.** Bu belge iki adayı yan yana koyar, seçim yapmaz.
+> **SEÇİM (13 Ara akşam, kaptan): Kaz (82,6 mm).** Kol 113,9 mm olarak tasarıma işlendi: `out/susp_kinematik_v5.json` TRo = (373,81; 100; 551,75), `out/susp_kinematik.json` (z − 35), tarama aralıkları ±40,27 mm, göbek CNC paketi porya sayfası Rev C, tam araç zinciri. Ürün şartı (uç mafsal ≥16,7°): `DEVIR/15` §3. Aşağıdaki karşılaştırma kayıt için duruyor.
 > Etiketler: [Hesap] kinematik · [Ölçüm, FEA] katı FEA · [Ölçüm, mesh] çakışma taraması · [VARSAYIM] · [Ürün] katalog.
 
 ## 0. Önce bir düzeltme
@@ -95,6 +95,6 @@ Kremayer, rot gözüyle aynı x'e alınırsa (Kaz +20 mm, Pegasus +29 mm geri) A
 ## 6. Açık kalanlar (seçimden sonra)
 1. Seçilen kremayerin gerçek ölçüleri doğrulanmalı: strok, rot ucu dişi, gövde boyu, montaj, iç mafsalın izin verdiği sapma (Kaz 16,7° / Pegasus 18,3° gerekiyor).
    - Hazır rot başı bu açıyı vermiyorsa yüksek açılı rot başı ya da ara burç gerekir.
-2. CAD tasarım dosyalarına işleme: `out/susp_kinematik_v5.json` + `out/susp_kinematik.json` TRo, porya kolu radyüsleri, tam araç zinciri ve paftalar. **Seçim yapılmadan işlenmedi.**
-3. Pegasus seçilirse: rot–fren diski temasının giderilmesi ve çatal kökünün yeniden tasarımı.
-4. Göbek CNC paketindeki porya sayfası güncellenmeli (B1 ve kısa kol birlikte).
+2. ✅ (13 Ara akşam, Kaz) CAD'e işlendi: sert noktalar, tarama aralıkları, CNC porya Rev C (çatal kökü iç köşeleri R ≥ 2 notu), tam araç zinciri. CAD'de köşe radyüsü modellenmedi (pafta notu).
+3. (Pegasus seçilmedi.)
+4. ✅ Göbek CNC paketi: ön porya artık v11 porya (rotil çatalları + B1 + Kaz kolu), arka porya B1 toe çatalı; Rev C. Ayrıca çizim fontu dönüşümünde "±" işaretinin "+" basılması düzeltildi (önceki revizyonlarda da vardı).

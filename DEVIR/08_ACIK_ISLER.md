@@ -3,10 +3,10 @@
 ## Yüksek öncelik
 **v11.1 (12 Ara akşam, Hesap A) — altı karar uygulandı** (A1 46h sökülebilir boru + bagaj kabı, A2 kemer kulakları, A3 sandviç, B1 rot gözü + ara burç, B2 coilover gözü, B3 Ø25×3,5). Sonuçlar `DEVIR/13` §0, `DEVIR/14` §F; salıncak paftaları Rev B. **Açık kalanlar:**
 1. **Ürün seçimi (kaptan):** rot başı, fren seti, kremayer. Karşılaştırmalı adaylar `DEVIR/15_URUN_ADAYLARI_v11.md`.
-2. **Kremayer (13 Ara, kaptan: hazır kremayer + kısa kol):** iki aday hesaplandı, `DEVIR/16_KREMAYER_KISA_KOL_v11.md`. Kaz → kol 113,9 mm, Pegasus → 103,5 mm, ikisi de R 5,66 m ✓. Kaz'da tarama temiz; Pegasus'ta rot ↔ fren diski teması ve çok kısa kol kökü. **Seçim kaptanda;** seçimden sonra CAD'e işlenecek. (Önceki "≥103 mm" yanlıştı, gerçek ihtiyaç 96 mm idi.)
+2. **Kremayer (13 Ara, kaptan: hazır kremayer + kısa kol):** iki aday hesaplandı, `DEVIR/16_KREMAYER_KISA_KOL_v11.md`. Kaz → kol 113,9 mm, Pegasus → 103,5 mm, ikisi de R 5,66 m ✓. Kaz'da tarama temiz; Pegasus'ta rot ↔ fren diski teması ve çok kısa kol kökü. ✅ **13 Ara akşam: kaptan Kaz'ı seçti, CAD'e işlendi** (sert noktalar, CNC porya Rev C, zincir). Kalan: uç mafsal ≥16,7° ürün teyidi, 1/4-28 rot dişi adaptörü. (Önceki "≥103 mm" yanlıştı, gerçek ihtiyaç 96 mm idi.)
 3. **Fren diski:** seçilecek kalipere göre disk 3,5 mm'den ≈4,8 mm'ye çıkabilir (`DEVIR/15` §2); disk ve göbek delik çemberi teyidi.
 4. **Kemer bacak kulağı ↔ koltuk alt çerçevesi** mesh'te 5930 mm³ çakışıyor (koltuk modeli alt çerçevesi x 1410–1430'da y≈6'ya iniyor). Koltuk ürünü ve montajı belli olunca kulak konumu teyit edilecek.
-5. **Göbek CNC paketi:** porya sayfaları (ön/arka) B1 çatalına göre güncellenmedi. VCN-v8-100 şase paftası 46h flanşlarını göstermiyor.
+5. ✅ Göbek CNC paketi porya sayfaları Rev C (13 Ara). **Kalan:** VCN-v8-100 şase paftası 46h flanşlarını göstermiyor.
 6. Kesim listesi: 46h parçaları ayrı ek dosyada (`export/kesim_46h_ek.csv`), ana listeye numaralı işlenmedi.
 7. Organizatör mekik valf sorusu: taslak, gönderilmedi.
 
