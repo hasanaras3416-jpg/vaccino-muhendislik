@@ -57,15 +57,56 @@ def secenek(on, arka):
                 on_teker_tork_Nm_08g=round(k_on * p, 1), arka_teker_tork_Nm_08g=round(k_arka * p, 1))
 
 SEC = [secenek("1.12", "1.12"), secenek("1.12", "1.00"), secenek("1.00", "1.00")]
+
+# ---- 14 Ara (kaptan: "Valfi ekle"): arka devrede ayarlı oransal valf, Wilwood 260-8419 [Ürün: Wilwood DS-488B; ürün sayfası]
+# Katalog: en çok %57 basınç düşürme, ayar 150–1200 psi. Model [VARSAYIM, eğri katalogda yok]: diz noktası p_k ayarlı (10,3–82,7 bar),
+# dizin üstünde arka basınç eğimi 1 − r, r = 0,57 (en çok düşürme). p_arka = p (p ≤ p_k), p_k + (1 − r)(p − p_k) (p > p_k).
+VALF = dict(kod="260-8419", ad="Wilwood ayarlı oransal valf (topuzlu)", azami_dusurme=0.57, ayar_psi=(150, 1200), port="1/8-27 NPT (3/8-24 IF adaptör ×2 dahil)",
+            baglanti='2 × Ø0,250" yan delik, aralık 1,00"', kutle_kg=5.2 * 0.02835, kaynak="Wilwood DS-488B rev 06-25-12; wilwood.com 260-8419")
+PSI = 0.0689476                          # bar
+def valf_analiz(d_mm, p_k_bar, r=VALF["azami_dusurme"], mu_l=0.9):
+    k = kaliper_tork(1, d_mm)            # N·m/MPa teker başı (dört köşe aynı çap)
+    pa = lambda p: p if p <= p_k_bar else p_k_bar + (1 - r) * (p - p_k_bar)
+    ilk = None; a08 = None
+    for i in range(1, 20000):
+        p = i * 0.01                     # bar (ön devre = MC basıncı)
+        Ton, Tar = 2 * k * p / 10, 2 * k * pa(p) / 10      # aks torku (N·m), bar→MPa
+        a = (Ton + Tar) / (m * g * R_teker)
+        Fz_on = m * g * dagilim(a); Fz_ar = m * g - Fz_on
+        if a08 is None and a >= a_hedef:
+            a08 = dict(hat_on_bar=round(p, 1), hat_arka_bar=round(pa(p), 1), on_pay=round(Ton / (Ton + Tar), 3), mc_itme_N=round(p / 10 * A_mc))
+        if ilk is None and (Ton / R_teker > mu_l * Fz_on or Tar / R_teker > mu_l * Fz_ar):
+            ilk = dict(g=round(a, 3), aks="ön" if Ton / R_teker > mu_l * Fz_on else "arka")
+        if ilk and a08: break
+    return dict(diz_bar=round(p_k_bar, 1), diz_psi=round(p_k_bar / PSI), ilk_kilit_g=ilk["g"], ilk_kilitlenen_aks=ilk["aks"], **{"0.8g": a08})
+d_sec = PS1["1.12"]["d_mm"]
+TARAMA = [valf_analiz(d_sec, pk) for pk in [x * 150 * PSI for x in range(1, 9)]]      # 150…1200 psi
+ok = [t for t in TARAMA if t["ilk_kilitlenen_aks"] == "ön"]
+VALF_AYAR = max(ok or TARAMA, key=lambda t: (t["ilk_kilitlenen_aks"] == "ön", t["ilk_kilit_g"] if t["ilk_kilitlenen_aks"] == "ön" else -t["diz_bar"]))
+# hedef: ön önce kilitlensin (kararlı) ve kilitlenme ≥0,8 g. En uygun diz: ön önce kilitlenen ayarlar içinde en yüksek kilit g'si.
+DIZ_INCE = [valf_analiz(d_sec, pk) for pk in [b_ / 10 for b_ in range(103, 400, 5)]]
+ok2 = [t for t in DIZ_INCE if t["ilk_kilitlenen_aks"] == "ön"]
+VALF_EN_IYI = max(ok2, key=lambda t: t["ilk_kilit_g"]) if ok2 else None
+# Başlangıç ayarı: 175 psi — μ lastik 0,7 / 0,9 / 1,0'ın üçünde de önce ön aks kilitlenir (230 psi'de μ 1,0 ile arka önce). Pistte ince ayar, sonra topuz telle kilitlenir.
+VALF_PSI = 175
+VALF_SECIM = valf_analiz(d_sec, VALF_PSI * PSI)
+VALF_DUYARLILIK = {str(mu_): (lambda t: dict(g=t["ilk_kilit_g"], aks=t["ilk_kilitlenen_aks"]))(valf_analiz(d_sec, VALF_PSI * PSI, mu_l=mu_)) for mu_ in (0.7, 0.8, 0.9, 1.0)}
+F08 = VALF_SECIM["0.8g"]["mc_itme_N"]     # 0,8 g için MC itmesi (valfli)
+def mc_itme_valfli(a_g, p_k=VALF_PSI * PSI, r=VALF["azami_dusurme"]):    # verilen yavaşlama için MC itmesi (N), valfli
+    k = kaliper_tork(1, d_sec)
+    for i in range(1, 20000):
+        p = i * 0.01; pa = p if p <= p_k else p_k + (1 - r) * (p - p_k)
+        if 2 * k * (p + pa) / 10 >= m * g * a_g * R_teker: return p / 10 * A_mc
+F03 = round(mc_itme_valfli(0.3))
 ana = SEC[0]                              # 14 Ara kaptan kararı: dördü aynı çap → 1,12" (gerekçe: KARAR_GEREKCE)
 KARAR_GEREKCE = ("Kaptan dört kaliperde aynı pistonu seçti. 1,12\" seçildi: aynı hat basıncında %25 daha fazla tork → "
                  "ana silindir itmesi, ayak kuvveti ve MC2 aktüatör yükü 1,00\"a göre ≈%20 düşük; giriş M10×1,25 ve M8×1,25 dişli kulak "
                  "(metrik, NPT adaptörü ve somun yok). İlk kilitlenme iki çapta da aynı (arka, 0,74 g): dağılım çaptan değil eşitlikten gelir. "
                  "Bedeli: piston hacmi büyük → MC stroku ve pedal yolu biraz artar.")
 # ---- pedal oranı: 0,8 g'de ayak kuvveti hedefi ve MC stroku
-oran_gerekli = ana["mc_itme_N_08g"] / F_ayak_hedef
+oran_gerekli = F08 / F_ayak_hedef
 oran_min = math.ceil(oran_gerekli * 2) / 2    # 0,5 adımla yukarı
-oran = max(oran_min, 5.5)                 # CAD (src/fren.py PEDAL_ORANI) 5,5 korunur: 1,12" ile ayak kuvveti hedefin altında kalır
+oran = 5.5                                # CAD (src/fren.py PEDAL_ORANI) 5,5 korunur. Valfli 0,8 g acil durum ayak kuvveti ≈335 N (300 N hedefi [VARSAYIM] için 6,5:1 gerekirdi; MC1 kardana yaklaşır)
 # hacim: her devrede 2 kaliper × 2 piston × (balata boşluğu + esneme) [VARSAYIM 0,5 mm/piston]
 def hacim_cm3(d_mm, n=4, ds=0.5): return n * math.pi / 4 * d_mm ** 2 * ds / 1000
 V_on, V_arka = hacim_cm3(PS1[ana["on_piston"]]["d_mm"]), hacim_cm3(PS1[ana["arka_piston"]]["d_mm"])
@@ -80,14 +121,16 @@ out = dict(
     girdi=dict(kutle_kg=m, AM_zeminden_m=h, dingil_m=L, on_statik_pay=on_stat, teker_R_m=R_teker, mu_balata=mu, a_hedef_g=a_hedef,
                r_etkin_mm=round(r_etkin * 1000, 1), mc_cap_mm=round(MC["cap_mm"], 2), mc_alan_mm2=round(A_mc, 1), mc_strok_mm=round(MC["strok_mm"], 1)),
     urunler=dict(kaliper=PS1, balata=BALATA, ana_silindir=MC, disk="Ø160 × 4,8 mm (0,19\"), PS-1 uyumlu; ticari disk (51c), delik çemberi ürüne göre [VARSAYIM 4×M5 r30]"),
+    oransal_valf=dict(urun=VALF, model_not="Diz noktası ayarlı, diz üstü eğim 1 − 0,57 [VARSAYIM: katalogda eğri yok]; park (%20) basıncı dizin altında → valf park frenini etkilemez",
+                      valfsiz=dict(ilk_kilit_g=SEC[0]["ilk_kilit_g"], aks=SEC[0]["ilk_kilitlenen_aks"]), tarama_150psi_adim=TARAMA, ince_tarama_en_iyi=VALF_EN_IYI, baslangic_ayari=dict(VALF_SECIM, mu_duyarlilik=VALF_DUYARLILIK)),
     secenekler=SEC, secim=dict(ana, karar="14 Ara kaptan: dördü aynı çap", gerekce=KARAR_GEREKCE),
-    pedal=dict(eski_oran=4.0, gerekli_oran_300N=round(oran_gerekli, 2), en_az_oran=oran_min, yeni_oran=oran, ayak_kuvveti_N_08g=round(ana["mc_itme_N_08g"] / oran),
-               ayak_kuvveti_N_03g=round(ana["mc_itme_N_08g"] / oran * 0.3 / 0.8), mc_strok_ihtiyaci_mm=round(s_mc_toplam, 1),
+    pedal=dict(eski_oran=4.0, gerekli_oran_300N=round(oran_gerekli, 2), en_az_oran=oran_min, yeni_oran=oran, ayak_kuvveti_N_08g=round(F08 / oran),
+               ayak_kuvveti_N_03g=round(F03 / oran), mc_strok_ihtiyaci_mm=round(s_mc_toplam, 1),
                pedal_yolu_mm=round(pedal_yolu), mc_strok_payi=f"{round(s_mc_toplam,1)} / {round(MC['strok_mm'],1)} mm",
                not_="Pedal yolu, balata boşluğu ve hortum genleşmesi varsayımına bağlı; prototipte ölçülecek."),
     park=dict(egim20_tork_Nm=round(T_park, 1), hat_basinci_bar=round(p_park * 10, 1), ayak_kuvveti_N=round(p_park * A_mc / oran)),
-    motorlu_MC2=dict(itme_N_08g=ana["mc_itme_N_08g"], itme_N_03g=round(ana["mc_itme_N_08g"] * 0.3 / 0.8),
-                     not_="Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ve dört 1,12\" kaliperle 0,8 g itmesi bu kadar [Hesap]."),
+    motorlu_MC2=dict(itme_N_08g=F08, itme_N_03g=F03,
+                     not_="Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\", dört 1,12\" kaliper ve 175 psi oransal valfle 0,8 g itmesi bu kadar [Hesap]."),
 )
 (ROOT / "out").mkdir(exist_ok=True)
 json.dump(out, open(ROOT / "out" / "fren_v11.json", "w"), ensure_ascii=False, indent=1)

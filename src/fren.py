@@ -2,7 +2,7 @@
 Pedal hattı: fren pedalı (pivot tabanda, oran 5,5:1 [14 Ara], ped 60×45 = 2700 mm² ≥ 2500) → rijit itme çubuğu → TANDEM ana silindir #1
 (Wilwood 260-14957, 7/8"; 14 Ara kaptan onayı, sipariş yok).
 Elektrikli hat: 12 V DC motor + vidalı mil → TANDEM ana silindir #2 (burun bölmesinde).
-Birleşme: her devrede (ön / arka) bir MEKİK VALF (shuttle) — yüksek basınçlı kaynak kaliperi besler.
+Birleşme: her devrede (ön / arka) bir MEKİK VALF (shuttle) — yüksek basınçlı kaynak kaliperi besler. Arka devrede mekikten sonra ayarlı oransal valf (Wilwood 260-8419, 14 Ara).
 Park freni: pedal kilit mandalı (dişli segment + mandal, sürücü kemerli erişir, 51f). Gaz pedalı: potansiyometreli (STM32 #1).
 Koordinat: şase (X geri, Y yukarı, Z sola), mm. Ölçüler katalog öncesi temsilidir [VARSAYIM]; ürünler seçilince güncellenir."""
 import sys
@@ -118,10 +118,30 @@ def mekik_valfler():
     b = kutu([MV[0], 18, MV[2]], [50, 6, 80]); b.label = "fren_mekik_valf_braketi"; b.color = "#94a3b8"
     return [s, b]
 
+# ---- arka devre ayarlı oransal valf (14 Ara, kaptan: "Valfi ekle") — Wilwood 260-8419 [Ürün: Wilwood DS-488B rev 06-25-12]:
+# en çok %57 basınç düşürme, giriş/çıkış 1/8-27 NPT (3/8-24 ters havşa adaptörleri dahil), 2 × Ø0,250" yan bağlantı deliği aralık 1,00" (25,4),
+# kütle 5,2 oz (147 g); ayar 150–1200 psi [Ürün: wilwood.com 260-8419 sayfası]. Gövde ve topuz ölçüleri katalogda yok [VARSAYIM 51×25×25, topuz Ø28×20].
+# Yer: mekik valf bloğundan sonra arka ana hatta (MC1 ve MC2 ikisini de düzeltir), burunda x 530–581, sürücü ayağının (x ≥ 628) önünde.
+OV = dict(x0=530.0, x1=581.0, y=70.0, z=80.0, a=25.0, topuz_R=14.0, topuz_h=20.0, delik=25.4)
+def oransal_valf():
+    o = OV; xc = (o["x0"] + o["x1"]) / 2
+    g = kutu([xc, o["y"], o["z"]], [o["x1"] - o["x0"], o["a"], o["a"]])
+    g = g + cyl([xc, o["y"] + o["a"] / 2, o["z"]], [xc, o["y"] + o["a"] / 2 + o["topuz_h"], o["z"]], o["topuz_R"])          # ayar topuzu (+y, ayar sonrası telle kilitlenir)
+    for s in (-1, 1):                                                                                                      # 2 × Ø6,35 yan delik (z yönünde)
+        g = g - cyl([xc + s * o["delik"] / 2, o["y"], o["z"] - 20], [xc + s * o["delik"] / 2, o["y"], o["z"] + 20], 3.3)
+    g.label = "fren_oransal_valf_arka"; g.color = "#dc2626"
+    zt = o["z"] - o["a"] / 2                                                                                               # valfin −z yan yüzü (bağlama yüzü)
+    b = kutu([(o["x0"] + o["x1"]) / 2, (18 + o["y"] + 12) / 2, zt - 3], [o["x1"] - o["x0"] + 10, o["y"] + 12 - 18, 6])     # dik kulak (6 mm), ayağa gömülü
+    b = b + kutu([(500 + o["x1"] + 5) / 2, 18, zt - 3 + 17], [o["x1"] + 5 - 500, 6, 40])                                     # taban ayağı: mekik valf braketine (x 500) bitişik
+    for s in (-1, 1):
+        b = b - cyl([xc + s * o["delik"] / 2, o["y"], zt - 8], [xc + s * o["delik"] / 2, o["y"], zt + 1], 3.3)
+    b.label = "fren_oransal_valf_braketi"; b.color = "#94a3b8"
+    return [g, b]
+
 def parcalar():
     return [taban(), pedal(Z_FREN, "fren_pedali"), pedal(Z_GAZ, "gaz_pedali", ped=(40.0, 55.0)), itme_cubugu(),
             ana_silindir(MC1_X[0], MC1_X[1], Y_MC1, Z_FREN, "fren_ana_silindir_1_pedal"),
-            pot(Z_FREN, "fren_pedal_potansiyometresi"), pot(Z_GAZ, "gaz_pedal_potansiyometresi"), park_mandali()] + motorlu_mc() + mekik_valfler()
+            pot(Z_FREN, "fren_pedal_potansiyometresi"), pot(Z_GAZ, "gaz_pedal_potansiyometresi"), park_mandali()] + motorlu_mc() + mekik_valfler() + oransal_valf()
 
 @model
 def fren_modulu():
@@ -154,7 +174,8 @@ def hat_yollari():
     # Rev D (3 Ara 2026): arka ana hat kabin tabanının ALTINDAN geçer. Ön salıncakların arkasında (x=640), burun sacının kenarından (z=270 > 250) iner,
     # taban sacının altında (sac alt yüzü y=−16,5; hat ekseni y=Y_ALT) arkaya gider; bölme sacını delmez.
     Y_ALT = -24.0
-    out.append(([(MV[0], 59, 80), (MV[0], 70, 80), (510, 70, 80), (640, 70, 80), (640, 70, 270), (640, Y_ALT, 270), (2265, Y_ALT, 270)], "fren_hatlari_arka_ana", "#b91c1c"))   # iniş ön salıncak bölgesinin arkasında
+    out.append(([(MV[0], 59, 80), (MV[0], 70, 80), (OV["x0"], 70, 80)], "fren_hatlari_arka_valf_girisi", "#b91c1c"))   # 14 Ara: oransal valf "IN"
+    out.append(([(OV["x1"], 70, 80), (640, 70, 80), (640, 70, 270), (640, Y_ALT, 270), (2265, Y_ALT, 270)], "fren_hatlari_arka_ana", "#b91c1c"))   # iniş ön salıncak bölgesinin arkasında
     for sz, k in ((1, "sol"), (-1, "sag")):
         yol = [(2265, Y_ALT, 270)] + ([(2265, Y_ALT, -270)] if sz < 0 else []) + [(2265, Y_ALT, sz * 330), (2340, 60, sz * 440), (2366, 115, sz * 442), (2379, 115, sz * 442)]   # 14 Ara: PS-1 iç yüzünde biter
         out.append((yol, f"fren_hatlari_arka_{k}", "#b91c1c"))

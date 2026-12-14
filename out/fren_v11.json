@@ -48,6 +48,166 @@
   },
   "disk": "Ø160 × 4,8 mm (0,19\"), PS-1 uyumlu; ticari disk (51c), delik çemberi ürüne göre [VARSAYIM 4×M5 r30]"
  },
+ "oransal_valf": {
+  "urun": {
+   "kod": "260-8419",
+   "ad": "Wilwood ayarlı oransal valf (topuzlu)",
+   "azami_dusurme": 0.57,
+   "ayar_psi": [
+    150,
+    1200
+   ],
+   "port": "1/8-27 NPT (3/8-24 IF adaptör ×2 dahil)",
+   "baglanti": "2 × Ø0,250\" yan delik, aralık 1,00\"",
+   "kutle_kg": 0.14742,
+   "kaynak": "Wilwood DS-488B rev 06-25-12; wilwood.com 260-8419"
+  },
+  "model_not": "Diz noktası ayarlı, diz üstü eğim 1 − 0,57 [VARSAYIM: katalogda eğri yok]; park (%20) basıncı dizin altında → valf park frenini etkilemez",
+  "valfsiz": {
+   "ilk_kilit_g": 0.74,
+   "aks": "arka"
+  },
+  "tarama_150psi_adim": [
+   {
+    "diz_bar": 10.3,
+    "diz_psi": 150,
+    "ilk_kilit_g": 0.853,
+    "ilk_kilitlenen_aks": "ön",
+    "0.8g": {
+     "hat_on_bar": 48.1,
+     "hat_arka_bar": 26.6,
+     "on_pay": 0.644,
+     "mc_itme_N": 1868
+    }
+   },
+   {
+    "diz_bar": 20.7,
+    "diz_psi": 300,
+    "ilk_kilit_g": 0.859,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 44.0,
+     "hat_arka_bar": 30.7,
+     "on_pay": 0.589,
+     "mc_itme_N": 1708
+    }
+   },
+   {
+    "diz_bar": 31.0,
+    "diz_psi": 450,
+    "ilk_kilit_g": 0.77,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 39.9,
+     "hat_arka_bar": 34.8,
+     "on_pay": 0.534,
+     "mc_itme_N": 1548
+    }
+   },
+   {
+    "diz_bar": 41.4,
+    "diz_psi": 600,
+    "ilk_kilit_g": 0.74,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 37.4,
+     "hat_arka_bar": 37.4,
+     "on_pay": 0.5,
+     "mc_itme_N": 1450
+    }
+   },
+   {
+    "diz_bar": 51.7,
+    "diz_psi": 750,
+    "ilk_kilit_g": 0.74,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 37.4,
+     "hat_arka_bar": 37.4,
+     "on_pay": 0.5,
+     "mc_itme_N": 1450
+    }
+   },
+   {
+    "diz_bar": 62.1,
+    "diz_psi": 900,
+    "ilk_kilit_g": 0.74,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 37.4,
+     "hat_arka_bar": 37.4,
+     "on_pay": 0.5,
+     "mc_itme_N": 1450
+    }
+   },
+   {
+    "diz_bar": 72.4,
+    "diz_psi": 1050,
+    "ilk_kilit_g": 0.74,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 37.4,
+     "hat_arka_bar": 37.4,
+     "on_pay": 0.5,
+     "mc_itme_N": 1450
+    }
+   },
+   {
+    "diz_bar": 82.7,
+    "diz_psi": 1200,
+    "ilk_kilit_g": 0.74,
+    "ilk_kilitlenen_aks": "arka",
+    "0.8g": {
+     "hat_on_bar": 37.4,
+     "hat_arka_bar": 37.4,
+     "on_pay": 0.5,
+     "mc_itme_N": 1450
+    }
+   }
+  ],
+  "ince_tarama_en_iyi": {
+   "diz_bar": 15.8,
+   "diz_psi": 229,
+   "ilk_kilit_g": 0.899,
+   "ilk_kilitlenen_aks": "ön",
+   "0.8g": {
+    "hat_on_bar": 46.0,
+    "hat_arka_bar": 28.8,
+    "on_pay": 0.615,
+    "mc_itme_N": 1784
+   }
+  },
+  "baslangic_ayari": {
+   "diz_bar": 12.1,
+   "diz_psi": 175,
+   "ilk_kilit_g": 0.867,
+   "ilk_kilitlenen_aks": "ön",
+   "0.8g": {
+    "hat_on_bar": 47.5,
+    "hat_arka_bar": 27.3,
+    "on_pay": 0.635,
+    "mc_itme_N": 1841
+   },
+   "mu_duyarlilik": {
+    "0.7": {
+     "g": 0.642,
+     "aks": "ön"
+    },
+    "0.8": {
+     "g": 0.75,
+     "aks": "ön"
+    },
+    "0.9": {
+     "g": 0.867,
+     "aks": "ön"
+    },
+    "1.0": {
+     "g": 0.995,
+     "aks": "ön"
+    }
+   }
+  }
+ },
  "secenekler": [
   {
    "on_piston": "1.12",
@@ -102,11 +262,11 @@
  },
  "pedal": {
   "eski_oran": 4.0,
-  "gerekli_oran_300N": 4.83,
-  "en_az_oran": 5.0,
+  "gerekli_oran_300N": 6.14,
+  "en_az_oran": 6.5,
   "yeni_oran": 5.5,
-  "ayak_kuvveti_N_08g": 264,
-  "ayak_kuvveti_N_03g": 99,
+  "ayak_kuvveti_N_08g": 335,
+  "ayak_kuvveti_N_03g": 104,
   "mc_strok_ihtiyaci_mm": 8.6,
   "pedal_yolu_mm": 47,
   "mc_strok_payi": "8.6 / 27.9 mm",
@@ -118,8 +278,8 @@
   "ayak_kuvveti_N": 65
  },
  "motorlu_MC2": {
-  "itme_N_08g": 1450,
-  "itme_N_03g": 544,
-  "not_": "Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ve dört 1,12\" kaliperle 0,8 g itmesi bu kadar [Hesap]."
+  "itme_N_08g": 1841,
+  "itme_N_03g": 574,
+  "not_": "Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\", dört 1,12\" kaliper ve 175 psi oransal valfle 0,8 g itmesi bu kadar [Hesap]."
  }
 }
