@@ -27,8 +27,8 @@ P = dict(
     lastik_r=(203.0, 279.0), lastik_gen=95.0,
 )
 
-# 14 Ara (kaptan onayı): Wilwood PS-1 kaliper [Ürün: Wilwood FL40 rev 01-12-15]. Ön 120-8373/74 (1,12", M8×1,25 dişli kulak),
-# arka 120-5453/56 (1,00", Ø8,1 delik) — öneri, fren dengesi için (elektrik/hesap_fren_v11.py). Bağlantı: 2 kulak, aralık 63,5,
+# 14 Ara (kaptan onayı): Wilwood PS-1 kaliper [Ürün: Wilwood FL40 rev 01-12-15]. Kaptan kararı "dördü aynı çap" → dört köşe
+# 120-8373/74 (1,12", M10×1,25 giriş, M8×1,25 dişli kulak; gerekçe out/fren_v11.json "secim"). Bağlantı: 2 kulak, aralık 63,5,
 # delik çizgisi disk merkezinden D1 = R − 30,9; bağlama yüzü disk ortasından 21,1 (mount offset), kulak 10,4 kalın, boss Ø20,3;
 # boy 96,3, dış yarıçap R + 24,5, genişlik 34,3 / 27,7; balata 150-4091 67,6 × 25,4 × 7,6 (üstü disk dış çapıyla aynı hizada).
 PS1 = dict(aralik=63.5, D1_fark=30.9, ofset=21.1, kulak_t=10.4, boss=20.3, boy=96.3, dis_fark=24.5, gen_kulak=34.3, gen_govde=27.7,
@@ -100,7 +100,7 @@ def porya(ad):
     body = body - cyl(h["LBJ"] - [10, 0, 0], h["LBJ"] + [10, 0, 0], P["goz_ic"] / 2)
     body = body - cyl(h["UBJ"] - [10, 0, 0], h["UBJ"] + [10, 0, 0], P["goz_ic"] / 2)
     body = body - cyl(tro - Y_ * (g2 + tp + 2), tro + Y_ * (g2 + tp + 2), P["rot_delik"] / 2)
-    for s in (+1, -1):                                 # Ø8,4 geçiş (ön M8 kaliper kulağına; arka M8 cıvata + somun)
+    for s in (+1, -1):                                 # Ø8,4 geçiş, M8 cıvata kaliperin dişli kulağına (dört köşe 1,12")
         hc = np.array([x0 + sx * D1, y0 + s * PS1["aralik"] / 2, 0.0])
         body = body - cyl([hc[0], hc[1], zk - 5], [hc[0], hc[1], zk + 20], 4.2)
     # salıncak çatalı plakaları ve rot başı gövdesi için boşluk (montajda iç içe girmesin)
@@ -181,7 +181,7 @@ def kaliper(ad):
         c = np.array([x0 + sx * D1, y0 + s * PS1["aralik"] / 2])
         k = cyl([c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"]], [c[0], c[1], zc + PS1["ofset"]], PS1["boss"] / 2)
         k = k + bd.Box(abs(r0 - D1) + 2, PS1["boss"], PS1["kulak_t"], align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"]))).solid()
-        k = k - cyl([c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"] - 1], [c[0], c[1], zc + PS1["ofset"] + 1], 4.0 if ad == "arka" else 3.4)
+        k = k - cyl([c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"] - 1], [c[0], c[1], zc + PS1["ofset"] + 1], 3.4)   # dört köşe M8×1,25 dişli kulak (1,12")
         g = g + k
     g = g.solids()[0] if len(g.solids()) == 1 else g
     g.label = f"kaliper_PS1_{ad}"; g.color = "#ef4444"; return g

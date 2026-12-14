@@ -3,10 +3,11 @@
 **Tek zip:** `Vaccino_v11_STEP.zip` (89 MB; açılmış 394 MB, 10 dosya). Bütün dosyalar **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v11 aracı oluşur. Tek parça birleşik STEP bu turda üretilmedi (v10'daki `step_birlestir.py` ile yapılabilir).
 
 **14 Ara (kaptan onayı: önerilen dört ürün, `DEVIR/15` §1–2; sipariş verilmedi)**
-- Kaliper: Wilwood PS-1 ×4 [Ürün: FL40] (öneri ön 1,12" 120-8373/8374, arka 1,00" 120-5453/5456). Disk Ø160 × 4,8 mm (önce 3,5).
+- Kaliper: Wilwood PS-1 ×4 [Ürün: FL40] dört köşe 1,12" 120-8373/8374 (kaptan: dördü aynı çap; M8 dişli kulak, M10×1,25 giriş). Disk Ø160 × 4,8 mm (önce 3,5).
 - Ana silindir: Wilwood 260-14957 7/8" tandem ×2 [Ürün: FL467]; MC1 pedal, MC2 motorlu (öne alındı, x 54–300). Gövde Ø, rezervuar, flanş dış hattı, port dişi [VARSAYIM].
-- Porya kaliper kulağı **Rev D**: 2 × Ø8,4, aralık 63,5, disk merkezinden 49,1, yüzey disk orta düzleminden 21,1. Pedal oranı 4 → 5,5 : 1.
+- Porya kaliper kulağı **Rev D**: 2 × Ø8,4, aralık 63,5, disk merkezinden 49,1, yüzey disk orta düzleminden 21,1. Pedal oranı 4 → 5,5 : 1 (0,8 g: 37,4 bar, ayak 264 N).
 - Rot başı SKF SIKAC 10 M (karşı yön SILKAC 10 M) seçildi; katalog ölçüleri okunamadı, model [VARSAYIM]; **13° eğim teyidi açık**.
+- Not: STEP 14 Ara sabah zincirinden; arka kaliper kulak deliği Ø8,1 (1,00") olarak duruyor, kodda Ø6,8 dişli (1,12") — bir sonraki zincirde güncellenir. Porya geometrisi değişmedi.
 
 **13 Ara (kaptan kararı: Kaz kremayeri, `DEVIR/16`)**
 - Porya direksiyon kolu 140 → 113,9 mm; TRo (373,81; 100; 551,75) (v5 koord.). Kremayer temsili modeli Kaz stroku ±40,3 mm. Dış teker 20,7° → R 5,66 m (madde 47 ✓), iç 22,6°.

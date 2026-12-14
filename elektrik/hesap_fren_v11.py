@@ -57,32 +57,37 @@ def secenek(on, arka):
                 on_teker_tork_Nm_08g=round(k_on * p, 1), arka_teker_tork_Nm_08g=round(k_arka * p, 1))
 
 SEC = [secenek("1.12", "1.12"), secenek("1.12", "1.00"), secenek("1.00", "1.00")]
-ana = SEC[1]                              # öneri: ön 1,12" / arka 1,00"
+ana = SEC[0]                              # 14 Ara kaptan kararı: dördü aynı çap → 1,12" (gerekçe: KARAR_GEREKCE)
+KARAR_GEREKCE = ("Kaptan dört kaliperde aynı pistonu seçti. 1,12\" seçildi: aynı hat basıncında %25 daha fazla tork → "
+                 "ana silindir itmesi, ayak kuvveti ve MC2 aktüatör yükü 1,00\"a göre ≈%20 düşük; giriş M10×1,25 ve M8×1,25 dişli kulak "
+                 "(metrik, NPT adaptörü ve somun yok). İlk kilitlenme iki çapta da aynı (arka, 0,74 g): dağılım çaptan değil eşitlikten gelir. "
+                 "Bedeli: piston hacmi büyük → MC stroku ve pedal yolu biraz artar.")
 # ---- pedal oranı: 0,8 g'de ayak kuvveti hedefi ve MC stroku
 oran_gerekli = ana["mc_itme_N_08g"] / F_ayak_hedef
-oran = math.ceil(oran_gerekli * 2) / 2    # 0,5 adımla yukarı
+oran_min = math.ceil(oran_gerekli * 2) / 2    # 0,5 adımla yukarı
+oran = max(oran_min, 5.5)                 # CAD (src/fren.py PEDAL_ORANI) 5,5 korunur: 1,12" ile ayak kuvveti hedefin altında kalır
 # hacim: her devrede 2 kaliper × 2 piston × (balata boşluğu + esneme) [VARSAYIM 0,5 mm/piston]
 def hacim_cm3(d_mm, n=4, ds=0.5): return n * math.pi / 4 * d_mm ** 2 * ds / 1000
-V_on, V_arka = hacim_cm3(PS1["1.12"]["d_mm"]), hacim_cm3(PS1["1.00"]["d_mm"])
+V_on, V_arka = hacim_cm3(PS1[ana["on_piston"]]["d_mm"]), hacim_cm3(PS1[ana["arka_piston"]]["d_mm"])
 hortum_genlesme_cm3 = 0.4                 # [VARSAYIM] devre başı (esnek hortum + boru, 50 bar)
 s_mc = (max(V_on, V_arka) + hortum_genlesme_cm3) / (A_mc / 100) * 10      # mm (tandem: iki piston seri, birincil strok ≈ toplam)
 s_mc_toplam = (V_on + V_arka + 2 * hortum_genlesme_cm3) / (A_mc / 100) * 10
 pedal_yolu = s_mc_toplam * oran
 egim20 = m * g * math.sin(math.atan(0.20)); T_park = egim20 * R_teker
-p_park = T_park / (2 * (kaliper_tork(1, PS1["1.12"]["d_mm"]) + kaliper_tork(1, PS1["1.00"]["d_mm"])))
+p_park = T_park / (2 * (kaliper_tork(1, PS1[ana["on_piston"]]["d_mm"]) + kaliper_tork(1, PS1[ana["arka_piston"]]["d_mm"])))
 out = dict(
-    aciklama="Fren hesabı v11: Wilwood PS-1 ×4, Ø160×4,8 disk, Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
+    aciklama="Fren hesabı v11: Wilwood PS-1 ×4 (dördü 1,12\" 120-8373/8374), Ø160×4,8 disk, Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
     girdi=dict(kutle_kg=m, AM_zeminden_m=h, dingil_m=L, on_statik_pay=on_stat, teker_R_m=R_teker, mu_balata=mu, a_hedef_g=a_hedef,
                r_etkin_mm=round(r_etkin * 1000, 1), mc_cap_mm=round(MC["cap_mm"], 2), mc_alan_mm2=round(A_mc, 1), mc_strok_mm=round(MC["strok_mm"], 1)),
     urunler=dict(kaliper=PS1, balata=BALATA, ana_silindir=MC, disk="Ø160 × 4,8 mm (0,19\"), PS-1 uyumlu; ticari disk (51c), delik çemberi ürüne göre [VARSAYIM 4×M5 r30]"),
-    secenekler=SEC, oneri=ana,
-    pedal=dict(eski_oran=4.0, gerekli_oran_300N=round(oran_gerekli, 2), yeni_oran=oran, ayak_kuvveti_N_08g=round(ana["mc_itme_N_08g"] / oran),
+    secenekler=SEC, secim=dict(ana, karar="14 Ara kaptan: dördü aynı çap", gerekce=KARAR_GEREKCE),
+    pedal=dict(eski_oran=4.0, gerekli_oran_300N=round(oran_gerekli, 2), en_az_oran=oran_min, yeni_oran=oran, ayak_kuvveti_N_08g=round(ana["mc_itme_N_08g"] / oran),
                ayak_kuvveti_N_03g=round(ana["mc_itme_N_08g"] / oran * 0.3 / 0.8), mc_strok_ihtiyaci_mm=round(s_mc_toplam, 1),
                pedal_yolu_mm=round(pedal_yolu), mc_strok_payi=f"{round(s_mc_toplam,1)} / {round(MC['strok_mm'],1)} mm",
                not_="Pedal yolu, balata boşluğu ve hortum genleşmesi varsayımına bağlı; prototipte ölçülecek."),
     park=dict(egim20_tork_Nm=round(T_park, 1), hat_basinci_bar=round(p_park * 10, 1), ayak_kuvveti_N=round(p_park * A_mc / oran)),
     motorlu_MC2=dict(itme_N_08g=ana["mc_itme_N_08g"], itme_N_03g=round(ana["mc_itme_N_08g"] * 0.3 / 0.8),
-                     not_="Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ile 0,8 g itmesi bu kadar [Hesap]."),
+                     not_="Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ve dört 1,12\" kaliperle 0,8 g itmesi bu kadar [Hesap]."),
 )
 (ROOT / "out").mkdir(exist_ok=True)
 json.dump(out, open(ROOT / "out" / "fren_v11.json", "w"), ensure_ascii=False, indent=1)

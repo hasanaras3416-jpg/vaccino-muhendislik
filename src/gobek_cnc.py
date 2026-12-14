@@ -60,7 +60,7 @@ PARCALAR = [
       "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
       "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 49,1 ±0,1; bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)", "Yuva ekseni ↔ çatal delikleri konumu ±0,05"]),
     ("VAC-GBK-PO-R", "Porya arka (sol; sağ ayna)", lambda: porya("arka"), "7075", "1 sol + 1 sağ",
-     ["Ön porya ile aynı yuva/segman/göz toleransları", "Kaliper kulağı ön ile aynı ölçü, kaliper önde (−x); arka PS-1 1,00\" Ø8,1 delikli → M8 cıvata + somun", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
+     ["Ön porya ile aynı yuva/segman/göz toleransları", "Kaliper kulağı ön ile aynı ölçü, kaliper önde (−x); PS-1 1,12\" dişli kulak (M8×1,25), ön ile aynı cıvata", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
     ("VAC-GBK-FL-F", "Göbek flanşı ön (dönen)", lambda: flans("on"), "42CrMo4", "2",
      ["Rulman mili Ø35 k5, Ra 0,4 (taşlama)", "Kilit somunu dişi M30×1,5-6g, boy 14 (SKF KM 6 + MB 6)", "Kama kanalı 10 P9 × t1 5,0 +0,2, boy 22 (DIN 6885 A 10×8×20)",
       "Merkezleme çıkıntısı Ø40 g6 (kollu merkez Ø40 H7)", "4× Ø10 H8 PCD 80 ±0,05 (M10×1,25 tırtıllı teker saplaması pres)", "Flanş 9 mm (Rev B), boyun–flanş R6, rulman omzu R0,8 (zorunlu; FEA)"]),

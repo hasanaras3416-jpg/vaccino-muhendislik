@@ -1,5 +1,5 @@
 {
- "aciklama": "Fren hesabı v11: Wilwood PS-1 ×4, Ø160×4,8 disk, Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
+ "aciklama": "Fren hesabı v11: Wilwood PS-1 ×4 (dördü 1,12\" 120-8373/8374), Ø160×4,8 disk, Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
  "girdi": {
   "kutle_kg": 237.9,
   "AM_zeminden_m": 0.4327,
@@ -86,37 +86,40 @@
    "arka_teker_tork_Nm_08g": 127.9
   }
  ],
- "oneri": {
+ "secim": {
   "on_piston": "1.12",
-  "arka_piston": "1.00",
-  "kurulu_on_pay": 0.556,
+  "arka_piston": "1.12",
+  "kurulu_on_pay": 0.5,
   "ideal_on_pay_08g": 0.602,
-  "hat_basinci_bar_08g": 41.6,
-  "mc_itme_N_08g": 1613,
-  "ilk_kilit_g": 0.806,
+  "hat_basinci_bar_08g": 37.4,
+  "mc_itme_N_08g": 1450,
+  "ilk_kilit_g": 0.74,
   "ilk_kilitlenen_aks": "arka",
-  "on_teker_tork_Nm_08g": 142.3,
-  "arka_teker_tork_Nm_08g": 113.5
+  "on_teker_tork_Nm_08g": 127.9,
+  "arka_teker_tork_Nm_08g": 127.9,
+  "karar": "14 Ara kaptan: dördü aynı çap",
+  "gerekce": "Kaptan dört kaliperde aynı pistonu seçti. 1,12\" seçildi: aynı hat basıncında %25 daha fazla tork → ana silindir itmesi, ayak kuvveti ve MC2 aktüatör yükü 1,00\"a göre ≈%20 düşük; giriş M10×1,25 ve M8×1,25 dişli kulak (metrik, NPT adaptörü ve somun yok). İlk kilitlenme iki çapta da aynı (arka, 0,74 g): dağılım çaptan değil eşitlikten gelir. Bedeli: piston hacmi büyük → MC stroku ve pedal yolu biraz artar."
  },
  "pedal": {
   "eski_oran": 4.0,
-  "gerekli_oran_300N": 5.38,
+  "gerekli_oran_300N": 4.83,
+  "en_az_oran": 5.0,
   "yeni_oran": 5.5,
-  "ayak_kuvveti_N_08g": 293,
-  "ayak_kuvveti_N_03g": 110,
-  "mc_strok_ihtiyaci_mm": 8.0,
-  "pedal_yolu_mm": 44,
-  "mc_strok_payi": "8.0 / 27.9 mm",
+  "ayak_kuvveti_N_08g": 264,
+  "ayak_kuvveti_N_03g": 99,
+  "mc_strok_ihtiyaci_mm": 8.6,
+  "pedal_yolu_mm": 47,
+  "mc_strok_payi": "8.6 / 27.9 mm",
   "not_": "Pedal yolu, balata boşluğu ve hortum genleşmesi varsayımına bağlı; prototipte ölçülecek."
  },
  "park": {
   "egim20_tork_Nm": 125.4,
-  "hat_basinci_bar": 10.2,
-  "ayak_kuvveti_N": 72
+  "hat_basinci_bar": 9.2,
+  "ayak_kuvveti_N": 65
  },
  "motorlu_MC2": {
-  "itme_N_08g": 1613,
-  "itme_N_03g": 605,
-  "not_": "Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ile 0,8 g itmesi bu kadar [Hesap]."
+  "itme_N_08g": 1450,
+  "itme_N_03g": 544,
+  "not_": "Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ve dört 1,12\" kaliperle 0,8 g itmesi bu kadar [Hesap]."
  }
 }
