@@ -114,7 +114,7 @@ Kabuk ağırlık merkezi v11 GLB'den, yüzey alanı ağırlıklı [Ölçüm]. Ka
 | **Porya (arka)** | Çizim hazır (Rev C) | B1 toe çatalı CNC paketinde |
 | **Direksiyon kremayeri** | **Seçildi: Kaz** (13 Ara) | Porya kolu 113,9 mm, R 5,66 m ✓, tarama temiz. Sipariş öncesi uç mafsal ≥16,7° teyidi (`DEVIR/15` §3, `DEVIR/16`) |
 | **Tahrik** | Ürün ölçüsü bekliyor | Motor PCD ölçülmeden asma plakası kesilmez |
-| **Fren** | KISMEN | 14 Ara ürünler onaylandı: PS-1 1,12" ×4 (dördü aynı çap), disk Ø160×4,8, 260-14957 ×2; porya kulağı Rev D, pedal 5,5:1, 0,8 g'de 37,4 bar / ayak 264 N, `out/fren_v11.json`. Kalan: disk delik çemberi (ticari disk), MC2 aktüatörü (≈1,45 kN) ve mekik valf (organizatör sorusu taslak), sipariş |
+| **Fren** | KISMEN | 14 Ara ürünler onaylandı: PS-1 1,12" ×4 (dördü aynı çap), disk Ø160×4,8, 260-14957 ×2; porya kulağı Rev D, arka devrede Wilwood 260-8419 oransal valf (175 psi: ilk kilit ön 0,867 g), pedal 5,5:1, 0,8 g'de ön 47,5 / arka 27,3 bar, ayak ≈335 N, `out/fren_v11.json`. Kalan: disk delik çemberi (ticari disk), MC2 aktüatörü (≈1,84 kN), valf eğrisi ve pist ayarı ve mekik valf (organizatör sorusu taslak), sipariş |
 | **Kabuk** | Konya'ya referans | Sandviç (A3) |
 | **Kemer kulakları** | Evet (A2) | Bacak kulağı koltuk alt çerçevesiyle mesh'te 5930 mm³ çakışıyor: koltuk ürünü/montajı belli olunca konum teyit edilecek |
 | **Elektronik kutuları** | HAYIR | Ürünler seçilmedi (`DEVIR/14` §D) |

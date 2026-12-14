@@ -28,7 +28,7 @@ Kaynak: Shell Eco-marathon 2027 Resmî Kuralları, Bölüm I ve Bölüm IV (yük
 - **Kazanç:** ABS/ESP'ye göre daha hafif (yaklaşık 0,6–1 kg), ucuz ve hidroliğe hiç dokunmuyor.
 
 ### 1.3 Boyutlandırma
-> **14 Ara güncellemesi:** ürünler seçildi (Wilwood PS-1, Ø160×4,8 disk, Wilwood 260-14957 7/8" tandem ×2). Güncel hesap `elektrik/hesap_fren_v11.py` → `out/fren_v11.json`: dört kaliper 1,12" (kaptan kararı: dördü aynı çap), pedal oranı 5,5:1, 0,8 g'de hat 37,4 bar, MC itmesi 1450 N, ayak ≈264 N; ilk kilit arka 0,74 g (μ lastik 0,9 [VARSAYIM]). Aşağıdaki tablo v0 (5/8", 4:1) kaydıdır.
+> **14 Ara güncellemesi:** ürünler seçildi (Wilwood PS-1, Ø160×4,8 disk, Wilwood 260-14957 7/8" tandem ×2). Güncel hesap `elektrik/hesap_fren_v11.py` → `out/fren_v11.json`: dört kaliper 1,12" (kaptan kararı: dördü aynı çap), pedal oranı 5,5:1, 0,8 g'de hat 37,4 bar, MC itmesi 1450 N, ayak ≈264 N; ilk kilit arka 0,74 g (μ lastik 0,9 [VARSAYIM]). **14 Ara akşam:** arka devreye Wilwood 260-8419 ayarlı oransal valf eklendi (175 psi başlangıç ayarı): ilk kilit ön 0,867 g, 0,8 g'de ön 47,5 / arka 27,3 bar, ayak ≈335 N (`DEVIR/15` §2). Aşağıdaki tablo v0 (5/8", 4:1) kaydıdır.
 
 Varsayımlar ([VARSAYIM]): balata μ = 0,40, karşılıklı 2 pistonlu Ø25 kaliper, 5/8" tandem ana silindir, pedal oranı 4:1.
 

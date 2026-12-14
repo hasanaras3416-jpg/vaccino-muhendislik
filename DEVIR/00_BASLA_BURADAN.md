@@ -40,7 +40,7 @@
 | Konu | Durum | Son sürüm |
 |---|---|---|
 | Şase | Bitti; 46h için B066 sökülebilir boru (12 Ara, A1), FEM yeniden koşuldu (sökülü 3 g SF 1,32) | **v4** (`out/v4_graph.json`) |
-| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta. 12 Ara akşam B1/B2/B3 uygulandı: bump steer ≈0, ön alt salıncak Ø25×3,5 (FEA boru SF 2,29), paftalar VCN-v11-210/220 **Rev B**. Kremayer Kaz (13 Ara); rot başı SIKAC 10 M, fren PS-1 + Ø160×4,8 + 260-14957 ×2 (14 Ara, sipariş yok; SIKAC 13° teyidi açık) | **v5** kinematik + `src/on_kose_v11.py` |
+| Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta. 12 Ara akşam B1/B2/B3 uygulandı: bump steer ≈0, ön alt salıncak Ø25×3,5 (FEA boru SF 2,29), paftalar VCN-v11-210/220 **Rev B**. Kremayer Kaz (13 Ara); rot başı SIKAC 10 M, fren PS-1 1,12" ×4 + Ø160×4,8 + 260-14957 ×2 + arka oransal valf 260-8419 (14 Ara, sipariş yok; SIKAC 13° teyidi açık) | **v5** kinematik + `src/on_kose_v11.py` |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |
 | Tam araç STEP | v11 (12 Ara akşam): 578 parça, 3240 × 1222 × 1210; tek zip, 10 dosya. Altı karar (A1–B3) işlenmiş; şartname kontrolleri 46h dahil ✓ | `export/vaccino_v11/Vaccino_v11_STEP.zip`, `OKU_BENI.md` |
