@@ -44,8 +44,8 @@
 ## Kontroller (14 Ara akşam zinciri, PS-1 1,12" ×4 + 260-14957 + oransal valf; `araclar/v11_zincir.sh`)
 | Kontrol | Sonuç |
 |---|---|
-| Boşta parça | 0 (578 parça, tek bileşen) [Ölçüm, mesh] |
-| Çakışma | 80 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
+| Boşta parça | 0 (581 parça, tek bileşen) [Ölçüm, mesh] |
+| Çakışma | 81 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
 | Şartname | 45 a–h, 26b, 46b/d/h/j, 48b, 50g ✓ (46h: B066 sökülünce 500×400×200 kutu ve yukarı çıkış yolu açık) [Ölçüm, mesh] |
 | Mafsal açıları | ön rotil 5,7 / 6,7° ✓, rot başı dış 11,0°, rot iç 16,7°, coilover gözleri ≤1,4°, bump steer 0,05° (`out/mafsal_aci_v11.json`) |
 | Ön köşe taraması | 110 poz (yaylanma × direksiyon, Kaz stroku, PS-1 kaliperli) 0 çakışma (`out/kose_tarama_v11.json`) |
