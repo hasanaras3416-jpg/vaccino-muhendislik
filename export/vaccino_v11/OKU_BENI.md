@@ -1,6 +1,12 @@
-# Vaccino v11 — STEP paketi (13 Aralık 2026, Kaz kremayeri ve kısa porya kolu işlenmiş)
+# Vaccino v11 — STEP paketi (14 Aralık 2026, onaylı fren ürünleri ve rot başı işlenmiş)
 
 **Tek zip:** `Vaccino_v11_STEP.zip` (89 MB; açılmış 394 MB, 10 dosya). Bütün dosyalar **aynı koordinat sisteminde** (X geri, Y yukarı, zemin y = −164, Z sola; mm). Hepsini aynı montaja ekleyin; tam v11 aracı oluşur. Tek parça birleşik STEP bu turda üretilmedi (v10'daki `step_birlestir.py` ile yapılabilir).
+
+**14 Ara (kaptan onayı: önerilen dört ürün, `DEVIR/15` §1–2; sipariş verilmedi)**
+- Kaliper: Wilwood PS-1 ×4 [Ürün: FL40] (öneri ön 1,12" 120-8373/8374, arka 1,00" 120-5453/5456). Disk Ø160 × 4,8 mm (önce 3,5).
+- Ana silindir: Wilwood 260-14957 7/8" tandem ×2 [Ürün: FL467]; MC1 pedal, MC2 motorlu (öne alındı, x 54–300). Gövde Ø, rezervuar, flanş dış hattı, port dişi [VARSAYIM].
+- Porya kaliper kulağı **Rev D**: 2 × Ø8,4, aralık 63,5, disk merkezinden 49,1, yüzey disk orta düzleminden 21,1. Pedal oranı 4 → 5,5 : 1.
+- Rot başı SKF SIKAC 10 M (karşı yön SILKAC 10 M) seçildi; katalog ölçüleri okunamadı, model [VARSAYIM]; **13° eğim teyidi açık**.
 
 **13 Ara (kaptan kararı: Kaz kremayeri, `DEVIR/16`)**
 - Porya direksiyon kolu 140 → 113,9 mm; TRo (373,81; 100; 551,75) (v5 koord.). Kremayer temsili modeli Kaz stroku ±40,3 mm. Dış teker 20,7° → R 5,66 m (madde 47 ✓), iç 22,6°.
@@ -34,22 +40,22 @@
 
 **Ölçüler [Ölçüm, mesh_kural_v11]:** 3239,6 × 1222 × 1210 mm · iz 1080 · dingil 2000 · yerden 114 mm.
 
-## Kontroller (13 Ara zinciri, Kaz kolu; `araclar/v11_zincir.sh`)
+## Kontroller (14 Ara zinciri, PS-1 + 260-14957; `araclar/v11_zincir.sh`)
 | Kontrol | Sonuç |
 |---|---|
 | Boşta parça | 0 (578 parça, tek bileşen) [Ölçüm, mesh] |
 | Çakışma | 80 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
 | Şartname | 45 a–h, 26b, 46b/d/h/j, 48b, 50g ✓ (46h: B066 sökülünce 500×400×200 kutu ve yukarı çıkış yolu açık) [Ölçüm, mesh] |
 | Mafsal açıları | ön rotil 5,7 / 6,7° ✓, rot başı dış 11,0°, rot iç 16,7°, coilover gözleri ≤1,4°, bump steer 0,05° (`out/mafsal_aci_v11.json`) |
-| Ön köşe taraması | 110 poz (yaylanma × direksiyon, Kaz stroku) 0 çakışma (`out/kose_tarama_v11.json`) |
+| Ön köşe taraması | 110 poz (yaylanma × direksiyon, Kaz stroku, PS-1 kaliperli) 0 çakışma (`out/kose_tarama_v11.json`) |
 | Parça hacmi | salıncaklar tek katı, hacim kontrolü ✓ (`out/parca_hacim_v11.json`) |
 | Bilinen | Kemer bacak kulağı ↔ koltuk modeli alt çerçevesi 5930 mm³ (mesh): koltuk ürünü/montajı belli olunca kulak konumu teyit edilecek |
 
 ## Bilinmesi gerekenler
 - Büyük kabuk ve cam parçaları **dış yüzey + kenar şeridi** olarak yazıldı (3 mm et STEP'te yok, `DEVIR/07` madde 12).
 - Kabuğa değen bağlantı/trim parçaları kabuğun ofsetsiz yaklaşık hacmine göre kırpıldı (≤~1,3 mm fark).
-- Temsili (ürün seçilmemiş) parçalar [VARSAYIM]: fren bileşenleri, elektronik kutuları, motor bağlantı deliği, kremayer, rot başları, menteşe/kilit/Dzus. Ürün adayları: `DEVIR/14` §D. Üretim durumu: `DEVIR/13_URETIM_HAZIRLIK_v11.md`.
-- Rot başı, fren ve kremayer temsilidir; aday listesi `DEVIR/15_URUN_ADAYLARI_v11.md`, seçim kaptanda.
+- Temsili (ürün seçilmemiş) parçalar [VARSAYIM]: MC2 aktüatörü ve mekik valf, fren hatları, elektronik kutuları, motor bağlantı deliği, kremayer, rot başları, menteşe/kilit/Dzus. Ürün adayları: `DEVIR/14` §D. Üretim durumu: `DEVIR/13_URETIM_HAZIRLIK_v11.md`.
+- Kaliper ve ana silindir katalog ölçülerinden modellendi (katalogda olmayan ölçüler [VARSAYIM]); rot başı ve kremayer modeli hâlâ temsili ölçülü. Ürünler: `DEVIR/15_URUN_ADAYLARI_v11.md`.
 
 ## Paftalar
 `rapor/plan/cizim/VCN-v11-000_genel.pdf` (genel görünüş), `VCN-v11-210` / `-220` (ön alt / üst salıncak, **Rev B, imalat**).

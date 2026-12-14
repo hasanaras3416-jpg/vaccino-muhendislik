@@ -74,7 +74,7 @@ Yaylanma −25…+25 mm (2,5 mm adım) × kremayer −54,2…+47,6 mm (tam dön�
 | **Ön dış rotil alt (v11)** | GE 10 E, cıvata kingpin | **5,77°** | 12° | ✓ |
 | **Ön dış rotil üst (v11)** | GE 10 E, cıvata kingpin | **6,76°** | 12° | ✓ |
 | (v10 ön dış rotil, karşılaştırma) | GE 10 E, cıvata x | 24,54° | 12° | ✗ (artık kullanılmıyor) |
-| Ön rot başı (dış, B1 sonrası) | SIKAC 10 M sınıfı | 10,58° | 13° [VARSAYIM] | ✓ (pay 2,4°) |
+| Ön rot başı (dış, B1 sonrası) | SKF SIKAC 10 M (14 Ara seçildi) | 11,0° (Kaz) | 13° [VARSAYIM, katalogdan teyit açık] | ✓ (pay 2,0°) |
 | Ön rot iç (kremayer) | eksenel mafsal | 13,23° (B1 sonrası) | ürün seçilmedi | ürün şartı ≥13,3° |
 | Ön coilover gözleri | seçilmedi | B2 sonrası 0,42 / 0,54° (cıvata coilover'a dik; önce x yönünde 6,05°) | — | ✓ |
 | Arka iç pivotlar | GE 10 E | 0,00° | 12° | ✓ |
@@ -114,7 +114,7 @@ Kabuk ağırlık merkezi v11 GLB'den, yüzey alanı ağırlıklı [Ölçüm]. Ka
 | **Porya (arka)** | Çizim hazır (Rev C) | B1 toe çatalı CNC paketinde |
 | **Direksiyon kremayeri** | **Seçildi: Kaz** (13 Ara) | Porya kolu 113,9 mm, R 5,66 m ✓, tarama temiz. Sipariş öncesi uç mafsal ≥16,7° teyidi (`DEVIR/15` §3, `DEVIR/16`) |
 | **Tahrik** | Ürün ölçüsü bekliyor | Motor PCD ölçülmeden asma plakası kesilmez |
-| **Fren** | HAYIR | Ürün seçilmedi; disk kalınlığı seçilecek kalipere göre değişecek (`DEVIR/15` §2). Organizatör sorusu taslak, gönderilmedi |
+| **Fren** | KISMEN | 14 Ara ürünler onaylandı: PS-1 ×4, disk Ø160×4,8, 260-14957 ×2; porya kulağı Rev D, pedal 5,5:1, `out/fren_v11.json`. Kalan: disk delik çemberi (ticari disk), MC2 aktüatörü (≈1,6 kN) ve mekik valf (organizatör sorusu taslak), sipariş |
 | **Kabuk** | Konya'ya referans | Sandviç (A3) |
 | **Kemer kulakları** | Evet (A2) | Bacak kulağı koltuk alt çerçevesiyle mesh'te 5930 mm³ çakışıyor: koltuk ürünü/montajı belli olunca konum teyit edilecek |
 | **Elektronik kutuları** | HAYIR | Ürünler seçilmedi (`DEVIR/14` §D) |
