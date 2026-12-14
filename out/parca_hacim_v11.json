@@ -90,23 +90,23 @@
    "gecti": true
   },
   "porya_arka": {
-   "hacim_cm3": 307.4,
+   "hacim_cm3": 284.1,
    "alt_sinir_cm3": 150,
    "gecti": true,
    "sag_sol_orani": 1.0
   },
   "porya_arka_sag": {
-   "hacim_cm3": 307.4,
+   "hacim_cm3": 284.1,
    "alt_sinir_cm3": 150,
    "gecti": true
   },
   "porya_v11_on_sag": {
-   "hacim_cm3": 304.4,
+   "hacim_cm3": 281.4,
    "alt_sinir_cm3": 150,
    "gecti": true
   },
   "porya_v11_on_sol": {
-   "hacim_cm3": 304.4,
+   "hacim_cm3": 281.4,
    "alt_sinir_cm3": 150,
    "gecti": true,
    "sag_sol_orani": 1.0
