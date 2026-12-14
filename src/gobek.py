@@ -1,5 +1,5 @@
 """Vaccino göbek/porya v1 (sol köşe; sağ = z aynası). Teker: Michelin 95/80 R16 (Ø558×95) + 16×2.15 Al jant + CNC kollu merkez.
-Sabit: porya (7075-T6 CNC), DAC35720033 rulman, kaliper. Dönen: göbek flanşı (42CrMo4 ıslah), disk taşıyıcı, disk Ø160×3.5,
+Sabit: porya (7075-T6 CNC), DAC35720033 rulman, kaliper (Wilwood PS-1). Dönen: göbek flanşı (42CrMo4 ıslah), disk taşıyıcı, disk Ø160×4,8,
 kollu merkez (7075-T6 CNC), jant, lastik. Koordinatlar araç ekseninde (mm). Teker merkezi y=115, z=505."""
 import json
 from pathlib import Path
@@ -19,13 +19,20 @@ P = dict(
     kol_en=16.0, kol_derin=28.0,                           # porya kolları kesiti
     fl_cap=100.0, fl_z0=543.0, fl_z1=552.0, pcd=80.0, saplama=10.0,   # v2: Ø100×7, oyuklu   # göbek flanşı, 4×M10 PCD80
     spigot=40.0, spigot_z1=558.0, boyun=42.0,                        # v2.1: boyun Ø42 (yorulma)
-    disk_R=80.0, disk_t=3.5, disk_z0=454.5,                # Ø160×3.5 disk
+    disk_R=80.0, disk_t=4.8, disk_z0=454.5,                # 14 Ara: Ø160×4,8 (0,19") PS-1 uyumlu disk (eski 3,5)
     tasiyici_z0=450.0, tasiyici_cap=66.0,
     km_z0=552.0, km_z1=567.0, km_ic=40.0, km_dis=118.0,   # v3: göbek deliği Ø40 H7 (flanş çıkıntısı Ø40 ile merkezleme)   # v2: kollar 15 mm derin
     kol_say=5, kmkol_en=22.0, ayak_r0=168.0, ayak_r1=184.0, ayak_z0=510.0,   # v2
     jant_r_ic=185.0, jant_r_dis=190.0, jant_z=(472.0, 538.0), flans_r=214.0,
     lastik_r=(203.0, 279.0), lastik_gen=95.0,
 )
+
+# 14 Ara (kaptan onayı): Wilwood PS-1 kaliper [Ürün: Wilwood FL40 rev 01-12-15]. Ön 120-8373/74 (1,12", M8×1,25 dişli kulak),
+# arka 120-5453/56 (1,00", Ø8,1 delik) — öneri, fren dengesi için (elektrik/hesap_fren_v11.py). Bağlantı: 2 kulak, aralık 63,5,
+# delik çizgisi disk merkezinden D1 = R − 30,9; bağlama yüzü disk ortasından 21,1 (mount offset), kulak 10,4 kalın, boss Ø20,3;
+# boy 96,3, dış yarıçap R + 24,5, genişlik 34,3 / 27,7; balata 150-4091 67,6 × 25,4 × 7,6 (üstü disk dış çapıyla aynı hizada).
+PS1 = dict(aralik=63.5, D1_fark=30.9, ofset=21.1, kulak_t=10.4, boss=20.3, boy=96.3, dis_fark=24.5, gen_kulak=34.3, gen_govde=27.7,
+           balata_h=25.4, balata_L=67.6)
 
 # B1 rot başı çatalı [VARSAYIM: SIKAC 10 M iç bilezik genişliği 14, ara burç 7 mm/yan; ürün seçilince teyit]
 ROT_CATAL = dict(aralik=28.0, plaka=8.0, kok=34.0, bilezik=14.0)
@@ -78,10 +85,12 @@ def porya(ad):
     body = body + y_levha(tro, d_, -12.0, ROT_CATAL["kok"] + 12, 24.0, tro[1] - g2 - tp, tro[1] + g2 + tp, uc=False)  # çatal kökü bölgesi
     body = body - y_levha(tro, d_, -20.0, ROT_CATAL["kok"], 44.0, tro[1] - g2, tro[1] + g2, uc=False)                # plakalar arası boşluk
     body = body + cyl(tro - Y_ * (g2 + tp), tro - Y_ * g2, P["rot_goz_dis"] / 2) + cyl(tro + Y_ * g2, tro + Y_ * (g2 + tp), P["rot_goz_dis"] / 2)
-    # kaliper kulakları (+x tarafı, disk içeri tarafında): plaka + 2 delik (M8), eksen z
-    zk = P["disk_z0"] + P["disk_t"] / 2 + 20.5          # kaliper gövdesinin dış yüzü; kulak bunun dışında
+    # kaliper kulağı (PS-1, 14 Ara): plaka, bağlama yüzü disk ortasından +21,1 (porya tarafı); 2 delik aralık 63,5, delik çizgisi x0 + sx·D1
+    zc_ = P["disk_z0"] + P["disk_t"] / 2
+    zk = zc_ + PS1["ofset"]                          # kaliper kulak yüzü = porya kulak plakasının iç yüzü
     sx = 1 if ad == "on" else -1       # ön: kaliper arkada (+x); arka: toe kolu arkada olduğu için kaliper önde (−x)
-    kul = bd.Box(62, 70, 12, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x0 + sx * 38, y0, zk)))
+    D1 = P["disk_R"] - PS1["D1_fark"]
+    kul = bd.Box(30, PS1["aralik"] + 22, 12, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x0 + sx * 36, y0, zk)))
     body = body + kul.solid()
     # delikler
     body = body - cyl([x0, y0, P["yuva_z0"] - 20], [x0, y0, P["yuva_z1"] + 5], P["rul_dis"] / 2)       # rulman yuvası
@@ -91,8 +100,8 @@ def porya(ad):
     body = body - cyl(h["LBJ"] - [10, 0, 0], h["LBJ"] + [10, 0, 0], P["goz_ic"] / 2)
     body = body - cyl(h["UBJ"] - [10, 0, 0], h["UBJ"] + [10, 0, 0], P["goz_ic"] / 2)
     body = body - cyl(tro - Y_ * (g2 + tp + 2), tro + Y_ * (g2 + tp + 2), P["rot_delik"] / 2)
-    for s in (+1, -1):
-        hc = np.array([x0 + sx * 70, y0 + s * 26, 0.0])
+    for s in (+1, -1):                                 # Ø8,4 geçiş (ön M8 kaliper kulağına; arka M8 cıvata + somun)
+        hc = np.array([x0 + sx * D1, y0 + s * PS1["aralik"] / 2, 0.0])
         body = body - cyl([hc[0], hc[1], zk - 5], [hc[0], hc[1], zk + 20], 4.2)
     # salıncak çatalı plakaları ve rot başı gövdesi için boşluk (montajda iç içe girmesin)
     for e in (h["LBJ"], h["UBJ"]):
@@ -159,13 +168,23 @@ def disk(ad):
     s.label = f"fren_diski_{ad}"; s.color = "#b91c1c"; return s
 
 def kaliper(ad):
+    """Wilwood PS-1 [Ürün: FL40]: gövde 96,3 boy, disk dış çapının 24,5 üstüne çıkar; iki kulak (Ø20,3 boss, 10,4 kalın) bağlama yüzü
+    disk ortasından +21,1. Balata yarığı disk ±1 mm. İç ayrıntı (piston, kanal) yok; dış zarf katalog ölçüsünden, eğrilikler sadeleştirildi."""
     h, wc = kose(ad); x0, y0 = wc[0], wc[1]
-    zc = P["disk_z0"] + P["disk_t"] / 2; sx = 1 if ad == "on" else -1
-    b = bd.Box(44, 60, 40, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MAX)).moved(bd.Location((x0 + sx * 52, y0, zc + 20)))
-    yarik = bd.Box(31, 64, P["disk_t"] + 2.0, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.CENTER)).moved(bd.Location((x0 + sx * 51, y0, zc)))
-    b = (b.solid() - yarik.solid())                      # disk yarığı (disk ±1 mm boşluk), radyal 82 mm'ye kadar
-    b = b.solids()[0] if hasattr(b, "solids") else b
-    b.label = f"kaliper_zarfi_{ad}"; b.color = "#ef4444"; return b
+    zc = P["disk_z0"] + P["disk_t"] / 2; sx = 1 if ad == "on" else -1; R = P["disk_R"]
+    D1 = R - PS1["D1_fark"]; r0 = R - PS1["balata_h"] - 4.0; r1 = R + PS1["dis_fark"]
+    z0 = zc + PS1["ofset"] - PS1["gen_kulak"]; z1 = z0 + PS1["gen_govde"]        # gövde zc−13,2 … zc+14,5; kulaklar zc+10,7 … zc+21,1
+    g = bd.Box(r1 - r0, PS1["boy"], z1 - z0, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x0 + sx * r0, y0, z0))).solid()
+    g = g & cyl([x0, y0, z0 - 1], [x0, y0, z1 + 1], r1)                  # dış yay (R + 24,5)
+    g = g - cyl([x0, y0, zc - P["disk_t"] / 2 - 1], [x0, y0, zc + P["disk_t"] / 2 + 1], R + 1.5)   # disk yarığı: köprü disk dış çapının üstünde
+    for s in (+1, -1):                                                  # kulaklar
+        c = np.array([x0 + sx * D1, y0 + s * PS1["aralik"] / 2])
+        k = cyl([c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"]], [c[0], c[1], zc + PS1["ofset"]], PS1["boss"] / 2)
+        k = k + bd.Box(abs(r0 - D1) + 2, PS1["boss"], PS1["kulak_t"], align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"]))).solid()
+        k = k - cyl([c[0], c[1], zc + PS1["ofset"] - PS1["kulak_t"] - 1], [c[0], c[1], zc + PS1["ofset"] + 1], 4.0 if ad == "arka" else 3.4)
+        g = g + k
+    g = g.solids()[0] if len(g.solids()) == 1 else g
+    g.label = f"kaliper_PS1_{ad}"; g.color = "#ef4444"; return g
 
 def kilit_somunu(ad):
     """Ön: SKF KM 6 (M30×1,5) kilitleme somunu + MB 6 tırnaklı pul [katalog]. Arka: yok (aks somunu)."""

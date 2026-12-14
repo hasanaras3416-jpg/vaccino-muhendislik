@@ -1,0 +1,122 @@
+{
+ "aciklama": "Fren hesabı v11: Wilwood PS-1 ×4, Ø160×4,8 disk, Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
+ "girdi": {
+  "kutle_kg": 237.9,
+  "AM_zeminden_m": 0.4327,
+  "dingil_m": 2.0,
+  "on_statik_pay": 0.429,
+  "teker_R_m": 0.274,
+  "mu_balata": 0.4,
+  "a_hedef_g": 0.8,
+  "r_etkin_mm": 67.3,
+  "mc_cap_mm": 22.22,
+  "mc_alan_mm2": 387.9,
+  "mc_strok_mm": 27.9
+ },
+ "urunler": {
+  "kaliper": {
+   "1.00": {
+    "kod": "120-5453 (RH) / 120-5456 (LH)",
+    "d_mm": 25.4,
+    "giris": "1/8-27 NPT",
+    "baglanti": "Ø8,1 delik (cıvata + somun)"
+   },
+   "1.12": {
+    "kod": "120-8373 (RH) / 120-8374 (LH)",
+    "d_mm": 28.448,
+    "giris": "M10×1,25",
+    "baglanti": "M8×1,25 dişli kulak"
+   }
+  },
+  "balata": {
+   "kod": "150-4091 (high friction metallic)",
+   "boy_mm": 67.564,
+   "yukseklik_mm": 25.4,
+   "kalinlik_mm": 7.619999999999999
+  },
+  "ana_silindir": {
+   "kod": "260-14957 (-BK siyah / -P krom)",
+   "cap_mm": 22.224999999999998,
+   "strok_mm": 27.94,
+   "boy_flanstan_mm": 166.36999999999998,
+   "yukseklik_eksenden_mm": 76.96199999999999,
+   "flans_civata_araligi_mm": [
+    81.788,
+    86.36
+   ],
+   "kutle_kg_aile": 1.3608
+  },
+  "disk": "Ø160 × 4,8 mm (0,19\"), PS-1 uyumlu; ticari disk (51c), delik çemberi ürüne göre [VARSAYIM 4×M5 r30]"
+ },
+ "secenekler": [
+  {
+   "on_piston": "1.12",
+   "arka_piston": "1.12",
+   "kurulu_on_pay": 0.5,
+   "ideal_on_pay_08g": 0.602,
+   "hat_basinci_bar_08g": 37.4,
+   "mc_itme_N_08g": 1450,
+   "ilk_kilit_g": 0.74,
+   "ilk_kilitlenen_aks": "arka",
+   "on_teker_tork_Nm_08g": 127.9,
+   "arka_teker_tork_Nm_08g": 127.9
+  },
+  {
+   "on_piston": "1.12",
+   "arka_piston": "1.00",
+   "kurulu_on_pay": 0.556,
+   "ideal_on_pay_08g": 0.602,
+   "hat_basinci_bar_08g": 41.6,
+   "mc_itme_N_08g": 1613,
+   "ilk_kilit_g": 0.806,
+   "ilk_kilitlenen_aks": "arka",
+   "on_teker_tork_Nm_08g": 142.3,
+   "arka_teker_tork_Nm_08g": 113.5
+  },
+  {
+   "on_piston": "1.00",
+   "arka_piston": "1.00",
+   "kurulu_on_pay": 0.5,
+   "ideal_on_pay_08g": 0.602,
+   "hat_basinci_bar_08g": 46.9,
+   "mc_itme_N_08g": 1819,
+   "ilk_kilit_g": 0.74,
+   "ilk_kilitlenen_aks": "arka",
+   "on_teker_tork_Nm_08g": 127.9,
+   "arka_teker_tork_Nm_08g": 127.9
+  }
+ ],
+ "oneri": {
+  "on_piston": "1.12",
+  "arka_piston": "1.00",
+  "kurulu_on_pay": 0.556,
+  "ideal_on_pay_08g": 0.602,
+  "hat_basinci_bar_08g": 41.6,
+  "mc_itme_N_08g": 1613,
+  "ilk_kilit_g": 0.806,
+  "ilk_kilitlenen_aks": "arka",
+  "on_teker_tork_Nm_08g": 142.3,
+  "arka_teker_tork_Nm_08g": 113.5
+ },
+ "pedal": {
+  "eski_oran": 4.0,
+  "gerekli_oran_300N": 5.38,
+  "yeni_oran": 5.5,
+  "ayak_kuvveti_N_08g": 293,
+  "ayak_kuvveti_N_03g": 110,
+  "mc_strok_ihtiyaci_mm": 8.0,
+  "pedal_yolu_mm": 44,
+  "mc_strok_payi": "8.0 / 27.9 mm",
+  "not_": "Pedal yolu, balata boşluğu ve hortum genleşmesi varsayımına bağlı; prototipte ölçülecek."
+ },
+ "park": {
+  "egim20_tork_Nm": 125.4,
+  "hat_basinci_bar": 10.2,
+  "ayak_kuvveti_N": 72
+ },
+ "motorlu_MC2": {
+  "itme_N_08g": 1613,
+  "itme_N_03g": 605,
+  "not_": "Aktüatör (MC2) organizatör cevabını bekliyor; 7/8\" ile 0,8 g itmesi bu kadar [Hesap]."
+ }
+}

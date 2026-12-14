@@ -58,9 +58,9 @@ PARCALAR = [
       "Rotil çatalları (alt/üst): plakalar kingpin eksenine dik, aralık 28 +0,1/0; M10 delik Ø10,2 H9 kingpin ekseninde (GE 10 E salıncak ucunda)",
       "Rot başı çatalı (B1): aralık 28 +0,1/0, plaka 8; Ø10,2 H9 delik y ekseninde (SIKAC 10 M sınıfı + 2 konik ara burç)",
       "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
-      "Kaliper kulağı 2× M8 (kaliper seçilince teyit)", "Yuva ekseni ↔ çatal delikleri konumu ±0,05"]),
+      "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 49,1 ±0,1; bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)", "Yuva ekseni ↔ çatal delikleri konumu ±0,05"]),
     ("VAC-GBK-PO-R", "Porya arka (sol; sağ ayna)", lambda: porya("arka"), "7075", "1 sol + 1 sağ",
-     ["Ön porya ile aynı yuva/segman/göz toleransları", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
+     ["Ön porya ile aynı yuva/segman/göz toleransları", "Kaliper kulağı ön ile aynı ölçü, kaliper önde (−x); arka PS-1 1,00\" Ø8,1 delikli → M8 cıvata + somun", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
     ("VAC-GBK-FL-F", "Göbek flanşı ön (dönen)", lambda: flans("on"), "42CrMo4", "2",
      ["Rulman mili Ø35 k5, Ra 0,4 (taşlama)", "Kilit somunu dişi M30×1,5-6g, boy 14 (SKF KM 6 + MB 6)", "Kama kanalı 10 P9 × t1 5,0 +0,2, boy 22 (DIN 6885 A 10×8×20)",
       "Merkezleme çıkıntısı Ø40 g6 (kollu merkez Ø40 H7)", "4× Ø10 H8 PCD 80 ±0,05 (M10×1,25 tırtıllı teker saplaması pres)", "Flanş 9 mm (Rev B), boyun–flanş R6, rulman omzu R0,8 (zorunlu; FEA)"]),
@@ -69,9 +69,9 @@ PARCALAR = [
     ("VAC-GBK-KM", "Kollu merkez (spider), 4 köşe aynı", kollu, "7075", "4",
      ["Göbek deliği Ø40 H7", "4× Ø10,5 PCD 80 ±0,05 (saplama geçişi)", "Ayak dış yarıçapı R184 −0,2 (jant iç yüzü R185)", "Her ayakta radyal M6 × 12 (janta vida)"]),
     ("VAC-GBK-DT-F", "Disk taşıyıcı ön", lambda: tasiyici("on"), "7075", "2",
-     ["Delik Ø35 H7", "Kama kanalı 10 JS9 × t2 3,3 +0,2", "4× M5 × 5 PCD 60 (disk)"]),
+     ["Delik Ø35 H7", "Kama kanalı 10 JS9 × t2 3,3 +0,2", "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi seçilecek ticari diske göre teyit [VARSAYIM])"]),
     ("VAC-GBK-DT-R", "Disk taşıyıcı arka", lambda: tasiyici("arka"), "7075", "2",
-     ["Delik Ø35 H7", "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)", "4× M5 × 5 PCD 60 (disk)"]),
+     ["Delik Ø35 H7", "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)", "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi ticari diske göre teyit [VARSAYIM])"]),
 ]
 
 STOK = {   # parça başına ham parça (işleme payı dahil) ve o yarı mamulün standart en küçük dayanımı

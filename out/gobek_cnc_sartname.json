@@ -11,9 +11,9 @@
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.855,
+  "kutle_kg": 0.79,
   "olcu_mm": [
-   215.1,
+   181.1,
    300.8,
    103.1
   ],
@@ -23,7 +23,7 @@
    "Rotil çatalları (alt/üst): plakalar kingpin eksenine dik, aralık 28 +0,1/0; M10 delik Ø10,2 H9 kingpin ekseninde (GE 10 E salıncak ucunda)",
    "Rot başı çatalı (B1): aralık 28 +0,1/0, plaka 8; Ø10,2 H9 delik y ekseninde (SIKAC 10 M sınıfı + 2 konik ara burç)",
    "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
-   "Kaliper kulağı 2× M8 (kaliper seçilince teyit)",
+   "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 49,1 ±0,1; bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)",
    "Yuva ekseni ↔ çatal delikleri konumu ±0,05"
   ]
  },
@@ -39,14 +39,15 @@
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.864,
+  "kutle_kg": 0.798,
   "olcu_mm": [
-   253.4,
+   219.4,
    287.0,
    85.0
   ],
   "kritik": [
    "Ön porya ile aynı yuva/segman/göz toleransları",
+   "Kaliper kulağı ön ile aynı ölçü, kaliper önde (−x); arka PS-1 1,00\" Ø8,1 delikli → M8 cıvata + somun",
    "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"
   ]
  },
@@ -148,7 +149,7 @@
   "kritik": [
    "Delik Ø35 H7",
    "Kama kanalı 10 JS9 × t2 3,3 +0,2",
-   "4× M5 × 5 PCD 60 (disk)"
+   "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi seçilecek ticari diske göre teyit [VARSAYIM])"
   ]
  },
  {
@@ -172,7 +173,7 @@
   "kritik": [
    "Delik Ø35 H7",
    "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)",
-   "4× M5 × 5 PCD 60 (disk)"
+   "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi ticari diske göre teyit [VARSAYIM])"
   ]
  }
 ]

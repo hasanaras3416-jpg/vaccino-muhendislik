@@ -1,5 +1,6 @@
 """Fren + pedal modülü (v1, 3 Ara 2026) — Madde 51 / IV-412c.
-Pedal hattı: fren pedalı (pivot tabanda, oran 4:1, ped 60×45 = 2700 mm² ≥ 2500) → rijit itme çubuğu → TANDEM ana silindir #1 (5/8").
+Pedal hattı: fren pedalı (pivot tabanda, oran 5,5:1 [14 Ara], ped 60×45 = 2700 mm² ≥ 2500) → rijit itme çubuğu → TANDEM ana silindir #1
+(Wilwood 260-14957, 7/8"; 14 Ara kaptan onayı, sipariş yok).
 Elektrikli hat: 12 V DC motor + vidalı mil → TANDEM ana silindir #2 (burun bölmesinde).
 Birleşme: her devrede (ön / arka) bir MEKİK VALF (shuttle) — yüksek basınçlı kaynak kaliperi besler.
 Park freni: pedal kilit mandalı (dişli segment + mandal, sürücü kemerli erişir, 51f). Gaz pedalı: potansiyometreli (STM32 #1).
@@ -20,16 +21,27 @@ def kutu(c, s): return bd.Box(*s).moved(bd.Location(tuple(c))).solid()
 Z_FREN, Z_GAZ = -60.0, -150.0                  # sağ ayak: fren içte, gaz dışta
 PIV = np.array([592.0, 30.0])                  # pedal pivotu (x, y)
 PED = np.array([632.0, 180.0])                 # ped merkezi (ayak topu)
-ROD = PIV + (PED - PIV) * 0.25                 # itme çubuğu bağlantısı → oran 4:1
+PEDAL_ORANI = 5.5                              # 14 Ara: 7/8" tandem için (elektrik/hesap_fren_v11.py: 0,8 g'de ≈293 N ayak); eski 4:1 (5/8")
+ROD = PIV + (PED - PIV) / PEDAL_ORANI          # itme çubuğu bağlantısı
 Y_MC1 = ROD[1]
-MC1_X = (ROD[0] - 160.0, ROD[0] - 20.0)        # ana silindir #1 gövdesi (x aralığı)
+# Wilwood 260-14957 compact tandem 7/8" [Ürün: Wilwood FL467]: flanştan boy 6,55" (166,4), bore ekseninden yükseklik 3,03" (77,0),
+# flanş oval delikli, cıvata aralığı 3,22–3,40" (81,8–86,4), strok 1,10" (27,9), her devrede iki çıkış (iki yandan bağlanabilir), entegre rezervuar.
+# Gövde çapı, rezervuar genişliği/boyu ve flanş dış ölçüsü katalogda yok [VARSAYIM]: gövde Ø46, rezervuar 96 × 108, flanş 100×46×10 — ürün gelince ölçülecek.
+MC = dict(boy=166.4, yuk=77.0, govde_R=23.0, rez_gen=96.0, rez_boy=108.0, flans=(100.0, 46.0, 10.0), civata=84.0, strok=27.9)   # rez_gen/boy [VARSAYIM]; MC1'de direksiyon kardanı ve milinden ≥2 mm
+MC1_X = (ROD[0] - 26.0 - MC["boy"], ROD[0] - 26.0)   # ana silindir #1 gövdesi (x aralığı; x1 = flanş yüzü, itme çubuğu tarafı; arkasında 8 mm bağlama plakası)
 
 def taban():
     s = kutu([600, 18, -105], [130, 6, 190])                                   # 6 mm 6061 taban plakası (taban borularına cıvatalı)
     for z in (Z_FREN, Z_GAZ):
         for dz in (-14, 14):
             s = s + kutu([PIV[0], 26, z + dz], [26, 18, 5]) - cyl([PIV[0], PIV[1], z + dz - 4], [PIV[0], PIV[1], z + dz + 4], 4.1)
-    s = s + kutu([MC1_X[0] - 4, 45, Z_FREN], [8, 60, 60])                       # ana silindir #1 flanş braketi (ön, silindire dayalı)
+    # 14 Ara: MC1 bağlama plakası (8 mm, flanşın arkasında; 2×M8 oval delikli flanş) + iki yan dikme tabana; itme çubuğu deliği Ø12
+    xp = MC1_X[1] + 4.0
+    pl = kutu([xp, 59, Z_FREN], [8, 46, 100]) + kutu([xp, 28.5, Z_FREN - 45], [8, 15, 10]) + kutu([xp, 28.5, Z_FREN + 45], [8, 15, 10])
+    pl = pl - cyl([xp - 5, Y_MC1, Z_FREN], [xp + 5, Y_MC1, Z_FREN], 6.0)
+    for dz in (-MC["civata"] / 2, MC["civata"] / 2):
+        pl = pl - cyl([xp - 5, Y_MC1, Z_FREN + dz], [xp + 5, Y_MC1, Z_FREN + dz], 4.2)
+    s = s + pl
     for z in (Z_FREN, Z_GAZ):                                                  # M8 pedal pivot pimleri
         s = s + cyl([PIV[0], PIV[1], z - 17], [PIV[0], PIV[1], z + 17], 4.0)
     s.label = "pedal_kutusu_taban"; s.color = "#94a3b8"; return s
@@ -44,13 +56,22 @@ def pedal(z, ad, ped=(45.0, 60.0)):
     if ad == "fren_pedali": kol = kol - cyl([ROD[0], ROD[1], z - 10], [ROD[0], ROD[1], z + 10], 4.0)        # itme çubuğu pim deliği
     kol.label = ad; kol.color = "#475569"; return kol
 
+def mc_portlari(x0, x1, y, z):
+    """Wilwood compact tandem: her devrede bir çıkış (öndeki = ikincil/ön devre, ortadaki = birincil/arka devre), +z yanında. [VARSAYIM konum]"""
+    return [(x0 + 30.0, y, z + MC["govde_R"] + 6.0), (x0 + 95.0, y, z + MC["govde_R"] + 6.0)]
+
 def ana_silindir(x0, x1, y, z, ad):
-    """Tandem ana silindir 5/8": gövde Ø40, flanş, iki çıkış portu, rezervuar."""
-    s = cyl([x0, y, z], [x1, y, z], 20.0) + cyl([x1 - 6, y, z], [x1, y, z], 26.0)   # gövde + bağlantı flanşı
-    s = s + kutu([x0 + 55, y + 34, z], [70, 28, 34])                           # rezervuar
-    s = s + cyl([x0 + 55 - 8, y + 18, z], [x0 + 55 - 8, y + 21, z], 6) + cyl([x0 + 55 + 22, y + 18, z], [x0 + 55 + 22, y + 21, z], 6)
-    for xp in (x0 + 25, x0 + 70):                                              # çıkış portları (M10×1, alt)
-        s = s + cyl([xp, y - 18, z], [xp, y - 28, z], 7)
+    """Wilwood 260-14957 compact tandem 7/8" (MC1 ve MC2 aynı ürün). x1: bağlama flanşı (itme çubuğu tarafı), gövde −x yönünde."""
+    s = cyl([x0, y, z], [x1, y, z], MC["govde_R"])                                     # döküm gövde (bore Ø22,2)
+    fl = kutu([x1 - MC["flans"][2] / 2, y, z], [MC["flans"][2], MC["flans"][1], MC["flans"][0]])
+    for dz in (-MC["civata"] / 2, MC["civata"] / 2):                                  # oval delikler (3,22–3,40" aralık) — M8
+        fl = fl - kutu([x1 - MC["flans"][2] / 2, y, z + dz], [MC["flans"][2] + 2, 8.5, 13.0])
+    s = s + fl
+    xr0 = x1 - MC["flans"][2] - 8.0 - MC["rez_boy"]                                   # entegre rezervuar (ön/arka hazne) + kapak
+    s = s + kutu([xr0 + MC["rez_boy"] / 2, y + (MC["yuk"] - 8) / 2 + 4, z], [MC["rez_boy"], MC["yuk"] - 8, MC["rez_gen"] - 30])
+    s = s + kutu([xr0 + MC["rez_boy"] / 2, y + MC["yuk"] - 4, z], [MC["rez_boy"] + 4, 8, MC["rez_gen"]])
+    for p in mc_portlari(x0, x1, y, z):                                               # çıkış portları (3/8-24 IF, katalog dişi teyitsiz)
+        s = s + cyl([p[0], p[1], p[2] - 10], [p[0], p[1], p[2]], 7)
     s.label = ad; s.color = "#1d4ed8"; return s
 
 def itme_cubugu():
@@ -75,15 +96,16 @@ def park_mandali():
     s.label = "park_freni_mandali"; s.color = "#64748b"; return s
 
 # ---- elektrikli hat: burun bölmesinde motorlu ana silindir #2 + mekik valf bloğu
-MC2 = dict(x0=150.0, x1=300.0, y=60.0, z=110.0)
+MC2 = dict(x0=300.0 - 80.0 - MC["boy"], x1=300.0, y=60.0, z=110.0)   # 14 Ara: 260-14957 + vidalı mil + motor; motor ucu x 300 sabit
 def motorlu_mc():
     m = MC2
-    mc = ana_silindir(m["x0"], m["x1"] - 60, m["y"], m["z"], "fren_ana_silindir_2_motorlu")
-    vid = cyl([m["x1"] - 60, m["y"], m["z"]], [m["x1"] - 10, m["y"], m["z"]], 14.0)        # vidalı mil gövdesi
-    mot = cyl([m["x1"] - 10, m["y"], m["z"]], [m["x1"] + 20, m["y"], m["z"]], 21.0)        # 12 V DC motor Ø42 (temsili, x ≤ 320)
+    mc = ana_silindir(m["x0"], m["x0"] + MC["boy"], m["y"], m["z"], "fren_ana_silindir_2_motorlu")
+    xf = m["x0"] + MC["boy"]                                                              # MC2 flanşı
+    vid = cyl([xf, m["y"], m["z"]], [m["x1"] - 30, m["y"], m["z"]], 14.0)                  # vidalı mil gövdesi
+    mot = cyl([m["x1"] - 30, m["y"], m["z"]], [m["x1"], m["y"], m["z"]], 21.0)            # 12 V DC motor Ø42 (temsili; organizatör cevabı bekleniyor)
     br = kutu([(m["x0"] + m["x1"]) / 2, 18, m["z"]], [m["x1"] - m["x0"], 6, 60]) + kutu([m["x0"] + 40, 30, m["z"]], [8, 30, 50]) + kutu([m["x1"] - 40, 30, m["z"]], [8, 30, 50])
     akt = vid + mot; akt.label = "fren_motor_vidali_mil"; akt.color = "#7c3aed"
-    br = br - cyl([m["x0"] - 5, m["y"], m["z"]], [m["x1"] - 60, m["y"], m["z"]], 20.0) - cyl([m["x1"] - 60, m["y"], m["z"]], [m["x1"] + 25, m["y"], m["z"]], 21.0)          # beşik: silindir / motor yuvası
+    br = br - cyl([m["x0"] - 5, m["y"], m["z"]], [xf, m["y"], m["z"]], MC["govde_R"]) - cyl([xf, m["y"], m["z"]], [m["x1"] + 25, m["y"], m["z"]], 21.0)          # beşik: silindir / motor yuvası
     br.label = "fren_motorlu_mc_braketi"; br.color = "#94a3b8"
     return [mc, akt, br]
 
@@ -118,13 +140,13 @@ def _hat(noktalar, ad, renk="#b91c1c"):
 def hat_yollari():
     """Fren hatlarının merkez çizgileri (ad, noktalar, renk) — CAD tüpleri ve site akış animasyonu aynı veriden."""
     out = []
-    mc1a, mc1b = (MC1_X[0] + 25, Y_MC1 - 28, Z_FREN), (MC1_X[0] + 70, Y_MC1 - 28, Z_FREN)
-    mc2a, mc2b = (MC2["x0"] + 25, MC2["y"] - 28, MC2["z"]), (MC2["x0"] + 70, MC2["y"] - 28, MC2["z"])
+    mc1a, mc1b = mc_portlari(MC1_X[0], MC1_X[1], Y_MC1, Z_FREN)          # 14 Ara: yan çıkışlar (+z)
+    mc2a, mc2b = mc_portlari(MC2["x0"], MC2["x0"] + MC["boy"], MC2["y"], MC2["z"])
     xg = MV[0] - 18                                                            # bloğun giriş yüzü
-    out.append(([mc1a, (mc1a[0], 30, Z_FREN), (mc1a[0], 30, -16), (440, 30, -16), (440, 30, 40), (xg, 30, 40)], "fren_hatlari_mc1_on", "#b91c1c"))
-    out.append(([mc1b, (mc1b[0], 36, Z_FREN), (mc1b[0], 36, -26), (447, 36, -26), (447, 36, 80), (xg, 36, 80)], "fren_hatlari_mc1_arka", "#b91c1c"))
-    out.append(([(mc2a[0], 31, MC2["z"]), (mc2a[0], 28.5, MC2["z"]), (mc2a[0], 28.5, 50), (xg, 28.5, 50)], "fren_hatlari_mc2_on", "#7c3aed"))
-    out.append(([(mc2b[0], 31, MC2["z"]), (mc2b[0], 28.5, MC2["z"]), (mc2b[0], 28.5, 72), (xg, 28.5, 72)], "fren_hatlari_mc2_arka", "#7c3aed"))
+    out.append(([mc1a, (mc1a[0], 30, mc1a[2]), (mc1a[0], 30, -16), (440, 30, -16), (440, 30, 40), (xg, 30, 40)], "fren_hatlari_mc1_on", "#b91c1c"))
+    out.append(([mc1b, (mc1b[0], 36, mc1b[2]), (mc1b[0], 36, -26), (447, 36, -26), (447, 36, 80), (xg, 36, 80)], "fren_hatlari_mc1_arka", "#b91c1c"))
+    out.append(([mc2a, (mc2a[0], 28.5, mc2a[2]), (mc2a[0], 28.5, 50), (xg, 28.5, 50)], "fren_hatlari_mc2_on", "#7c3aed"))
+    out.append(([mc2b, (mc2b[0], 28.5, mc2b[2]), (mc2b[0], 28.5, 72), (xg, 28.5, 72)], "fren_hatlari_mc2_arka", "#7c3aed"))
     for sz, k in ((1, "sol"), (-1, "sag")):                                    # ön devre: blok üstü → y=90 koridoru → kaliper üstü (esnek hortum)
         out.append(([(MV[0], 59, 40), (MV[0], 90, 40), (430, 90, 40), (430, 90, sz * 380), (500, 175, sz * 400), (549, 175, sz * 442), (549, 145, sz * 442)],
                         f"fren_hatlari_on_{k}", "#b91c1c"))

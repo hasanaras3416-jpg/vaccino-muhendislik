@@ -344,9 +344,9 @@ PARAMETRIC_REPRESENTATION_CONTEXT() REPRESENTATION_CONTEXT('2D SPACE',''
 #288 = ORIENTED_EDGE('',*,*,#289,.T.);
 #289 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~ff802127949d',#290,#292,#294
   ,.T.);
-#290 = VERTEX_POINT('v:disk_tasiyici.s_alfnki~84c824ef5254',#291);
+#290 = VERTEX_POINT('v:disk_tasiyici.s_alfnki~5e75f58a27fa',#291);
 #291 = CARTESIAN_POINT('',(476.86815416922,132.4,475.5));
-#292 = VERTEX_POINT('v:disk_tasiyici.s_alfnki~5e75f58a27fa',#293);
+#292 = VERTEX_POINT('v:disk_tasiyici.s_alfnki~84c824ef5254',#293);
 #293 = CARTESIAN_POINT('',(473.13184583077,132.4,475.5));
 #294 = SURFACE_CURVE('',#295,(#300,#311),.PCURVE_S1.);
 #295 = CIRCLE('',#296,17.5);
@@ -862,7 +862,7 @@ PARAMETRIC_REPRESENTATION_CONTEXT() REPRESENTATION_CONTEXT('2D SPACE',''
 #708 = EDGE_LOOP('',(#709,#710,#731,#759));
 #709 = ORIENTED_EDGE('',*,*,#289,.T.);
 #710 = ORIENTED_EDGE('',*,*,#711,.F.);
-#711 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~1cfe846eada8',#712,#292,#714
+#711 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~da21144a5499',#712,#292,#714
   ,.T.);
 #712 = VERTEX_POINT('v:disk_tasiyici.s_alfnki~e8a722d2f6f8',#713);
 #713 = CARTESIAN_POINT('',(473.13184583077,132.4,450.));
@@ -928,7 +928,7 @@ RATIONAL_B_SPLINE_CURVE((1.,0.5,1.,0.5,1.,0.5,1.)) REPRESENTATION_ITEM(
 PARAMETRIC_REPRESENTATION_CONTEXT() REPRESENTATION_CONTEXT('2D SPACE',''
   ) );
 #759 = ORIENTED_EDGE('',*,*,#760,.T.);
-#760 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~da21144a5499',#733,#290,#761
+#760 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~1cfe846eada8',#733,#290,#761
   ,.T.);
 #761 = SURFACE_CURVE('',#762,(#766,#772),.PCURVE_S1.);
 #762 = LINE('',#763,#764);
@@ -953,12 +953,12 @@ PARAMETRIC_REPRESENTATION_CONTEXT() REPRESENTATION_CONTEXT('2D SPACE',''
 #777 = ( GEOMETRIC_REPRESENTATION_CONTEXT(2) 
 PARAMETRIC_REPRESENTATION_CONTEXT() REPRESENTATION_CONTEXT('2D SPACE',''
   ) );
-#778 = ADVANCED_FACE('f:disk_tasiyici.s_alfnki~2ff1cd88fa05',(#779),#339
+#778 = ADVANCED_FACE('f:disk_tasiyici.s_alfnki~6c66a835da6b',(#779),#339
   ,.T.);
 #779 = FACE_BOUND('',#780,.T.);
 #780 = EDGE_LOOP('',(#781,#802,#823,#824));
 #781 = ORIENTED_EDGE('',*,*,#782,.T.);
-#782 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~1541b0537262',#712,#783,#785
+#782 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~0c0d959fa30b',#712,#783,#785
   ,.T.);
 #783 = VERTEX_POINT('v:disk_tasiyici.s_alfnki~13c77002ab8b',#784);
 #784 = CARTESIAN_POINT('',(470.,132.4,450.));
@@ -1193,13 +1193,13 @@ PARAMETRIC_REPRESENTATION_CONTEXT() REPRESENTATION_CONTEXT('2D SPACE',''
   ) );
 #964 = ORIENTED_EDGE('',*,*,#876,.T.);
 #965 = ORIENTED_EDGE('',*,*,#402,.F.);
-#966 = ADVANCED_FACE('f:disk_tasiyici.s_alfnki~6c66a835da6b',(#967),#441
+#966 = ADVANCED_FACE('f:disk_tasiyici.s_alfnki~2ff1cd88fa05',(#967),#441
   ,.T.);
 #967 = FACE_BOUND('',#968,.T.);
 #968 = EDGE_LOOP('',(#969,#970,#989,#990));
 #969 = ORIENTED_EDGE('',*,*,#923,.F.);
 #970 = ORIENTED_EDGE('',*,*,#971,.T.);
-#971 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~0c0d959fa30b',#924,#733,#972
+#971 = EDGE_CURVE('e:disk_tasiyici.s_alfnki~1541b0537262',#924,#733,#972
   ,.T.);
 #972 = SURFACE_CURVE('',#973,(#977,#983),.PCURVE_S1.);
 #973 = LINE('',#974,#975);

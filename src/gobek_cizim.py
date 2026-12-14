@@ -17,8 +17,9 @@ def sayfa(kod, boyut="A3", olcek=1.0):
               tr(f"ISIL ISLEM: {st['isil_islem']}"), tr(f"YUZEY: {st['yuzey']}"), tr(f"ISLEME: {st['islem']}; ADET {st['adet']}; KUTLE {st['kutle_kg']} kg")]
     notlar += [tr("KRITIK: " + k) for k in st["kritik"]]
     notlar += ([tr("REV C (13 Ara 2026): v11 rotil catallari, B1 rot catali, Kaz kremayeri icin kisa direksiyon kolu 113,9 mm")] if kod.startswith("VAC-GBK-PO") else [])
+    notlar += ([tr("REV D (14 Ara 2026): Wilwood PS-1 kaliper kulagi (2 delik aralik 63,5; disk merkezinden 49,1; baglama yuzu disk ortasindan 21,1), disk 4,8 mm")] if kod.startswith("VAC-GBK-PO") else [])
     notlar += ["CAM ICIN YEREL KOORDINATLI STEP ESASTIR (ORIJIN RULMAN MERKEZI, +Z DINGIL DISA).", "KESKIN KENARLAR 0,3x45 KIRILACAK."]
-    s = Sheet(boyut, scale=olcek, title=tr(p[1]).upper()[:60], part_number=kod, material=tr(st["malzeme"])[:40], revision=("C" if kod.startswith("VAC-GBK-PO") else "B"),
+    s = Sheet(boyut, scale=olcek, title=tr(p[1]).upper()[:60], part_number=kod, material=tr(st["malzeme"])[:40], revision=("D" if kod.startswith("VAC-GBK-PO") else "B"),
               general_tolerance="ISO 2768-mK", notes=notlar)
     ust, on, sag, iso = s.three_views(sh_, iso=True)
     ust.overall()
