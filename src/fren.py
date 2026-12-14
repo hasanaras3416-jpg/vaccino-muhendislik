@@ -92,7 +92,7 @@ def pot(z, ad):
     s.label = ad; s.color = "#0f172a"; return s
 
 def park_mandali():
-    s = kutu([PIV[0] - 30, 36, Z_FREN + 22], [24, 30, 6])
+    s = kutu([PIV[0] + 20, 36, Z_FREN + 22], [24, 30, 6])        # 14 Ara: pivotun arkasına (MC1 flanşı ve bağlama plakası önde)
     s.label = "park_freni_mandali"; s.color = "#64748b"; return s
 
 # ---- elektrikli hat: burun bölmesinde motorlu ana silindir #2 + mekik valf bloğu
@@ -140,13 +140,14 @@ def _hat(noktalar, ad, renk="#b91c1c"):
 def hat_yollari():
     """Fren hatlarının merkez çizgileri (ad, noktalar, renk) — CAD tüpleri ve site akış animasyonu aynı veriden."""
     out = []
-    mc1a, mc1b = mc_portlari(MC1_X[0], MC1_X[1], Y_MC1, Z_FREN)          # 14 Ara: yan çıkışlar (+z)
-    mc2a, mc2b = mc_portlari(MC2["x0"], MC2["x0"] + MC["boy"], MC2["y"], MC2["z"])
+    dis = lambda p: (p[0], p[1], p[2] + 3.0)                                  # port yüzünden 3 mm dışarı, sonra iner
+    (p1a, p1b), (p2a, p2b) = mc_portlari(MC1_X[0], MC1_X[1], Y_MC1, Z_FREN), mc_portlari(MC2["x0"], MC2["x0"] + MC["boy"], MC2["y"], MC2["z"])   # 14 Ara: yan çıkışlar (+z)
+    mc1a, mc1b, mc2a, mc2b = dis(p1a), dis(p1b), dis(p2a), dis(p2b)
     xg = MV[0] - 18                                                            # bloğun giriş yüzü
-    out.append(([mc1a, (mc1a[0], 30, mc1a[2]), (mc1a[0], 30, -16), (440, 30, -16), (440, 30, 40), (xg, 30, 40)], "fren_hatlari_mc1_on", "#b91c1c"))
-    out.append(([mc1b, (mc1b[0], 36, mc1b[2]), (mc1b[0], 36, -26), (447, 36, -26), (447, 36, 80), (xg, 36, 80)], "fren_hatlari_mc1_arka", "#b91c1c"))
-    out.append(([mc2a, (mc2a[0], 28.5, mc2a[2]), (mc2a[0], 28.5, 50), (xg, 28.5, 50)], "fren_hatlari_mc2_on", "#7c3aed"))
-    out.append(([mc2b, (mc2b[0], 28.5, mc2b[2]), (mc2b[0], 28.5, 72), (xg, 28.5, 72)], "fren_hatlari_mc2_arka", "#7c3aed"))
+    out.append(([p1a, mc1a, (mc1a[0], 30, mc1a[2]), (mc1a[0], 30, -16), (440, 30, -16), (440, 30, 40), (xg, 30, 40)], "fren_hatlari_mc1_on", "#b91c1c"))
+    out.append(([p1b, mc1b, (mc1b[0], 36, mc1b[2]), (mc1b[0], 36, -26), (447, 36, -26), (447, 36, 80), (xg, 36, 80)], "fren_hatlari_mc1_arka", "#b91c1c"))
+    out.append(([p2a, mc2a, (mc2a[0], 28.5, mc2a[2]), (mc2a[0], 28.5, 50), (xg, 28.5, 50)], "fren_hatlari_mc2_on", "#7c3aed"))
+    out.append(([p2b, mc2b, (mc2b[0], 28.5, mc2b[2]), (mc2b[0], 28.5, 72), (xg, 28.5, 72)], "fren_hatlari_mc2_arka", "#7c3aed"))
     for sz, k in ((1, "sol"), (-1, "sag")):                                    # ön devre: blok üstü → y=90 koridoru → kaliper üstü (esnek hortum)
         out.append(([(MV[0], 59, 40), (MV[0], 90, 40), (430, 90, 40), (430, 90, sz * 380), (500, 175, sz * 400), (549, 175, sz * 442), (549, 145, sz * 442)],
                         f"fren_hatlari_on_{k}", "#b91c1c"))
@@ -155,7 +156,7 @@ def hat_yollari():
     Y_ALT = -24.0
     out.append(([(MV[0], 59, 80), (MV[0], 70, 80), (510, 70, 80), (640, 70, 80), (640, 70, 270), (640, Y_ALT, 270), (2265, Y_ALT, 270)], "fren_hatlari_arka_ana", "#b91c1c"))   # iniş ön salıncak bölgesinin arkasında
     for sz, k in ((1, "sol"), (-1, "sag")):
-        yol = [(2265, Y_ALT, 270)] + ([(2265, Y_ALT, -270)] if sz < 0 else []) + [(2265, Y_ALT, sz * 330), (2340, 60, sz * 440), (2366, 115, sz * 456), (2379, 115, sz * 456)]
+        yol = [(2265, Y_ALT, 270)] + ([(2265, Y_ALT, -270)] if sz < 0 else []) + [(2265, Y_ALT, sz * 330), (2340, 60, sz * 440), (2366, 115, sz * 442), (2379, 115, sz * 442)]   # 14 Ara: PS-1 iç yüzünde biter
         out.append((yol, f"fren_hatlari_arka_{k}", "#b91c1c"))
     return out
 
