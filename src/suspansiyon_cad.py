@@ -44,7 +44,7 @@ def rot_burc_civata(re, g2=14.0, tp=8.0, b2=7.0):
     return burc, civata_takimi(re, -Y, g2 + tp, g2 + tp)
 
 def rot_basi(re, govde_ekseni):
-    """SIKAC 10 M temsili [VARSAYIM ölçüler]: gövde gözü (r12 × 13) küresel yuvalı (r9,5) + iç bilezik (küre r9, 14 geniş, Ø10,2 delik).
+    """SIKAC 10 M (14 Ara kaptan onayı; sol eşi SILKAC 10 M) — katalog ölçüleri okunamadı, [VARSAYIM ölçüler], 13° eğim teyitsiz (DEVIR/15 §1): gövde gözü (r12 × 13) küresel yuvalı (r9,5) + iç bilezik (küre r9, 14 geniş, Ø10,2 delik).
     Gövde rotla, iç bilezik cıvatayla (porya) döner; aradaki açı ara burçlarla ≥13° serbest."""
     re = np.asarray(re, float); Y = np.array([0, 1.0, 0])
     kure = lambda r: bd.Solid.make_sphere(r).moved(bd.Location(tuple(re)))

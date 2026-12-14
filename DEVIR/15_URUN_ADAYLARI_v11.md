@@ -1,10 +1,14 @@
 # 15 — Ürün adayları: rot başı, fren seti, kremayer (12 Ara 2026, Hesap A)
 
-> **Seçim kaptanındır.** Bu belge yalnız karşılaştırma verir; hiçbir ürün seçilmedi, CAD'de bu parçalar [VARSAYIM] ölçülerle temsilidir.
+> **14 Ara güncellemesi: kaptan önerilen ürünleri tasarım için onayladı** (rot başı SIKAC 10 M, kaliper PS-1, disk Ø160×4,8, tandem 260-14957; 13 Ara'da kremayer Kaz). **Sipariş verilmedi, fiyat ve stok doğrulanmadı.** Aşağıdaki aday tabloları karşılaştırma kaydı olarak kalıyor.
 > Fiyat, stok ve teslim süresi bu turda doğrulanmadı. Katalog verisi dağıtıcı sayfalarından okundu: [Ürün: kaynak]. Kaynak listesi en altta.
 > Şartlar bizim v11 geometrimizden: `out/mafsal_aci_v11.json` (12 Ara, B1/B2 sonrası) [Ölçüm, kinematik].
 
 ## 1. Rot başı (ön rot dış ucu + arka toe kolu dış ucu, ×4)
+
+> **SEÇİLDİ (14 Ara, kaptan): SKF SIKAC 10 M** (sağ dişli), sol dişli eşi **SILKAC 10 M**.
+> - **Açık iş: 13° eğim değeri bu kod için teyitsiz.** SKF ve dağıtıcı sayfaları 14 Ara'da okunamadı (RS 403, SKF ürün sayfası betikle yükleniyor, katalog PDF bağlantısı kırık). CAD modeli (`src/suspansiyon_cad.py` `rot_basi`) hâlâ [VARSAYIM] ölçülerle: gövde gözü Ø24 × 13, iç bilezik 14 geniş, Ø10,2 delik. Ürün elde ya da SKF kataloğunda: eğim α, iç bilezik B, gövde C, d2 ölçülmeli. α < 11,0° çıkarsa (ön rot dış ihtiyacı [Hesap, `out/mafsal_aci_v11.json`]) ara burç konikliği artırılır ya da yüksek açılı rot başına geçilir.
+> - Kaz kremayeri rot ucu 1/4-28 UNF; rot borusu–SIKAC (M10) arasında adaptör gerekli (açık iş, §3).
 
 **Şart (v11 B1 sonrası):** M10 cıvata, çift kesme (porya çatalı 28 mm aralık), iç bilezik ≤14 mm genişlik [model]; gereken eğim ön 10,6°, arka 8,1° (yaylanma ±25 × tam dönüş). Yüksek açılı ara burçlar (konik, 7 mm/yan) bizde CNC'de yapılır, ürüne bağlı değil. Rot gövdesine dişli bağlantı: ön rot ve arka toe kolu boru, uçlarında sağ/sol diş (toe ayarı).
 
@@ -20,6 +24,13 @@
 ## 2. Fren seti (madde 51: 4 disk, ticari disk/kaliper/ana silindir, disk ≥3 mm, bağımsız ya da X devre, en çok 2 ana silindir)
 
 **Şart:** 4 kaliper, disk Ø160 (porya kaliper kulağı mevcut), MC1 pedal + MC2 motorlu = 2 ana silindir → **her ikisi tandem olmalı** (51d bağımsız devre + 51e en çok 2 ana silindir). Mekik valf ×2 (organizatör sorusu taslakta, gönderilmedi).
+
+> **SEÇİLDİ (14 Ara, kaptan): Wilwood PS-1 ×4, disk Ø160 × 4,8 mm ×4, Wilwood compact tandem 260-14957 (7/8") ×2.** CAD'e işlendi (`src/gobek.py` `kaliper`, `PS1`; `src/fren.py` `MC`), hesap `elektrik/hesap_fren_v11.py` → `out/fren_v11.json`.
+> - **PS-1 katalog ölçüleri [Ürün: Wilwood FL40, rev 01-12-15]:** piston 1,00" (120-5453 RH / 120-5456 LH; 1/8-27 NPT giriş, Ø8,1 kulak deliği) ya da 1,12" (120-8373 / 120-8374; M10×1,25 giriş, M8×1,25 dişli kulak). Disk çapı 6–9", genişlik 0,15–0,20" (çizimde 0,19" = 4,8). Bağlantı 2 kulak, aralık 2,50" (63,5), kulak 0,41" (10,4), boss Ø0,80" (20,3), bağlama yüzü disk ortasından 0,83" (21,1), delik çizgisi D1 = disk yarıçapı − 1,22" (30,9) → Ø160'ta 49,1. Boy 3,79" (96,3), dış yarıçap disk + 24,5. Balata 150-4091, 2,66 × 1,00 × 0,30" (67,6 × 25,4 × 7,6), üstü disk dış çapıyla hizalı. Kütle 0,93 lb (0,42 kg).
+> - **Öneri (fren dengesi, [Hesap]):** ön 1,12" (120-8373/74), arka 1,00" (120-5453/56). Tandem iki devreye aynı basıncı verir; dört kaliper aynı olursa kurulu dağılım %50 ön, 0,8 g'de ideal %60 → arka 0,74 g'de kilitlenir. Ön 1,12 / arka 1,00 ile %55,6 ön, arka kilit 0,81 g (μ lastik 0,9 [VARSAYIM]). Piston çapı seçimi de sipariş öncesi kaptan onayına açık.
+> - **260-14957 [Ürün: Wilwood FL467, rev 05-30-2025]:** 7/8" (alan 3,88 cm²), strok 1,10" (27,9), flanştan boy 6,55" (166,4), bore ekseninden yükseklik 3,03" (77,0), oval delikli flanş cıvata aralığı 3,22–3,40" (81,8–86,4), her devrede iki çıkış (iki yandan), entegre rezervuar, itme çubuklu. Siyah: 260-14957-BK, krom: -P. Aile kütlesi ≈3 lb. **Katalogda olmayan** (gövde çapı, rezervuar genişliği/boyu, flanş dış ölçüsü, çıkış dişi) CAD'de [VARSAYIM]; ürün gelince ölçülecek.
+> - **Pedal oranı 4:1 → 5,5:1** (7/8" ile). 0,8 g'de hat 41,6 bar, MC itmesi 1,61 kN, ayak ≈293 N; 0,3 g'de ≈110 N; park (%20 eğim) ≈72 N. MC strok ihtiyacı ≈8 / 27,9 mm, pedal yolu ≈44 mm [Hesap; balata boşluğu ve hortum genleşmesi VARSAYIM].
+> - MC2 aktüatörü 0,8 g için ≈1,6 kN itme ister (5/8" ile ≈1,0 kN idi). Aktüatör ve mekik valf organizatör cevabını bekliyor; organizatör sorusu taslak, gönderilmedi.
 
 ### 2a. Kaliper (×4)
 | Aday | Piston | Disk | Kütle | Bağlantı | Not |
