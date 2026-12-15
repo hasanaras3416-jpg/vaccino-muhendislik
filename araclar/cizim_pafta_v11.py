@@ -16,7 +16,10 @@ def kutu(desen):
     S = [p for p in P if any(fnmatch.fnmatch(p["ad"], d) for d in desen)]
     mn = np.min([p["min"] for p in S], 0); mx = np.max([p["max"] for p in S], 0); return mn, mx
 
-def pafta(set_ad, baslik, no, desen, notlar, ek_olculer):
+import os
+SETLER_ = os.environ.get("CIZIM_SET", "genel,sase").split(",")
+def pafta(set_ad, baslik, no, desen, notlar, ek_olculer, rev="A", tarih="12.12.2026"):
+    if set_ad not in SETLER_: return None
     mn, mx = kutu(desen)
     fig = plt.figure(figsize=(420 / 25.4, 297 / 25.4), dpi=200); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 420); ax.set_ylim(0, 297); ax.axis("off")
     ax.add_patch(plt.Rectangle((10, 10), 400, 277, fill=False, lw=1.2))
@@ -58,11 +61,11 @@ def pafta(set_ad, baslik, no, desen, notlar, ek_olculer):
     for yy in (by + 12, by + 24): ax.plot([bx, bx + bw], [yy, yy], lw=0.5, color="k")
     ax.plot([bx + 100, bx + 100], [by, by + 24], lw=0.5, color="k")
     ax.text(bx + 3, by + 30, baslik, fontsize=10, fontweight="bold", va="center")
-    ax.text(bx + 3, by + 18, f"NO: {no}    REV: A    ÖLÇEK: 1:{OL:.0f}", fontsize=7.5, va="center")
+    ax.text(bx + 3, by + 18, f"NO: {no}    REV: {rev}    ÖLÇEK: 1:{OL:.0f}", fontsize=7.5, va="center")
     ax.text(bx + 103, by + 18, "ÜÇÜNCÜ AÇI · mm", fontsize=7.5, va="center")
-    ax.text(bx + 3, by + 6, "OİB VACCİNO · 12.12.2026 · KAYNAK: v11 CAD (GLB)", fontsize=7, va="center")
+    ax.text(bx + 3, by + 6, f"OİB VACCİNO · {tarih} · KAYNAK: v11 CAD (GLB)", fontsize=7, va="center")
     ax.text(bx + 103, by + 6, "ISO 2768-m", fontsize=7.5, va="center")
-    for i, n in enumerate(notlar): ax.text(14, 44 - i * 4.2, f"{i + 1}. {n}", fontsize=6.6, va="center")
+    for i, n in enumerate(notlar): ax.text(14, 47 - i * 3.6, f"{i + 1}. {n}", fontsize=6.0, va="center")
     p = OUT / f"{no}_{set_ad}.png"; fig.savefig(p, dpi=200); fig.savefig(OUT / f"{no}_{set_ad}.pdf"); plt.close(fig)
     Image.open(p).rotate(90, expand=True).save(OUT / f"{no}_{set_ad}_dikey.png"); return p
 
@@ -76,4 +79,24 @@ pafta("genel", "VACCINO v11 — GENEL GÖRÜNÜŞ (KABUKSUZ)", "VCN-v11-000", GE
        "Kabuklu araç [Ölçüm, mesh_kural_v11]: 3239,6 × 1222 × 1210 (LiDAR dahil).",
        "Teker merkezleri: X 475 / 2475, Z ±540. Michelin 95/80 R16 (Ø558).",
        "Şase v4 (6061-T6 Ø30×2); ön köşe v11 (GE 10 E rotil, porya çatalı); arka süspansiyon v5. Salıncaklar borulu (12 Ara düzeltmesi)."], [dingil_iz])
+def sase_ek(yan, ust, on, olcu):
+    olcu(yan(2475, -164), yan(475, -164), -17, "TEKER MERKEZLERİ 2000")
+    import matplotlib.pyplot as plt_
+    ax_ = plt_.gca()
+    for (px, py) in (yan(2680, 722), ust(2680, 0)):                 # 46h detay işareti
+        ax_.add_patch(plt_.Circle((px, py), 5.5 if (px, py) == yan(2680, 722) else 0, fill=False, lw=0.8, color="k"))
+    (ux0, uy0), (ux1, uy1) = ust(2680, 225), ust(2680, -225)
+    ax_.add_patch(plt_.Rectangle((min(ux0, ux1) - 3, min(uy0, uy1) - 2), abs(ux1 - ux0) + 6, abs(uy1 - uy0) + 4, fill=False, lw=0.8, ls="--", color="k"))
+    px, py = yan(2680, 722); ax_.annotate("DETAY A: 46h SÖKÜLEBİLİR BORU\n(SAYFA 2–3)", (px, py), (px - 30, py + 14), fontsize=6.5, arrowprops=dict(arrowstyle="-", lw=0.5))
+    ax_.text(min(ux0, ux1) - 3, max(uy0, uy1) + 3, "A", fontsize=7, fontweight="bold")
+pafta("sase", "KAYNAKLI ŞASE v4 (46h REV B)", "VCN-v8-100", ["B[0-9]*", "salincak_kulagi*", "amortisor_ust_braketi*", "P2_*", "sase_46h_*", "civata_M8_46h*"],
+      ["Malzeme EN AW-6061-T6 boru Ø30×2; kesim listesi export/kesim_listesi_v32.csv + export/kesim_46h_ek.csv, düğümler out/v4_graph.json.",
+       "TIG kaynak; tasarım kaynaklı akma 103 MPa ile yapıldı. Köşebent 3 mm, uçlar R≥10.",
+       "Hardpoint toleransı ±1,5 mm; köşegen farkı ≤3 mm. Penetrant muayenesi.",
+       "Salıncak kulakları, amortisör üst braketleri ve motor kulakları dahil gösterildi.",
+       "REV B (15.12.2026), madde 46h: B066 (düğüm 33–35, x 2680, y 722) KAYNAKLANMAZ; yerine sökülebilir boru (DETAY A, sayfa 2–3).",
+       "DETAY A: düğüm 33/35'e Ø30×2 manşon 15 mm + Ø64×6 sabit flanş; sökülür Ø30×2 boru 396 + 2× Ø64×6 flanş; 4× M8×30 10.9 + nyloc.",
+       "Kaynak sırası: sökülebilir boru cıvatalı takılıyken manşonlar düğüme puntalanır (eksen hizası), sonra tam kaynak; flanş yüzü düzlemselliği 0,1.",
+       "Şase FEM (src/fem_46h.py): boru sökülü 3 g SF 1,32, takılı 1,31; burulma −%5,5 (sökülü). Bagaj kabı (5754, 1 mm) ayrı paftasız, kesim listesinde."],
+      [sase_ek], rev="B", tarih="15.12.2026")
 print("ok")

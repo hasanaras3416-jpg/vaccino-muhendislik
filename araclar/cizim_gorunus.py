@@ -12,8 +12,10 @@ B = lambda X, Y, Z: Vector((-X / 1000.0, Z / 1000.0, (Y + 164.0) / 1000.0))
 SETLER = {
     "genel": (["B[0-9]*", "*salincak_*", "coilover*", "jant*", "lastik*", "porya*", "kollu_merkez*", "motor_diferansiyel*", "kremayer*", "toe_kolu*",
                "rot_*", "rotil_*", "direksiyon*", "koltuk*", "*saci*", "fren_diski*", "kaliper*", "aku_*", "semg4_kutu*", "P1_*", "P5_*", "P6_*", "P7_*", "P8_*"], []),
-    "sase": (["B[0-9]*", "salincak_kulagi*", "amortisor_ust_braketi*", "P2_*"], []),
+    "sase": (["B[0-9]*", "salincak_kulagi*", "amortisor_ust_braketi*", "P2_*", "sase_46h_*", "civata_M8_46h*"], []),   # 15 Ara: 46h sökülebilir boru (Rev B)
 }
+import os
+if os.environ.get("CIZIM_SET"): SETLER = {k: v for k, v in SETLER.items() if k in os.environ["CIZIM_SET"].split(",")}
 GORUNUS = {  # ad: (kamera konumu, dönüş (derece), çözünürlük)
     "yan": ((-1.485, -10.0, 0.65), (90, 0, 0), (3700, 1400)),
     "ust": ((-1.485, 0.0, 10.0), (0, 0, 0), (3700, 1400)),
