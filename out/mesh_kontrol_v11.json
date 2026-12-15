@@ -1,6 +1,6 @@
 {
  "not_": "Mesh tabanlı (yaklaşık). Çakışma: manifold kesişim hacmi >50 mm³; 0,5–50 mm³ arası 'temas' (yapıştırma/cıvata yüzleri ve mesh yuvarlaması). Boşta: yüzey örnekleri arası en küçük uzaklık ≤1.5+2 mm olan parçalar bağlı; ana bileşen dışında kalanlar listelenir.",
- "parca_sayisi": 581,
+ "parca_sayisi": 595,
  "kapali_olmayan_mesh": [
   "far_sag_yuva_ceperi",
   "far_sol_yuva_ceperi",
@@ -8,8 +8,8 @@
   "fren_hatlari_mc1_on",
   "hava_girisi_sol_yuva_ceperi",
   "izgara_yuva_ceperi",
-  "koltuk_pfd/Document.2_5683b9",
-  "koltuk_pfd/Document.2_ad7787",
+  "koltuk_pfd/Document.2_879fcb",
+  "koltuk_pfd/Document.2_d3ba01",
   "sase/B097_D15",
   "sase/B098_D15",
   "surucu_Emblem",
@@ -29,23 +29,23 @@
  "cakisma_sayisi": 81,
  "cakismalar": [
   {
-   "a": "koltuk_pfd/Document.1_c3023e",
-   "b": "koltuk_pfd/Document.2_d7683e",
+   "a": "koltuk_pfd/Document.1_a656fb",
+   "b": "koltuk_pfd/Document.2_9b9bfb",
    "hacim_mm3": 124551.5
   },
   {
-   "a": "koltuk_pfd/Document.1_c3023e",
-   "b": "koltuk_pfd/Document.1_c64048",
+   "a": "koltuk_pfd/Document.1_a519c5",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 40221.9
   },
   {
    "a": "kemer_kulagi_bacak",
-   "b": "koltuk_pfd/Document.1_c3023e",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 5930.6
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.1_c3023e",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 4163.3
   },
   {
@@ -75,7 +75,7 @@
   },
   {
    "a": "kemer_toka_doner_kilit",
-   "b": "koltuk_pfd/Document.1_c3023e",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 2040.0
   },
   {
@@ -85,12 +85,12 @@
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_c3023e",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 1664.1
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_c3023e",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 1331.7
   },
   {
@@ -165,12 +165,12 @@
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_fed5a4",
+   "b": "koltuk_pfd/Document.1_29e233",
    "hacim_mm3": 547.3
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_fed5a4",
+   "b": "koltuk_pfd/Document.1_29e233",
    "hacim_mm3": 547.1
   },
   {
@@ -204,8 +204,8 @@
    "hacim_mm3": 430.5
   },
   {
-   "a": "koltuk_pfd/Document.1_2b35df",
-   "b": "koltuk_pfd/Document.1_c3023e",
+   "a": "koltuk_pfd/Document.1_167221",
+   "b": "koltuk_pfd/Document.1_a656fb",
    "hacim_mm3": 419.7
   },
   {
@@ -215,7 +215,7 @@
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.2_d7683e",
+   "b": "koltuk_pfd/Document.2_9b9bfb",
    "hacim_mm3": 369.8
   },
   {
@@ -339,8 +339,8 @@
    "hacim_mm3": 125.2
   },
   {
-   "a": "koltuk_pfd/Document.1_2b35df",
-   "b": "koltuk_pfd/Document.1_c64048",
+   "a": "koltuk_pfd/Document.1_167221",
+   "b": "koltuk_pfd/Document.1_a519c5",
    "hacim_mm3": 114.9
   },
   {
@@ -394,8 +394,8 @@
    "hacim_mm3": 76.4
   },
   {
-   "a": "koltuk_pfd/Document.1_c64048",
-   "b": "koltuk_pfd/Document.1_fed5a4",
+   "a": "koltuk_pfd/Document.1_29e233",
+   "b": "koltuk_pfd/Document.1_a519c5",
    "hacim_mm3": 72.7
   },
   {
@@ -434,7 +434,7 @@
    "hacim_mm3": 50.2
   }
  ],
- "temas_sayisi": 364,
+ "temas_sayisi": 366,
  "temaslar": [
   {
    "a": "KM6_MB6_kilit_somunu_on",
@@ -837,6 +837,11 @@
    "hacim_mm3": 45.2
   },
   {
+   "a": "direksiyon_kardan_mafsal",
+   "b": "kremayer_pinyon_govdesi",
+   "hacim_mm3": 3.3
+  },
+  {
    "a": "direksiyon_kolon_yatagi",
    "b": "sase/B017_mevcut",
    "hacim_mm3": 5.5
@@ -1072,34 +1077,39 @@
    "hacim_mm3": 0.9
   },
   {
-   "a": "koltuk_pfd/Document.1_40271b",
-   "b": "koltuk_pfd/Document.1_fed5a4",
+   "a": "koltuk_pfd/Document.1_29e233",
+   "b": "koltuk_pfd/Document.1_c402f7",
    "hacim_mm3": 3.9
   },
   {
-   "a": "koltuk_pfd/Document.1_fed5a4",
-   "b": "koltuk_pfd/Document.2_d7683e",
+   "a": "koltuk_pfd/Document.1_29e233",
+   "b": "koltuk_pfd/Document.2_9b9bfb",
    "hacim_mm3": 1.8
   },
   {
    "a": "kremayer_braketi_sag",
    "b": "kremayer_merkez_girisli",
-   "hacim_mm3": 13.9
+   "hacim_mm3": 24.9
   },
   {
    "a": "kremayer_braketi_sag",
    "b": "sase/B104_D10a",
-   "hacim_mm3": 5.2
+   "hacim_mm3": 5.6
   },
   {
    "a": "kremayer_braketi_sol",
    "b": "kremayer_merkez_girisli",
-   "hacim_mm3": 13.9
+   "hacim_mm3": 24.9
   },
   {
    "a": "kremayer_braketi_sol",
    "b": "sase/B103_D10a",
-   "hacim_mm3": 7.6
+   "hacim_mm3": 4.4
+  },
+  {
+   "a": "kremayer_merkez_girisli",
+   "b": "kremayer_pinyon_govdesi",
+   "hacim_mm3": 1.2
   },
   {
    "a": "rotil_GE10E_dis_bilezik_alt_on_sag",
@@ -2258,7 +2268,7 @@
   }
  ],
  "bilesen_sayisi": 1,
- "ana_bilesen": 581,
+ "ana_bilesen": 595,
  "bosta_adaylari": [],
- "sure_s": 28
+ "sure_s": 36
 }
