@@ -28,7 +28,8 @@ Eski v8 paftaları:
 | Dosya | Açıklama | v10/v11 için durum |
 |---|---|---|
 | `rapor/plan/cizim/VCN-v8-000_genel.pdf` | Genel görünüş, A3, 3 görünüş + ana ölçüler | **Eski, yerine VCN-v11-000:** v10'da kabuk profili değişti (kaput–ön cam). Ana ölçüler ancak yakın: 3240 × 1222 × 1210. |
-| `rapor/plan/cizim/VCN-v8-100_sase.pdf` | Şase (6061 Ø30×2 kafes), A3 | Şase v4. **46h (A1) sonrası eksik:** B066 artık iki flanşlı sökülebilir boru; pafta bunu göstermiyor. Ek kesim listesi `export/kesim_46h_ek.csv`. Kaynak öncesi güncellenmeli |
+| `rapor/plan/cizim/VCN-v8-100_sase.pdf` | Şase (6061 Ø30×2 kafes), A3, **3 sayfa**: genel görünüş (v11 CAD) + 46h sökülebilir boru + sabit manşon/flanş | **Rev B (15 Ara), kaynakçıya verilebilir:** B066 kaynaklanmaz; manşon 15 + Ø64×6 flanş, boru 396, 4× M8×30 10.9, kaynak sırası (takılı halde puntalama), flanş düzlemselliği 0,1, eşleşmeli delik. Kesim: `kesim_listesi_v32.csv` + `kesim_46h_ek.csv`. Üretici: `araclar/cizim_gorunus.py` (CIZIM_SET=sase) + `cizim_pafta_v11.py` + `sase_46h_cizim.py` |
+| `rapor/plan/cizim/VCN-v11-410_rot_ic_adaptor.pdf` | Rot iç uç adaptörü 1/4-28 UNF ↔ M10×1,25 SOL, A3 2:1, torna | **Rev A (15 Ara).** 42CrMo4 +QT SW17 × 44; Kaz çatalı + 1/4" rot başı ile rot arasında. **Dikkat:** Kaz iç mafsal konumu tasarım TRi'ye uymuyor (DEVIR/15 §3); adaptör her iki çözümde de kullanılır, rot boyu karara bağlı |
 | `rapor/plan/cizim/VCN-v8-210_alt_salincak_on_sol.pdf` | Ön sol alt salıncak | **GEÇERSİZ (yerine VCN-v11-210):** hatalı modelden çıktığı için yalnız 31×30 mm'lik çatalı gösteriyor (7 Ara'da fark edilmedi). Kullanmayın |
 | `rapor/plan/cizim/VCN-v8-220_ust_salincak_on_sol.pdf` | Ön sol üst salıncak | Eski, yerine VCN-v11-220 Rev B |
 | `rapor/plan/cizim/VCN-v8-510_P1_asma_plaka_sag.pdf` | Motor asma plakası (sağ) | **Taslak:** motor delik çemberi (PCD62) ölçülmeden kesilmeyecek |

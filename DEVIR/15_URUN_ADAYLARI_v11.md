@@ -65,6 +65,14 @@
 > - **Kremayer uç mafsalı (iç rot mafsalı) en az 16,7° sapma vermeli** [Hesap, `out/mafsal_aci_v11.json` rot_ic: +25 mm yaylanma, tam dönüş]. Hazır uç bunu vermiyorsa yüksek açılı rot başı ya da ara burç.
 > - Kullanılabilir strok ≥ 80,5 mm (±40,27; her uçta 1 mm stoper payı) [VARSAYIM pay].
 > - Rot ucu dişi 1/4-28 UNF (Kaz) → rot ve SIKAC 10 M (M10) arasında adaptör ya da uygun rot başı seçimi.
+> - **15 Ara — adaptör tasarlandı ve Kaz ölçüleri okundu.**
+>   - [Ürün: Kaz ETG-0215.A.00, ETG-0234.C.00, kaztechnologies.com/steering-rack]: kremayer uçları **dişi** 1/4-28 ("internal threaded rack extensions"), uç yüzleri arası **15,225" (386,7 mm)**, Ø0,875 uzatma; kremayerle Al çatal (yarık 0,50", delik Ø0,328", pim merkezi taban yüzünden 0,80") + 1/4" top hat + cıvata gelir; 3 lb.
+>   - İç mafsal: çatal pimi dikey konursa 16,7°'nin yatay kısmı (13,4°) pim etrafında serbest; rot başına düşey **10,05°** kalır [Hesap]. 1/4" rot başı (erkek 1/4-28 sap) ≥ ±10,1° düşey sapma vermeli (top hat ile).
+>   - Adaptör **VCN-v11-410** (`src/rot_adaptor.py`): 42CrMo4 +QT SW17 × 44, dişi 1/4-28 UNF sağ | dişi M10×1,25 SOL; rot Ø14 iç uç M10 sol, dış uç M10 sağ → SIKAC: rot döndürülerek toe ayarı (2,5 mm/tur). 2,1 kN'da adaptör 11 MPa, 1/4-28 sap 90 MPa [Hesap].
+>   - **BULGU (kaptan kararı gerekiyor):** Kaz ile iç mafsal merkezi z ≈ ±213,7'ye gelir; tasarım TRi ±333 → **her yanda 119 mm eksik** (`out/kaz_tri_uyum.json`). 13 Ara karşılaştırması yalnız stroku karşılaştırmıştı, kremayer boyu kontrol edilmemişti (benim hatam).
+>     - TRi'yi Kaz'ın doğal konumuna almak: bump steer ±0,24°'ye çıkar (hedef 0,15 [VARSAYIM]; şimdi 0,05), en iyi y ≈ 86–87, x etkisiz; rot ≈ 340 mm; Ackermann ve dönüş yarıçapı yeniden hesaplanmalı.
+>     - TRi ±333'te kalıp 1/4-28'e vidalı ≈119 mm uzatma: 2,1 kN'da ≈75 N·m eğilme → **yapısal olarak olmaz**.
+>     - Diğer yollar: uzatmayı ikinci yatakla taşıyan özel kremayer gövdesi / daha uzun kremayer; ya da iç salıncak pivotlarını yeniden çözüp TRi'yi kısa rotla uyumlu yapmak (büyük değişiklik).
 > - Kötüye kullanım yükü: rot / kremayer ≈2,1 kN (simite 250 N [VARSAYIM]); rot başı ve kremayer kapasitesi bundan büyük olmalı.
 > - Rot dış ucu (SIKAC 10 M sınıfı) ≥ 11,0° (sınır 13° [VARSAYIM]).
 

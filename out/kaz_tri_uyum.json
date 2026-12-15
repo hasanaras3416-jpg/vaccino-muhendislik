@@ -1,0 +1,164 @@
+{
+ "aciklama": "15 Ara [Hesap]: Kaz kremayeri gerçek boyu ile iç mafsal (çatal pimi) konumu. Kaynak: Kaz ETG-0215.A.00 (uç yüzleri arası 15,225\" = 386,7 mm, uçlar dişi 1/4-28), ETG-0234.C.00 çatal (pim merkezi taban yüzünden 0,80\" = 20,3 mm). Kremayer araç ortasında varsayıldı.",
+ "kaz_pim_z_mm": 213.7,
+ "tasarim_TRi_z_mm": 333.0,
+ "fark_her_yan_mm": 119.3,
+ "bump_steer_tasarim_TRi": {
+  "-25": -0.008,
+  "-12": 0.003,
+  "+12": -0.019,
+  "+25": -0.054
+ },
+ "bump_steer_hedef_derece": 0.15,
+ "kaz_dogal_TRi_izgara": [
+  {
+   "TRi_x": 330.0,
+   "TRi_y": 82.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.427,
+    "-12": 0.153,
+    "+12": -0.034,
+    "+25": 0.051
+   },
+   "maks": 0.427
+  },
+  {
+   "TRi_x": 330.0,
+   "TRi_y": 85.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.31,
+    "-12": 0.095,
+    "+12": 0.024,
+    "+25": 0.168
+   },
+   "maks": 0.31
+  },
+  {
+   "TRi_x": 330.0,
+   "TRi_y": 88.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.192,
+    "-12": 0.036,
+    "+12": 0.083,
+    "+25": 0.286
+   },
+   "maks": 0.286
+  },
+  {
+   "TRi_x": 350.4,
+   "TRi_y": 82.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.44,
+    "-12": 0.158,
+    "+12": -0.035,
+    "+25": 0.052
+   },
+   "maks": 0.44
+  },
+  {
+   "TRi_x": 350.4,
+   "TRi_y": 85.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.319,
+    "-12": 0.097,
+    "+12": 0.025,
+    "+25": 0.173
+   },
+   "maks": 0.319
+  },
+  {
+   "TRi_x": 350.4,
+   "TRi_y": 88.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.198,
+    "-12": 0.037,
+    "+12": 0.085,
+    "+25": 0.294
+   },
+   "maks": 0.294
+  },
+  {
+   "TRi_x": 370.0,
+   "TRi_y": 82.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.452,
+    "-12": 0.162,
+    "+12": -0.036,
+    "+25": 0.054
+   },
+   "maks": 0.452
+  },
+  {
+   "TRi_x": 370.0,
+   "TRi_y": 85.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.328,
+    "-12": 0.1,
+    "+12": 0.026,
+    "+25": 0.178
+   },
+   "maks": 0.328
+  },
+  {
+   "TRi_x": 370.0,
+   "TRi_y": 88.0,
+   "TRi_z": 213.7,
+   "bump_steer_derece": {
+    "-25": 0.204,
+    "-12": 0.038,
+    "+12": 0.088,
+    "+25": 0.302
+   },
+   "maks": 0.302
+  }
+ ],
+ "en_iyi": {
+  "TRi_x": 330.0,
+  "TRi_y": 88.0,
+  "TRi_z": 213.7,
+  "bump_steer_derece": {
+   "-25": 0.192,
+   "-12": 0.036,
+   "+12": 0.083,
+   "+25": 0.286
+  },
+  "maks": 0.286
+ },
+ "ic_mafsal_bilesenleri": {
+  "toplam_derece": 16.71,
+  "dikey_pim_etrafinda_serbest_yatay": 13.38,
+  "rot_basina_kalan_dusey": 10.05
+ },
+ "uzatma_secenegi_not": "TRi ±333 için kremayer ucundan ≈119 mm uzatma gerekir; 2,1 kN'da rot açısı (≤13,4° yatay, ≤10° düşey) ≈0,6 kN yanal kuvvet × ≈119 mm ≈ 75 N·m eğilme → 1/4-28 diş dibinde GPa mertebesi gerilme; 1/4-28'e vidalı uzatma yapısal olarak olmaz.",
+ "y_taramasi_x350": {
+  "85": {
+   "-25": 0.319,
+   "+25": 0.173
+  },
+  "87": {
+   "-25": 0.238,
+   "+25": 0.254
+  },
+  "89": {
+   "-25": 0.158,
+   "+25": 0.334
+  },
+  "91.1": {
+   "-25": 0.073,
+   "+25": 0.419
+  },
+  "93": {
+   "-25": -0.004,
+   "+25": 0.496
+  }
+ },
+ "sonuc": "Kaz doğal konumunda (z 213,7) bump steer en iyi y ≈ 86–87'de ≈ ±0,24° (hedef 0,15 [VARSAYIM]); x etkisiz. Eğri parabolik: yükseklik yalnız eğimi değiştirir, eğrilik rot boyundan gelir."
+}
