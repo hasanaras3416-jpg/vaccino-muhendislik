@@ -41,14 +41,14 @@
 
 **Ölçüler [Ölçüm, mesh_kural_v11]:** 3239,6 × 1222 × 1210 mm · iz 1080 · dingil 2000 · yerden 114 mm.
 
-## Kontroller (14 Ara akşam zinciri, PS-1 1,12" ×4 + 260-14957 + oransal valf; `araclar/v11_zincir.sh`)
+## Kontroller (15 Ara zinciri 10: Kaz iç mafsalı gerçek konumda, TRi z ±213,7 / x 330, çatal + rot başı + adaptör; `araclar/v11_zincir.sh`)
 | Kontrol | Sonuç |
 |---|---|
-| Boşta parça | 0 (581 parça, tek bileşen) [Ölçüm, mesh] |
+| Boşta parça | 0 (595 parça, tek bileşen) [Ölçüm, mesh] |
 | Çakışma | 81 mesh çifti → B-rep doğrulamasında 2 gerçek: omuz kemeri ↔ D8 borusu 192 mm³ (×2, bilinçli sarma, v10’dan beri). Difüzör kanatçığı ve menteşe–kabuk çiftleri mesh artığı (B-rep 0) [Ölçüm, CAD] |
 | Şartname | 45 a–h, 26b, 46b/d/h/j, 48b, 50g ✓ (46h: B066 sökülünce 500×400×200 kutu ve yukarı çıkış yolu açık) [Ölçüm, mesh] |
-| Mafsal açıları | ön rotil 5,7 / 6,7° ✓, rot başı dış 11,0°, rot iç 16,7°, coilover gözleri ≤1,4°, bump steer 0,05° (`out/mafsal_aci_v11.json`) |
-| Ön köşe taraması | 110 poz (yaylanma × direksiyon, Kaz stroku, PS-1 kaliperli) 0 çakışma (`out/kose_tarama_v11.json`) |
+| Mafsal açıları | ön rotil 5,7 / 6,7° ✓, rot başı dış (SIKAC) 8,08°, rot iç 14,13° (çatal pimi dikey; rot başına düşey ≈10°), coilover gözleri ≤1,4°, bump steer ±0,239° (kaptan kararıyla kabul ≤0,25) (`out/mafsal_aci_v11.json`) |
+| Ön köşe taraması | 110 poz (yaylanma × direksiyon, Kaz stroku, PS-1 kaliperli, Kaz çatalı + adaptörlü rot) 0 çakışma (`out/kose_tarama_v11.json`) |
 | Parça hacmi | salıncaklar tek katı, hacim kontrolü ✓ (`out/parca_hacim_v11.json`) |
 | Bilinen | Kemer bacak kulağı ↔ koltuk modeli alt çerçevesi 5930 mm³ (mesh): koltuk ürünü/montajı belli olunca kulak konumu teyit edilecek |
 
@@ -56,7 +56,7 @@
 - Büyük kabuk ve cam parçaları **dış yüzey + kenar şeridi** olarak yazıldı (3 mm et STEP'te yok, `DEVIR/07` madde 12).
 - Kabuğa değen bağlantı/trim parçaları kabuğun ofsetsiz yaklaşık hacmine göre kırpıldı (≤~1,3 mm fark).
 - Temsili (ürün seçilmemiş) parçalar [VARSAYIM]: MC2 aktüatörü ve mekik valf, fren hatları, elektronik kutuları, motor bağlantı deliği, kremayer, rot başları, menteşe/kilit/Dzus. Ürün adayları: `DEVIR/14` §D. Üretim durumu: `DEVIR/13_URETIM_HAZIRLIK_v11.md`.
-- Kaliper ve ana silindir katalog ölçülerinden modellendi (katalogda olmayan ölçüler [VARSAYIM]); rot başı ve kremayer modeli hâlâ temsili ölçülü. Ürünler: `DEVIR/15_URUN_ADAYLARI_v11.md`.
+- Kaliper ve ana silindir katalog ölçülerinden modellendi (katalogda olmayan ölçüler [VARSAYIM]); Kaz kremayeri ve çatalı ürün resimlerinden (ETG-0215/0234; gövde çapı ve çatal düzlükleri [VARSAYIM]); rot başları hâlâ temsili ölçülü. Ürünler: `DEVIR/15_URUN_ADAYLARI_v11.md`.
 
 ## Paftalar
-`rapor/plan/cizim/VCN-v11-000_genel.pdf` (genel görünüş), `VCN-v11-210` / `-220` (ön alt / üst salıncak, **Rev B, imalat**).
+`rapor/plan/cizim/VCN-v11-000_genel.pdf` (genel görünüş), `VCN-v11-210` / `-220` (ön alt / üst salıncak, **Rev B, imalat**), `VCN-v8-100` şase **Rev B** (3 sayfa, 46h), `VCN-v11-410` rot iç adaptörü, `VCN-v11-420` rot çubuğu. Dizin: `cizim/GUNCEL_CIZIMLER.md`.
