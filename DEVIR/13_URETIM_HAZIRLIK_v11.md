@@ -74,14 +74,14 @@ Yaylanma −25…+25 mm (2,5 mm adım) × kremayer −54,2…+47,6 mm (tam dön�
 | **Ön dış rotil alt (v11)** | GE 10 E, cıvata kingpin | **5,77°** | 12° | ✓ |
 | **Ön dış rotil üst (v11)** | GE 10 E, cıvata kingpin | **6,76°** | 12° | ✓ |
 | (v10 ön dış rotil, karşılaştırma) | GE 10 E, cıvata x | 24,54° | 12° | ✗ (artık kullanılmıyor) |
-| Ön rot başı (dış, B1 sonrası) | SKF SIKAC 10 M (14 Ara seçildi) | 11,0° (Kaz) | 13° [VARSAYIM, katalogdan teyit açık] | ✓ (pay 2,0°) |
-| Ön rot iç (kremayer) | eksenel mafsal | 13,23° (B1 sonrası) | ürün seçilmedi | ürün şartı ≥13,3° |
+| Ön rot başı (dış, B1 sonrası) | SKF SIKAC 10 M (14 Ara seçildi) | **8,08°** (15 Ara, Kaz iç mafsalı; önce 11,0°) | 13° [VARSAYIM, katalogdan teyit açık] | ✓ (pay 4,9°) |
+| Ön rot iç (Kaz çatalı + 1/4" rot başı) | çatal pimi dikey | 14,13° toplam (yatayı pimde serbest; rot başına düşey ≈10°) | rot başı ürünü seçilmedi | ürün şartı ≥ ±10,1° düşey |
 | Ön coilover gözleri | seçilmedi | B2 sonrası 0,42 / 0,54° (cıvata coilover'a dik; önce x yönünde 6,05°) | — | ✓ |
 | Arka iç pivotlar | GE 10 E | 0,00° | 12° | ✓ |
 | Arka dış rotiller | GE 10 E, cıvata x | 0,56° | 12° | ✓ |
 | **Arka coilover gözleri** | seçilmedi | B2 sonrası 1,36 / 1,22° (önce 17,14°) | — | ✓ |
 | Arka toe kolu dış / iç | SIKAC 10 M sınıfı | 8,06° / 0,01° (B1 sonrası) | 13° | ✓ |
-| **Bump steer (gerçek göz konumu)** | — | B1 sonrası ±0,001° (önce ön ±0,60°, arka ±0,55°) | hedef ≤0,15° [VARSAYIM] | ✓ |
+| **Bump steer (gerçek göz konumu)** | — | **15 Ara (Kaz iç mafsalı): ön ±0,239°** (B1 sonrası ±0,05°); arka ±0,001° | hedef ≤0,15° [VARSAYIM] | ön: kaptan kararıyla kabul (≤0,25) |
 
 ## 4. Hesaplar ve FEA / FEM
 | Kontrol | Sonuç | Kaynak |

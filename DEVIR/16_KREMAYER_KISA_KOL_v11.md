@@ -2,6 +2,7 @@
 
 > **Kaptan kararı (13 Ara):** Kremayeri kendimiz yapmıyoruz. Hazır kremayer kullanılacak, porya direksiyon kolu kısaltılacak (`DEVIR/15` §3, ikinci yol).
 > **SEÇİM (13 Ara akşam, kaptan): Kaz (82,6 mm).** Kol 113,9 mm olarak tasarıma işlendi: `out/susp_kinematik_v5.json` TRo = (373,81; 100; 551,75), `out/susp_kinematik.json` (z − 35), tarama aralıkları ±40,27 mm, göbek CNC paketi porya sayfası Rev C, tam araç zinciri. Ürün şartı (uç mafsal ≥16,7°): `DEVIR/15` §3. Aşağıdaki karşılaştırma kayıt için duruyor.
+> **15 Ara GÜNCELLEME (kaptan: "Mafsalı Kaz'a göre taşı"):** bu belgedeki karşılaştırma kremayer boyunu kontrol etmemişti. Kaz uç yüzleri arası 386,7 mm → iç mafsal (çatal pimi) z ±213,68; TRi (330; 86,81; 213,68) (x 20 mm öne: rot–fren diski boşluğu). Kol 113,9 aynı; dış/iç 20,52°/22,62°, R 5,71 m ✓, Ackermann %45, bump steer ±0,239° (hedef 0,15, kabul), rot göz–pim 341 mm. Ayrıntı `DEVIR/15` §3, `out/kaz_tri_v11.json`.
 > Etiketler: [Hesap] kinematik · [Ölçüm, FEA] katı FEA · [Ölçüm, mesh] çakışma taraması · [VARSAYIM] · [Ürün] katalog.
 
 ## 0. Önce bir düzeltme
