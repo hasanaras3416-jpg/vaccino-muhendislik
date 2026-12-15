@@ -18,7 +18,8 @@ def cyl(a, b, r, ri=0.0):
     pl = bd.Plane(origin=tuple(a), z_dir=tuple(d / L)); s = bd.Solid.make_cylinder(r, L, pl)
     return s - bd.Solid.make_cylinder(ri, L, pl) if ri > 0 else s
 
-KR = np.array([350.0, 91.0, 0.0])                                    # kremayer merkezi (pinyon)
+import suspansiyon_cad as _SC
+KR = np.array([_SC.D["on"]["hardpoint"]["TRi"][0], _SC.D["on"]["hardpoint"]["TRi"][1], 0.0])   # kremayer merkezi (pinyon); 15 Ara: Kaz TRi y 86,81
 U = np.r_[ID.U_KOL, 0.0]                                             # kolon yönü (aşağıdan yukarı)
 J = np.r_[ID.KOLON_ALT, 0.0]                                         # kardan merkezi
 L_PIN = 45.0; KARDAN_YARI = 22.0
@@ -50,11 +51,11 @@ def kolon_yatagi():
 def kremayer_ayaklari():
     out = []
     for sz, ad in ((1, "sol"), (-1, "sag")):
-        z = sz * 148.0
-        s = cyl([KR[0], KR[1], z - 15], [KR[0], KR[1], z + 15], 28.0, 22.0)
-        s = s + bd.Box(20, KR[1] - 22 - 0.0, 30, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((KR[0], 0.0, z))).solid()
         import suspansiyon_cad as SC
-        s = s - cyl([KR[0], KR[1], z - 16], [KR[0], KR[1], z + 16], 22.0) - SC.kremayer()
+        z = sz * (SC.KAZ["trunyon_z"] - 15.0); R = SC.KAZ["gov_R"]            # 15 Ara: Kaz trunyon bloğu (en çok 10,5" aralık) hizası
+        s = cyl([KR[0], KR[1], z - 15], [KR[0], KR[1], z + 15], R + 6.0, R)
+        s = s + bd.Box(20, KR[1] - R - 0.0, 30, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((KR[0], 0.0, z))).solid()
+        s = s - cyl([KR[0], KR[1], z - 16], [KR[0], KR[1], z + 16], R) - SC.kremayer()
         s.label = f"kremayer_braketi_{ad}"; s.color = "#94a3b8"; out.append(s)
     return out
 

@@ -10,6 +10,7 @@ Porya üst ve alt kolunda kingpin eksenine dik iki plakalı çatal + M10 cıvata
 ekseni etrafında dönüş (sınırsız); yatak yalnız yaylanmada eğilir (≈ ±6–7°, sınır 12°).
 Kaster, KPI, rotil noktaları (LBJ, UBJ) v10 ile aynı: kinematik değişmez.
 
+15 Ara: iç mafsal Kaz çatalında, TRi (330; 86,81; ±213,68), adaptör VCN-v11-410, rot göz–pim 341 mm; dış teker tam strokta 20,5° (R 5,71 m).
 Modeller: on_kose_v11_duz, on_kose_v11_sol (iç teker 22,6°), on_kose_v11_sag (dış teker 20,7°); 13 Ara: Kaz kremayeri, kol 113,9 mm, on_rotil_detay.
 Çalıştır: cad run src/on_kose_v11.py   ·   Kontrol: cad model interference <id>"""
 import json, sys
@@ -40,6 +41,7 @@ def cyl(a, b, r, ri=0.0): return SC.cyl(a, b, r, ri)
 def tek(s): return s.solids()[0] if len(s.solids()) == 1 else s
 def kesis(a, b):
     r = a.intersect(b)
+    if r is None: return None
     if isinstance(r, (list, tuple)) or not isinstance(r, bd.Shape):
         r = list(r); return None if not r else (r[0] if len(r) == 1 else bd.Compound(children=r))
     return r
@@ -132,7 +134,7 @@ def sabit_parcalar():
     for J, ad in ((H["LBJ"], "alt"), (H["UBJ"], "ust")):
         dis, _ = yatak(J); out.append(etiket(dis, f"GE10E_dis_bilezik_{ad}", "#9ca3af"))
     x, y = H["TRi"][0], H["TRi"][1]
-    out.append(etiket(cyl([x, y, -230], [x, y, 230], 22, 10.6), "kremayer_govdesi", "#475569"))
+    out.append(etiket(cyl([x, y, -SC.KAZ["gov_yarim"]], [x, y, SC.KAZ["gov_yarim"]], SC.KAZ["gov_R"], SC.KAZ["uzatma_R"] + 0.05), "kremayer_govdesi", "#475569"))   # 15 Ara: Kaz
     return out
 
 @memo
@@ -167,14 +169,42 @@ def rot_konumu(aci):
     tri = np.array([H["TRi"][0], H["TRi"][1], re[2] - np.sqrt(L * L - dx * dx - dy * dy)])
     return tri, re, tri[2] - H["TRi"][2]
 
+# 15 Ara (kaptan: "Mafsalı Kaz'a göre taşı"): iç mafsal Kaz çatalında, pim dikey (y). Yığın (TRi'den rot boyunca, mm):
+# rot başı gövdesi + sap (1/4-28, [VARSAYIM Aurora AM-4 sınıfı]) → kontra 1/4-28 (16–20,8) → adaptör VCN-v11-410 (20,8–64,8) → kontra M10 sol
+# (64,8–70,8) → rot Ø14 (70,8 → SIKAC). Dişli saplar parça içinde modellenmedi (yüzeyler temas eder, iç içe girmez).
+RB = dict(kure_R=6.35, kure_yarim=4.75, delik_R=3.3, govde_R=9.5, govde_yarim=3.175, sap_R=3.175, sap0=8.0, k14=(16.0, 20.8, 6.4), ad=(20.8, 64.8), km10=(64.8, 70.8, 9.8), rot0=70.8)
+def ic_mafsal(tri, d):
+    """Kaz çatalı (kremayer uzatma ucunda, strokla kayar) + cıvata/top hat + 1/4" rot başı + kontra somunlar + adaptör. Pim ekseni y."""
+    import rot_adaptor as RA
+    Y = np.array([0, 1.0, 0]); sg = 1.0 if d[2] > 0 else -1.0; Z = np.array([0, 0, sg]); kz = SC.KAZ
+    zb = tri - Z * kz["catal_boy"]                                                     # çatal tabanı = kremayer uzatma ucu
+    catal = cyl(zb, tri, kz["catal_R"]) + cyl(tri - Y * kz["catal_R"], tri + Y * kz["catal_R"], kz["catal_R"])   # gövde + pim çevresi yuvarlak uç
+    catal = catal & cyl(zb, tri + Z * (kz["catal_R"] + 1), kz["catal_R"])
+    catal = catal - bd.Box(40, kz["yarik"], 40).moved(bd.Location(tuple(tri + Z * (20 - (kz["catal_boy"] - 9.0))))).solid()   # yarık (taban 9 mm et)
+    YD = 9.0                                                                           # kulak dış düzlükleri ±9 [VARSAYIM; resimde düzlük var, ölçüsü okunmadı]
+    catal = catal & bd.Box(60, 2 * YD, 60).moved(bd.Location(tuple(tri))).solid()
+    catal = catal - cyl(tri - Y * 15, tri + Y * 15, kz["delik_R"])
+    cv = cyl(tri - Y * (YD + 4), tri + Y * (YD + 4), 3.175)                            # 1/4" cıvata + baş + somun
+    cv = cv + cyl(tri + Y * YD, tri + Y * (YD + 4), 5.5) + cyl(tri - Y * (YD + 4), tri - Y * YD, 5.5)
+    for s_ in (-1, 1):                                                                 # top hat: kulak deliğinde + yarıkta flanş
+        cv = cv + cyl(tri + Y * s_ * kz["yarik"] / 2, tri + Y * s_ * YD, kz["delik_R"] - 0.05) + cyl(tri + Y * s_ * (RB["kure_yarim"] + 0.05), tri + Y * s_ * kz["yarik"] / 2, 5.5)
+    rb = (bd.Solid.make_sphere(RB["kure_R"]).moved(bd.Location(tuple(tri))) & cyl(tri - Y * RB["kure_yarim"], tri + Y * RB["kure_yarim"], 8)) - cyl(tri - Y * 6, tri + Y * 6, RB["delik_R"])
+    gov = cyl(tri - Y * RB["govde_yarim"], tri + Y * RB["govde_yarim"], RB["govde_R"]) - bd.Solid.make_sphere(RB["kure_R"] + 0.05).moved(bd.Location(tuple(tri)))
+    gov = gov + cyl(tri + d * RB["sap0"], tri + d * RB["k14"][0], RB["sap_R"])
+    k14 = cyl(tri + d * RB["k14"][0], tri + d * RB["k14"][1], RB["k14"][2])
+    ad = RA.adaptor().moved(bd.Location(bd.Plane(origin=tuple(tri + d * RB["ad"][0]), z_dir=tuple(d))))
+    km10 = cyl(tri + d * RB["km10"][0], tri + d * RB["km10"][1], RB["km10"][2])
+    return [etiket(catal, "rot_on_kaz_catali", "#ca8a04"), etiket(cv, "rot_on_catal_civatasi", "#52525b"), etiket(rb, "rot_on_ic_rot_basi_kure", "#e5e7eb"),
+            etiket(gov, "rot_on_ic_rot_basi", "#9ca3af"), etiket(k14, "rot_on_kontra_14", "#52525b"), etiket(ad, "rot_on_adaptor", "#6b7280"), etiket(km10, "rot_on_kontra_m10", "#52525b")]
+
 def rot(aci):
     tri, re, _ = rot_konumu(aci); d = (re - tri) / np.linalg.norm(re - tri)
     from scipy.spatial.transform import Rotation
     eksen = Rotation.from_rotvec(np.radians(aci) * K).as_matrix() @ np.array([0, 1.0, 0])   # rot başı cıvatası poryayla döner
-    s = cyl(tri + d * 14, re - d * 10.5, 7) + SC.rot_basi(re, eksen)[0]                    # gövde küresel yuvalı (B1)
-    x, y = H["TRi"][0], H["TRi"][1]
-    mil = cyl([x, y, -H["TRi"][2] + (tri[2] - H["TRi"][2])], [x, y, tri[2]], 10)       # kremayer mili (strokla kayar)
-    return [etiket(s, "rot_on", "#64748b"), etiket(mil, "kremayer_mili", "#334155")]
+    s = cyl(tri + d * RB["rot0"], re - d * 10.5, 7) + SC.rot_basi(re, eksen)[0]              # gövde küresel yuvalı (B1)
+    x, y = H["TRi"][0], H["TRi"][1]; sg = 1.0 if d[2] > 0 else -1.0
+    mil = cyl([x, y, -H["TRi"][2] + (tri[2] - H["TRi"][2])], [x, y, tri[2] - sg * SC.KAZ["catal_boy"]], SC.KAZ["uzatma_R"])   # Kaz uzatması (strokla kayar)
+    return [etiket(s, "rot_on", "#64748b"), etiket(mil, "kremayer_mili", "#334155")] + ic_mafsal(tri, d)
 
 def kose(aci):
     p = list(sabit_parcalar())
@@ -189,7 +219,7 @@ def gorsel(aci):
     for q in kose(aci).children:
         if q.label in ("kremayer_govdesi",) or q.label.startswith(("salincak_kulagi", "civata_M10x70", "lastik", "kollu_merkez")): continue
         if q.label == "kremayer_mili":                                  # yalnız köşeye yakın uç
-            q2 = kesis(q, cyl([H["TRi"][0], H["TRi"][1], 180], [H["TRi"][0], H["TRi"][1], 420], 30))
+            q2 = kesis(q, cyl([H["TRi"][0], H["TRi"][1], 100], [H["TRi"][0], H["TRi"][1], 420], 30))
             if q2 is None: continue
             q2.label, q2.color = q.label, q.color; q = q2
         r = q.moved(bd.Location((0, 0, 0), (1, 0, 0), 90)); r.label = q.label
@@ -205,14 +235,14 @@ def gorsel_on_kose_duz(): return gorsel(0.0)
 @model
 def gorsel_on_kose_sol(): return gorsel(22.6)
 @model
-def gorsel_on_kose_sag(): return gorsel(-20.7)
+def gorsel_on_kose_sag(): return gorsel(-20.5)
 
 @model
 def on_kose_v11_duz(): return kose(0.0)
 @model
 def on_kose_v11_sol(): return kose(22.6)      # sola dönüş: sol teker içte (13 Ara: Kaz + kısa kol)
 @model
-def on_kose_v11_sag(): return kose(-20.7)     # sağa dönüş: sol teker dışta
+def on_kose_v11_sag(): return kose(-20.5)     # sağa dönüş: sol teker dışta
 @model
 def on_rotil_detay():
     """Üst rotil düğümü yakın plan (salıncak ucu, yatak, burçlar, cıvata, porya çatalı)."""
@@ -227,7 +257,7 @@ def on_rotil_detay():
     return bd.Compound(children=out)
 
 if __name__ == "__main__":
-    for a in (0.0, 22.6, -20.7):
+    for a in (0.0, 22.6, -20.5):
         print("dönüş", a, "kremayer stroku (mm):", round(float(rot_konumu(a)[2]), 1))
     on_kose_v11_duz(); on_kose_v11_sol(); on_kose_v11_sag(); on_rotil_detay()
     gorsel_on_kose_duz(); gorsel_on_kose_sol(); gorsel_on_kose_sag()

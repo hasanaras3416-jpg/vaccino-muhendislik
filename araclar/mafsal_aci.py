@@ -161,7 +161,7 @@ if __name__ == "__main__":
             if lim is not None and v["maks_derece"] > lim: hata = True
             satir[n] = v
         bmax = max(abs(v) for v in bs["goz (CAD)"].values())
-        bs_s = "✓" if bmax <= BS_HEDEF else "✗ hedef aşıldı (kaptan kararı: rot gözü TRo'ya ya da TRi −13 mm)"
+        bs_s = "✓" if bmax <= BS_HEDEF else ("kabul (15 Ara kaptan kararı: Kaz iç mafsalı, hedef 0,15 aşılıyor, ≤0,25)" if ad == "on" and bmax <= 0.25 else "✗ hedef aşıldı (kaptan kararı gerekir)")
         sonuc["kose"][ad] = dict(kremayer_tarama_mm=[round(rr[0], 1), round(rr[1], 1)], mafsallar=satir, bump_steer_derece=bs,
                                  bump_steer_hedef_derece=BS_HEDEF, bump_steer_sonuc=bs_s)
         print(f"== {ad} (kremayer {rr[0]:.1f}…{rr[1]:.1f} mm)")

@@ -42,9 +42,9 @@
     551.75
    ],
    "TRi": [
-    350.4,
-    91.1,
-    333.0
+    330.0,
+    86.81,
+    213.68
    ],
    "SH_L": [
     502.8,
@@ -247,9 +247,9 @@
    "kullanilabilir_yarim_strok_mm": 40.27,
    "stoper_payi_mm": 1.0,
    "pinyon_mm_tur": 119.6,
-   "dis_teker_derece": 20.7,
-   "ic_teker_derece": 22.61,
-   "donus_yaricapi_m": 5.66,
+   "dis_teker_derece": 20.52,
+   "ic_teker_derece": 22.62,
+   "donus_yaricapi_m": 5.706,
    "kol_kingpin_goz_mm": 113.9,
    "TRo_onceki": [
     350.4,
@@ -257,7 +257,16 @@
     563.3
    ],
    "uc_mafsal_sapma_min_derece": 16.7,
-   "kaynak": "DEVIR/16, out/kol_kisalt_v11.json"
+   "kaynak": "DEVIR/16, out/kol_kisalt_v11.json",
+   "TRi_onceki": [
+    350.4,
+    91.1,
+    333.0
+   ],
+   "TRi_kaynak": "15 Ara kaptan: 'Mafsalı Kaz'a göre taşı' — Kaz ETG-0215 uç yüzleri 386,7 + çatal pimi 20,32 → z 213,68; y bump steer en küçük; x 350,4 → 330 (rot–fren diski boşluğu 3,5 mm) — araclar/kaz_tri_v11.py, out/kaz_tri_v11.json",
+   "ackermann_yuzde": 45.4,
+   "bump_steer_maks_derece": 0.239,
+   "rot_pim_goz_mm": 341.1
   }
  },
  "arka": {

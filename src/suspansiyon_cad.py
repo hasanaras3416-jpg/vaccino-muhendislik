@@ -262,9 +262,12 @@ def corner(ad, side, teker=True):
         add(t, f"teker_{tag}", "#1f2937")
     return parts
 
+# 15 Ara: Kaz Technologies FSAE kremayeri [Ürün: ETG-0215.A.00 montaj, ETG-0234.C.00 çatal]: uç yüzleri arası 15,225" (±193,35), uzatma Ø0,875",
+# trunyon aralığı en çok 10,5" (±133,35); çatal Ø0,80", pim merkezi taban yüzünden 0,80", yarık 0,50", delik Ø0,328". Gövde çapı resimde ölçülü değil [VARSAYIM Ø38, ±146 (11,5")].
+KAZ = dict(gov_R=19.0, gov_yarim=146.05, uzatma_R=11.11, uc_z=193.35, catal_boy=20.32, catal_R=10.16, yarik=12.7, delik_R=4.17, trunyon_z=133.35)
 def kremayer():
-    h = D["on"]["hardpoint"]; x, y, zi = h["TRi"][0], h["TRi"][1], h["TRi"][2]
-    s = cyl([x, y, -230], [x, y, 230], 22) + cyl([x, y, -zi], [x, y, zi], 10)
+    h = D["on"]["hardpoint"]; x, y = h["TRi"][0], h["TRi"][1]
+    s = cyl([x, y, -KAZ["gov_yarim"]], [x, y, KAZ["gov_yarim"]], KAZ["gov_R"]) + cyl([x, y, -KAZ["uc_z"]], [x, y, KAZ["uc_z"]], KAZ["uzatma_R"])
     # Rev C: pinyon girişi direksiyon.py'de (kolon ekseninde)
     s.label = "kremayer_merkez_girisli"; s.color = "#475569"
     return s

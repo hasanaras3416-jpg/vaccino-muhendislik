@@ -78,6 +78,43 @@ def cizim():
     right.hole((L, 0, 0), a["m10_matkap"], depth=a["m10_dis_derinlik"], thread="M10×1,25-LH-6H", label="UÇ B (SOL)", angle=45)
     return s
 
+# ---- VCN-v11-420 rot çubuğu (15 Ara): Ø14 42CrMo4 +QT; iç uç M10×1,25 SOL (adaptöre), dış uç M10×1,25 SAĞ (SKF SIKAC 10 M dişi gövdesine).
+# Boy: pim (TRi) – göz (TRo) 341,1 [Hesap, out/kaz_tri_v11.json] − iç yığın 48,8 (adaptör M10 yüzü 64,8 − diş kavrama 16) − dış 23,0
+# [VARSAYIM: SIKAC 10 M göz merkezi – diş dibi; katalog okunamadı, ürünle ölçülecek] → 269,3. Ayar ±5 (2 tur, 2,5 mm/tur).
+ROT = dict(D=14.0, boy=round(341.1 - 48.8 - 23.0, 1), dis_boy=25.0, dis_D=10.0, anahtar=12.0, anahtar_boy=16.0)
+def rot_cubugu():
+    r = ROT; L = r["boy"]
+    g = bd.Solid.make_cylinder(r["D"] / 2, L - 2 * r["dis_boy"], bd.Plane.XY.offset(r["dis_boy"]))
+    for z0 in (0.0, L - r["dis_boy"]):
+        g = g + bd.Solid.make_cylinder(r["dis_D"] / 2, r["dis_boy"], bd.Plane.XY.offset(z0))
+    zc = L / 2; kes = bd.Box(30, 30, r["anahtar_boy"]).moved(bd.Location((0, 0, zc))).solid()
+    duz = kes - bd.Box(r["anahtar"], 40, r["anahtar_boy"] + 2).moved(bd.Location((0, 0, zc))).solid()
+    g = g - duz                                                                          # SW12 anahtar ağzı (toe ayarı)
+    oluk = bd.Solid.make_cylinder(10, 1.0, bd.Plane.XY.offset(r["dis_boy"] + 3)) - bd.Solid.make_cylinder(r["D"] / 2 - 0.6, 1.0, bd.Plane.XY.offset(r["dis_boy"] + 3))
+    g = g - oluk                                                                         # sol diş tanıtım oluğu (iç uç)
+    g.label = "rot_cubugu"; g.color = "#64748b"; return g
+
+REV420 = [("A", "2026-12-15", "İLK YAYIN (KAZ İÇ MAFSALI, TRi 330; 86,81; 213,68)")]
+@eng_drawing(out=str(Path(__file__).resolve().parent.parent / "rapor/plan/cizim/VCN-v11-420_rot_cubugu.pdf"))
+def cizim_rot():
+    r = ROT; L = r["boy"]
+    g = rot_cubugu().rotate(bd.Axis.Y, 90)                      # eksen X: iç uç (SOL, oluklu) x = 0
+    s = Sheet("A3", scale=1 / 2, title="ÖN ROT ÇUBUĞU Ø14 (M10 SOL / M10 SAĞ)", part_number="VCN-v11-420", material="42CrMo4 +QT",
+              author="OİB VACCİNO", revision="A", revisions=REV420, general_tolerance="ISO 2768-mK",
+              notes=[f"MALZEME 42CrMo4 +QT Ø14 ÇEKME ÇUBUK (h9). 2 ADET (SOL VE SAĞ AYNI) + 1 YEDEK. BOY {L:.1f} +/-0,3.",
+                     "İÇ UÇ (OLUKLU): M10×1,25-LH-6g × 25 (VCN-v11-410 ADAPTÖRE, KAVRAMA 16 + KONTRA SOMUN M10 SOL). DIŞ UÇ: M10×1,25-6g × 25 (SKF SIKAC 10 M DİŞİ).",
+                     "ORTADA SW12 × 16 ANAHTAR AĞZI: ROT ÇEVRİLEREK TOE AYARI (2,5 mm/TUR, ±5 mm). DİŞ SONU 1×45° PAH, DİŞ ÇIKIŞI DIN 76.",
+                     "YÜZEY: SİYAH OKSİT + YAĞ. DİŞLER HADDELEME TERCİH (KESME DİŞ KABUL).",
+                     "[HESAP] 2,1 kN KÖTÜYE KULLANIM: M10 DİŞ 34 MPa; EULER BURKULMA (PİM–PİM 341) Pcr ≈ 33 kN → SF ≈ 16.",
+                     "[VARSAYIM] DIŞ UÇ PAYI 23 mm (SIKAC 10 M GÖZ MERKEZİ–DİŞ DİBİ) KATALOGDAN OKUNAMADI: ÜRÜN GELİNCE ÖLÇÜLÜP BOY KESİNLEŞİR.",
+                     "MONTAJ: PİM (KAZ ÇATALI) – GÖZ (PORYA, TRo) ARASI 341,1 STATİK TOE 0 İÇİN; AYAR SONRASI İKİ KONTRA SOMUN SIKILIR, ÇİZGİ İŞARETİ."])
+    top, front, right, iso = s.three_views(g, iso=True)
+    front.overall(); right.overall()
+    front.dim((0, 0, -r["D"] / 2), (r["dis_boy"], 0, -r["D"] / 2), offset=-16, text="M10 SOL <>")
+    front.dim((L - r["dis_boy"], 0, -r["D"] / 2), (L, 0, -r["D"] / 2), offset=-16, text="M10 <>")
+    return s
+
 if __name__ == "__main__":
     print(hesap())
     print(cizim())
+    print(ROT, cizim_rot())

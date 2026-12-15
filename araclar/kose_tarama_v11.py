@@ -32,6 +32,7 @@ def grup(a):
     if a.startswith(("alt_salincak", "GE10E_dis_bilezik_alt", "civata_M10x50_amortisor_alt")): return "alt"
     if a.startswith(("ust_salincak", "GE10E_dis_bilezik_ust")): return "ust"
     if a.startswith(("rot_ara_burc", "rot_basi_ic")): return "porya"          # B1: burç ve iç bilezik cıvatada, poryayla döner
+    if a.startswith(("rot_on_kaz_catali", "rot_on_catal_civatasi", "rot_on_ic_rot_basi_kure")): return "mil"   # 15 Ara: Kaz çatalı kremayerle kayar
     if a.startswith("rot_"): return "rot"
     if a.startswith("kremayer_mili"): return "mil"
     if a.startswith("coilover"): return "coilover"

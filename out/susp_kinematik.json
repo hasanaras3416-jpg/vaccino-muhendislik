@@ -42,9 +42,9 @@
     516.75
    ],
    "TRi": [
-    350.4,
-    90.9,
-    333.0
+    330.0,
+    86.81,
+    213.68
    ],
    "SH_L": [
     498.8,
@@ -265,7 +265,22 @@
     29.54
    ]
   ],
-  "not_kremayer": "13 Ara: TRo Kaz kısa koluna göre (v5 − 35 z). Kinematik tablolar eski; güncel kinematik out/susp_kinematik_v5.json"
+  "not_kremayer": "13 Ara: TRo Kaz kısa koluna göre (v5 − 35 z). Kinematik tablolar eski; güncel kinematik out/susp_kinematik_v5.json",
+  "kremayer": {
+   "TRi_onceki": [
+    350.4,
+    90.9,
+    333.0
+   ],
+   "TRi_kaynak": "15 Ara kaptan: 'Mafsalı Kaz'a göre taşı' — Kaz ETG-0215 uç yüzleri 386,7 + çatal pimi 20,32 → z 213,68; y bump steer en küçük; x 350,4 → 330 (rot–fren diski boşluğu 3,5 mm) — araclar/kaz_tri_v11.py, out/kaz_tri_v11.json",
+   "kol_kingpin_goz_mm": 113.9,
+   "dis_teker_derece": 20.52,
+   "ic_teker_derece": 22.62,
+   "donus_yaricapi_m": 5.706,
+   "ackermann_yuzde": 45.4,
+   "bump_steer_maks_derece": 0.239,
+   "rot_pim_goz_mm": 341.1
+  }
  },
  "arka": {
   "hardpoint": {

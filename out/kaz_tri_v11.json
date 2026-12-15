@@ -1,0 +1,76 @@
+{
+ "aciklama": "Kaz iç mafsalına göre TRi (15 Ara 2026, kaptan: \"Mafsalı Kaz'a göre taşı\", DEVIR/15 §3 seçenek a).",
+ "kaynak": [
+  "[Ürün: Kaz ETG-0215.A.00] kremayer uç yüzleri arası 15,225\" (386,7) → uç ±193,35; [ETG-0234.C.00] çatal pim merkezi taban yüzünden 0,80\" (20,3)",
+  "→ iç mafsal z ±213,65 (kremayer araç ortasında [VARSAYIM]; pinyon kremayer ortasında, resim). x kremayer ekseni (350,4) değişmez."
+ ],
+ "Z_PIM": 213.68,
+ "yarim_strok": 40.275,
+ "yineleme": [
+  {
+   "adim": "kol 113,9 aynı, TRi x 350.4",
+   "TRi_y": 86.81,
+   "bump_steer_maks": 0.246,
+   "dis": 20.86,
+   "ic": 23.7
+  },
+  {
+   "adim": "kol 113,9 aynı, TRi x 330.0",
+   "TRi_y": 86.81,
+   "bump_steer_maks": 0.239,
+   "dis": 20.52,
+   "ic": 22.62
+  }
+ ],
+ "sonuc": {
+  "TRi_v5": [
+   330.0,
+   86.81,
+   213.68
+  ],
+  "TRo_v5": [
+   373.81,
+   100.0,
+   551.75
+  ],
+  "kol_boyu_mm": 113.9,
+  "kol_olcegi_k": 0.8135,
+  "rot_boyu_mm": 341.1,
+  "rot_boyu_once_mm": 339.2,
+  "dis_teker": 20.52,
+  "ic_teker": 22.62,
+  "donus_yaricapi_m": 5.706,
+  "madde_47": "✓",
+  "ackermann_yuzde": 45.4,
+  "bump_steer_derece": {
+   "-25.0": 0.239,
+   "-12.5": 0.059,
+   "+12.5": 0.06,
+   "+25.0": 0.239
+  },
+  "bump_steer_maks": 0.239,
+  "kremayer_kuvveti_N": {
+   "yerinde_cevirme": 103,
+   "yururken_0_5g": 125
+  },
+  "simit_cevre_kuvveti_N": {
+   "yerinde_cevirme": 12.2
+  }
+ },
+ "once": {
+  "TRi_v5": [
+   350.4,
+   86.81,
+   213.65
+  ],
+  "kol_boyu_mm": 113.9,
+  "dis_teker": 20.86,
+  "ic_teker": 23.7,
+  "bump_steer_derece": {
+   "-25.0": 0.246,
+   "-12.5": 0.061,
+   "+12.5": 0.062,
+   "+25.0": 0.246
+  }
+ }
+}

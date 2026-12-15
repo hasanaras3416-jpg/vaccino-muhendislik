@@ -16,7 +16,7 @@
      "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
      "kremayer_mm": -40.3,
-     "dönüş_derece": -20.9,
+     "dönüş_derece": -20.4,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
@@ -25,43 +25,43 @@
      "maks_derece": 0.0,
      "yaylanma_mm": -25.0,
      "kremayer_mm": -40.3,
-     "dönüş_derece": -20.9,
+     "dönüş_derece": -20.4,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "dis_rotil_alt v11 (GE 10 E, cıvata kingpin)": {
-     "maks_derece": 5.74,
+     "maks_derece": 5.75,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.3,
+     "dönüş_derece": 22.8,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "dis_rotil_ust v11 (GE 10 E, cıvata kingpin)": {
-     "maks_derece": 6.72,
+     "maks_derece": 6.73,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.3,
+     "dönüş_derece": 22.8,
      "sinir_derece": 12.0,
      "sinir_kaynak": "GE 10 E 12° [Ürün]",
      "sonuc": "✓"
     },
     "[v10 karşılaştırma] dis_rotil_alt (cıvata x)": {
-     "maks_derece": 22.95,
+     "maks_derece": 23.17,
      "yaylanma_mm": -25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.7,
+     "dönüş_derece": 23.0,
      "sinir_derece": null,
      "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
     },
     "[v10 karşılaştırma] dis_rotil_ust (cıvata x)": {
-     "maks_derece": 22.95,
+     "maks_derece": 23.17,
      "yaylanma_mm": -25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.7,
+     "dönüş_derece": 23.0,
      "sinir_derece": null,
      "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
@@ -70,7 +70,7 @@
      "maks_derece": 6.05,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 36.9,
-     "dönüş_derece": 20.3,
+     "dönüş_derece": 20.7,
      "sinir_derece": null,
      "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
@@ -79,7 +79,7 @@
      "maks_derece": 6.05,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 36.9,
-     "dönüş_derece": 20.3,
+     "dönüş_derece": 20.7,
      "sinir_derece": null,
      "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
@@ -88,7 +88,7 @@
      "maks_derece": 0.42,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.3,
+     "dönüş_derece": 22.8,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 0.4°"
@@ -96,47 +96,47 @@
     "coilover_alt_goz (cıvata coilover'a dik, B2)": {
      "maks_derece": 0.54,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 36.9,
-     "dönüş_derece": 20.3,
+     "kremayer_mm": 40.3,
+     "dönüş_derece": 22.8,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 0.5°"
     },
     "rot_dis (SIKAC 10 M, cıvata porya y)": {
-     "maks_derece": 10.97,
+     "maks_derece": 8.08,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.3,
+     "dönüş_derece": 22.8,
      "sinir_derece": 13.0,
      "sinir_kaynak": "SIKAC 10 M 13° [VARSAYIM, doğrulanacak]",
      "sonuc": "✓"
     },
     "rot_ic (kremayer eksenel mafsal, sapma)": {
-     "maks_derece": 16.71,
+     "maks_derece": 14.13,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
-     "dönüş_derece": 22.3,
+     "dönüş_derece": 22.8,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (kremayer seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 16.7°"
+     "sonuc": "ÜRÜN ŞARTI ≥ 14.1°"
     }
    },
    "bump_steer_derece": {
     "goz (CAD)": {
-     "-25": -0.008,
-     "-12": 0.003,
-     "+12": -0.019,
-     "+25": -0.054
+     "-25": 0.239,
+     "-12": 0.059,
+     "+12": 0.06,
+     "+25": 0.239
     },
     "[eski] goz_TRo-13y": {
-     "-25": -0.747,
-     "-12": -0.362,
-     "+12": 0.342,
-     "+25": 0.665
+     "-25": -0.2,
+     "-12": -0.159,
+     "+12": 0.277,
+     "+25": 0.673
     }
    },
    "bump_steer_hedef_derece": 0.15,
-   "bump_steer_sonuc": "✓"
+   "bump_steer_sonuc": "kabul (15 Ara kaptan kararı: Kaz iç mafsalı, hedef 0,15 aşılıyor, ≤0,25)"
   },
   "arka": {
    "kremayer_tarama_mm": [
