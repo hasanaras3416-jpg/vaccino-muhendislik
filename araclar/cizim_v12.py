@@ -30,7 +30,7 @@ KR = DR.KR; R = SC.KAZ["gov_R"]; Zb = SC.KAZ["trunyon_z"] - 15.0
 @eng_drawing(out=str(OUT / "VCN-v12-430_kremayer_braketi.pdf"))
 def kremayer_braketi():
     b = next(p for p in DR.kremayer_ayaklari() if p.label.endswith("sol"))
-    s = Sheet("A3", scale=1.0, title="KREMAYER BRAKETİ SOL (KAZ ETG-0215)", part_number="VCN-v12-430", material="S355 / 6061-T6 (BKZ. NOT 2)",
+    s = Sheet("A2", scale=1.0, title="KREMAYER BRAKETİ SOL (KAZ ETG-0215)", part_number="VCN-v12-430", material="EN AW-6061-T6",
               revision="A", revisions=[("A", TARIH, "İLK YAYIN (V12: KREMAYER EKSENİ x 290)")], **ORT,
               notes=["SOL PARÇA; SAĞ PARÇA AYNA (Z → −Z). 1 SOL + 1 SAĞ.",
                      "MALZEME ŞASEYLE AYNI (6061-T6) TIG; HALKA KREMAYER GÖVDESİNE (Ø38, KAZ) KAUÇUK BURÇLA (2 mm, [VARSAYIM]) OTURUR.",
@@ -83,7 +83,7 @@ kulak_bacak = _kulak("kemer_kulagi_bacak", "451", "KEMER KULAĞI BACAK ARASI", [
 def rot_ara_burcu():
     g2, b2 = 14.0, 7.0
     k = bd.Solid.make_cone(8.5, 6.0, g2 - b2) - bd.Solid.make_cylinder(5.1, g2 - b2)
-    s = Sheet("A4", scale=5.0, title="ROT BAŞI ARA BURCU (KONİK)", part_number="VCN-v12-460", material="C45 / 11SMnPb30",
+    s = Sheet("A3", scale=4.0, title="ROT BAŞI ARA BURCU (KONİK)", part_number="VCN-v12-460", material="C45 / 11SMnPb30",
               revision="A", revisions=[("A", TARIH, "İLK YAYIN (B1, 12 ARA)")], **ORT,
               notes=["TORNA. 4 ADET (HER ROT GÖZÜNE 2; ÖN) + 4 ADET (ARKA TOE GÖZÜ). ÇİNKO KAPLAMA.",
                      "KÜÇÜK UÇ ROT BAŞI İÇ BİLEZİĞİNE, BÜYÜK UÇ PORYA ÇATAL PLAKASINA OTURUR; ROT BAŞINA ≥13° SERBEST AÇI.",

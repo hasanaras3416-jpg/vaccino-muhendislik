@@ -77,3 +77,5 @@ if __name__ == "__main__":
         d = KK.egri(q)
         o["direksiyon"] = [[r, round(d(r), 2)] for r in [-YARIM] + list(np.arange(-40.0, 40.1, 5.0)) + [YARIM]]
         p.write_text(json.dumps(D, ensure_ascii=False, indent=1)); print("UYGULANDI", tri)
+        p2 = ROOT / "out/susp_kinematik.json"; D2 = json.loads(p2.read_text()); D2["on"]["hardpoint"]["TRi"] = tri   # gobek.py / suspansiyon_cad eski json (TRi z ofsetsiz)
+        p2.write_text(json.dumps(D2, ensure_ascii=False, indent=1))
