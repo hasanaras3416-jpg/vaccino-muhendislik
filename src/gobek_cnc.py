@@ -58,7 +58,7 @@ PARCALAR = [
       "Rotil çatalları (alt/üst): plakalar kingpin eksenine dik, aralık 28 +0,1/0; M10 delik Ø10,2 H9 kingpin ekseninde (GE 10 E salıncak ucunda)",
       "Rot başı çatalı (B1): aralık 28 +0,1/0, plaka 8; Ø10,2 H9 delik y ekseninde (SIKAC 10 M sınıfı + 2 konik ara burç)",
       "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
-      "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 49,1 ±0,1; bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)", "Yuva ekseni ↔ çatal delikleri konumu ±0,05"]),
+      "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 58,0 ±0,1 (16 Ara, 7 inç disk; Rev F); bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)", "Yuva ekseni ↔ çatal delikleri konumu ±0,05"]),
     ("VAC-GBK-PO-R", "Porya arka (sol; sağ ayna)", lambda: porya("arka"), "7075", "1 sol + 1 sağ",
      ["Ön porya ile aynı yuva/segman/göz toleransları", "Kaliper kulağı ön ile aynı ölçü, kaliper önde (−x); PS-1 1,12\" dişli kulak (M8×1,25), ön ile aynı cıvata", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
     ("VAC-GBK-FL-F", "Göbek flanşı ön (dönen)", lambda: flans("on"), "42CrMo4", "2",
@@ -69,9 +69,9 @@ PARCALAR = [
     ("VAC-GBK-KM", "Kollu merkez (spider), 4 köşe aynı", kollu, "7075", "4",
      ["Göbek deliği Ø40 H7", "4× Ø10,5 PCD 80 ±0,05 (saplama geçişi)", "Ayak dış yarıçapı R184 −0,2 (jant iç yüzü R185)", "Her ayakta radyal M6 × 12 (janta vida)"]),
     ("VAC-GBK-DT-F", "Disk taşıyıcı ön", lambda: tasiyici("on"), "7075", "2",
-     ["Delik Ø35 H7", "Kama kanalı 10 JS9 × t2 3,3 +0,2", "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi seçilecek ticari diske göre teyit [VARSAYIM])"]),
+     ["Delik Ø35 H7", "Kama kanalı 10 JS9 × t2 3,3 +0,2", "Disk pilotu Ø50,7 g6 (disk merkez deliği 2\" = Ø50,8)", "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk, 4 × 5/16\"; 5/16-24 UNF 12.9 cıvata + kilitli somun) [16 Ara, Rev B]"]),
     ("VAC-GBK-DT-R", "Disk taşıyıcı arka", lambda: tasiyici("arka"), "7075", "2",
-     ["Delik Ø35 H7", "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)", "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi ticari diske göre teyit [VARSAYIM])"]),
+     ["Delik Ø35 H7", "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)", "Disk pilotu Ø50,7 g6", "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk; 5/16-24 UNF cıvata + somun) [16 Ara, Rev B]"]),
 ]
 
 STOK = {   # parça başına ham parça (işleme payı dahil) ve o yarı mamulün standart en küçük dayanımı
@@ -80,8 +80,8 @@ STOK = {   # parça başına ham parça (işleme payı dahil) ve o yarı mamulü
     "VAC-GBK-FL-F": ("Çubuk 42CrMo4 +QT, Ø105 × 130 mm", "≥ 550 (Ø100–160); sertifikada ≥ 650 istenir", "800–950", "Torna + freze (kama kanalı), mil taşlama"),
     "VAC-GBK-FL-R": ("Çubuk 42CrMo4 +QT, Ø105 × 116 mm", "≥ 550 (Ø100–160); sertifikada ≥ 650 istenir", "800–950", "Torna + kama açma (6×23×28, 25 mm), mil taşlama"),
     "VAC-GBK-KM":   ("Levha EN AW-7075-T651, 65 × 360 × 370 mm", "≥ 420 (t 60–80 mm)", "≥ 495", "3 eksen (iki bağlama)"),
-    "VAC-GBK-DT-F": ("Çekme çubuk EN AW-7075-T6511, Ø70 × 32 mm", "≥ 470 (EN 755-2; sertifika ile teyit)", "≥ 540", "Torna + kanal erozyon/broş"),
-    "VAC-GBK-DT-R": ("Çekme çubuk EN AW-7075-T6511, Ø70 × 32 mm", "≥ 470 (EN 755-2; sertifika ile teyit)", "≥ 540", "Torna + delik"),
+    "VAC-GBK-DT-F": ("Çekme çubuk EN AW-7075-T6511, Ø100 × 32 mm (16 Ara: flanş Ø94)", "≥ 470 (EN 755-2; sertifika ile teyit)", "≥ 540", "Torna + kanal erozyon/broş"),
+    "VAC-GBK-DT-R": ("Çekme çubuk EN AW-7075-T6511, Ø100 × 32 mm (16 Ara: flanş Ø94)", "≥ 470 (EN 755-2; sertifika ile teyit)", "≥ 540", "Torna + delik"),
 }
 
 def sartname():

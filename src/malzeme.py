@@ -36,6 +36,11 @@ M = {
 # etiket öneki → (malzeme anahtarı, imalat, not)
 KURAL = [
     # 12 Ara kaptan kararları (A1, B1): özel desenler genel desenlerden önce
+    (r"^rot_on_ic_rot_basi", "KATALOG", "QA1 GMR4T rot başı, 1/4\" delik, 1/4-28 sağ erkek, paslanmaz + PTFE (16 Ara onaylı)", "İç rot başı"),
+    (r"^rot_on_kaz_catali", "KATALOG", "Kaz kremayer çatalı 6061-T6 (ETG-0234, kremayerle gelir)", "Kremayer çatalı"),
+    (r"^rot_on_catal_civatasi", "KATALOG", "1/4\" cıvata + top hat + somun (Kaz, kremayerle gelir)", "Çatal cıvatası"),
+    (r"^rot_on_adaptor", "42CRMO4_QT", "Rot iç adaptörü VCN-v11-410 (1/4-28 ↔ M10×1,25 sol)", "Rot adaptörü"),
+    (r"^rot_on_kontra", "KATALOG", "Kontra somun 1/4-28 / M10×1,25 sol", "Kontra somun"),
     (r"^(rot|toe)_ara_burc", "42CRMO4_QT", "Yüksek açılı konik ara burç (CNC, Ø17→Ø12 × 7), rot başı çift kesme (B1)", "Rot başı ara burcu"),
     (r"^(rot|toe)_basi_ic_bilezik", "KATALOG", "Rot başı iç bileziği (SIKAC 10 M ürününün parçası, temsili)", "Rot başı bileziği"),
     (r"^civata_M8_46h", "KATALOG", "ISO 4017 M8 10.9 + ISO 10511 nyloc, 46h flanşı (A1); yarış öncesi tork kontrol listesi", "Cıvata takımı"),
@@ -59,7 +64,7 @@ KURAL = [
     (r"^kemer_kulagi", "AL6061_T651_LEVHA", "6 mm lazer, üstü R20, Ø11 delik + 3 mm takviye levhasıyla taban borusuna TIG (A2, 12 Ara), 7/16\"-20 UNF kemer cıvatası", "Kemer bağlantı kulağı"),
     (r"^kemer_", "KATALOG", "5 noktalı yarış kemeri, FIA 8853-2016, 2\" kayışlar, döner kilitli toka (Madde 29)", "5 noktalı kemer"),
     (r"^civata_M10", "KATALOG", "ISO 4017 M10 10.9 çinko lamel + ISO 10511 nyloc; iç mafsallarda 2× ara burç (S355, Zn)", "Cıvata takımı"),
-    (r"^coilover", "KATALOG", "DNM Burner RCP2S 190×51 + çelik yay (ön 250 / arka 350 lb/in)", "Coilover"),
+    (r"^coilover", "KATALOG", "DNM Burner RCP2S 190×51 (16 Ara onaylı) + ayrı çelik yay ön 350 / arka 475 lb/in (ürünle gelen 550 lb/in yay kullanılmaz)", "Coilover"),
     (r"^porya", "AL7075_T651_BLOK", "5 eksen CNC (CNC paketi)", "Porya (dingil)"),
     (r"^gobek_flansi", "42CRMO4_QT", "Torna + freze (CNC paketi)", "Göbek flanşı (dönen)"),
     (r"^disk_tasiyici", "AL7075_T651_BLOK", "Torna", "Disk taşıyıcı"),

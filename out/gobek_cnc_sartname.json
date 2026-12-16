@@ -11,9 +11,9 @@
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.79,
+  "kutle_kg": 0.803,
   "olcu_mm": [
-   181.1,
+   187.1,
    300.8,
    103.1
   ],
@@ -23,7 +23,7 @@
    "Rotil çatalları (alt/üst): plakalar kingpin eksenine dik, aralık 28 +0,1/0; M10 delik Ø10,2 H9 kingpin ekseninde (GE 10 E salıncak ucunda)",
    "Rot başı çatalı (B1): aralık 28 +0,1/0, plaka 8; Ø10,2 H9 delik y ekseninde (SIKAC 10 M sınıfı + 2 konik ara burç)",
    "Direksiyon kolu (Kaz kremayeri, 13 Ara): kingpin ekseni–rot deliği 113,9 ±0,1 (y 100'de); çatal kökü iç köşeleri R ≥ 2 (FEA)",
-   "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 49,1 ±0,1; bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)",
+   "Kaliper kulağı (Wilwood PS-1, 14 Ara): 2× Ø8,4, aralık 63,5 ±0,1; delik çizgisi disk ekseninden 58,0 ±0,1 (16 Ara, 7 inç disk; Rev F); bağlama yüzü disk orta düzleminden 21,1 ±0,05 (düzlemsellik 0,05)",
    "Yuva ekseni ↔ çatal delikleri konumu ±0,05"
   ]
  },
@@ -39,9 +39,9 @@
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.798,
+  "kutle_kg": 0.809,
   "olcu_mm": [
-   219.4,
+   225.4,
    287.0,
    85.0
   ],
@@ -133,23 +133,24 @@
   "ad": "Disk taşıyıcı ön",
   "adet": "2",
   "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
-  "stok": "Çekme çubuk EN AW-7075-T6511, Ø70 × 32 mm",
+  "stok": "Çekme çubuk EN AW-7075-T6511, Ø100 × 32 mm (16 Ara: flanş Ø94)",
   "Rp02_min": "≥ 470 (EN 755-2; sertifika ile teyit)",
   "Rm_min": "≥ 540",
   "islem": "Torna + kanal erozyon/broş",
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.087,
+  "kutle_kg": 0.133,
   "olcu_mm": [
-   66.0,
-   66.0,
+   94.0,
+   94.0,
    25.5
   ],
   "kritik": [
    "Delik Ø35 H7",
    "Kama kanalı 10 JS9 × t2 3,3 +0,2",
-   "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi seçilecek ticari diske göre teyit [VARSAYIM])"
+   "Disk pilotu Ø50,7 g6 (disk merkez deliği 2\" = Ø50,8)",
+   "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk, 4 × 5/16\"; 5/16-24 UNF 12.9 cıvata + kilitli somun) [16 Ara, Rev B]"
   ]
  },
  {
@@ -157,23 +158,24 @@
   "ad": "Disk taşıyıcı arka",
   "adet": "2",
   "malzeme": "EN AW-7075 (AlZn5,5MgCu) — EN 573-3",
-  "stok": "Çekme çubuk EN AW-7075-T6511, Ø70 × 32 mm",
+  "stok": "Çekme çubuk EN AW-7075-T6511, Ø100 × 32 mm (16 Ara: flanş Ø94)",
   "Rp02_min": "≥ 470 (EN 755-2; sertifika ile teyit)",
   "Rm_min": "≥ 540",
   "islem": "Torna + delik",
   "isil_islem": "T651 / T6511 teslim — ek ısıl işlem ve KAYNAK YOK",
   "yuzey": "Anodize Tip II 10–15 µm (siyah); rulman yuvası, gözler, merkezleme ve kama yüzeyleri MASKELİ",
   "genel_tolerans": "ISO 2768-mK",
-  "kutle_kg": 0.088,
+  "kutle_kg": 0.133,
   "olcu_mm": [
-   66.0,
-   66.0,
+   94.0,
+   94.0,
    25.5
   ],
   "kritik": [
    "Delik Ø35 H7",
    "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)",
-   "4× M5 × 5 PCD 60 (disk Ø160×4,8; delik çemberi ticari diske göre teyit [VARSAYIM])"
+   "Disk pilotu Ø50,7 g6",
+   "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk; 5/16-24 UNF cıvata + somun) [16 Ara, Rev B]"
   ]
  }
 ]

@@ -169,10 +169,11 @@ def rot_konumu(aci):
     tri = np.array([H["TRi"][0], H["TRi"][1], re[2] - np.sqrt(L * L - dx * dx - dy * dy)])
     return tri, re, tri[2] - H["TRi"][2]
 
-# 15 Ara (kaptan: "Mafsalı Kaz'a göre taşı"): iç mafsal Kaz çatalında, pim dikey (y). Yığın (TRi'den rot boyunca, mm):
-# rot başı gövdesi + sap (1/4-28, [VARSAYIM Aurora AM-4 sınıfı]) → kontra 1/4-28 (16–20,8) → adaptör VCN-v11-410 (20,8–64,8) → kontra M10 sol
-# (64,8–70,8) → rot Ø14 (70,8 → SIKAC). Dişli saplar parça içinde modellenmedi (yüzeyler temas eder, iç içe girmez).
-RB = dict(kure_R=6.35, kure_yarim=4.75, delik_R=3.3, govde_R=9.5, govde_yarim=3.175, sap_R=3.175, sap0=8.0, k14=(16.0, 20.8, 6.4), ad=(20.8, 64.8), km10=(64.8, 70.8, 9.8), rot0=70.8)
+# 15 Ara (kaptan: "Mafsalı Kaz'a göre taşı"): iç mafsal Kaz çatalında, pim dikey (y). 16 Ara: rot başı QA1 GMR4T (kaptan onayı)
+# [Ürün, Zoro/Motion listeleri; ürünle teyit]: baş Ø19,05, baş genişliği 6,35, bilye Ø12,7 × 9,53, merkez–sap ucu 39,7, diş boyu 25,4
+# (diş 14,3–39,7), 27°. Yığın (TRi'den rot boyunca, mm): sap → kontra 1/4-28 (20,9–25,7) → adaptör VCN-v11-410 (25,7–69,7; 1/4-28
+# kavrama 14 = 2,2 D) → kontra M10 sol (69,7–75,7) → rot Ø14 (75,7 → SIKAC). Dişli saplar parça içinde modellenmedi.
+RB = dict(kure_R=6.35, kure_yarim=4.765, delik_R=3.3, govde_R=9.525, govde_yarim=3.175, sap_R=3.175, sap0=8.0, k14=(20.9, 25.7, 6.4), ad=(25.7, 69.7), km10=(69.7, 75.7, 9.8), rot0=75.7)
 def ic_mafsal(tri, d):
     """Kaz çatalı (kremayer uzatma ucunda, strokla kayar) + cıvata/top hat + 1/4" rot başı + kontra somunlar + adaptör. Pim ekseni y."""
     import rot_adaptor as RA

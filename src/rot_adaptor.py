@@ -4,7 +4,7 @@
 """VCN-v11-410 Rot iç uç adaptörü (15 Ara 2026, kaptan: "Geçilsin"): Kaz kremayeri iç mafsalı ↔ ön rot.
 İç mafsal düzeni [Ürün: Kaz Technologies ETG-0215.A.00 montaj resmi, ETG-0234.C.00 çatal; kaztechnologies.com/steering-rack]:
   kremayer ucu dişi 1/4-28 (iç dişli uzatma) → Kaz Al çatalı (6061-T6, yarık 0,50", delik Ø0,328", pim merkezi taban yüzünden 0,80";
-  kremayerle birlikte gelir, 1/4" top hat + cıvata dahil) → 1/4" rot başı, ERKEK 1/4-28 saplı [VARSAYIM: Aurora AM-4 sınıfı; ürün seçilmedi]
+  kremayerle birlikte gelir, 1/4" top hat + cıvata dahil) → 1/4" rot başı, ERKEK 1/4-28 saplı: QA1 GMR4T (16 Ara kaptan onayı; paslanmaz, PTFE, 27°)
   → kontra somun 1/4-28 → BU ADAPTÖR (dişi 1/4-28 UNF sağ | dişi M10×1,25 SOL) → kontra somun M10×1,25 SOL → rot (Ø14 çubuk, iç uç
   erkek M10×1,25 sol, dış uç erkek M10×1,25 sağ → SKF SIKAC 10 M dişi). Rot döndürülünce boy değişir (2,5 mm/tur): toe ayarı sökmeden.
 Çatal pimi dikey (y): mafsal sapmasının yatay bileşeni (13,4°) pim etrafında serbest dönüş; rot başına kalan düşey sapma 10,05° [Hesap,
@@ -79,9 +79,9 @@ def cizim():
     return s
 
 # ---- VCN-v11-420 rot çubuğu (15 Ara): Ø14 42CrMo4 +QT; iç uç M10×1,25 SOL (adaptöre), dış uç M10×1,25 SAĞ (SKF SIKAC 10 M dişi gövdesine).
-# Boy: pim (TRi) – göz (TRo) 341,1 [Hesap, out/kaz_tri_v11.json] − iç yığın 48,8 (adaptör M10 yüzü 64,8 − diş kavrama 16) − dış 23,0
-# [VARSAYIM: SIKAC 10 M göz merkezi – diş dibi; katalog okunamadı, ürünle ölçülecek] → 269,3. Ayar ±5 (2 tur, 2,5 mm/tur).
-ROT = dict(D=14.0, boy=round(341.1 - 48.8 - 23.0, 1), dis_boy=25.0, dis_D=10.0, anahtar=12.0, anahtar_boy=16.0)
+# Boy: pim (TRi) – göz (TRo) 341,1 [Hesap, out/kaz_tri_v11.json] − iç yığın 53,7 (16 Ara, QA1 GMR4T: adaptör M10 yüzü 69,7 − diş kavrama 16;
+# önce 48,8) − dış 23,0 [VARSAYIM: SIKAC 10 M göz merkezi – diş dibi; katalog okunamadı, ürünle ölçülecek] → 264,4. Ayar ±5 (2 tur, 2,5 mm/tur).
+ROT = dict(D=14.0, boy=round(341.1 - 53.7 - 23.0, 1), dis_boy=25.0, dis_D=10.0, anahtar=12.0, anahtar_boy=16.0)
 def rot_cubugu():
     r = ROT; L = r["boy"]
     g = bd.Solid.make_cylinder(r["D"] / 2, L - 2 * r["dis_boy"], bd.Plane.XY.offset(r["dis_boy"]))
@@ -94,13 +94,13 @@ def rot_cubugu():
     g = g - oluk                                                                         # sol diş tanıtım oluğu (iç uç)
     g.label = "rot_cubugu"; g.color = "#64748b"; return g
 
-REV420 = [("A", "2026-12-15", "İLK YAYIN (KAZ İÇ MAFSALI, TRi 330; 86,81; 213,68)")]
+REV420 = [("A", "2026-12-15", "İLK YAYIN (KAZ İÇ MAFSALI, TRi 330; 86,81; 213,68)"), ("B", "2026-12-16", "QA1 GMR4T ROT BAŞI: İÇ YIĞIN 53,7, BOY 269,3 → 264,4")]
 @eng_drawing(out=str(Path(__file__).resolve().parent.parent / "rapor/plan/cizim/VCN-v11-420_rot_cubugu.pdf"))
 def cizim_rot():
     r = ROT; L = r["boy"]
     g = rot_cubugu().rotate(bd.Axis.Y, 90)                      # eksen X: iç uç (SOL, oluklu) x = 0
     s = Sheet("A3", scale=1 / 2, title="ÖN ROT ÇUBUĞU Ø14 (M10 SOL / M10 SAĞ)", part_number="VCN-v11-420", material="42CrMo4 +QT",
-              author="OİB VACCİNO", revision="A", revisions=REV420, general_tolerance="ISO 2768-mK",
+              author="OİB VACCİNO", revision="B", revisions=REV420, general_tolerance="ISO 2768-mK",
               notes=[f"MALZEME 42CrMo4 +QT Ø14 ÇEKME ÇUBUK (h9). 2 ADET (SOL VE SAĞ AYNI) + 1 YEDEK. BOY {L:.1f} +/-0,3.",
                      "İÇ UÇ (OLUKLU): M10×1,25-LH-6g × 25 (VCN-v11-410 ADAPTÖRE, KAVRAMA 16 + KONTRA SOMUN M10 SOL). DIŞ UÇ: M10×1,25-6g × 25 (SKF SIKAC 10 M DİŞİ).",
                      "ORTADA SW12 × 16 ANAHTAR AĞZI: ROT ÇEVRİLEREK TOE AYARI (2,5 mm/TUR, ±5 mm). DİŞ SONU 1×45° PAH, DİŞ ÇIKIŞI DIN 76.",

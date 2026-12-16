@@ -1,4 +1,4 @@
-"""Fren hesabı v11 (14 Ara 2026): kaptan onaylı ürünlerle — Wilwood PS-1 kaliper ×4, Ø160×4,8 disk ×4,
+"""Fren hesabı v11 (14 Ara 2026): kaptan onaylı ürünlerle — Wilwood PS-1 kaliper ×4, 7" (Ø177,8×4,76) disk ×4 (16 Ara; önce Ø160×4,8),
 Wilwood compact tandem 260-14957 (7/8") ×2 (MC1 pedal, MC2 motorlu). Çalıştır: python3 elektrik/hesap_fren_v11.py → out/fren_v11.json
 Etiketler: [Ürün] katalog (Wilwood FL40 PS-1, FL467 compact tandem), [Ölçüm] proje verisi, [VARSAYIM] doğrulanacak, [Hesap].
 Not: tandem MC iki devreye aynı basıncı verir (balans çubuğu yok) → ön/arka dağılımı yalnız kaliper piston alanından gelir."""
@@ -20,7 +20,7 @@ INC = 25.4
 PS1 = {"1.00": dict(kod="120-5453 (RH) / 120-5456 (LH)", d_mm=1.00 * INC, giris='1/8-27 NPT', baglanti="Ø8,1 delik (cıvata + somun)"),
        "1.12": dict(kod="120-8373 (RH) / 120-8374 (LH)", d_mm=1.12 * INC, giris="M10×1,25", baglanti="M8×1,25 dişli kulak")}
 BALATA = dict(kod="150-4091 (high friction metallic)", boy_mm=2.66 * INC, yukseklik_mm=1.00 * INC, kalinlik_mm=0.30 * INC)
-DISK_R = 80.0                            # Ø160 [onaylı]
+DISK_R = 88.9                            # 16 Ara: 7" × 3/16" disk Ø177,8 [Ürün: gopowersports LWBD7HD, kaptan onaylı] (önce Ø160)
 r_etkin = (DISK_R - BALATA["yukseklik_mm"] / 2) / 1000.0     # balata üstü disk dış çapıyla aynı hizada (FL40) → orta yükseklik
 MC = dict(kod="260-14957 (-BK siyah / -P krom)", cap_mm=7 / 8 * INC, strok_mm=1.10 * INC, boy_flanstan_mm=6.55 * INC,
           yukseklik_eksenden_mm=3.03 * INC, flans_civata_araligi_mm=(3.22 * INC, 3.40 * INC), kutle_kg_aile=3 * 0.4536)
@@ -117,10 +117,10 @@ pedal_yolu = s_mc_toplam * oran
 egim20 = m * g * math.sin(math.atan(0.20)); T_park = egim20 * R_teker
 p_park = T_park / (2 * (kaliper_tork(1, PS1[ana["on_piston"]]["d_mm"]) + kaliper_tork(1, PS1[ana["arka_piston"]]["d_mm"])))
 out = dict(
-    aciklama="Fren hesabı v11: Wilwood PS-1 ×4 (dördü 1,12\" 120-8373/8374), Ø160×4,8 disk, Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
+    aciklama="Fren hesabı v11: Wilwood PS-1 ×4 (dördü 1,12\" 120-8373/8374), 7\" Ø177,8×4,76 disk (16 Ara), Wilwood 260-14957 7/8\" tandem ×2 (14 Ara, kaptan onayı; sipariş yok, fiyat/stok doğrulanmadı)",
     girdi=dict(kutle_kg=m, AM_zeminden_m=h, dingil_m=L, on_statik_pay=on_stat, teker_R_m=R_teker, mu_balata=mu, a_hedef_g=a_hedef,
                r_etkin_mm=round(r_etkin * 1000, 1), mc_cap_mm=round(MC["cap_mm"], 2), mc_alan_mm2=round(A_mc, 1), mc_strok_mm=round(MC["strok_mm"], 1)),
-    urunler=dict(kaliper=PS1, balata=BALATA, ana_silindir=MC, disk="Ø160 × 4,8 mm (0,19\"), PS-1 uyumlu; ticari disk (51c), delik çemberi ürüne göre [VARSAYIM 4×M5 r30]"),
+    urunler=dict(kaliper=PS1, balata=BALATA, ana_silindir=MC, disk="7\" × 3/16\" çelik (Ø177,8 × 4,76), 4 × 5/16\" delik, PCD 3\", merkez 2\" [Ürün: gopowersports LWBD7HD, 16 Ara kaptan onayı]; PS-1 0,19\" diske uygun; ticari disk (51c)"),
     oransal_valf=dict(urun=VALF, model_not="Diz noktası ayarlı, diz üstü eğim 1 − 0,57 [VARSAYIM: katalogda eğri yok]; park (%20) basıncı dizin altında → valf park frenini etkilemez",
                       valfsiz=dict(ilk_kilit_g=SEC[0]["ilk_kilit_g"], aks=SEC[0]["ilk_kilitlenen_aks"]), tarama_150psi_adim=TARAMA, ince_tarama_en_iyi=VALF_EN_IYI, baslangic_ayari=dict(VALF_SECIM, mu_duyarlilik=VALF_DUYARLILIK)),
     secenekler=SEC, secim=dict(ana, karar="14 Ara kaptan: dördü aynı çap", gerekce=KARAR_GEREKCE),

@@ -1,5 +1,5 @@
 """Vaccino göbek/porya v1 (sol köşe; sağ = z aynası). Teker: Michelin 95/80 R16 (Ø558×95) + 16×2.15 Al jant + CNC kollu merkez.
-Sabit: porya (7075-T6 CNC), DAC35720033 rulman, kaliper (Wilwood PS-1). Dönen: göbek flanşı (42CrMo4 ıslah), disk taşıyıcı, disk Ø160×4,8,
+Sabit: porya (7075-T6 CNC), DAC35720033 rulman, kaliper (Wilwood PS-1). Dönen: göbek flanşı (42CrMo4 ıslah), disk taşıyıcı, disk Ø177,8×4,76 (7"),
 kollu merkez (7075-T6 CNC), jant, lastik. Koordinatlar araç ekseninde (mm). Teker merkezi y=115, z=505."""
 import json
 from pathlib import Path
@@ -19,8 +19,9 @@ P = dict(
     kol_en=16.0, kol_derin=28.0,                           # porya kolları kesiti
     fl_cap=100.0, fl_z0=543.0, fl_z1=552.0, pcd=80.0, saplama=10.0,   # v2: Ø100×7, oyuklu   # göbek flanşı, 4×M10 PCD80
     spigot=40.0, spigot_z1=558.0, boyun=42.0,                        # v2.1: boyun Ø42 (yorulma)
-    disk_R=80.0, disk_t=4.8, disk_z0=454.5,                # 14 Ara: Ø160×4,8 (0,19") PS-1 uyumlu disk (eski 3,5)
-    tasiyici_z0=450.0, tasiyici_cap=66.0,
+    disk_R=88.9, disk_t=4.76, disk_z0=454.5,               # 16 Ara (kaptan onayı): 7" × 3/16" çelik disk [Ürün: gopowersports LWBD7HD] Ø177,8 × 4,76
+    disk_ic=25.4, disk_pcd=76.2, disk_delik=7.94,          # 16 Ara: merkez delik 2" (Ø50,8), 4 × 5/16" (Ø7,94) delik, delik çemberi 3" (76,2)
+    tasiyici_z0=450.0, tasiyici_cap=94.0, tasiyici_pilot=25.35,   # 16 Ara: flanş Ø94 (4 × Ø8,1 geçiş, 5/16-24 cıvata + somun, PCD 76,2), disk pilotu Ø50,7
     km_z0=552.0, km_z1=567.0, km_ic=40.0, km_dis=118.0,   # v3: göbek deliği Ø40 H7 (flanş çıkıntısı Ø40 ile merkezleme)   # v2: kollar 15 mm derin
     kol_say=5, kmkol_en=22.0, ayak_r0=168.0, ayak_r1=184.0, ayak_z0=510.0,   # v2
     jant_r_ic=185.0, jant_r_dis=190.0, jant_z=(472.0, 538.0), flans_r=214.0,
@@ -90,7 +91,8 @@ def porya(ad):
     zk = zc_ + PS1["ofset"]                          # kaliper kulak yüzü = porya kulak plakasının iç yüzü
     sx = 1 if ad == "on" else -1       # ön: kaliper arkada (+x); arka: toe kolu arkada olduğu için kaliper önde (−x)
     D1 = P["disk_R"] - PS1["D1_fark"]
-    kul = bd.Box(30, PS1["aralik"] + 22, 12, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x0 + sx * 36, y0, zk)))
+    # 16 Ara: plaka delik çizgisinin 14 mm ötesine uzar (7" disk, D1 58,0)
+    kul = bd.Box(D1 + 14.0 - 36.0, PS1["aralik"] + 22, 12, align=(bd.Align.MIN if sx > 0 else bd.Align.MAX, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((x0 + sx * 36, y0, zk)))
     body = body + kul.solid()
     # delikler
     body = body - cyl([x0, y0, P["yuva_z0"] - 20], [x0, y0, P["yuva_z1"] + 5], P["rul_dis"] / 2)       # rulman yuvası
@@ -146,7 +148,7 @@ def gobek_flansi(ad):
 
 def disk_tasiyici(ad):
     h, wc = kose(ad); x0, y0 = wc[0], wc[1]
-    s = cyl([x0, y0, P["tasiyici_z0"]], [x0, y0, P["zb"] - P["rul_gen"] / 2], 25.0, P["rul_ic"] / 2)
+    s = cyl([x0, y0, P["tasiyici_z0"]], [x0, y0, P["zb"] - P["rul_gen"] / 2], P["tasiyici_pilot"], P["rul_ic"] / 2)   # 16 Ara: dış Ø50,7 = disk pilotu
     s = s + cyl([x0, y0, P["tasiyici_z0"]], [x0, y0, P["tasiyici_z0"] + 4.5], P["tasiyici_cap"] / 2, P["rul_ic"] / 2)
     if ad == "on":   # göbek tarafı kama kanalı (t2 = 3,3)
         s = s - bd.Box(10, 3.5, 27, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x0, y0 + 17.4, P["tasiyici_z0"] - 1))).solid()
@@ -154,17 +156,19 @@ def disk_tasiyici(ad):
         for k in range(3):
             a = np.radians(90 + 120 * k)
             s = s - cyl([x0 + 23 * np.cos(a), y0 + 23 * np.sin(a), P["tasiyici_z0"] - 1], [x0 + 23 * np.cos(a), y0 + 23 * np.sin(a), P["tasiyici_z0"] + 8], 3.0)
-    for k in range(4):   # disk bağlantısı 4×M5 (matkap Ø4,2), r 30
+    rp = P["disk_pcd"] / 2
+    for k in range(4):   # 16 Ara: disk bağlantısı 4 × Ø8,1 geçiş, PCD 76,2; 5/16-24 UNF 12.9 cıvata + iç yüzde kilitli somun (flanş yalnız 4,5 mm, diş açılmaz)
         a = np.radians(45 + 90 * k)
-        s = s - cyl([x0 + 30 * np.cos(a), y0 + 30 * np.sin(a), P["tasiyici_z0"] - 1], [x0 + 30 * np.cos(a), y0 + 30 * np.sin(a), P["tasiyici_z0"] + 5.5], 2.1)
+        s = s - cyl([x0 + rp * np.cos(a), y0 + rp * np.sin(a), P["tasiyici_z0"] - 1], [x0 + rp * np.cos(a), y0 + rp * np.sin(a), P["tasiyici_z0"] + 5.5], 4.05)
     s.label = f"disk_tasiyici_{ad}"; s.color = "#64748b"; return s
 
 def disk(ad):
     h, wc = kose(ad); x0, y0 = wc[0], wc[1]; z0 = P["disk_z0"]
-    s = cyl([x0, y0, z0], [x0, y0, z0 + P["disk_t"]], P["disk_R"], 27.0)
-    for k in range(4):   # 4×Ø5,3 (M5 cıvata) r 30
+    s = cyl([x0, y0, z0], [x0, y0, z0 + P["disk_t"]], P["disk_R"], P["disk_ic"])   # 7" disk; hafifletme delikleri/yarıkları modellenmedi [VARSAYIM]
+    rp = P["disk_pcd"] / 2
+    for k in range(4):   # 4 × 5/16" (Ø7,94) delik, PCD 3" [Ürün]
         a = np.radians(45 + 90 * k)
-        s = s - cyl([x0 + 30 * np.cos(a), y0 + 30 * np.sin(a), z0 - 1], [x0 + 30 * np.cos(a), y0 + 30 * np.sin(a), z0 + P["disk_t"] + 1], 2.65)
+        s = s - cyl([x0 + rp * np.cos(a), y0 + rp * np.sin(a), z0 - 1], [x0 + rp * np.cos(a), y0 + rp * np.sin(a), z0 + P["disk_t"] + 1], P["disk_delik"] / 2)
     s.label = f"fren_diski_{ad}"; s.color = "#b91c1c"; return s
 
 def kaliper(ad):

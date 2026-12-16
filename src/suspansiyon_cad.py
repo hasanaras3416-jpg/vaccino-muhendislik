@@ -137,7 +137,8 @@ def _boru_kesisimi(P, xp, side):
     return best[1]
 
 def coilover(a, b, ayri=False):
-    """DNM Burner RCP2S 190×51 temsili: üst göz + gövde başlığı + Ø32 gövde + ön yük somunu (yay üst tablası), Ø12,7 mil,
+    """DNM Burner RCP2S 190×51 (16 Ara kaptan onayı; göz–göz 190, strok 51, mil Ø12 [Ürün, satıcı listesi]; gövde/göz/yay ölçüleri [VARSAYIM]):
+    üst göz + gövde başlığı + Ø32 gövde + ön yük somunu (yay üst tablası), Ø12 mil,
     alt göz başlığı + yay alt tablası; helis yay (tel Ø7, ortalama Ø48). Gözler Ø22×22, M10; göz ekseni coilover'a dik (B2)."""
     a, b = np.asarray(a, float), np.asarray(b, float); L = float(np.linalg.norm(b - a)); u = (b - a) / L
     e = goz_ekseni(a, b)                                                                  # B2: göz cıvatası coilover'a dik
@@ -145,7 +146,7 @@ def coilover(a, b, ayri=False):
     gov = housing(a, e, 11, 22) + cyl(a, a + u * kap0 + u, 7) + cyl(a + u * kap0, a + u * kap1, 19) + cyl(a + u * kap1, a + u * s0, 16)
     gov += cyl(a + u * (kap1 + 2), a + u * (kap1 + 12), 27, 15.9)                          # ön yük somunu = üst tabla
     gov += cyl(a + u * (s0 - 3), a + u * s0, 17.5)                                       # gövde alt keçe başlığı
-    mil = cyl(a + u * (s0 - 1), b - u * 20, 6.35) + cyl(a + u * (s0 + 1), a + u * (s0 + 9), 10, 6.3)  # mil + dip lastiği
+    mil = cyl(a + u * (s0 - 1), b - u * 20, 6.0)   # 16 Ara: DNM mil Ø12 [Ürün, satıcı listesi] + cyl(a + u * (s0 + 1), a + u * (s0 + 9), 10, 6.3)  # mil + dip lastiği
     mil += cyl(b - u * 20, b, 6) + cyl(b - u * 36, b - u * 19, 9) + cyl(b - u * 40, b - u * 36, 27, 6.3) + housing(b, e, 11, 22)   # alt göz başlığı + alt tabla
     gov -= cyl(a - e * 12, a + e * 12, 5.2); mil -= cyl(b - e * 12, b + e * 12, 5.2)
     co = gov + mil
