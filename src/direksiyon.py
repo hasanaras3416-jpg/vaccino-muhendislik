@@ -30,11 +30,13 @@ def kolon_baslangic():                                               # kolon bor
 
 def pinyon_govdesi():
     import suspansiyon_cad as SC
-    s = cyl(KR, KR + U * L_PIN, 17.0) + cyl(KR + U * L_PIN, J - U * (KARDAN_YARI + 1), 8.0) - SC.kremayer()   # gövde + pinyon mili
+    P = (J - KR) / np.linalg.norm(J - KR)                            # 16 Ara V12: kremayer x 290 → pinyon ekseni kardana bakar (kolonla ~18°, tek kardan)
+    s = cyl(KR, KR + P * L_PIN, 17.0) + cyl(KR + P * L_PIN, J - P * (KARDAN_YARI + 1), 8.0) - SC.kremayer()   # gövde + pinyon mili
     s.label = "kremayer_pinyon_govdesi"; s.color = "#475569"; return s
 
 def kardan():
-    s = cyl(J - U * KARDAN_YARI, J - U * 5, 12.0) + cyl(J + U * 5, J + U * KARDAN_YARI, 12.0)
+    P = (J - KR) / np.linalg.norm(J - KR)                            # alt çatal pinyon ekseninde (V12)
+    s = cyl(J - P * KARDAN_YARI, J - P * 5, 12.0) + cyl(J + U * 5, J + U * KARDAN_YARI, 12.0)
     n1 = np.array([0, 0, 1.0]); n2 = np.cross(U, n1)
     s = s + cyl(J - n1 * 11, J + n1 * 11, 4.5) + cyl(J - n2 * 11, J + n2 * 11, 4.5) + bd.Solid.make_sphere(7.0).moved(bd.Location(tuple(J)))
     s.label = "direksiyon_kardan_mafsal"; s.color = "#334155"; return s

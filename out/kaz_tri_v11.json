@@ -8,23 +8,23 @@
  "yarim_strok": 40.275,
  "yineleme": [
   {
-   "adim": "kol 113,9 aynı, TRi x 350.4",
-   "TRi_y": 86.81,
-   "bump_steer_maks": 0.246,
-   "dis": 20.86,
-   "ic": 23.7
-  },
-  {
    "adim": "kol 113,9 aynı, TRi x 330.0",
    "TRi_y": 86.81,
    "bump_steer_maks": 0.239,
    "dis": 20.52,
    "ic": 22.62
+  },
+  {
+   "adim": "kol 113,9 aynı, TRi x 290.0",
+   "TRi_y": 86.81,
+   "bump_steer_maks": 0.227,
+   "dis": 19.87,
+   "ic": 20.81
   }
  ],
  "sonuc": {
   "TRi_v5": [
-   330.0,
+   290.0,
    86.81,
    213.68
   ],
@@ -35,42 +35,42 @@
   ],
   "kol_boyu_mm": 113.9,
   "kol_olcegi_k": 0.8135,
-  "rot_boyu_mm": 341.1,
-  "rot_boyu_once_mm": 339.2,
+  "rot_boyu_mm": 348.5,
+  "rot_boyu_once_mm": 341.2,
+  "dis_teker": 19.87,
+  "ic_teker": 20.81,
+  "donus_yaricapi_m": 5.884,
+  "madde_47": "✓",
+  "ackermann_yuzde": 21.9,
+  "bump_steer_derece": {
+   "-25.0": 0.226,
+   "-12.5": 0.056,
+   "+12.5": 0.057,
+   "+25.0": 0.227
+  },
+  "bump_steer_maks": 0.227,
+  "kremayer_kuvveti_N": {
+   "yerinde_cevirme": 96,
+   "yururken_0_5g": 118
+  },
+  "simit_cevre_kuvveti_N": {
+   "yerinde_cevirme": 11.4
+  }
+ },
+ "once": {
+  "TRi_v5": [
+   330.0,
+   86.81,
+   213.68
+  ],
+  "kol_boyu_mm": 113.9,
   "dis_teker": 20.52,
   "ic_teker": 22.62,
-  "donus_yaricapi_m": 5.706,
-  "madde_47": "✓",
-  "ackermann_yuzde": 45.4,
   "bump_steer_derece": {
    "-25.0": 0.239,
    "-12.5": 0.059,
    "+12.5": 0.06,
    "+25.0": 0.239
-  },
-  "bump_steer_maks": 0.239,
-  "kremayer_kuvveti_N": {
-   "yerinde_cevirme": 103,
-   "yururken_0_5g": 125
-  },
-  "simit_cevre_kuvveti_N": {
-   "yerinde_cevirme": 12.2
-  }
- },
- "once": {
-  "TRi_v5": [
-   350.4,
-   86.81,
-   213.65
-  ],
-  "kol_boyu_mm": 113.9,
-  "dis_teker": 20.86,
-  "ic_teker": 23.7,
-  "bump_steer_derece": {
-   "-25.0": 0.246,
-   "-12.5": 0.061,
-   "+12.5": 0.062,
-   "+25.0": 0.246
   }
  }
 }

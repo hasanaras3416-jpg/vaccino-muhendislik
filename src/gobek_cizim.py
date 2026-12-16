@@ -20,9 +20,10 @@ def sayfa(kod, boyut="A3", olcek=1.0):
     notlar += ([tr("REV D (14 Ara 2026): Wilwood PS-1 kaliper kulagi (2 delik aralik 63,5; disk merkezinden 49,1; baglama yuzu disk ortasindan 21,1), disk 4,8 mm; dort kosede PS-1 1,12in, M8 disli kulak")] if kod.startswith("VAC-GBK-PO") else [])
     notlar += ([tr("REV " + ("F" if kod == "VAC-GBK-PO-F" else "E") + " (16 Ara 2026): 7in x 3/16in disk (Ø177,8 x 4,76); PS-1 kaliper kulagi disk merkezinden 58,0 (onceki 49,1), kulak plakasi uzatildi; disk boslugu R 92,9")] if kod.startswith("VAC-GBK-PO") else [])
     notlar += ([tr("REV C (16 Ara 2026): 7in disk icin flans Ø94, 4x Ø8,1 PCD 76,2 (5/16-24 civata + kilitli somun), disk pilotu Ø50,7 g6")] if kod.startswith("VAC-GBK-DT") else [])
+    notlar += ([tr("REV G (16 Ara 2026, V12): TRi x 330 -> 290 (7in disk ile rot boslugu); rot cebi yeni rot dogrultusuna gore donduruldu. Kol 113,9, kaliper kulagi 58,0 ve dis olculer degismedi")] if kod == "VAC-GBK-PO-F" else [])
     notlar += ([tr("REV E (15 Ara 2026): Kaz ic mafsali (TRi 330; 86,81; 213,68), rot 341 mm; porya rot cebi yeni rot dogrultularina gore. Disaridaki olculer, kol 113,9 ve kaliper kulagi degismedi")] if kod == "VAC-GBK-PO-F" else [])
     notlar += ["CAM ICIN YEREL KOORDINATLI STEP ESASTIR (ORIJIN RULMAN MERKEZI, +Z DINGIL DISA).", "KESKIN KENARLAR 0,3x45 KIRILACAK."]
-    s = Sheet(boyut, scale=olcek, title=tr(p[1]).upper()[:60], part_number=kod, material=tr(st["malzeme"])[:40], revision={"VAC-GBK-PO-F": "F", "VAC-GBK-PO-R": "E", "VAC-GBK-DT-F": "C", "VAC-GBK-DT-R": "C"}.get(kod, "B"),
+    s = Sheet(boyut, scale=olcek, title=tr(p[1]).upper()[:60], part_number=kod, material=tr(st["malzeme"])[:40], revision={"VAC-GBK-PO-F": "G", "VAC-GBK-PO-R": "E", "VAC-GBK-DT-F": "C", "VAC-GBK-DT-R": "C"}.get(kod, "B"),
               general_tolerance="ISO 2768-mK", notes=notlar)
     ust, on, sag, iso = s.three_views(sh_, iso=True)
     ust.overall()

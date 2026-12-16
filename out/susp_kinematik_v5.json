@@ -42,7 +42,7 @@
     551.75
    ],
    "TRi": [
-    330.0,
+    290.0,
     86.81,
     213.68
    ],
@@ -165,40 +165,40 @@
   },
   "direksiyon": [
    [
-    -40.27,
-    -20.7
+    -40.275,
+    -19.87
    ],
    [
     -40.0,
-    -20.56
+    -19.74
    ],
    [
     -35.0,
-    -18.04
+    -17.26
    ],
    [
     -30.0,
-    -15.51
+    -14.8
    ],
    [
     -25.0,
-    -12.97
+    -12.34
    ],
    [
     -20.0,
-    -10.42
+    -9.88
    ],
    [
     -15.0,
-    -7.85
+    -7.42
    ],
    [
     -10.0,
-    -5.25
+    -4.96
    ],
    [
     -5.0,
-    -2.64
+    -2.48
    ],
    [
     0.0,
@@ -206,39 +206,39 @@
    ],
    [
     5.0,
-    2.67
+    2.5
    ],
    [
     10.0,
-    5.37
+    5.02
    ],
    [
     15.0,
-    8.11
+    7.55
    ],
    [
     20.0,
-    10.89
+    10.11
    ],
    [
     25.0,
-    13.71
+    12.7
    ],
    [
     30.0,
-    16.57
+    15.32
    ],
    [
     35.0,
-    19.48
+    17.97
    ],
    [
     40.0,
-    22.44
+    20.67
    ],
    [
-    40.27,
-    22.6
+    40.275,
+    20.81
    ]
   ],
   "kremayer": {
@@ -247,9 +247,9 @@
    "kullanilabilir_yarim_strok_mm": 40.27,
    "stoper_payi_mm": 1.0,
    "pinyon_mm_tur": 119.6,
-   "dis_teker_derece": 20.52,
-   "ic_teker_derece": 22.62,
-   "donus_yaricapi_m": 5.706,
+   "dis_teker_derece": 19.87,
+   "ic_teker_derece": 20.81,
+   "donus_yaricapi_m": 5.884,
    "kol_kingpin_goz_mm": 113.9,
    "TRo_onceki": [
     350.4,
@@ -259,14 +259,14 @@
    "uc_mafsal_sapma_min_derece": 16.7,
    "kaynak": "DEVIR/16, out/kol_kisalt_v11.json",
    "TRi_onceki": [
-    350.4,
-    91.1,
-    333.0
+    330.0,
+    86.81,
+    213.68
    ],
-   "TRi_kaynak": "15 Ara kaptan: 'Mafsalı Kaz'a göre taşı' — Kaz ETG-0215 uç yüzleri 386,7 + çatal pimi 20,32 → z 213,68; y bump steer en küçük; x 350,4 → 330 (rot–fren diski boşluğu 3,5 mm) — araclar/kaz_tri_v11.py, out/kaz_tri_v11.json",
-   "ackermann_yuzde": 45.4,
-   "bump_steer_maks_derece": 0.239,
-   "rot_pim_goz_mm": 341.1
+   "TRi_kaynak": "16 Ara V12 (kaptan: 'V12, kritik tasarımlar'): x 330 → 290 — 7\" disk (Ø177,8) tam iç kilitte Ø14 rotla 216 mm³ çakışıyordu (out/kose_tarama_v11.json); z 213,68 Kaz çatal pimi, y bump steer en küçük; kol 113,9 aynı — araclar/kaz_tri_v11.py, out/kaz_tri_v11.json",
+   "ackermann_yuzde": 21.9,
+   "bump_steer_maks_derece": 0.227,
+   "rot_pim_goz_mm": 348.5
   }
  },
  "arka": {

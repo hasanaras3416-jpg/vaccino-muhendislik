@@ -96,7 +96,7 @@ def park_mandali():
     s.label = "park_freni_mandali"; s.color = "#64748b"; return s
 
 # ---- elektrikli hat: burun bölmesinde motorlu ana silindir #2 + mekik valf bloğu
-MC2 = dict(x0=300.0 - 80.0 - MC["boy"], x1=300.0, y=60.0, z=110.0)   # 14 Ara: 260-14957 + vidalı mil + motor; motor ucu x 300 sabit
+MC2 = dict(x0=250.0 - 80.0 - MC["boy"], x1=250.0, y=60.0, z=110.0)   # 14 Ara: 260-14957 + vidalı mil + motor. 16 Ara V12: motor ucu x 300 → 250 (kremayer x 290'a geldi; gövde Ø38, x 271–309)
 def motorlu_mc():
     m = MC2
     mc = ana_silindir(m["x0"], m["x0"] + MC["boy"], m["y"], m["z"], "fren_ana_silindir_2_motorlu")
