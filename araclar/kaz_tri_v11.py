@@ -38,11 +38,12 @@ def y_sec(k, x, z):
 def k_coz(tri, hedef=KK.D_DIS_HEDEF):
     return brentq(lambda k: KK.analiz(k, YARIM, tri=tri)["dis"] - hedef, 0.4, 1.3, xtol=1e-5)
 
-X_TRI = 330.0
+import os
+X_TRI = float(os.environ.get("X_TRI", 290.0))   # 16 Ara V12: 330 → 290 (7" disk ↔ Ø14 rot tam iç kilitte 216 mm³ çakışıyordu; x 290'da boşluk 3,4 mm)
 if __name__ == "__main__":
     k0 = k_simdiki(); x, z = X_TRI, Z_PIM
     adim = []
-    for x_ in (TRI0[0], X_TRI):
+    for x_ in sorted({float(TRI0[0]), X_TRI}, reverse=True):
         y_, bs_ = y_sec(k0, x_, z); a_ = KK.analiz(k0, YARIM, tri=[x_, y_, z])
         adim.append(dict(adim=f"kol 113,9 aynı, TRi x {x_}", TRi_y=round(y_, 2), bump_steer_maks=round(bs_, 3), dis=round(a_["dis"], 2), ic=round(a_["ic"], 2)))
     k = k0; y, bs = y_sec(k, x, z)
@@ -64,3 +65,15 @@ if __name__ == "__main__":
                          bump_steer_derece=once["bs"]))
     (ROOT / "out/kaz_tri_v11.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False, indent=1))
+    if "--uygula" in sys.argv:                                   # 16 Ara: tasarım json'una işle (TRi, kremayer özeti, direksiyon tablosu)
+        p = ROOT / "out/susp_kinematik_v5.json"; D = json.loads(p.read_text()); o = D["on"]; kr = o["kremayer"]
+        if list(o["hardpoint"]["TRi"]) != tri:
+            kr["TRi_onceki"] = list(o["hardpoint"]["TRi"])
+        o["hardpoint"]["TRi"] = tri
+        kr["TRi_kaynak"] = ("16 Ara V12 (kaptan: 'V12, kritik tasarımlar'): x 330 → " + f"{x:g}" + " — 7\" disk (Ø177,8) tam iç kilitte Ø14 rotla 216 mm³ "
+                            "çakışıyordu (out/kose_tarama_v11.json); z 213,68 Kaz çatal pimi, y bump steer en küçük; kol 113,9 aynı — araclar/kaz_tri_v11.py, out/kaz_tri_v11.json")
+        kr["ackermann_yuzde"] = sonuc["ackermann_yuzde"]; kr["bump_steer_maks_derece"] = sonuc["bump_steer_maks"]; kr["rot_pim_goz_mm"] = sonuc["rot_boyu_mm"]
+        kr["dis_teker_derece"] = sonuc["dis_teker"]; kr["ic_teker_derece"] = sonuc["ic_teker"]; kr["donus_yaricapi_m"] = sonuc["donus_yaricapi_m"]
+        d = KK.egri(q)
+        o["direksiyon"] = [[r, round(d(r), 2)] for r in [-YARIM] + list(np.arange(-40.0, 40.1, 5.0)) + [YARIM]]
+        p.write_text(json.dumps(D, ensure_ascii=False, indent=1)); print("UYGULANDI", tri)
