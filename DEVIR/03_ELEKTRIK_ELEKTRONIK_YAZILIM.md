@@ -50,7 +50,7 @@ Akü (BMS içeride) → ana sigorta → **acil durdurma kontaktörü** → **jou
 Eksik olanlar:
 - STM32 modeli.
 - SEM-G4 konnektör listesi.
-- BMS'nin kesin modeli.
+- BMS'nin kesin modeli. (16 Ara, kaptan: BMS akünün içinde hazır gelecek, gösterilen tipte; fotoğraftaki JK BMS 8S, belgedeki 15s3p ile teyit edilmeli.)
 - Hücre kimyasının doğrulanması.
 
 ## Simülasyon modeli (yazılım ekibi için), `sim/README.md`

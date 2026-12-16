@@ -1,11 +1,25 @@
-# Güncel çizimler ve görüntüler: dizin (12 Ara 2026 akşam)
+# Güncel çizimler ve görüntüler: dizin (16 Ara 2026, V12)
 
 Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** var. Tek gerçek kaynak bu depodur. Bir çizim ile STEP çelişirse STEP geçerlidir.
+
+## V12 (16 Ara 2026, en güncel)
+| Dosya | Açıklama | Durum |
+|---|---|---|
+| `cizim/VACCINO_V12_Cizim_Paketi.pdf` | **Toplu teknik resim paketi** (21 sayfa, kapak + içindekiler + açık kalanlar, yer imli) | **Güncel.** Aşağıdaki paftaların hepsi içinde |
+| `export/vaccino_v12/Vaccino_v12_STEP.zip` | V12 tam araç, 10 STEP, 595 parça | **Güncel.** Notlar: `export/vaccino_v12/OKU_BENI.md` |
+| `export/vaccino_v12/goruntu/v12_*.png` | V12 CAD görüntüleri | Güncel |
+| `rapor/plan/cizim/VCN-v12-000_genel.pdf` | Genel görünüş, kabuksuz (yan/üst/ön), A3 1:15 | Güncel (VCN-v11-000 yerine) |
+| `rapor/plan/cizim/VCN-v11-420_rot_cubugu.pdf` | Ön rot çubuğu Ø14, **Rev C** boy 271,8 | Güncel |
+| `rapor/plan/cizim/VCN-v12-430_kremayer_braketi.pdf` | Kremayer braketi sol (sağ ayna), x 290, Ø38 kelepçe, 6061-T6, A2 1:1 | Güncel, Kaz gövde Ø [VARSAYIM] |
+| `rapor/plan/cizim/VCN-v12-440_mc2_besik_braketi.pdf` | Motorlu MC2 beşik braketi | Güncel, aktüatör açık |
+| `rapor/plan/cizim/VCN-v12-450_kemer_kulagi_bel_sol.pdf`, `..._451_kemer_kulagi_bacak.pdf` | Kemer kulakları (A2) | Koltuk kararına bağlı |
+| `rapor/plan/cizim/VCN-v12-460_rot_ara_burcu.pdf` | Rot başı konik ara burcu (B1), 42CrMo4 | Güncel |
+| `cizim/gobek_cnc_parcalari.pdf` | Göbek CNC paketi: porya ön **Rev G** (rot cebi x 290), disk taşıyıcı Rev C (7") | Güncel |
 
 ## Tam araç (v11, son STEP)
 | Dosya | Açıklama | Durum |
 |---|---|---|
-| `export/vaccino_v11/Vaccino_v11_STEP.zip` | v11 tam araç, 10 STEP, 578 parça. A1–B3 kararları işlenmiş (46h sökülebilir boru + bagaj kabı, kemer kulakları, rot gözü + ara burç, coilover gözleri, Ø25×3,5 ön alt salıncak) | **Güncel.** Notlar: `export/vaccino_v11/OKU_BENI.md` |
+| `export/vaccino_v11/Vaccino_v11_STEP.zip` | v11 tam araç, 10 STEP, 578 parça. A1–B3 kararları işlenmiş (46h sökülebilir boru + bagaj kabı, kemer kulakları, rot gözü + ara burç, coilover gözleri, Ø25×3,5 ön alt salıncak) | Önceki (V12'den önce). Yerine `export/vaccino_v12/` |
 
 ## Tam araç (v10, önceki STEP)
 | Dosya | Açıklama | Durum |
