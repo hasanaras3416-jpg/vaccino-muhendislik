@@ -7,15 +7,15 @@
     {
      "hareket": -25,
      "boy_mm": 329.6,
-     "ic_aci": 4.18,
-     "dis_aci": 3.47,
+     "ic_aci": 4.17,
+     "dis_aci": 3.42,
      "dalma_mm": 0.6
     },
     {
      "hareket": -10,
      "boy_mm": 329.4,
-     "ic_aci": 1.67,
-     "dis_aci": 1.37,
+     "ic_aci": 1.66,
+     "dis_aci": 1.35,
      "dalma_mm": 0.4
     },
     {
@@ -27,17 +27,17 @@
     },
     {
      "hareket": 10,
-     "boy_mm": 328.4,
+     "boy_mm": 328.3,
      "ic_aci": 1.67,
-     "dis_aci": 1.36,
-     "dalma_mm": -0.6
+     "dis_aci": 1.34,
+     "dalma_mm": -0.7
     },
     {
      "hareket": 20,
-     "boy_mm": 327.5,
+     "boy_mm": 327.4,
      "ic_aci": 3.34,
-     "dis_aci": 2.7,
-     "dalma_mm": -1.5
+     "dis_aci": 2.65,
+     "dalma_mm": -1.6
     }
    ]
   },
@@ -48,15 +48,15 @@
     {
      "hareket": -25,
      "boy_mm": 329.6,
-     "ic_aci": 4.18,
-     "dis_aci": 3.47,
+     "ic_aci": 4.17,
+     "dis_aci": 3.42,
      "dalma_mm": 0.6
     },
     {
      "hareket": -10,
      "boy_mm": 329.4,
-     "ic_aci": 1.67,
-     "dis_aci": 1.37,
+     "ic_aci": 1.66,
+     "dis_aci": 1.35,
      "dalma_mm": 0.4
     },
     {
@@ -68,17 +68,17 @@
     },
     {
      "hareket": 10,
-     "boy_mm": 328.4,
+     "boy_mm": 328.3,
      "ic_aci": 1.67,
-     "dis_aci": 1.36,
-     "dalma_mm": -0.6
+     "dis_aci": 1.34,
+     "dalma_mm": -0.7
     },
     {
      "hareket": 20,
-     "boy_mm": 327.5,
+     "boy_mm": 327.4,
      "ic_aci": 3.34,
-     "dis_aci": 2.7,
-     "dalma_mm": -1.5
+     "dis_aci": 2.65,
+     "dalma_mm": -1.6
     }
    ]
   }
@@ -91,15 +91,15 @@
     {
      "hareket": -25,
      "boy_mm": 299.7,
-     "ic_aci": 4.6,
-     "dis_aci": 3.89,
+     "ic_aci": 4.59,
+     "dis_aci": 3.84,
      "dalma_mm": 0.7
     },
     {
      "hareket": -10,
      "boy_mm": 299.4,
-     "ic_aci": 1.84,
-     "dis_aci": 1.54,
+     "ic_aci": 1.83,
+     "dis_aci": 1.52,
      "dalma_mm": 0.4
     },
     {
@@ -111,17 +111,17 @@
     },
     {
      "hareket": 10,
-     "boy_mm": 298.4,
-     "ic_aci": 1.84,
-     "dis_aci": 1.53,
-     "dalma_mm": -0.6
+     "boy_mm": 298.3,
+     "ic_aci": 1.83,
+     "dis_aci": 1.5,
+     "dalma_mm": -0.7
     },
     {
      "hareket": 20,
-     "boy_mm": 297.5,
-     "ic_aci": 3.68,
-     "dis_aci": 3.04,
-     "dalma_mm": -1.5
+     "boy_mm": 297.4,
+     "ic_aci": 3.67,
+     "dis_aci": 2.99,
+     "dalma_mm": -1.6
     }
    ]
   },
@@ -131,16 +131,16 @@
    "satirlar": [
     {
      "hareket": -25,
-     "boy_mm": 359.6,
-     "ic_aci": 3.83,
-     "dis_aci": 3.12,
-     "dalma_mm": 0.6
+     "boy_mm": 359.5,
+     "ic_aci": 3.82,
+     "dis_aci": 3.08,
+     "dalma_mm": 0.5
     },
     {
      "hareket": -10,
      "boy_mm": 359.4,
      "ic_aci": 1.53,
-     "dis_aci": 1.24,
+     "dis_aci": 1.21,
      "dalma_mm": 0.4
     },
     {
@@ -154,15 +154,15 @@
      "hareket": 10,
      "boy_mm": 358.3,
      "ic_aci": 1.53,
-     "dis_aci": 1.22,
+     "dis_aci": 1.2,
      "dalma_mm": -0.7
     },
     {
      "hareket": 20,
-     "boy_mm": 357.4,
+     "boy_mm": 357.3,
      "ic_aci": 3.06,
-     "dis_aci": 2.42,
-     "dalma_mm": -1.6
+     "dis_aci": 2.37,
+     "dalma_mm": -1.7
     }
    ]
   }

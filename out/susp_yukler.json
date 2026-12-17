@@ -7,20 +7,20 @@
      488.0,
      0.0
     ],
-    "LBJ_N": 499.0,
-    "ust_on_N": -31.0,
-    "ust_arka_N": -24.0,
-    "rot_N": -10.0,
+    "LBJ_N": 500.0,
+    "ust_on_N": -29.0,
+    "ust_arka_N": -25.0,
+    "rot_N": -11.0,
     "amortisor_N": 1079.0,
     "alt_pivot_N": [
-     248.0,
-     652.0
+     251.0,
+     649.0
     ],
     "alt_bacak_vm_MPa": 50.3,
     "alt_SF": 7.06,
     "ust_bacak_sig_MPa": 0.3,
-    "ust_burkulma_SF": 8740.1,
-    "rot_burkulma_SF": 25126.0
+    "ust_burkulma_SF": 9185.6,
+    "rot_burkulma_SF": 8636.2
    },
    "3g çukur": {
     "teker_kuvveti_N": [
@@ -28,20 +28,20 @@
      1464.0,
      0.0
     ],
-    "LBJ_N": 1498.0,
-    "ust_on_N": -92.0,
-    "ust_arka_N": -71.0,
-    "rot_N": -30.0,
-    "amortisor_N": 3237.0,
+    "LBJ_N": 1499.0,
+    "ust_on_N": -88.0,
+    "ust_arka_N": -74.0,
+    "rot_N": -34.0,
+    "amortisor_N": 3236.0,
     "alt_pivot_N": [
-     743.0,
-     1956.0
+     753.0,
+     1948.0
     ],
     "alt_bacak_vm_MPa": 150.9,
     "alt_SF": 2.35,
     "ust_bacak_sig_MPa": 0.8,
-    "ust_burkulma_SF": 2913.4,
-    "rot_burkulma_SF": 8375.3
+    "ust_burkulma_SF": 3061.9,
+    "rot_burkulma_SF": 2878.7
    },
    "viraj 1.2g (dış teker)": {
     "teker_kuvveti_N": [
@@ -49,18 +49,18 @@
      984.0,
      -1181.0
     ],
-    "LBJ_N": 2151.0,
-    "ust_on_N": 190.0,
-    "ust_arka_N": 494.0,
-    "rot_N": 141.0,
-    "amortisor_N": 1923.0,
+    "LBJ_N": 2158.0,
+    "ust_on_N": 169.0,
+    "ust_arka_N": 509.0,
+    "rot_N": 158.0,
+    "amortisor_N": 1924.0,
     "alt_pivot_N": [
-     516.0,
-     520.0
+     564.0,
+     508.0
     ],
-    "alt_bacak_vm_MPa": 96.4,
-    "alt_SF": 3.68,
-    "ust_bacak_sig_MPa": 4.4,
+    "alt_bacak_vm_MPa": 96.2,
+    "alt_SF": 3.69,
+    "ust_bacak_sig_MPa": 4.5,
     "ust_burkulma_SF": null,
     "rot_burkulma_SF": null
    },
@@ -70,19 +70,19 @@
      697.0,
      0.0
     ],
-    "LBJ_N": 1384.0,
-    "ust_on_N": -740.0,
-    "ust_arka_N": 577.0,
-    "rot_N": 20.0,
+    "LBJ_N": 1380.0,
+    "ust_on_N": -743.0,
+    "ust_arka_N": 579.0,
+    "rot_N": 22.0,
     "amortisor_N": 1539.0,
     "alt_pivot_N": [
-     2210.0,
-     1059.0
+     2203.0,
+     1053.0
     ],
-    "alt_bacak_vm_MPa": 80.7,
+    "alt_bacak_vm_MPa": 80.6,
     "alt_SF": 4.4,
-    "ust_bacak_sig_MPa": 6.5,
-    "ust_burkulma_SF": 363.1,
+    "ust_bacak_sig_MPa": 6.6,
+    "ust_burkulma_SF": 361.6,
     "rot_burkulma_SF": null
    },
    "fren 0.7g + viraj 0.7g": {
@@ -91,19 +91,19 @@
      923.0,
      -646.0
     ],
-    "LBJ_N": 1756.0,
-    "ust_on_N": -567.0,
-    "ust_arka_N": 818.0,
-    "rot_N": 101.0,
-    "amortisor_N": 1902.0,
+    "LBJ_N": 1747.0,
+    "ust_on_N": -582.0,
+    "ust_arka_N": 829.0,
+    "rot_N": 113.0,
+    "amortisor_N": 1903.0,
     "alt_pivot_N": [
-     1644.0,
-     1413.0
+     1609.0,
+     1386.0
     ],
-    "alt_bacak_vm_MPa": 100.6,
+    "alt_bacak_vm_MPa": 100.5,
     "alt_SF": 3.53,
-    "ust_bacak_sig_MPa": 7.2,
-    "ust_burkulma_SF": 474.4,
+    "ust_bacak_sig_MPa": 7.3,
+    "ust_burkulma_SF": 462.2,
     "rot_burkulma_SF": null
    }
   },

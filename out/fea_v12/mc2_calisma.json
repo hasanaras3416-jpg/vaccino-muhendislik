@@ -1,0 +1,5 @@
+{"material":{"name":"custom","E_MPa":68900,"nu":0.33,"yield_MPa":276,"density_t_per_mm3":2.7e-09},
+ "margin":2,
+ "fixtures":[{"faces":["mc2_braketi/f:motorlu_mc.br~c9cc0ef88346"],"type":"fixed"}],
+ "loads":[{"faces":["mc2_braketi/f:cyl.s.1;M:motorlu_mc.br_hapkbi_cut1"],"type":"force","vector_N":[-1840,0,0]},
+          {"faces":["mc2_braketi/f:cyl.s2.1;M:motorlu_mc.br_hapkbi"],"type":"force","vector_N":[1840,0,0]}]}

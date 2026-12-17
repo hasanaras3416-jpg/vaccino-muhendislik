@@ -1,0 +1,196 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v12/mc2_braketi.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved mc2_braketi/mc2_braketi of mc2_braketi.step: peak 58.3348 MPa, safety factor 4.731",
+ "measurements": {
+  "max_von_mises_MPa": 58.3348,
+  "max_von_mises_gauss_MPa": 61.2524,
+  "max_von_mises_at_mm": [
+   206.0,
+   24.177,
+   114.788
+  ],
+  "yield_MPa": 276.0,
+  "max_displacement_mm": 0.05415,
+  "max_displacement_at_mm": [
+   214.0,
+   45.0,
+   124.697
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "reaction_force_N": [
+   -0.0,
+   -0.0,
+   -0.0
+  ],
+  "deformation_scale": 240.0,
+  "safety_factor": 4.731,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 58.3348,
+    "limit": 276.0,
+    "unit": "MPa",
+    "ratio": 0.211372,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "mc2_braketi/f:motorlu_mc.br_hapkbi~c4bd4a33d08e",
+     "at": [
+      206.0,
+      24.177,
+      114.788
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 2911,
+   "straightened": 0,
+   "nodes": 6016,
+   "dofs": 18048,
+   "size_mm": 6.3842,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 0.725,
+   "solve_s": 0.499,
+   "stress_s": 0.005
+  },
+  "study": {
+   "material": {
+    "name": "custom",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 276,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "mc2_braketi/f:motorlu_mc.br~c9cc0ef88346"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "mc2_braketi/f:cyl.s.1;M:motorlu_mc.br_hapkbi_cut1"
+     ],
+     "type": "force",
+     "vector_N": [
+      -1840,
+      0,
+      0
+     ]
+    },
+    {
+     "faces": [
+      "mc2_braketi/f:cyl.s2.1;M:motorlu_mc.br_hapkbi"
+     ],
+     "type": "force",
+     "vector_N": [
+      1840,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "material": {
+   "name": "custom",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 276.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "mc2_braketi/f:motorlu_mc.br~c9cc0ef88346"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -0.0,
+     -0.0,
+     -0.0
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "mc2_braketi/f:motorlu_mc.br~c9cc0ef88346": {
+    "ref": "mc2_braketi/f:motorlu_mc.br~c9cc0ef88346",
+    "ordinal": 2,
+    "area": 14784.0,
+    "center": [
+     126.8,
+     15.0,
+     110.0
+    ]
+   },
+   "mc2_braketi/f:cyl.s.1;M:motorlu_mc.br_hapkbi_cut1": {
+    "ref": "mc2_braketi/f:cyl.s.1;M:motorlu_mc.br_hapkbi_cut1",
+    "ordinal": 16,
+    "area": 316.607960313056,
+    "center": [
+     43.6,
+     39.73424534699209,
+     109.9999999999979
+    ]
+   },
+   "mc2_braketi/f:cyl.s2.1;M:motorlu_mc.br_hapkbi": {
+    "ref": "mc2_braketi/f:cyl.s2.1;M:motorlu_mc.br_hapkbi",
+    "ordinal": 19,
+    "area": 260.46497343216004,
+    "center": [
+     210.0,
+     41.04093899314547,
+     109.99999999999804
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "mc2_braketi/mc2_braketi",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v12/mc2_sonuc/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v12/mc2_sonuc/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v12/mc2_sonuc/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}
