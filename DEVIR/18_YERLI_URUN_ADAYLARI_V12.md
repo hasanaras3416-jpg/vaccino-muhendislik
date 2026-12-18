@@ -41,3 +41,9 @@
 Negatif hava odası statik kuvveti azaltır: gerçek gereken basınç bu tablodan biraz yüksek olur.
 - **2,1 Hz:** Hava yayında sertlik k ≈ n·F/L (L = pozitif odanın etkin boyu, V/A). 2,1 Hz için L ≈ 26–28 mm gerekiyor (n 1,4). 51 mm stroklu amortisörde pozitif oda stroktan uzun olmalı, sag'da L ≳ 36 mm → en iyi ≈1,8 Hz; tipik L ≈ 60 mm ile ≈1,4 Hz [Hesap, oda hacmi VARSAYIM]. Hedefe basınçla ulaşılamaz (basınç kuvveti belirliyor, frekansı oda hacmi).
 - **Sonuç: uygun değil (riskli).** Arka köşede azami basınca pay en iyi ihtimalle %9–31, piston Ø30 ise yetmiyor; frekans 2,1 Hz yerine ≈1,4–1,8 Hz (daha yumuşak, daha çok yalpa). Yaylı amortisör (yay sabiti seçilebilir) önerilir.
+
+## Ek 2 (18 Ara): yaylı amortisör araması (Raidon elendi)
+- **Türk bisiklet/ATV mağazasında 190×51 yaylı ve yayı seçilebilen amortisör bulunamadı.** bisikletsepeti.com (Cloudflare engeli) ve özceylan/erdoğanlar bu oturumdan açılmıyor; arama özetlerinde yalnız havalı 190×51 var. Bisiklet Sepeti'ndeki RockShox Vivid yayları (350 LB 70×216–222, 450 LB 240×76) 70–76 mm stroklu amortisörler için; boyları 51 mm strokluya uymaz, iç çapları DNM ile doğrulanmadı → uygun değil.
+- **Tek aday:** DNM BURNER-RCP2S 190×51, **Amazon.com.tr** (DNM vitrininde 190 mm varyantı listeleniyor; 220 mm sayfası https://www.amazon.com.tr/dp/B0C3LSL8JS). Fiyat: arama özetinde 190 mm için 3.017,53 TL [doğrulanmadı]. Satıcı büyük olasılıkla yurt dışı (Hi-Bike ST kodları) → pazaryeri, Türk mağazası değil. Yay **550 lb/in** (tek seçenek, ayrı yay bulunamadı).
+- 550 lb ile [Hesap]: statik çökme ön 12,5 mm (%24), arka 15,8 mm (%31) ✓; frekans ön **2,62 Hz** (hedef 2,1, %25 sert), arka **2,23 Hz** (%7). Statik kuvvet yaylıda ön yükle ayarlanır, sorun yok.
+- Çizim: değişmez (CAD'deki model zaten DNM RCP2S 190×51); yalnız yay notu 350/475 → 550.
