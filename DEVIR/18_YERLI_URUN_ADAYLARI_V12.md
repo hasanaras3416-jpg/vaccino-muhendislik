@@ -26,3 +26,18 @@
 3. Ana merkez: flanş delik aralığı, piston çapı (19,05 doğrula), boy, çıkış dişleri (M10×1?), haznesi.
 4. Kremayer: gövde boyu, montaj kelepçe/ayak ölçüleri, strok, uç dişi, pinyon mil çapı ve kama.
 5. Amortisör: göz-göz, strok, burç genişliği ve cıvata çapı; havalıysa en çok basınç.
+
+## Ek (18 Ara): Suntour Raidon LO 190×51 havalı amortisör kontrolü
+- **Azami basınç:** 300 psi (20,7 bar) [Ürün: SR Suntour rear shock owner's manual MY19/MY22 ve 2011 Raidon kılavuzu]. MY26 kılavuzundaki değer okunamadı.
+- **Hava pistonu çapı:** Suntour yayınlamıyor (kılavuz ve satıcı sayfalarında yok). Hesap Ø30/32/35 için [VARSAYIM].
+- Gereken statik kuvvet (amortisör başına): ön 1,20 kN, arka 1,52 kN [Hesap, kutle_v11, MR 0,372/0,367].
+
+| Piston Ø [VARSAYIM] | Ön gereken | Arka gereken | Pay (300 psi / gereken) ön / arka |
+|---|---|---|---|
+| 30 mm | 247 psi | 312 psi | 1,22 / **0,96 ✗** |
+| 32 mm | 217 psi | 274 psi | 1,38 / 1,09 |
+| 35 mm | 181 psi | 229 psi | 1,65 / 1,31 |
+
+Negatif hava odası statik kuvveti azaltır: gerçek gereken basınç bu tablodan biraz yüksek olur.
+- **2,1 Hz:** Hava yayında sertlik k ≈ n·F/L (L = pozitif odanın etkin boyu, V/A). 2,1 Hz için L ≈ 26–28 mm gerekiyor (n 1,4). 51 mm stroklu amortisörde pozitif oda stroktan uzun olmalı, sag'da L ≳ 36 mm → en iyi ≈1,8 Hz; tipik L ≈ 60 mm ile ≈1,4 Hz [Hesap, oda hacmi VARSAYIM]. Hedefe basınçla ulaşılamaz (basınç kuvveti belirliyor, frekansı oda hacmi).
+- **Sonuç: uygun değil (riskli).** Arka köşede azami basınca pay en iyi ihtimalle %9–31, piston Ø30 ise yetmiyor; frekans 2,1 Hz yerine ≈1,4–1,8 Hz (daha yumuşak, daha çok yalpa). Yaylı amortisör (yay sabiti seçilebilir) önerilir.
