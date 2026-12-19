@@ -14,6 +14,9 @@ Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** va
 | `rapor/plan/cizim/VCN-v12-440_mc2_besik_braketi.pdf` | Motorlu MC2 beşik braketi | Güncel, aktüatör açık |
 | `rapor/plan/cizim/VCN-v12-450_kemer_kulagi_bel_sol.pdf`, `..._451_kemer_kulagi_bacak.pdf` | Kemer kulakları (A2) | Koltuk kararına bağlı |
 | `rapor/plan/cizim/VCN-v12-460_rot_ara_burcu.pdf` | Rot başı konik ara burcu (B1), 42CrMo4 | Güncel |
+| `rapor/plan/cizim/VCN-v12-500_arka_tahrik_montaji.pdf` | Arka tahrik montajı (sol; sağ ayna), A0 1:2, balonlu parça listesi, mafsal merkezleri 306, açı ≤4,46°, dalma −1,63…+0,69 | Güncel (19 Ara) |
+| `rapor/plan/cizim/VCN-v12-505_kardan_mafsal.pdf` | Kardan mafsal DIN 808 tekli iğneli 20/42/82 (norelem 23406-20082), satın alma + işleme notları | Güncel (19 Ara) |
+| `cizim/tahrik_parcalari.pdf` | Tahrik parçaları P1, P4, P6, P7, P8 **Rev C** (mafsal 20/42/82; P6 +35 ve P8 ucu araç izine göre) | Güncel (19 Ara) |
 | `cizim/gobek_cnc_parcalari.pdf` | Göbek CNC paketi: porya ön **Rev G** (rot cebi x 290), disk taşıyıcı Rev C (7") | Güncel |
 
 ## Tam araç (v11, son STEP)

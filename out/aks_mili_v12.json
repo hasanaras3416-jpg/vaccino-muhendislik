@@ -1,0 +1,64 @@
+{
+ "cerceve": "araç (iz 1080)",
+ "ic_mafsal_z": 125.0,
+ "dis_mafsal_z": 431.0,
+ "mafsal_merkezleri_arasi_mm": 306.0,
+ "mafsal": "DIN 808 tekli iğneli 20/42/82",
+ "kinematik": [
+  {
+   "hareket": -25,
+   "mafsal_arasi_mm": 306.69,
+   "ic_aci": 4.45,
+   "dis_aci": 3.83,
+   "dalma_mm": 0.69
+  },
+  {
+   "hareket": -20,
+   "mafsal_arasi_mm": 306.63,
+   "ic_aci": 3.56,
+   "dis_aci": 3.06,
+   "dalma_mm": 0.63
+  },
+  {
+   "hareket": -10,
+   "mafsal_arasi_mm": 306.39,
+   "ic_aci": 1.78,
+   "dis_aci": 1.52,
+   "dalma_mm": 0.39
+  },
+  {
+   "hareket": 0,
+   "mafsal_arasi_mm": 306.0,
+   "ic_aci": 0.0,
+   "dis_aci": 0.0,
+   "dalma_mm": 0.0
+  },
+  {
+   "hareket": 10,
+   "mafsal_arasi_mm": 305.46,
+   "ic_aci": 1.78,
+   "dis_aci": 1.51,
+   "dalma_mm": -0.54
+  },
+  {
+   "hareket": 20,
+   "mafsal_arasi_mm": 304.77,
+   "ic_aci": 3.56,
+   "dis_aci": 3.0,
+   "dalma_mm": -1.23
+  },
+  {
+   "hareket": 25,
+   "mafsal_arasi_mm": 304.37,
+   "ic_aci": 4.46,
+   "dis_aci": 3.75,
+   "dalma_mm": -1.63
+  }
+ ],
+ "maks_aci_derece": 4.46,
+ "dalma_araligi_mm": [
+  -1.63,
+  0.69
+ ],
+ "hiz_dalgalanmasi_tek_mafsal_yuzde": 0.3
+}

@@ -5,7 +5,7 @@ Parçalar (imalat):
   P2 çapraz boru kulağı — 6061-T6 5 mm, enine borulara (x 2385/2565, y 246) kaynaklı, M8
   P3 motor kelepçesi + askı — 6061-T6 3 mm bant + 5 mm askı, ön enine boruya kaynaklı (motor gövdesinde delik bilinmiyor)
   P4 iç saplama ×2 — orijinal aks milinden kesilir (diferansiyel kaması), Ø20, iç mafsala Ø6 pim
-  P5 kardan mafsal ×4 — DIN 808 tipi iğne yataklı, delik 20, Ø40×104 [katalog doğrulanacak]
+  P5 kardan mafsal ×4 — DIN 808 tekli iğne yataklı, delik 20, Ø42×82 (norelem 23406-20082, 19 Ara)
   P6 kayar kamalı ara mil ×2 — 42CrMo4 QT, DIN ISO 14 6×16×20 dış kama
   P7 kayar kovan ×2 — 42CrMo4 QT, Ø32, iç kama 6×16×20, temas 60 mm
   P8 dış saplama ×2 — 42CrMo4 QT, Ø20 mafsal ucu / Ø44 yaka / 6×23×28 kama (25 mm) / Ø22 gövde / M20×1,5
@@ -22,7 +22,7 @@ import tahrik as TH, surucu_karti as SK
 XA, YA = TH.XA, TH.YA
 A2 = TH.T["a"] / 2                          # keçe yüzü z
 T_PLAKA = 6.0
-Z_IC, Z_DIS, MAF_L, MAF_D = 136.0, 385.0, 104.0, 40.0   # src/aks_mili_v2.py
+Z_IC, Z_DIS, MAF_L, MAF_D = 125.0, 396.0, 82.0, 42.0   # src/aks_mili_v2.py. 19 Ara: gerçek DIN 808 iğneli tekli 20/42/82 [Ürün: norelem 23406-20082] (önce Ø40×104 temsili)
 X_ON, X_ARKA, Y_BORU = 2385.0, 2565.0, 246.0
 KULAK_V = 101.0                             # kulak deliği: aks ekseninden yukarı (y = 216)
 MOTOR = TH.motor_merkez(); MOTOR_R = TH.T["c"] / 2

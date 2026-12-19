@@ -8,7 +8,7 @@ spec = importlib.util.spec_from_file_location("s", "src/suspansiyon.py"); S = im
 D = json.load(open("out/susp_kinematik.json")); k = S.Kose(D["arka"]["hardpoint"], "arka")
 XA, YA = 2475.0, 115.0
 KECE_Z, AGIZ = 61.0, 20.0                 # keçe yüzü (122/2), aks ağzı (Beyan)
-MAF_L, MAF_D = 104.0, 40.0                # mafsal toplam boy, gövde çapı
+MAF_L, MAF_D = 82.0, 42.0                 # mafsal toplam boy, gövde çapı — 19 Ara: DIN 808 iğneli tekli 20/42/82 [Ürün: norelem 23406-20082] (önce 104/40)
 FLANS_Z = 440.0                           # göbek flanşı mil kısmının iç ucu (göbek v2)
 Z_IC = KECE_Z + AGIZ + 3.0 + MAF_L / 2          # iç mafsal göbeği aks ağzının (20 mm) 3 mm dışında başlar → 136
 Z_DIS = FLANS_Z - 3.0 - MAF_L / 2               # dış mafsal göbeği flanşın 3 mm önünde biter → 385

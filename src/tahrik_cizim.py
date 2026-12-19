@@ -30,7 +30,8 @@ def plaka_sayfasi(taraf):
     return sh
 
 def mil_sayfasi(part, baslik, pn, malzeme, notlar, olculer, delikler):
-    sh = Sheet("A3", title=baslik, part_number=pn, material=malzeme, revision="B", general_tolerance=GENEL, notes=notlar)
+    sh = Sheet("A3", title=baslik, part_number=pn, material=malzeme, revision="C", general_tolerance=GENEL, notes=notlar,
+               revisions=[("C", "2026-12-19", "MAFSAL DIN 808 20/42/82 (ONCE 40x104); P6 +35 VE P8 UCU IZ 1080 ICIN (ARAC MODELIYLE ESLESTI)")])
     v = sh.view(part, "front", at=(300, 140)); iso = sh.view(part, "iso", at=(110, 200), scale=0.6, label="ISO (1:1.7)")
     v.overall()
     for (a, b, kw) in olculer: v.dim(a, b, **kw)

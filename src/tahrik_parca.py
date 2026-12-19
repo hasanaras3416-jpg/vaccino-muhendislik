@@ -12,9 +12,10 @@ MAF_YARI = TD.MAF_L / 2
 P4_Z = (TD.A2 - 10, TD.Z_IC - MAF_YARI + 25)
 P6_Z0 = TD.Z_IC + MAF_YARI - 25
 KOV1 = TD.Z_DIS - MAF_YARI - 2; KOV0 = KOV1 - 90
-P6_Z1 = KOV0 + 75
+IZ_EK = 35.0                                     # 19 Ara: araç izi 1080 (arac_v8.IZ_EK): ara mil 35 mm uzun, dış saplama ucu taç somunla aynı hizada (araç z 611)
+P6_Z1 = KOV0 + 75 + IZ_EK
 P7_Z = (KOV0, KOV1 + 27)
-P8_Z = (TD.Z_DIS + MAF_YARI - 25, 584.0)
+P8_Z = (TD.Z_DIS + MAF_YARI - 25, 611.0 - IZ_EK)
 PIM_IC = (TD.Z_IC - MAF_YARI + 10, TD.Z_IC + MAF_YARI - 10)     # iç mafsal pim konumları
 PIM_DIS = (TD.Z_DIS - MAF_YARI + 10, TD.Z_DIS + MAF_YARI - 10)
 

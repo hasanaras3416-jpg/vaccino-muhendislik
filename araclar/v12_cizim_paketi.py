@@ -20,9 +20,12 @@ LISTE = [  # (dosya, no, ad, rev, durum)
     (C / "VCN-v12-450_kemer_kulagi_bel_sol.pdf", "VCN-v12-450", "Kemer kulağı bel sol (sağ ayna)", "A", "Yeni pafta (A2)"),
     (C / "VCN-v12-451_kemer_kulagi_bacak.pdf", "VCN-v12-451", "Kemer kulağı bacak arası", "A", "Yeni pafta (A2)"),
     (C / "VCN-v12-460_rot_ara_burcu.pdf", "VCN-v12-460", "Rot başı konik ara burcu", "A", "Yeni pafta (B1)"),
+    (C / "VCN-v12-500_arka_tahrik_montaji.pdf", "VCN-v12-500", "Arka tahrik montajı (balonlu, parça listeli)", "A", "Yeni pafta (19 Ara)"),
+    (C / "VCN-v12-505_kardan_mafsal.pdf", "VCN-v12-505", "Kardan mafsal DIN 808 iğneli 20/42/82", "A", "Yeni pafta, satın alma"),
+    (ROOT / "cizim/tahrik_parcalari.pdf", "VAC-TAH-P1/P4–P8", "Tahrik parçaları: asma plakaları, saplamalar, ara mil, kovan", "C", "19 Ara: mafsal 20/42/82"),
     (ROOT / "cizim/gobek_cnc_parcalari.pdf", "VAC-GBK-*", "Göbek CNC: porya ön G / arka E, disk taşıyıcı C, göbek, jant merkezi", "—", "V12: porya ön Rev G"),
 ]
-ACIK = ["Koltuk kesinleşmedi (kemer kulakları konumu koltukla teyit)", "Motor delik çemberi (PCD) ölçülmedi: asma plakası VCN-v8-510 taslak, pakette yok",
+ACIK = ["Koltuk kesinleşmedi (kemer kulakları konumu koltukla teyit)", "Motor delik çemberi (PCD) ölçülmedi: asma plakası delikleri [VARSAYIM] PCD 62",
         "MC2 aktüatörü organizatör cevabı bekliyor (motor/vidalı mil temsili)", "DNM göz genişliği, M10 redüksiyon burcu (yay 550 lb/in, dört köşe)",
         "SIKAC 10 M 13° eğim ve dış uç payı 23 mm [VARSAYIM]", "Kaz gövde çapı Ø38 ve trunyon konumu ürünle teyit"]
 
