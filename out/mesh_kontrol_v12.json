@@ -1,6 +1,6 @@
 {
  "not_": "Mesh tabanlı (yaklaşık). Çakışma: manifold kesişim hacmi >50 mm³; 0,5–50 mm³ arası 'temas' (yapıştırma/cıvata yüzleri ve mesh yuvarlaması). Boşta: yüzey örnekleri arası en küçük uzaklık ≤1.5+2 mm olan parçalar bağlı; ana bileşen dışında kalanlar listelenir.",
- "parca_sayisi": 595,
+ "parca_sayisi": 597,
  "kapali_olmayan_mesh": [
   "far_sag_yuva_ceperi",
   "far_sol_yuva_ceperi",
@@ -8,8 +8,8 @@
   "fren_hatlari_mc1_on",
   "hava_girisi_sol_yuva_ceperi",
   "izgara_yuva_ceperi",
-  "koltuk_pfd/Document.2_361ff6",
-  "koltuk_pfd/Document.2_55bb65",
+  "koltuk_pfd/Document.2_26c522",
+  "koltuk_pfd/Document.2_777868",
   "sase/B097_D15",
   "sase/B098_D15",
   "surucu_Emblem",
@@ -26,26 +26,31 @@
   "teker_onu_kanatcik_sag",
   "teker_onu_kanatcik_sol"
  ],
- "cakisma_sayisi": 81,
+ "cakisma_sayisi": 90,
  "cakismalar": [
   {
-   "a": "koltuk_pfd/Document.1_1b7e61",
-   "b": "koltuk_pfd/Document.2_c3c6b2",
+   "a": "koltuk_pfd/Document.1_f66db3",
+   "b": "koltuk_pfd/Document.2_733d01",
    "hacim_mm3": 124551.5
   },
   {
-   "a": "koltuk_pfd/Document.1_1b7e61",
-   "b": "koltuk_pfd/Document.1_d94368",
+   "a": "koltuk_pfd/Document.1_dd9060",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 40221.9
   },
   {
+   "a": "fren_mc2_aktuator_kabi",
+   "b": "fren_mc2_motor_57BLDC",
+   "hacim_mm3": 20036.7
+  },
+  {
    "a": "kemer_kulagi_bacak",
-   "b": "koltuk_pfd/Document.1_1b7e61",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 5930.6
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.1_1b7e61",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 4163.3
   },
   {
@@ -75,7 +80,7 @@
   },
   {
    "a": "kemer_toka_doner_kilit",
-   "b": "koltuk_pfd/Document.1_1b7e61",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 2040.0
   },
   {
@@ -85,13 +90,38 @@
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_1b7e61",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 1664.1
   },
   {
+   "a": "P10_kardan_korugu_dis_sag",
+   "b": "P5_kardan_dis_sag",
+   "hacim_mm3": 1480.9
+  },
+  {
+   "a": "P10_kardan_korugu_dis_sol",
+   "b": "P5_kardan_dis_sol",
+   "hacim_mm3": 1480.9
+  },
+  {
+   "a": "P10_kardan_korugu_ic_sag",
+   "b": "P5_kardan_ic_sag",
+   "hacim_mm3": 1480.9
+  },
+  {
+   "a": "P10_kardan_korugu_ic_sol",
+   "b": "P5_kardan_ic_sol",
+   "hacim_mm3": 1480.9
+  },
+  {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_1b7e61",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 1331.7
+  },
+  {
+   "a": "fren_ana_silindir_2_motorlu",
+   "b": "fren_mc2_vidali_mil_grubu",
+   "hacim_mm3": 1244.4
   },
   {
    "a": "baglanti_pedi_on_tampon_ust_sag",
@@ -127,6 +157,11 @@
    "a": "kabuk_arka_panel",
    "b": "kabuk_arka_tampon",
    "hacim_mm3": 711.7
+  },
+  {
+   "a": "fren_mc2_motor_57BLDC",
+   "b": "fren_mc2_vidali_mil_grubu",
+   "hacim_mm3": 696.9
   },
   {
    "a": "baglanti_pedi_arka_clamshell_on_sag",
@@ -165,18 +200,28 @@
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_e8e829",
+   "b": "koltuk_pfd/Document.1_88b081",
    "hacim_mm3": 547.3
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_e8e829",
+   "b": "koltuk_pfd/Document.1_88b081",
    "hacim_mm3": 547.1
   },
   {
    "a": "kabuk_kabin_ust",
    "b": "sensor_taci",
    "hacim_mm3": 530.5
+  },
+  {
+   "a": "alt_salincak_v11_on_sag",
+   "b": "coilover_on_sag",
+   "hacim_mm3": 499.8
+  },
+  {
+   "a": "alt_salincak_v11_on_sol",
+   "b": "coilover_on_sol",
+   "hacim_mm3": 499.8
   },
   {
    "a": "baglanti_pedi_on_tampon_ust_sol",
@@ -204,8 +249,8 @@
    "hacim_mm3": 430.5
   },
   {
-   "a": "koltuk_pfd/Document.1_1b7e61",
-   "b": "koltuk_pfd/Document.1_cef992",
+   "a": "koltuk_pfd/Document.1_2a7fd5",
+   "b": "koltuk_pfd/Document.1_f66db3",
    "hacim_mm3": 419.7
   },
   {
@@ -215,7 +260,7 @@
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.2_c3c6b2",
+   "b": "koltuk_pfd/Document.2_733d01",
    "hacim_mm3": 369.8
   },
   {
@@ -272,6 +317,11 @@
    "a": "baglanti_pedi_kabin_ust_orta_sol",
    "b": "kabuk_kabin_ust",
    "hacim_mm3": 228.9
+  },
+  {
+   "a": "fren_mc2_aktuator_kabi",
+   "b": "fren_mc2_vidali_mil_grubu",
+   "hacim_mm3": 224.0
   },
   {
    "a": "hava_girisi_sag_insert",
@@ -339,8 +389,8 @@
    "hacim_mm3": 125.2
   },
   {
-   "a": "koltuk_pfd/Document.1_cef992",
-   "b": "koltuk_pfd/Document.1_d94368",
+   "a": "koltuk_pfd/Document.1_2a7fd5",
+   "b": "koltuk_pfd/Document.1_dd9060",
    "hacim_mm3": 114.9
   },
   {
@@ -374,11 +424,6 @@
    "hacim_mm3": 78.0
   },
   {
-   "a": "kabuk_kapi_sag",
-   "b": "mentese_kapi_mentese_ust_sag",
-   "hacim_mm3": 77.8
-  },
-  {
    "a": "dzus_on_clamshell_orta_sol",
    "b": "kabuk_on_clamshell",
    "hacim_mm3": 76.7
@@ -394,8 +439,8 @@
    "hacim_mm3": 76.4
   },
   {
-   "a": "koltuk_pfd/Document.1_d94368",
-   "b": "koltuk_pfd/Document.1_e8e829",
+   "a": "koltuk_pfd/Document.1_88b081",
+   "b": "koltuk_pfd/Document.1_dd9060",
    "hacim_mm3": 72.7
   },
   {
@@ -447,26 +492,6 @@
    "hacim_mm3": 1.6
   },
   {
-   "a": "P10_kardan_korugu_dis_sag",
-   "b": "P5_kardan_dis_sag",
-   "hacim_mm3": 28.0
-  },
-  {
-   "a": "P10_kardan_korugu_dis_sol",
-   "b": "P5_kardan_dis_sol",
-   "hacim_mm3": 28.0
-  },
-  {
-   "a": "P10_kardan_korugu_ic_sag",
-   "b": "P5_kardan_ic_sag",
-   "hacim_mm3": 28.0
-  },
-  {
-   "a": "P10_kardan_korugu_ic_sol",
-   "b": "P5_kardan_ic_sol",
-   "hacim_mm3": 28.0
-  },
-  {
    "a": "P13_pim_D6x14_x3_sag",
    "b": "fren_diski_arka_sag",
    "hacim_mm3": 8.1
@@ -484,7 +509,7 @@
   {
    "a": "P4_ic_saplama_sag",
    "b": "P5_kardan_ic_sag",
-   "hacim_mm3": 4.0
+   "hacim_mm3": 0.7
   },
   {
    "a": "P4_ic_saplama_sag",
@@ -494,7 +519,7 @@
   {
    "a": "P4_ic_saplama_sol",
    "b": "P5_kardan_ic_sol",
-   "hacim_mm3": 4.1
+   "hacim_mm3": 0.7
   },
   {
    "a": "P4_ic_saplama_sol",
@@ -503,8 +528,18 @@
   },
   {
    "a": "alt_salincak_arka_sag",
+   "b": "civata_M10x50_amortisor_alt_arka_sag",
+   "hacim_mm3": 18.2
+  },
+  {
+   "a": "alt_salincak_arka_sag",
    "b": "porya_arka_sag",
    "hacim_mm3": 0.8
+  },
+  {
+   "a": "alt_salincak_arka_sol",
+   "b": "civata_M10x50_amortisor_alt_arka_sol",
+   "hacim_mm3": 18.2
   },
   {
    "a": "alt_salincak_arka_sol",
@@ -513,8 +548,18 @@
   },
   {
    "a": "alt_salincak_v11_on_sag",
+   "b": "civata_M10x50_amortisor_alt_on_sag",
+   "hacim_mm3": 33.4
+  },
+  {
+   "a": "alt_salincak_v11_on_sag",
    "b": "rotil_GE10E_dis_bilezik_alt_on_sag",
    "hacim_mm3": 11.6
+  },
+  {
+   "a": "alt_salincak_v11_on_sol",
+   "b": "civata_M10x50_amortisor_alt_on_sol",
+   "hacim_mm3": 33.4
   },
   {
    "a": "alt_salincak_v11_on_sol",
@@ -524,22 +569,22 @@
   {
    "a": "amortisor_ust_braketi_arka_sag",
    "b": "sase/B084_D4",
-   "hacim_mm3": 1.4
+   "hacim_mm3": 6.8
   },
   {
    "a": "amortisor_ust_braketi_arka_sol",
    "b": "sase/B083_D4",
-   "hacim_mm3": 2.1
+   "hacim_mm3": 5.7
   },
   {
    "a": "amortisor_ust_braketi_on_sag",
    "b": "sase/B081_D3",
-   "hacim_mm3": 1.4
+   "hacim_mm3": 3.8
   },
   {
    "a": "amortisor_ust_braketi_on_sol",
    "b": "sase/B080_D3",
-   "hacim_mm3": 1.2
+   "hacim_mm3": 4.6
   },
   {
    "a": "arka_maske",
@@ -912,11 +957,6 @@
    "hacim_mm3": 46.6
   },
   {
-   "a": "fren_ana_silindir_2_motorlu",
-   "b": "fren_motorlu_mc_braketi",
-   "hacim_mm3": 2.0
-  },
-  {
    "a": "fren_hatlari_arka_ana",
    "b": "fren_hatlari_arka_sag",
    "hacim_mm3": 17.7
@@ -1067,6 +1107,11 @@
    "hacim_mm3": 2.3
   },
   {
+   "a": "kabuk_kapi_sag",
+   "b": "mentese_kapi_mentese_ust_sag",
+   "hacim_mm3": 15.4
+  },
+  {
    "a": "kabuk_on_clamshell",
    "b": "sinyal_on_sag",
    "hacim_mm3": 8.4
@@ -1102,13 +1147,13 @@
    "hacim_mm3": 0.9
   },
   {
-   "a": "koltuk_pfd/Document.1_44087e",
-   "b": "koltuk_pfd/Document.1_e8e829",
+   "a": "koltuk_pfd/Document.1_5648dc",
+   "b": "koltuk_pfd/Document.1_88b081",
    "hacim_mm3": 3.9
   },
   {
-   "a": "koltuk_pfd/Document.1_e8e829",
-   "b": "koltuk_pfd/Document.2_c3c6b2",
+   "a": "koltuk_pfd/Document.1_88b081",
+   "b": "koltuk_pfd/Document.2_733d01",
    "hacim_mm3": 1.8
   },
   {
@@ -2283,7 +2328,7 @@
   }
  ],
  "bilesen_sayisi": 1,
- "ana_bilesen": 595,
+ "ana_bilesen": 597,
  "bosta_adaylari": [],
- "sure_s": 27
+ "sure_s": 32
 }
