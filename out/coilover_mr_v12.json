@@ -1,0 +1,60 @@
+{
+ "on": {
+  "MR_simdi": 0.3724,
+  "MR_hedef": 0.2971,
+  "MR_yeni": 0.2971,
+  "alt_kol_orani": 0.759,
+  "SH_L_eski": [
+   502.8,
+   41.0,
+   375.0
+  ],
+  "SH_L_yeni": [
+   502.8,
+   34.7,
+   352.6
+  ],
+  "SH_U_eski": [
+   485.0,
+   175.3,
+   258.0
+  ],
+  "SH_U_yeni": [
+   484.1,
+   182.4,
+   253.2
+  ],
+  "teker_orani_N_mm": 8.5,
+  "teker_yolu_icin_strok_mm": 171.7,
+  "amortisor_kuvveti_artisi": 1.254
+ },
+ "arka": {
+  "MR_simdi": 0.3666,
+  "MR_hedef": 0.3407,
+  "MR_yeni": 0.3407,
+  "alt_kol_orani": 0.89,
+  "SH_L_eski": [
+   2395.0,
+   41.0,
+   395.0
+  ],
+  "SH_L_yeni": [
+   2395.0,
+   38.1,
+   382.6
+  ],
+  "SH_U_eski": [
+   2345.0,
+   144.8,
+   258.0
+  ],
+  "SH_U_yeni": [
+   2342.8,
+   149.5,
+   252.5
+  ],
+  "teker_orani_N_mm": 11.18,
+  "teker_yolu_icin_strok_mm": 149.7,
+  "amortisor_kuvveti_artisi": 1.076
+ }
+}
