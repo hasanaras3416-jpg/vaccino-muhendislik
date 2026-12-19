@@ -9,49 +9,15 @@ from pathlib import Path
 import build123d as bd
 from cad.eng_drawing import Sheet, eng_drawing
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from mc2_aktuator import *
 OUT = ROOT / "rapor/plan/cizim"; OUT.mkdir(parents=True, exist_ok=True)
-
-T_A, T_R, T_U = 10.0, 10.0, 3.0            # adaptör plaka, arka plaka, U kap sacı
-W_IC, H_IC = 64.0, 62.0                     # kap iç genişlik (z) ve yükseklik (y), eksen kap ortasında
-X_NUT0, NUT_L, STROK = T_A, 42.0, 30.0      # somun + itme bloğu başlangıcı, somun boyu (SFU1605 tipik), kullanılabilir strok
-X_R = X_NUT0 + 14.0 + STROK + NUT_L         # arka plaka iç yüzü (itme bloğu 14)
-BK_L, BK_W, BK_H, BK_CH = 25.0, 60.0, 43.0, 25.0     # BK12 [VARSAYIM tipik]: kalınlık 25, genişlik 60, yükseklik 43, eksen yüksekliği 25
-X_END = X_R + T_R + BK_L
-MZ, MOT = 66.0, (57.0, 57.0, 100.0)        # motor ekseni z ofseti (kayış merkez arası), 57BLDC gövde [VARSAYIM 200 W ≈ 100 mm]
-def kutu(c, s): return bd.Box(*s).moved(bd.Location(c))
-def sil_x(x0, x1, r, y=0.0, z=0.0, ri=0.0):
-    s = bd.Cylinder(r, x1 - x0, rotation=(0, 90, 0)).moved(bd.Location(((x0 + x1) / 2, y, z)))
-    return s - bd.Cylinder(ri, x1 - x0 + 1, rotation=(0, 90, 0)).moved(bd.Location(((x0 + x1) / 2, y, z))) if ri else s
-
-def parcalar():
-    P = {}
-    a = kutu((T_A / 2, 0, 0), (T_A, 70.0, 110.0)) - sil_x(-1, T_A + 1, 12.5)          # adaptör plaka: MC flanşı + kap
-    for dz in (-42.0, 42.0):
-        a = a - kutu((T_A / 2, 0, dz), (T_A + 2, 8.5, 13.0))                           # M8 oval (81,8–86,4)
-    P["A1_adaptor_plaka"] = a
-    L = X_R - T_A
-    u = kutu((T_A + L / 2, -(H_IC / 2 + T_U / 2), 0), (L, T_U, W_IC + 2 * T_U)) \
-        + kutu((T_A + L / 2, 0, W_IC / 2 + T_U / 2), (L, H_IC, T_U)) + kutu((T_A + L / 2, 0, -(W_IC / 2 + T_U / 2)), (L, H_IC, T_U))
-    u = u - kutu((T_A + 14 + STROK / 2 + 7, 0, W_IC / 2 + T_U / 2), (STROK + 8, 8.0, T_U + 2))   # yan kızak yarığı (dönme kilidi + pot. kolu)
-    P["A2_U_kap"] = u
-    r = kutu((X_R + T_R / 2, 0, MZ / 2), (T_R, 70.0, W_IC + 2 * T_U + MZ + 10)) - sil_x(X_R - 1, X_R + T_R + 1, 13.0) - sil_x(X_R - 1, X_R + T_R + 1, 20.0, z=MZ)
-    P["A3_arka_plaka"] = r
-    P["A4_kapak"] = kutu((T_A + L / 2, H_IC / 2 + 1.0, 0), (L, 2.0, W_IC + 2 * T_U))        # üst kapak 2 mm (sökülebilir)
-    P["BK12"] = kutu((X_R + T_R + BK_L / 2, BK_H / 2 - BK_CH, 0), (BK_L, BK_H, BK_W)) - sil_x(X_R + T_R - 1, X_END + 1, 6.0)
-    P["SFU1605_vida"] = sil_x(X_NUT0 + 14, X_END + 22, 8.0)
-    P["SFU1605_somun"] = sil_x(X_NUT0 + 14, X_NUT0 + 14 + NUT_L, 14.0) + sil_x(X_NUT0 + 14, X_NUT0 + 24, 24.0)
-    P["A5_itme_blogu"] = sil_x(X_NUT0, X_NUT0 + 14, 24.0) + kutu((X_NUT0 + 7, 0, W_IC / 2 - 2), (14, 8, 8))   # itme çubuğu yuvası + kilit kulağı
-    P["kasnak_40T"] = sil_x(X_END + 4, X_END + 18, 20.0)
-    P["kasnak_20T"] = sil_x(X_END + 4, X_END + 18, 10.0, z=MZ)
-    P["motor_57BLDC_200W"] = kutu((X_END - MOT[2] / 2, 0, MZ), (MOT[2], MOT[0], MOT[1])) + sil_x(X_END, X_END + 18, 4.0, z=MZ)
-    P["itme_cubugu"] = sil_x(-25.0, X_NUT0, 4.0)
-    return P
 
 @eng_drawing(out=str(OUT / "VCN-v12-445_mc2_aktuator_unitesi.pdf"))
 def aktuator():
     P = parcalar(); m = bd.Compound(children=list(P.values()))
     s = Sheet("A2", scale=1.0, title="MC2 AKTÜATÖR ÜNİTESİ (KAVRAM) — KAP VE YERLEŞİM", part_number="VCN-v12-445", material="KAP: EN AW-6061-T6 (10 / 3 / 2 mm)",
-              revision="A", revisions=[("A", "2026-12-19", "İLK YAYIN: KAVRAM, ÖRNEK ÖLÇÜLER")], author="OİB VACCİNO", general_tolerance="ISO 2768-m",
+              revision="B", revisions=[("A", "2026-12-19", "KAVRAM"), ("B", "2026-12-19", "ENİNE YERLEŞİM + PARÇA PAFTALARI")], author="OİB VACCİNO", general_tolerance="ISO 2768-m",
               notes=["AMAÇ: OTONOM FREN İÇİN MC2'Yİ (WILWOOD 260-14957 7/8\") İTMEK. GEREKEN: 47,5 bar → 1,84 kN; ÇALIŞMA STROKU ≈10 mm, EN ÇOK 28 mm; 10 mm ≤0,25 s (≥40 mm/s).",
                      "SATIN ALMA: SFU1605 BİLYALI VİDA (Ø16, ADIM 5) + SOMUN, BK12 SABİT YATAK, 57BLDC 24 V 200 W 0,64 N·m (TEPE 1,9) + SÜRÜCÜ (BLD-750 SINIFI), HTD-3M 20T/40T KAYIŞ (2:1), LİNEER POT. 50 mm VEYA HALL + BASINÇ SENSÖRÜ.",
                      f"HESAP: VİDADA TORK 1,28 N·m (2:1) → F = 2π·T·η/p = 1,45 kN SÜREKLİ, TEPEDE ≈4,3 kN; VİDA HIZI 1500 dev/dk → 125 mm/s. [Hesap, η 0,9]",
@@ -59,10 +25,41 @@ def aktuator():
                      "A1: 10 mm, 2×M8 OVAL (z ±42, 81,8–86,4), Ø25 İTME ÇUBUĞU DELİĞİ. A3: 10 mm, BK12 4×M6 [ÜRÜNE GÖRE]. U KAP 3 mm BÜKÜM, A1/A3'E 4+4 M5. KAPAK 2 mm.",
                      "A5 İTME BLOĞU: SOMUN FLANŞINA 6×M5; YAN KULAK U KAP YARIĞINDA KAYAR (DÖNME KİLİDİ) VE POT. KOLUNU TAŞIR. ENERJİ KESİLİNCE MC YAYI GERİ İTER (BİLYALI VİDA KENDİNİ TUTMAZ) → FREN BIRAKIR.",
                      "[VARSAYIM] SFU1605 SOMUN Ø28/Ø48×42, BK12 25×60×43, MOTOR 57×57×100: ÜRÜN GELİNCE ÖLÇÜLÜR, ÇİZİM GÜNCELLENİR.",
-                     f"YERLEŞİM: ÜNİTE MC FLANŞINDAN {X_END + 18:.0f} mm UZAR. ARAÇTA MC2 FLANŞI x 170; KREMAYER x 271'DE BAŞLIYOR → ÜNİTE KREMAYERE GİRER. MC2'NİN YERİ/YÖNÜ YENİDEN SEÇİLMELİ (DEVIR/19)."])
+                     f"YERLEŞİM (19 ARA, KAPTAN ONAYI): ÜNİTE ENİNE — EKSEN x 110, y 60; MC FLANŞI z 0, GÖVDE +z, AKTÜATÖR −z (MC FLANŞINDAN {X_END + 18:.0f} mm). TABAN PLAKASI VCN-v12-440 REV B (B001 + B019 ÜSTÜ).",
+                     "PARÇA PAFTALARI: SAYFA 2 A1, 3 A2, 4 A3, 5 A5. SATIN ALMA LİSTESİ VE LİNKLER: DEVIR/19 §4."])
     top, front, right, iso = s.three_views(m, iso=True, gap=40)
     top.overall(); front.overall()
     return s
 
+
+def _parca(ad, baslik, no, malz, notlar, olcek=1.0, boyut="A2"):
+    g = parcalar()[ad]
+    s = Sheet(boyut, scale=olcek, title=baslik, part_number=f"VCN-v12-445-{no}", material=malz, revision="B", author="OİB VACCİNO",
+              general_tolerance="ISO 2768-m", notes=notlar)
+    top, front, right, iso = s.three_views(g, iso=True, gap=35)
+    top.overall(); front.overall(); right.overall()
+    return s
+
+@eng_drawing(out=str(OUT / "VCN-v12-445_mc2_aktuator_parcalari.pdf"))
+def parca_paftalari():
+    return [
+        _parca("A1_adaptor_plaka", "MC2 AKTÜATÖR A1 ADAPTÖR PLAKA", "A1", "EN AW-6061-T6 LEVHA 10 mm",
+               ["1 ADET. LAZER/SU JETİ + DELİK. MC FLANŞI (WILWOOD 260-14957) 2×M8 OVAL: MERKEZLER ±40,9…±43,2 (81,8–86,4 ARALIK), GENİŞLİK 8,5.",
+                "MERKEZ Ø25 İTME ÇUBUĞU GEÇİŞİ. KAP BAĞLANTISI: YAN KENARLARDA 2+2 M5 DİŞ, DERİNLİK 10 (U KAP YANLARINA), ALT KENARDA 2 M5.",
+                "ÖN YÜZ DÜZLEMSELLİK 0,1 (MC FLANŞI OTURUR). KESKİN KENAR KIRILIR, ELOKSAL TABİİ."]),
+        _parca("A2_U_kap", "MC2 AKTÜATÖR A2 U KAP (BÜKÜM)", "A2", "EN AW-5754-H22 SAC 3 mm (BÜKÜLEBİLİR)",
+               ["1 ADET. AÇINIM LAZER KESİM, 2 BÜKÜM 90° (İÇ R 3). İÇ ÖLÇÜ 64 × 62.",
+                "YAN SACDA KIZAK YARIĞI 38 × 8 (İTME BLOĞU KULAĞI + POT. KOLU): KENARLAR ÇAPAKSIZ.",
+                "A1 VE A3'E 2+2 M5 HAVŞA BAŞLI CIVATA (DELİK Ø5,5). KAPAK A4 (2 mm) ÜSTTEN 4 × M4."]),
+        _parca("A3_arka_plaka", "MC2 AKTÜATÖR A3 ARKA PLAKA (BK12 + MOTOR)", "A3", "EN AW-6061-T6 LEVHA 10 mm",
+               ["1 ADET. VİDA EKSENİNDE Ø26 GEÇİŞ, MOTOR EKSENİNDE Ø40 (MOTOR PİLOTU, ÜRÜNE GÖRE), MOTOR 4×M5 PCD [ÜRÜNE GÖRE].",
+                "BK12 BAĞLANTISI 4×M6 [ÜRÜNE GÖRE, TİPİK ARALIK 46 × 25]. VİDA–MOTOR EKSEN ARASI 66 ±0,2 (KAYIŞ GERDİRME İÇİN MOTOR DELİKLERİ 4 mm OVAL).",
+                "KUVVET HALKASININ PARÇASI: 1,8 kN ÇEKME — 10 mm 6061 YETERLİ [Hesap]."]),
+        _parca("A5_itme_blogu", "MC2 AKTÜATÖR A5 İTME BLOĞU", "A5", "EN AW-7075-T6 ÇUBUK Ø50", [
+                "1 ADET. TORNA + FREZE. SOMUN FLANŞINA 6×M5 (SFU1605 FLANŞ PCD 38 [ÜRÜNE GÖRE]).",
+                "ÖN YÜZDE MC İTME ÇUBUĞU YUVASI Ø8,2 × 10 (WILWOOD ÇUBUK UCU [ÜRÜNE GÖRE]); YAN KULAK 14 × 8 × 8 KAP YARIĞINDA KAYAR (DÖNME KİLİDİ).",
+                "KULAĞA LİNEER POTANSİYOMETRE KOLU M4."], olcek=2.0),
+    ]
+
 if __name__ == "__main__":
-    print(aktuator())
+    print(aktuator()); print(parca_paftalari())

@@ -96,18 +96,35 @@ def park_mandali():
     s.label = "park_freni_mandali"; s.color = "#64748b"; return s
 
 # ---- elektrikli hat: burun bölmesinde motorlu ana silindir #2 + mekik valf bloğu
-MC2 = dict(x0=250.0 - 80.0 - MC["boy"], x1=250.0, y=60.0, z=110.0)   # 14 Ara: 260-14957 + vidalı mil + motor. 16 Ara V12: motor ucu x 300 → 250 (kremayer x 290'a geldi; gövde Ø38, x 271–309)
+MC2 = dict(x=110.0, y=60.0, zf=0.0)   # 19 Ara (kaptan onayı, DEVIR/19): MC2 + aktüatör ünitesi ENİNE (z ekseni): flanş z 0, gövde +z (sol), aktüatör −z (sağ);
+#   burunda B001 (x 0) ile B019 (x 175) taban borularının üstünde taban plakası. Önceki: boyuna x 3,6–250 (aktüatör kremayere giriyordu).
+def _mc2(s, ad=None, renk=None):
+    q = s.rotate(bd.Axis.Y, 90).moved(bd.Location((MC2["x"], MC2["y"], MC2["zf"])))   # yerel (x,y,z) → araç (x0+z, y0+y, −x)
+    if ad: q.label = ad
+    if renk: q.color = renk
+    return q
+def mc2_nokta(p):
+    x, y, z = p; return (MC2["x"] + z, MC2["y"] + y, MC2["zf"] - x)
 def motorlu_mc():
-    m = MC2
-    mc = ana_silindir(m["x0"], m["x0"] + MC["boy"], m["y"], m["z"], "fren_ana_silindir_2_motorlu")
-    xf = m["x0"] + MC["boy"]                                                              # MC2 flanşı
-    vid = cyl([xf, m["y"], m["z"]], [m["x1"] - 30, m["y"], m["z"]], 14.0)                  # vidalı mil gövdesi
-    mot = cyl([m["x1"] - 30, m["y"], m["z"]], [m["x1"], m["y"], m["z"]], 21.0)            # 12 V DC motor Ø42 (temsili; organizatör cevabı bekleniyor)
-    br = kutu([(m["x0"] + m["x1"]) / 2, 18, m["z"]], [m["x1"] - m["x0"], 6, 60]) + kutu([m["x0"] + 40, 30, m["z"]], [8, 30, 50]) + kutu([m["x1"] - 40, 30, m["z"]], [8, 30, 50])
-    akt = vid + mot; akt.label = "fren_motor_vidali_mil"; akt.color = "#7c3aed"
-    br = br - cyl([m["x0"] - 5, m["y"], m["z"]], [xf, m["y"], m["z"]], MC["govde_R"]) - cyl([xf, m["y"], m["z"]], [m["x1"] + 25, m["y"], m["z"]], 21.0)          # beşik: silindir / motor yuvası
-    br.label = "fren_motorlu_mc_braketi"; br.color = "#94a3b8"
-    return [mc, akt, br]
+    import mc2_aktuator as AK
+    P = AK.parcalar(); out = [_mc2(ana_silindir(-MC["boy"], 0.0, 0.0, 0.0, "fren_ana_silindir_2_motorlu"), "fren_ana_silindir_2_motorlu", "#1d4ed8")]
+    kap = P["A1_adaptor_plaka"] + P["A2_U_kap"] + P["A3_arka_plaka"] + P["A4_kapak"]
+    out.append(_mc2(kap, "fren_mc2_aktuator_kabi", "#94a3b8"))
+    out.append(_mc2(P["BK12"] + P["SFU1605_vida"] + P["SFU1605_somun"] + P["A5_itme_blogu"] + P["kasnak_40T"] + P["kasnak_20T"] + P["itme_cubugu"],
+                    "fren_mc2_vidali_mil_grubu", "#7c3aed"))
+    out.append(_mc2(P["motor_57BLDC_200W"], "fren_mc2_motor_57BLDC", "#4c1d95"))
+    # taban plakası (6 mm 6061) B001 ve B019 üstünde + MC gövdesi beşiği + kap altı dayamaları (fren_motorlu_mc_braketi, VCN-v12-440 Rev B)
+    yb = -(AK.H_IC / 2 + AK.T_U)                                            # kap alt yüzü (yerel y)
+    br = kutu([95.0, 18.0, -30.0], [200.0, 6.0, 300.0])                  # x −5…195, y 15–21, z −180…120
+    br = br + kutu([MC2["x"], (21 + MC2["y"] - MC["govde_R"]) / 2 + 0.0, 120.0], [40.0, MC2["y"] - MC["govde_R"] - 21 + 4, 12.0])     # beşik (gövde altı)
+    for zz in (-30.0, -120.0):
+        br = br + kutu([MC2["x"], (21 + MC2["y"] + yb) / 2, zz], [60.0, MC2["y"] + yb - 21, 12.0])                                   # kap dayaması
+    br = br - _mc2(cyl([-MC["boy"] - 1, 0, 0], [1, 0, 0], MC["govde_R"] + 0.5))                   # beşik oyuğu (gövde Ø46 + 1)
+    br.label = "fren_motorlu_mc_braketi"; br.color = "#94a3b8"; out.append(br)
+    return out
+
+def mc2_portlari():
+    return [mc2_nokta(p) for p in mc_portlari(-MC["boy"], 0.0, 0.0, 0.0)]
 
 MV = (475.0, 36.0, 60.0)                       # mekik valf bloğu merkezi — x=475 enine taban borusunun üstünde
 def mekik_valfler():
@@ -161,13 +178,13 @@ def hat_yollari():
     """Fren hatlarının merkez çizgileri (ad, noktalar, renk) — CAD tüpleri ve site akış animasyonu aynı veriden."""
     out = []
     dis = lambda p: (p[0], p[1], p[2] + 3.0)                                  # port yüzünden 3 mm dışarı, sonra iner
-    (p1a, p1b), (p2a, p2b) = mc_portlari(MC1_X[0], MC1_X[1], Y_MC1, Z_FREN), mc_portlari(MC2["x0"], MC2["x0"] + MC["boy"], MC2["y"], MC2["z"])   # 14 Ara: yan çıkışlar (+z)
-    mc1a, mc1b, mc2a, mc2b = dis(p1a), dis(p1b), dis(p2a), dis(p2b)
+    (p1a, p1b), (p2a, p2b) = mc_portlari(MC1_X[0], MC1_X[1], Y_MC1, Z_FREN), mc2_portlari()   # 19 Ara: MC2 enine, portlar +x yüzünde   # 14 Ara: yan çıkışlar (+z)
+    mc1a, mc1b = dis(p1a), dis(p1b); dx = lambda p: (p[0] + 3.0, p[1], p[2]); mc2a, mc2b = dx(p2a), dx(p2b)
     xg = MV[0] - 18                                                            # bloğun giriş yüzü
     out.append(([p1a, mc1a, (mc1a[0], 30, mc1a[2]), (mc1a[0], 30, -16), (440, 30, -16), (440, 30, 40), (xg, 30, 40)], "fren_hatlari_mc1_on", "#b91c1c"))
     out.append(([p1b, mc1b, (mc1b[0], 36, mc1b[2]), (mc1b[0], 36, -26), (447, 36, -26), (447, 36, 80), (xg, 36, 80)], "fren_hatlari_mc1_arka", "#b91c1c"))
-    out.append(([p2a, mc2a, (mc2a[0], 28.5, mc2a[2]), (mc2a[0], 28.5, 50), (xg, 28.5, 50)], "fren_hatlari_mc2_on", "#7c3aed"))
-    out.append(([p2b, mc2b, (mc2b[0], 28.5, mc2b[2]), (mc2b[0], 28.5, 72), (xg, 28.5, 72)], "fren_hatlari_mc2_arka", "#7c3aed"))
+    out.append(([p2a, mc2a, (mc2a[0] + 12, mc2a[1], mc2a[2]), (mc2a[0] + 12, 28.5, mc2a[2]), (230, 28.5, mc2a[2]), (230, 28.5, 50), (xg, 28.5, 50)], "fren_hatlari_mc2_on", "#7c3aed"))
+    out.append(([p2b, mc2b, (mc2b[0] + 22, mc2b[1], mc2b[2]), (mc2b[0] + 22, 34.5, mc2b[2]), (240, 34.5, mc2b[2]), (240, 34.5, 72), (xg, 34.5, 72)], "fren_hatlari_mc2_arka", "#7c3aed"))
     for sz, k in ((1, "sol"), (-1, "sag")):                                    # ön devre: blok üstü → y=90 koridoru → kaliper üstü (esnek hortum)
         out.append(([(MV[0], 59, 40), (MV[0], 90, 40), (430, 90, 40), (430, 90, sz * 380), (500, 175, sz * 400), (549, 175, sz * 442), (549, 145, sz * 442)],
                         f"fren_hatlari_on_{k}", "#b91c1c"))

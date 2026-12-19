@@ -48,13 +48,12 @@ def kremayer_braketi():
 @eng_drawing(out=str(OUT / "VCN-v12-440_mc2_besik_braketi.pdf"))
 def mc2_braketi():
     br = next(p for p in FR.motorlu_mc() if p.label == "fren_motorlu_mc_braketi")
-    m = FR.MC2
-    s = Sheet("A3", scale=1 / 2, title="MOTORLU MC2 BEŞİK BRAKETİ", part_number="VCN-v12-440", material="EN AW-6061-T6 LEVHA 6 / 8",
-              revision="A", revisions=[("A", TARIH, "İLK YAYIN (V12: 50 mm ÖNE, MOTOR UCU x 250)")], **ORT,
-              notes=["TABAN LEVHA 6 mm + 2 DİK BEŞİK LEVHA 8 mm, TIG; BEŞİK YUVALARI KAYNAK SONRASI İŞLENİR (Ø38 SİLİNDİR / Ø42 MOTOR).",
-                     f"KONUM (ARAÇ): EKSEN y {m['y']:.0f}, z {m['z']:.0f}; x {m['x0']:.1f} – {m['x1']:.1f}. TABAN ŞASE BURUN BORULARINA (B001, B019) KAYNAKLI.",
-                     "SİLİNDİR WILWOOD 260-14957; MOTOR VE VİDALI MİL TEMSİLİ (ORGANİZATÖR CEVABI BEKLENİYOR): YUVA ÇAPLARI ÜRÜNLE TEYİT.",
-                     "V12 (16 Ara): KREMAYER x 290'A GELDİĞİ İÇİN 50 mm ÖNE ALINDI; PARÇA GEOMETRİSİ DEĞİŞMEDİ."])
+    s = Sheet("A2", scale=1 / 2, title="MC2 ÜNİTESİ TABAN PLAKASI (ENİNE)", part_number="VCN-v12-440", material="EN AW-6061-T6 LEVHA 6 + BLOK",
+              revision="B", revisions=[("A", TARIH, "BOYUNA BEŞİK"), ("B", "2026-12-19", "ENİNE ÜNİTE TABAN PLAKASI (KAPTAN ONAYI)")], **ORT,
+              notes=["TABAN 6 mm, 200 × 300: B001 (x 0) VE B019 (x 175) TABAN BORULARINA 2+2 Ø30 YARIM KELEPÇE (M6) — KAYNAKSIZ, SÖKÜLEBİLİR.",
+                     "BEŞİK BLOĞU MC GÖVDESİ ALTINDA (Ø47 OYUK, z 120); İKİ DAYAMA BLOĞU AKTÜATÖR KABI ALTINDA (z −30, −120), KABA 2 × M5.",
+                     "ÜNİTE EKSENİ x 110, y 60 (ARAÇ). EKSENEL YÜK KAP İÇİNDE KAPALI; PLAKA YALNIZ AĞIRLIK + 3 g TAŞIR.",
+                     "BLOKLAR PLAKAYA 2 × M5 HAVŞA (ALTTAN) VEYA TIG."])
     top, front, right, iso = s.three_views(ciz(br), iso=True)
     top.overall(); front.overall(); right.overall()
     return s

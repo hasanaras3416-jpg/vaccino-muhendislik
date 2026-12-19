@@ -16,7 +16,9 @@ LISTE = [  # (dosya, no, ad, rev, durum)
     (C / "VCN-v11-410_rot_ic_adaptor.pdf", "VCN-v11-410", "Rot iç uç adaptörü 1/4-28 / M10 SOL", "A", "QA1 GMR4T ile uyumlu"),
     (C / "VCN-v11-420_rot_cubugu.pdf", "VCN-v11-420", "Ön rot çubuğu Ø14 (boy pim–göze göre)", "C", "V12: boy 271,8"),
     (C / "VCN-v12-430_kremayer_braketi.pdf", "VCN-v12-430", "Kremayer braketi sol (sağ ayna)", "A", "V12: yeni pafta"),
-    (C / "VCN-v12-440_mc2_besik_braketi.pdf", "VCN-v12-440", "Motorlu MC2 beşik braketi", "A", "V12: yeni pafta"),
+    (C / "VCN-v12-440_mc2_besik_braketi.pdf", "VCN-v12-440", "MC2 ünitesi taban plakası (enine)", "B", "19 Ara: enine yerleşim"),
+    (C / "VCN-v12-445_mc2_aktuator_unitesi.pdf", "VCN-v12-445", "MC2 aktüatör ünitesi (montaj, satın alma)", "B", "19 Ara: yeni"),
+    (C / "VCN-v12-445_mc2_aktuator_parcalari.pdf", "VCN-v12-445-A1…A5", "MC2 aktüatör kap parçaları", "B", "19 Ara: yeni"),
     (C / "VCN-v12-450_kemer_kulagi_bel_sol.pdf", "VCN-v12-450", "Kemer kulağı bel sol (sağ ayna)", "A", "Yeni pafta (A2)"),
     (C / "VCN-v12-451_kemer_kulagi_bacak.pdf", "VCN-v12-451", "Kemer kulağı bacak arası", "A", "Yeni pafta (A2)"),
     (C / "VCN-v12-460_rot_ara_burcu.pdf", "VCN-v12-460", "Rot başı konik ara burcu", "A", "Yeni pafta (B1)"),
@@ -26,7 +28,7 @@ LISTE = [  # (dosya, no, ad, rev, durum)
     (ROOT / "cizim/gobek_cnc_parcalari.pdf", "VAC-GBK-*", "Göbek CNC: porya ön G / arka E, disk taşıyıcı C, göbek, jant merkezi", "—", "V12: porya ön Rev G"),
 ]
 ACIK = ["Koltuk kesinleşmedi (kemer kulakları konumu koltukla teyit)", "Motor delik çemberi (PCD) ölçülmedi: asma plakası delikleri [VARSAYIM] PCD 62",
-        "MC2 aktüatörü organizatör cevabı bekliyor (motor/vidalı mil temsili)", "DNM göz genişliği, M10 redüksiyon burcu (yay 550 lb/in, dört köşe)",
+        "MC2 aktüatörü: SFU1605 + BK12 + 57BLDC ölçüleri ürünle teyit (organizatör sorusu taslak)", "DNM göz genişliği, M10 redüksiyon burcu (yay 550 lb/in, dört köşe)",
         "SIKAC 10 M 13° eğim ve dış uç payı 23 mm [VARSAYIM]", "Kaz gövde çapı Ø38 ve trunyon konumu ürünle teyit"]
 
 def kapak(sayfalar):
