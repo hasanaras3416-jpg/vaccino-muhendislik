@@ -82,3 +82,11 @@ Paket sipariş seviyesinde: ölçüler, toleranslar, malzeme, kontrol listesi ve
 
 ### 6.4 Sunum klasörü
 `export/Vaccino_Sunum_{1..4}.zip` — dördünü indirip aynı yere açın, `Vaccino_Sunum/00_BASLA_BURADAN.html` açılır. Zincir bitince görseller ve çizim paketi yeniden üretilip zip'ler güncellenecek.
+
+### 6.5 Zincir bulguları ve düzeltmeler (19 Ara gece)
+İlk V12 zinciri (coilover A + MC2 enine + mafsal 20/42/82) 4 yeni gerçek çakışma buldu [Ölçüm, B-rep], hepsi düzeltildi:
+1. **Ön alt salıncak kulak tabanı ↔ coilover gözü 521 mm³:** A'da göz radyal kaydırılınca 6 mm alçalmıştı. Düzeltme: göz yüksekliği sabit (y 41), yalnız z boyunca içeri — **ön SH_L z 375 → 348,4 (26,6 mm), arka 395 → 379,7 (15,3 mm)**; MR aynı (0,297 / 0,341). Kulak noktasında eğilme +%19 → boru SF ≈1,92 [Hesap, oransal]. Köşe taraması yeniden 0 çakışma.
+2. **MC2 motoru arka plakanın içinden geçiyordu (19,9 cm³):** Rev C düzen — BK12 ve motor flanşı A3'ün İÇ yüzünde, kasnaklar dışarıda; itme çubuğu yalnız MC dışında; kasnak delikleri; kızak yarığı kulak stroku boyunca. Ünite parça çakışması 0.
+3. **Kardan körüğü ↔ Ø42 mafsal (1,47 cm³ ×4):** körük kelepçe iç çapı mafsal göbeğine (Ø42) büyütüldü.
+4. Taban plakası dayama bloğu A3 ile çakışıyordu: blok z −120 → −100.
+Zincir yeniden koşuluyor; sonuç KRONOLOJİ'de.

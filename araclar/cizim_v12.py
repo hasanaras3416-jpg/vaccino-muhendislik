@@ -51,7 +51,7 @@ def mc2_braketi():
     s = Sheet("A2", scale=1 / 2, title="MC2 ÜNİTESİ TABAN PLAKASI (ENİNE)", part_number="VCN-v12-440", material="EN AW-6061-T6 LEVHA 6 + BLOK",
               revision="B", revisions=[("A", TARIH, "BOYUNA BEŞİK"), ("B", "2026-12-19", "ENİNE ÜNİTE TABAN PLAKASI (KAPTAN ONAYI)")], **ORT,
               notes=["TABAN 6 mm, 200 × 300: B001 (x 0) VE B019 (x 175) TABAN BORULARINA 2+2 Ø30 YARIM KELEPÇE (M6) — KAYNAKSIZ, SÖKÜLEBİLİR.",
-                     "BEŞİK BLOĞU MC GÖVDESİ ALTINDA (Ø47 OYUK, z 120); İKİ DAYAMA BLOĞU AKTÜATÖR KABI ALTINDA (z −30, −120), KABA 2 × M5.",
+                     "BEŞİK BLOĞU MC GÖVDESİ ALTINDA (Ø47 OYUK, z 120); İKİ DAYAMA BLOĞU AKTÜATÖR KABI ALTINDA (z −30, −100), KABA 2 × M5.",
                      "ÜNİTE EKSENİ x 110, y 60 (ARAÇ). EKSENEL YÜK KAP İÇİNDE KAPALI; PLAKA YALNIZ AĞIRLIK + 3 g TAŞIR.",
                      "BLOKLAR PLAKAYA 2 × M5 HAVŞA (ALTTAN) VEYA TIG."])
     top, front, right, iso = s.three_views(ciz(br), iso=True)

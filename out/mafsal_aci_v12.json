@@ -67,25 +67,25 @@
      "sonuc": "—"
     },
     "[eski] coilover_ust_goz (cıvata x)": {
-     "maks_derece": 6.28,
+     "maks_derece": 6.58,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 40.3,
-     "dönüş_derece": 20.9,
+     "kremayer_mm": 33.6,
+     "dönüş_derece": 17.3,
      "sinir_derece": null,
      "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
     },
     "[eski] coilover_alt_goz (cıvata x)": {
-     "maks_derece": 6.28,
+     "maks_derece": 6.58,
      "yaylanma_mm": 25.0,
-     "kremayer_mm": 40.3,
-     "dönüş_derece": 20.9,
+     "kremayer_mm": 33.6,
+     "dönüş_derece": 17.3,
      "sinir_derece": null,
      "sinir_kaynak": "karşılaştırma (eski, kullanılmıyor)",
      "sonuc": "—"
     },
     "coilover_ust_goz (cıvata coilover'a dik, B2)": {
-     "maks_derece": 0.37,
+     "maks_derece": 0.38,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
      "dönüş_derece": 20.9,
@@ -94,13 +94,13 @@
      "sonuc": "ÜRÜN ŞARTI ≥ 0.4°"
     },
     "coilover_alt_goz (cıvata coilover'a dik, B2)": {
-     "maks_derece": 0.53,
+     "maks_derece": 0.56,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 40.3,
      "dönüş_derece": 20.9,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 0.5°"
+     "sonuc": "ÜRÜN ŞARTI ≥ 0.6°"
     },
     "rot_dis (SIKAC 10 M, cıvata porya y)": {
      "maks_derece": 8.09,
@@ -181,7 +181,7 @@
      "sonuc": "✓"
     },
     "[eski] coilover_ust_goz (cıvata x)": {
-     "maks_derece": 17.85,
+     "maks_derece": 18.27,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
      "dönüş_derece": -0.0,
@@ -190,7 +190,7 @@
      "sonuc": "—"
     },
     "[eski] coilover_alt_goz (cıvata x)": {
-     "maks_derece": 17.85,
+     "maks_derece": 18.27,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
      "dönüş_derece": -0.0,
@@ -199,19 +199,19 @@
      "sonuc": "—"
     },
     "coilover_ust_goz (cıvata coilover'a dik, B2)": {
-     "maks_derece": 1.34,
+     "maks_derece": 1.35,
      "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
      "dönüş_derece": -0.0,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
-     "sonuc": "ÜRÜN ŞARTI ≥ 1.3°"
+     "sonuc": "ÜRÜN ŞARTI ≥ 1.4°"
     },
     "coilover_alt_goz (cıvata coilover'a dik, B2)": {
-     "maks_derece": 1.27,
-     "yaylanma_mm": -25.0,
+     "maks_derece": 1.28,
+     "yaylanma_mm": 25.0,
      "kremayer_mm": 0.0,
-     "dönüş_derece": 0.0,
+     "dönüş_derece": -0.0,
      "sinir_derece": null,
      "sinir_kaynak": "ürün şartı (coilover seçilmedi)",
      "sonuc": "ÜRÜN ŞARTI ≥ 1.3°"

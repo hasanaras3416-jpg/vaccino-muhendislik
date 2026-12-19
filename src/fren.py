@@ -117,7 +117,7 @@ def motorlu_mc():
     yb = -(AK.H_IC / 2 + AK.T_U)                                            # kap alt yüzü (yerel y)
     br = kutu([95.0, 18.0, -30.0], [200.0, 6.0, 300.0])                  # x −5…195, y 15–21, z −180…120
     br = br + kutu([MC2["x"], (21 + MC2["y"] - MC["govde_R"]) / 2 + 0.0, 120.0], [40.0, MC2["y"] - MC["govde_R"] - 21 + 4, 12.0])     # beşik (gövde altı)
-    for zz in (-30.0, -120.0):
+    for zz in (-30.0, -100.0):
         br = br + kutu([MC2["x"], (21 + MC2["y"] + yb) / 2, zz], [60.0, MC2["y"] + yb - 21, 12.0])                                   # kap dayaması
     br = br - _mc2(cyl([-MC["boy"] - 1, 0, 0], [1, 0, 0], MC["govde_R"] + 0.5))                   # beşik oyuğu (gövde Ø46 + 1)
     br.label = "fren_motorlu_mc_braketi"; br.color = "#94a3b8"; out.append(br)

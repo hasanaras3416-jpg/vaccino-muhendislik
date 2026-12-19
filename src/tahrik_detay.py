@@ -184,8 +184,8 @@ def mil_zinciri(taraf):
         pp = cyl([px, py, z(442)], [px, py, z(456)], 2.98); pim = pp if pim is None else pim + pp
     ekle(pim, "P13_pim_D6x14_x3", "#9ca3af")
     for i, zc in enumerate((Z_IC, Z_DIS)):
-        kor = cyl([XA, YA, z(zc - 30)], [XA, YA, z(zc + 30)], 36, 33) + cyl([XA, YA, z(zc - 36)], [XA, YA, z(zc - 30)], 36, 20) \
-            + cyl([XA, YA, z(zc + 30)], [XA, YA, z(zc + 36)], 36, 20)          # Rev C: uçlar mafsal göbeğine (Ø40) kelepçeli
+        kor = cyl([XA, YA, z(zc - 30)], [XA, YA, z(zc + 30)], 36, 33) + cyl([XA, YA, z(zc - 36)], [XA, YA, z(zc - 30)], 36, MAF_D / 2) \
+            + cyl([XA, YA, z(zc + 30)], [XA, YA, z(zc + 36)], 36, MAF_D / 2)          # 19 Ara: kelepçe iç çapı mafsal göbeğine (Ø42)          # Rev C: uçlar mafsal göbeğine (Ø40) kelepçeli
         ekle(kor, f"P10_kardan_korugu_{'ic' if i == 0 else 'dis'}", "#111827")
     z_a, z_b = sorted((z(A2 + T_PLAKA), z(Z_DIS - 40)))                 # Rev C: asma plakasının dış yüzüne dayalı, 2× M5 ile bağlı
     ust = bd.Box(80, 1.0, z_b - z_a).moved(bd.Location((XA, YA + 57, (z_a + z_b) / 2))).solid()
