@@ -67,6 +67,7 @@ KURAL = [
     (r"^coilover", "KATALOG", "DNM Burner RCP2S 190×51 (16 Ara onaylı) + ürünle gelen 550 lb/in çelik yay, dört köşe (19 Ara kaptan kararı; ön 2,61 / arka 2,18 Hz)", "Coilover"),
     (r"^porya", "AL7075_T651_BLOK", "5 eksen CNC (CNC paketi)", "Porya (dingil)"),
     (r"^gobek_flansi", "42CRMO4_QT", "Torna + freze (CNC paketi)", "Göbek flanşı (dönen)"),
+    (r"^disk_tasiyici_on", "42CRMO4_QT", "Torna + kama kanalı (19 Ara Rev D: çelik, DIN 6885 B 10×8×22)", "Disk taşıyıcı ön"),
     (r"^disk_tasiyici", "AL7075_T651_BLOK", "Torna", "Disk taşıyıcı"),
     (r"^fren_diski", "X30CR13_DISK", "Hazır Ø160 disk / lazer + taşlama", "Fren diski"),
     (r"^kaliper", "KATALOG", "Hazır kaliper (seçim açık)", "Kaliper"),

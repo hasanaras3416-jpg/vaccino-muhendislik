@@ -11,6 +11,7 @@
 7. Organizatör mekik valf sorusu: taslak, gönderilmedi.
 
 **V12 sonrası açık kalanlar (16 Ara, çizimi durdurmadı):** koltuk kararı (kemer omuz kulakları B102 ile 192 mm³ çakışıyor, koltukla birlikte çözülecek; VCN-v12-450/451); motor PCD ölçümü (asma plakası VCN-v8-510 taslak); MC2 aktüatörü + organizatör cevabı (mail taslağı diğer oturumda); DNM göz genişliği / yay iç çapı, M10 redüksiyon burcu; SIKAC 13° ve dış uç payı 23 mm; Kaz gövde Ø38; BMS (kaptan: akünün içinde gelecek; fotoğraftaki JK BMS 8S, belgedeki 15s3p ile teyit edilmeli); oransal valf eğrisi; Ackermann %45 → %21,9 (sürüşte değerlendirilecek). Sipariş verilmedi.
+**(19 Ara) Ön disk taşıyıcı:** kama yüzey basıncı yüzünden 42CrMo4 + DIN 6885 B 10×8×22'ye geçildi (DT-F Rev D, FL-F Rev C); CNC sipariş paketi buna göre. Tahrik hattı görüntüleri `rapor/tahrik_hat/`.
 **(19 Ara) Tahrik:** kardan mafsal gerçek ölçüyle (DIN 808 iğneli 20/42/82, norelem 23406-20082) modele işlendi; montaj paftası VCN-v12-500, mafsal paftası VCN-v12-505, parçalar Rev C. Açık: motor/diferansiyel yan yüz PCD (62 [VARSAYIM]) ölçümü, mafsal göbek delik derinliği (≥25), V12 tam araç zinciri yeni mafsalla yeniden koşulmadı (STEP'te eski Ø40×104 duruyor).
 **(17 Ara) MC2 flanş plakası:** VCN-v12-440 beşiğinde silindir yalnız 8 mm çentikte oturuyor, flanşı cıvatalı değil; ≈1,8 kN eksenel itme için MC1'deki gibi 8 mm bağlama plakası eklenmeli (aktüatör seçilince). `DEVIR/17`.
 
