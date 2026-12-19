@@ -49,3 +49,36 @@ Sorun: DNM RCP2S 190×51 Türkiye'de yalnız 550 lb/in yayla var (`DEVIR/18`); M
 1. Coilover: A seçeneği onayı (sonra CAD + FEA + tarama).
 2. MC2: önerilen kendin-kur ünite onayı ve MC2 yerleşim kararı; MC2 için Wilwood mu yerli 19,05 mm mi (`DEVIR/18`).
 3. Şaft: atölye seçimi, fiyat/termin (paket hazır); mafsalların (norelem) önce alınması (pim deliği birlikte delinecek).
+
+## 6. Güncelleme — 19 Ara gece (kaptan kararları)
+### 6.1 Coilover seçenek A uygulandı
+- Hardpoint'ler iki kinematik json'da güncellendi (`coilover_onceki` alanında eskisi), MR 0,297 / 0,341. Frekans [Hesap, `out/kutle_v11.json`]: **ön 2,13 / arka 2,04 Hz** (monolitik kabuk), sandviçte 2,17 / 2,11.
+- Mafsal açıları ✓ (coilover gözü ≤1,34°), ön köşe taraması 110 poz **0 çakışma** (`out/kose_tarama_v12.json`).
+- Amortisör kuvveti [Hesap, `out/susp_yukler.json`]: statik 1,31 kN, 3 g çukur 3,92 kN (ön).
+- Alt salıncak FEA: netgen ağ örülemedi (4,5–7 mm). Oransal tahmin: kulak noktasında eğilme +%16 → boru SF ≈1,97 (Rev B 2,29). **Açık:** FEA tekrar (kulak–boru birleşimini sadeleştirip).
+- Pafta: VCN-v11-210 **Rev C**. Üst braketler (amortisor_ust_braketi) hardpoint'ten üretiliyor, tam araç zinciriyle doğrulanacak.
+
+**Bisiklet coilover'ı güvenli mi? [Hesap + değerlendirme]** DH/enduro coilover'lar (DNM RCP2S) bisiklette sürücü + bisiklet ≈100 kg, kaldıraç oranı 2,5–3,2 ile çalışır: statik amortisör kuvveti ≈2,5–3 kN, iniş darbelerinde 3–5 katı. Bizde statik 1,3 kN, 3 g'de 3,9 kN → **bisikletteki çalışma aralığının içinde**. Formula Student ve Shell takımlarında da MTB amortisörleri yaygın. Dikkat edilecekler: (1) amortisör yalnız eksenel yük görmeli — göz cıvataları eksene dik (B2) ✓, yan yük yok; (2) göz burçları (DU) bakım ister; (3) tam çökmede lastik tampon var, yine de 3 g'de strok payı kontrol edilmeli; (4) yay ön yükü yalnız sürüş yüksekliği için, sertlik için değil. Sonuç: mantıklı ve güvenli; ilk sürüşte burç boşluğu ve çökme ölçülmeli.
+
+### 6.2 MC2 aktüatörü — kendin-kur ünite onaylandı, yerleşim kararı
+- **Yerleşim (önerim, CAD'e işlendi):** ünite **enine** — eksen x 110, y 60; MC flanşı z 0, gövde +z (sol), aktüatör −z (sağ). Burunda B001 (x 0) ve B019 (x 175) taban borularının üstünde 6 mm taban plakası (yarım kelepçeli, kaynaksız). Kremayerden (x 271) uzak. Hat yolları yeniden çizildi. `src/fren.py` (MC2), `src/mc2_aktuator.py` (geometri).
+- **MC2 ana merkez: Wilwood 260-14957 (MC1 ile aynı)** öneriyorum — ölçüleri belli, MC1 ile ortak yedek, kompakt hazne. Yerli 19,05 mm (Peugeot 106 vb.) daha ucuz ve aktüatöre daha az kuvvet ister (1,35 kN) ama flanş/hazne ölçüleri bilinmiyor ve servo flanşlı; A1 adaptör plakası değiştirilerek sonradan geçilebilir.
+- **Çizimler:** VCN-v12-445 montaj (Rev B) + **VCN-v12-445-A1/A2/A3/A5 parça paftaları** (`rapor/plan/cizim/VCN-v12-445_mc2_aktuator_parcalari.pdf`) + VCN-v12-440 **Rev B taban plakası**. Hepsi toplu pakette (34 sayfa).
+- **Nasıl yapılır (sıra):** 1) satın alma parçaları gelir → ölçüleri (somun flanşı, BK12 delikleri, motor flanşı) paftalara işlenir; 2) A1, A3 lazer/su jeti + delik; A2 sac açınım + 2 büküm; A5 torna + freze; taban plakası lazer + bloklar; 3) montaj: BK12 → A3, vida + somun + A5, U kap A1–A3 arası, motor + kayış (gerdirme oval deliklerle), MC → A1; 4) tezgâhta test: basınç sensörüyle 0–50 bar, 10 mm yolun süresi (hedef ≤0,25 s), enerji kesilince geri dönüş.
+
+**Satın alma listesi (fiyatlar doğrulanmadı, sipariş yok):**
+| Parça | Adet | Kaynak | Not |
+|---|---|---|---|
+| Wilwood 260-14957 tandem 7/8" | 1 | (MC1 ile aynı sipariş) | ya da yerli 19,05 (DEVIR/18) |
+| SFU1605 bilyalı vida 200 mm + somun | 1 | Direnç.net "SFU1605 Vidalı Mil - 200mm" ≈₺582 KDV dahil | boyu 200 yeterli (kullanılan ≈170) |
+| BK12 sabit yatak (+ isteğe BF12) | 1 | CNC/3D yazıcı parça satıcıları | Türkiye fiyatı bulunamadı |
+| 57BLDC 24 V 200 W (0,64 N·m, tepe 1,9) + sürücü BLD-750 sınıfı | 1 | ATO kit ≈$245 (yurt dışı) | Türkiye karşılığı aranacak |
+| HTD-3M kasnak 20T (Ø8 delik) + 40T (Ø10 delik) + kayış 9 mm | 1 set | CNC parça satıcıları | merkez arası 66 mm |
+| Lineer potansiyometre 50 mm veya hat basınç sensörü 0–100 bar | 1 | elektronik listede var | geri besleme |
+| 6061 levha 10 mm (A1, A3), 6 mm (taban), 5754 sac 3 mm (A2), 2 mm (kapak), 7075 Ø50 (A5) | — | yerel | |
+
+### 6.3 Şaft — Pazartesi ziyareti için
+Paket sipariş seviyesinde: ölçüler, toleranslar, malzeme, kontrol listesi ve sorular hazır. Gitmeden: (1) norelem mafsalları (4 + 2 yedek) sipariş/temin — pim delikleri mafsalla birlikte delinecek; (2) orijinal aks milini yanınıza alın (P4); (3) P8 ile göbek flanşı aynı yere ya da aynı mastarla; (4) fiyat + termin + malzeme sertifikası isteyin. Mafsal pimi boyu mafsal gelince kesinleşir (paftada not var).
+
+### 6.4 Sunum klasörü
+`export/Vaccino_Sunum_{1..4}.zip` — dördünü indirip aynı yere açın, `Vaccino_Sunum/00_BASLA_BURADAN.html` açılır. Zincir bitince görseller ve çizim paketi yeniden üretilip zip'ler güncellenecek.
