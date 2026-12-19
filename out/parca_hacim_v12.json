@@ -2,23 +2,23 @@
  "aciklama": "Eksik parça kontrolü (12 Ara 2026, 07 ders 14): çakışma ve boşta parça kontrolleri boolean'da düşen parçayı bulmaz.",
  "parcalar": {
   "alt_salincak_arka_sag": {
-   "hacim_cm3": 151.8,
+   "hacim_cm3": 153.0,
    "alt_sinir_cm3": 100,
    "gecti": true
   },
   "alt_salincak_arka_sol": {
-   "hacim_cm3": 151.8,
+   "hacim_cm3": 153.0,
    "alt_sinir_cm3": 100,
    "gecti": true,
    "sag_sol_orani": 1.0
   },
   "alt_salincak_v11_on_sag": {
-   "hacim_cm3": 161.4,
+   "hacim_cm3": 164.2,
    "alt_sinir_cm3": 100,
    "gecti": true
   },
   "alt_salincak_v11_on_sol": {
-   "hacim_cm3": 161.4,
+   "hacim_cm3": 164.2,
    "alt_sinir_cm3": 100,
    "gecti": true,
    "sag_sol_orani": 1.0
