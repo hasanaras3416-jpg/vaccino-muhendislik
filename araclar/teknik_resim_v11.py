@@ -32,11 +32,17 @@ def temiz(p, tol=0.05):
 def T(k):
     x, y, z = HP[k]; return (x, -z, y)            # araç → çizim (X ekseni etrafında 90°)
 def sec(ad, tol=0.05):
-    L = [temiz(p, tol) for p in PAR[ad]]
+    if ad not in PAR:                              # 19 Ara: tek parça FEA STEP'i (etiket alt_salincak_v11) da kabul
+        ad = next(k for k in PAR if ad.startswith(k) or k.startswith(ad.replace("_on_sol", "")))
+    L = []
+    for p in PAR[ad]:                               # 19 Ara: onarım şekli bozarsa (cad 0.11.30) orijinali kullan
+        q = temiz(p, tol)
+        L.append(q if q.bounding_box().size.length < 1.5 * p.bounding_box().size.length else p)
     s = L[0] if len(L) == 1 else bd.Compound(L)
     return s.rotate(bd.Axis.X, 90)
-REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3,5+R5, B2 KULAK EKSENİ")]
-ORT = dict(author="OİB VACCİNO", revision="B", revisions=REV, general_tolerance="ISO 2768-m")
+REV = [("A", "2026-12-12", "v11 ÖN YAYIN (B3 KARARINDAN ÖNCE)"), ("B", "2026-12-12", "İMALAT: B3 Ø25×3,5+R5, B2 KULAK EKSENİ"),
+       ("C", "2026-12-19", "COILOVER A: KULAK PİVOTA 22 mm")]
+ORT = dict(author="OİB VACCİNO", revision="C", revisions=REV, general_tolerance="ISO 2768-m")
 ORTAK = ["SOL PARÇA; SAĞ PARÇA AYNA (Z → −Z). 2 SOL + 2 SAĞ.",
          "İÇ PİVOTLAR v5 HARDPOINT (out/susp_kinematik_v5.json); DIŞ UÇ GE 10 E ROTİL YUVASI Ø19 H7 (v11, DEVIR/14).",
          "ÖLÇÜLER HARDPOINT (PİVOT / ROTİL MERKEZİ) ARASI, ±0,5. KAYNAK FİKSTÜRDE; KAYNAK SONRASI PİVOT EKSENLERİ PARALELLİĞİ ≤0,3 mm.",
@@ -60,7 +66,9 @@ def salincak(ad, no, baslik, malz, ek, pts, tol=0.05, gizli=True):
 alt = salincak("alt_salincak_v11_on_sol", "210", "ALT SALINCAK ÖN SOL (v11)", "E355+N Ø25×3,5 / Ø20×2 BORU, S355 KULAK",
                ["B3: BACAK BORULARI Ø25×3,5 EN 10305-1 E355+N; BAĞ BORUSU Ø20×2. KULAK TABAN PLAKASI 6 mm, KÖŞELER R5; DİK KULAKLAR 4 mm S355.",
                 "B2: AMORTİSÖR KULAĞI DELİK EKSENİ COILOVER EKSENİNE DİK (x EKSENİNDEN 4,4°), FİKSTÜR PİMİYLE.",
-                "FEA (3 g + 0,8 g FREN, out/fea_v11/ozet.json): BORU SF 2,29; KULAK ÇEVRESİ 1,8–2,0. KULAK TABANI a4 SÜREKLİ KÖŞE DİKİŞİ, UÇLAR TAŞLANIR."], ("LF", "LR", "LBJ"))
+                "FEA REV B: BORU SF 2,29. REV C: EĞİLME +%16 → BORU SF ≈1,97 [Hesap, oransal]; REV C FEA AÇIK.",
+                "KULAK TABANI a4 SÜREKLİ KÖŞE DİKİŞİ, UÇLAR TAŞLANIR.",
+                "REV C: AMORTİSÖR ALT GÖZ (502,8; 34,7; 352,6), PİVOTA 22 mm YAKIN."], ("LF", "LR", "LBJ"))
 ust = salincak("ust_salincak_v11_on_sol", "220", "ÜST SALINCAK ÖN SOL (v11)", "E355+N DİKİŞSİZ ÇELİK BORU",
                ["BORULAR Ø20×2 EN 10305-1 E355+N.", "YÜK KÜÇÜK (UBJ 0,51 kN); FEA YAPILMADI, EL HESABI SF >50 (DEVIR/13).", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ (BORU KESİŞİM KENARLARI ÇİZİMİ BOZUYOR)."], ("UF", "UR", "UBJ"), gizli=False)
 

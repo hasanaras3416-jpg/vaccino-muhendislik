@@ -17,7 +17,11 @@ T = json.loads((ROOT / "out/kutle_tablosu.json").read_text())
 KB = json.loads((ROOT / "out/kabuk_kutle_v9.json").read_text())
 SUSP = json.loads((ROOT / "out/susp_kinematik_v5.json").read_text())
 XF, XR, Y_ZEMIN, SURUCU = 475.0, 2475.0, -159.0, 70.0
-YAYLAR_LB_IN = {"on": 550, "arka": 550}                 # 19 Ara kaptan: DNM RCP2S ürünle gelen 550 lb/in, dört köşe (önceki öneri 350/475)
+YAYLAR_LB_IN = {"on": 550, "arka": 550}
+try:                                                    # 19 Ara: coilover A (alt kulak pivota) → MR out/coilover_mr_v12.json
+    MR_GUNCEL = {a: v["MR_yeni"] for a, v in json.load(open("out/coilover_mr_v12.json")).items()}
+except Exception:
+    MR_GUNCEL = {}                 # 19 Ara kaptan: DNM RCP2S ürünle gelen 550 lb/in, dört köşe (önceki öneri 350/475)
 K_LASTIK = 100.0                                         # N/mm [VARSAYIM]
 DELTA_ON_KOSE = 0.15                                     # kg/köşe [VARSAYIM]
 
@@ -72,7 +76,7 @@ def hesap(kabuk_kg, kabuk_am, etiket):
     Sr = mS * (cS[0] - XF) / (XR - XF); Sf = mS - Sr
     frek = {}
     for ad, ms_kose in (("on", Sf / 2), ("arka", Sr / 2)):
-        k = YAYLAR_LB_IN[ad] * 0.175127; mr = SUSP[ad]["MR"]["0"]; kw = k * mr * mr
+        k = YAYLAR_LB_IN[ad] * 0.175127; mr = MR_GUNCEL.get(ad, SUSP[ad]["MR"]["0"]); kw = k * mr * mr
         kr = kw * K_LASTIK / (kw + K_LASTIK)
         f = lambda kk: float(np.sqrt(kk * 1000.0 / ms_kose) / (2 * np.pi))
         frek[ad] = dict(yay_lb_in=YAYLAR_LB_IN[ad], yay_N_mm=round(k, 1), MR=mr, tekerlek_orani_N_mm=round(kw, 2),

@@ -64,7 +64,7 @@ KURAL = [
     (r"^kemer_kulagi", "AL6061_T651_LEVHA", "6 mm lazer, üstü R20, Ø11 delik + 3 mm takviye levhasıyla taban borusuna TIG (A2, 12 Ara), 7/16\"-20 UNF kemer cıvatası", "Kemer bağlantı kulağı"),
     (r"^kemer_", "KATALOG", "5 noktalı yarış kemeri, FIA 8853-2016, 2\" kayışlar, döner kilitli toka (Madde 29)", "5 noktalı kemer"),
     (r"^civata_M10", "KATALOG", "ISO 4017 M10 10.9 çinko lamel + ISO 10511 nyloc; iç mafsallarda 2× ara burç (S355, Zn)", "Cıvata takımı"),
-    (r"^coilover", "KATALOG", "DNM Burner RCP2S 190×51 (16 Ara onaylı) + ürünle gelen 550 lb/in çelik yay, dört köşe (19 Ara kaptan kararı; ön 2,61 / arka 2,18 Hz)", "Coilover"),
+    (r"^coilover", "KATALOG", "DNM Burner RCP2S 190×51 (16 Ara onaylı) + ürünle gelen 550 lb/in çelik yay, dört köşe (19 Ara kaptan kararı; ön 2,13 / arka 2,04 Hz (coilover A))", "Coilover"),
     (r"^porya", "AL7075_T651_BLOK", "5 eksen CNC (CNC paketi)", "Porya (dingil)"),
     (r"^gobek_flansi", "42CRMO4_QT", "Torna + freze (CNC paketi)", "Göbek flanşı (dönen)"),
     (r"^disk_tasiyici_on", "42CRMO4_QT", "Torna + kama kanalı (19 Ara Rev D: çelik, DIN 6885 B 10×8×22)", "Disk taşıyıcı ön"),

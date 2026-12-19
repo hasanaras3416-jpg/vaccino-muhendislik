@@ -48,13 +48,13 @@
    ],
    "SH_L": [
     502.8,
-    41.0,
-    375.0
+    34.7,
+    352.6
    ],
    "SH_U": [
-    485.0,
-    175.3,
-    258.0
+    484.1,
+    182.4,
+    253.2
    ]
   },
   "kingpin": {
@@ -267,7 +267,20 @@
    "ackermann_yuzde": 21.9,
    "bump_steer_maks_derece": 0.227,
    "rot_pim_goz_mm": 348.5
-  }
+  },
+  "coilover_onceki": {
+   "SH_L": [
+    502.8,
+    41.0,
+    375.0
+   ],
+   "SH_U": [
+    485.0,
+    175.3,
+    258.0
+   ]
+  },
+  "coilover_kaynak": "19 Ara kaptan onayı (seçenek A): 550 lb/in DNM ile 2,1 Hz için MR düşürüldü, araclar/coilover_mr_v12.py"
  },
  "arka": {
   "hardpoint": {
@@ -318,13 +331,13 @@
    ],
    "SH_L": [
     2395.0,
-    41.0,
-    395.0
+    38.1,
+    382.6
    ],
    "SH_U": [
-    2345.0,
-    144.8,
-    258.0
+    2342.8,
+    149.5,
+    252.5
    ]
   },
   "kingpin": {
@@ -432,6 +445,19 @@
   "salincak_boy": {
    "alt": 230.0,
    "ust": 199.4
-  }
+  },
+  "coilover_onceki": {
+   "SH_L": [
+    2395.0,
+    41.0,
+    395.0
+   ],
+   "SH_U": [
+    2345.0,
+    144.8,
+    258.0
+   ]
+  },
+  "coilover_kaynak": "19 Ara kaptan onayı (seçenek A): 550 lb/in DNM ile 2,1 Hz için MR düşürüldü, araclar/coilover_mr_v12.py"
  }
 }

@@ -11,13 +11,13 @@
     "ust_on_N": -29.0,
     "ust_arka_N": -25.0,
     "rot_N": -11.0,
-    "amortisor_N": 1079.0,
+    "amortisor_N": 1308.0,
     "alt_pivot_N": [
-     251.0,
-     649.0
+     289.0,
+     807.0
     ],
-    "alt_bacak_vm_MPa": 50.3,
-    "alt_SF": 7.06,
+    "alt_bacak_vm_MPa": 61.6,
+    "alt_SF": 5.76,
     "ust_bacak_sig_MPa": 0.3,
     "ust_burkulma_SF": 9185.6,
     "rot_burkulma_SF": 8636.2
@@ -32,13 +32,13 @@
     "ust_on_N": -88.0,
     "ust_arka_N": -74.0,
     "rot_N": -34.0,
-    "amortisor_N": 3236.0,
+    "amortisor_N": 3923.0,
     "alt_pivot_N": [
-     753.0,
-     1948.0
+     866.0,
+     2422.0
     ],
-    "alt_bacak_vm_MPa": 150.9,
-    "alt_SF": 2.35,
+    "alt_bacak_vm_MPa": 184.9,
+    "alt_SF": 1.92,
     "ust_bacak_sig_MPa": 0.8,
     "ust_burkulma_SF": 3061.9,
     "rot_burkulma_SF": 2878.7
@@ -53,13 +53,13 @@
     "ust_on_N": 169.0,
     "ust_arka_N": 509.0,
     "rot_N": 158.0,
-    "amortisor_N": 1924.0,
+    "amortisor_N": 2331.0,
     "alt_pivot_N": [
-     564.0,
-     508.0
+     527.0,
+     929.0
     ],
-    "alt_bacak_vm_MPa": 96.2,
-    "alt_SF": 3.69,
+    "alt_bacak_vm_MPa": 116.5,
+    "alt_SF": 3.05,
     "ust_bacak_sig_MPa": 4.5,
     "ust_burkulma_SF": null,
     "rot_burkulma_SF": null
@@ -74,13 +74,13 @@
     "ust_on_N": -743.0,
     "ust_arka_N": 579.0,
     "rot_N": 22.0,
-    "amortisor_N": 1539.0,
+    "amortisor_N": 1865.0,
     "alt_pivot_N": [
-     2203.0,
-     1053.0
+     2250.0,
+     1195.0
     ],
-    "alt_bacak_vm_MPa": 80.6,
-    "alt_SF": 4.4,
+    "alt_bacak_vm_MPa": 97.2,
+    "alt_SF": 3.65,
     "ust_bacak_sig_MPa": 6.6,
     "ust_burkulma_SF": 361.6,
     "rot_burkulma_SF": null
@@ -95,13 +95,13 @@
     "ust_on_N": -582.0,
     "ust_arka_N": 829.0,
     "rot_N": 113.0,
-    "amortisor_N": 1903.0,
+    "amortisor_N": 2305.0,
     "alt_pivot_N": [
-     1609.0,
-     1386.0
+     1668.0,
+     1549.0
     ],
-    "alt_bacak_vm_MPa": 100.5,
-    "alt_SF": 3.53,
+    "alt_bacak_vm_MPa": 120.9,
+    "alt_SF": 2.94,
     "ust_bacak_sig_MPa": 7.3,
     "ust_burkulma_SF": 462.2,
     "rot_burkulma_SF": null
@@ -118,13 +118,13 @@
     "ust_on_N": -36.0,
     "ust_arka_N": -36.0,
     "rot_N": -0.0,
-    "amortisor_N": 1392.0,
+    "amortisor_N": 1480.0,
     "alt_pivot_N": [
-     1394.0,
-     225.0
+     1432.0,
+     217.0
     ],
-    "alt_bacak_vm_MPa": 58.8,
-    "alt_SF": 6.04,
+    "alt_bacak_vm_MPa": 65.2,
+    "alt_SF": 5.44,
     "ust_bacak_sig_MPa": 0.3,
     "ust_burkulma_SF": 7672.7,
     "rot_burkulma_SF": 6.493162922445886e+20
@@ -139,13 +139,13 @@
     "ust_on_N": -107.0,
     "ust_arka_N": -107.0,
     "rot_N": 0.0,
-    "amortisor_N": 4177.0,
+    "amortisor_N": 4440.0,
     "alt_pivot_N": [
-     4181.0,
-     674.0
+     4297.0,
+     650.0
     ],
-    "alt_bacak_vm_MPa": 176.4,
-    "alt_SF": 2.01,
+    "alt_bacak_vm_MPa": 195.6,
+    "alt_SF": 1.81,
     "ust_bacak_sig_MPa": 0.9,
     "ust_burkulma_SF": 2557.6,
     "rot_burkulma_SF": null
@@ -160,13 +160,13 @@
     "ust_on_N": 428.0,
     "ust_arka_N": 428.0,
     "rot_N": -0.0,
-    "amortisor_N": 2301.0,
+    "amortisor_N": 2445.0,
     "alt_pivot_N": [
-     1167.0,
-     1535.0
+     1253.0,
+     1521.0
     ],
-    "alt_bacak_vm_MPa": 101.6,
-    "alt_SF": 3.49,
+    "alt_bacak_vm_MPa": 112.1,
+    "alt_SF": 3.17,
     "ust_bacak_sig_MPa": 3.8,
     "ust_burkulma_SF": null,
     "rot_burkulma_SF": 1.0229041151695779e+20
@@ -181,13 +181,13 @@
     "ust_on_N": -279.0,
     "ust_arka_N": 240.0,
     "rot_N": -16.0,
-    "amortisor_N": 879.0,
+    "amortisor_N": 936.0,
     "alt_pivot_N": [
-     1606.0,
-     859.0
+     1628.0,
+     855.0
     ],
-    "alt_bacak_vm_MPa": 41.0,
-    "alt_SF": 8.66,
+    "alt_bacak_vm_MPa": 45.2,
+    "alt_SF": 7.86,
     "ust_bacak_sig_MPa": 2.5,
     "ust_burkulma_SF": 977.9,
     "rot_burkulma_SF": 18083.6
@@ -202,13 +202,13 @@
     "ust_on_N": -204.0,
     "ust_arka_N": 510.0,
     "rot_N": -22.0,
-    "amortisor_N": 1617.0,
+    "amortisor_N": 1720.0,
     "alt_pivot_N": [
-     2164.0,
-     1705.0
+     2206.0,
+     1696.0
     ],
-    "alt_bacak_vm_MPa": 70.9,
-    "alt_SF": 5.0,
+    "alt_bacak_vm_MPa": 78.6,
+    "alt_SF": 4.52,
     "ust_bacak_sig_MPa": 4.5,
     "ust_burkulma_SF": 1335.9,
     "rot_burkulma_SF": 13129.3
