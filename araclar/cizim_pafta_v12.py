@@ -78,5 +78,5 @@ pafta("genel", "VACCİNO V12 — GENEL GÖRÜNÜŞ (KABUKSUZ)", "VCN-v12-000", G
       ["Ölçüler mm, V12 CAD'den (16 Ara). Araç koordinatı: X geri, Y yukarı (zemin −164), Z sola.",
        "Kabuklu araç [Ölçüm, mesh_kural_v12]: 3239,6 × 1222 × 1210 (LiDAR dahil).",
        "Teker merkezleri: X 475 / 2475, Z ±540. Michelin 95/80 R16 (Ø558).",
-       "Şase v4 Rev B (46h); ön köşe v11; DNM coilover, QA1 GMR4T + SIKAC 10 M rot başları, 7\" disk (Ø177,8); Kaz kremayeri x 290 (V12)."], [dingil_iz], tarih="16.12.2026")
+       "Şase v4 Rev B (46h); ön köşe v11; DNM coilover (yay 550 lb/in), QA1 GMR4T + SIKAC 10 M rot başları, 7\" disk (Ø177,8); Kaz kremayeri x 290 (V12)."], [dingil_iz], tarih="16.12.2026")
 print("ok")

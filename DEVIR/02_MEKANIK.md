@@ -48,7 +48,7 @@ PDF raporlar `Vaccino_Belgeler_Girdiler_Gorseller.zip` içinde `rapor/` klasör�
 
 ## 2. Süspansiyon (çift salıncak) ve direksiyon
 - **v1 (iz 1010):**
-  - Coilover: DNM Burner RCP2S 190×51; yay ön 300, arka 450 lb/in. Alternatif: Cane Creek Kitsuma.
+  - Coilover: DNM Burner RCP2S 190×51; yay ön 300, arka 450 lb/in. Alternatif: Cane Creek Kitsuma. **(19 Ara güncel: dört köşe 550 lb/in, ürünle gelen yay; sürüş frekansı ön 2,61 / arka 2,18 Hz (monolitik kabuk; sandviç 2,66 / 2,25), statik çökme ön 12,5 / arka 15,8 mm [Hesap].)**
   - Salıncak boruları: Alt Ø25×2,5 + ara bağ Ø20×2, üst Ø20×2; E355+N dikişsiz çelik.
   - Mafsallar: SKF GE 10 E rotil, SKF SIKAC 10 M rot başı.
 - **v5 (iz 1080, 5 Aralık)**, `src/suspansiyon_tasarim_v5.py` → `out/susp_kinematik_v5.json`:

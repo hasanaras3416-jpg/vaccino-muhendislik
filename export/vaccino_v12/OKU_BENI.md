@@ -8,7 +8,7 @@
 - Zincir: mesh 81 çift (v11: 80; yeni çift menteşe–kapı sağ 78 mm³, sol eşinin aynısı, mesh gürültüsü), B-rep gerçek çakışma yalnız bilinen 2 kemer omuz–B102 (192 mm³, koltuk kararına bağlı), boşta parça 0, şartname kuralları ✓, mafsal açıları ✓.
 
 **16 Ara öğleden sonra — onaylı ürünler (kaptan; sipariş yok)**
-- Coilover DNM RCP2S 190×51, yay ön 350 / arka 475 lb/in. İç rot başı QA1 GMR4T. Fren diski 7" Ø177,8 × 4,76, PCD 76,2 (disk taşıyıcı Rev C). Fren hesabı [Hesap]: 0,8 g'de ayak 292 N, ilk kilit ön 0,881 g.
+- Coilover DNM RCP2S 190×51, yay ön 350 / arka 475 lb/in (**19 Ara: dört köşe 550 lb/in** — ürünle gelen yay; statik çökme ön 12,5 mm %24 / arka 15,8 mm %31, sürüş frekansı ön 2,61 / arka 2,18 Hz (monolitik kabuk; sandviç 2,66 / 2,25) [Hesap]). İç rot başı QA1 GMR4T. Fren diski 7" Ø177,8 × 4,76, PCD 76,2 (disk taşıyıcı Rev C). Fren hesabı [Hesap]: 0,8 g'de ayak 292 N, ilk kilit ön 0,881 g.
 
 ## v11 notları (geçerli)
 

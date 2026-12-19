@@ -36,26 +36,26 @@
    "yaysiz_kg": 38.7,
    "yay_frekansi": {
     "on": {
-     "yay_lb_in": 350,
-     "yay_N_mm": 61.3,
+     "yay_lb_in": 550,
+     "yay_N_mm": 96.3,
      "MR": 0.3724,
-     "tekerlek_orani_N_mm": 8.5,
-     "surus_orani_N_mm": 7.83,
+     "tekerlek_orani_N_mm": 13.36,
+     "surus_orani_N_mm": 11.78,
      "yaylanan_kose_kg": 42.2,
-     "f_tekerlek_Hz": 2.26,
-     "f_surus_Hz": 2.17,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 48.7
+     "f_tekerlek_Hz": 2.83,
+     "f_surus_Hz": 2.66,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 31.0
     },
     "arka": {
-     "yay_lb_in": 475,
-     "yay_N_mm": 83.2,
+     "yay_lb_in": 550,
+     "yay_N_mm": 96.3,
      "MR": 0.3666,
-     "tekerlek_orani_N_mm": 11.18,
-     "surus_orani_N_mm": 10.06,
+     "tekerlek_orani_N_mm": 12.94,
+     "surus_orani_N_mm": 11.46,
      "yaylanan_kose_kg": 57.4,
-     "f_tekerlek_Hz": 2.22,
-     "f_surus_Hz": 2.11,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 50.3
+     "f_tekerlek_Hz": 2.39,
+     "f_surus_Hz": 2.25,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 43.5
     }
    }
   },
@@ -83,26 +83,26 @@
    "yaysiz_kg": 38.7,
    "yay_frekansi": {
     "on": {
-     "yay_lb_in": 350,
-     "yay_N_mm": 61.3,
+     "yay_lb_in": 550,
+     "yay_N_mm": 96.3,
      "MR": 0.3724,
-     "tekerlek_orani_N_mm": 8.5,
-     "surus_orani_N_mm": 7.83,
+     "tekerlek_orani_N_mm": 13.36,
+     "surus_orani_N_mm": 11.78,
      "yaylanan_kose_kg": 43.8,
-     "f_tekerlek_Hz": 2.22,
-     "f_surus_Hz": 2.13,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 50.5
+     "f_tekerlek_Hz": 2.78,
+     "f_surus_Hz": 2.61,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 32.1
     },
     "arka": {
-     "yay_lb_in": 475,
-     "yay_N_mm": 83.2,
+     "yay_lb_in": 550,
+     "yay_N_mm": 96.3,
      "MR": 0.3666,
-     "tekerlek_orani_N_mm": 11.18,
-     "surus_orani_N_mm": 10.06,
+     "tekerlek_orani_N_mm": 12.94,
+     "surus_orani_N_mm": 11.46,
      "yaylanan_kose_kg": 61.4,
-     "f_tekerlek_Hz": 2.15,
-     "f_surus_Hz": 2.04,
-     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 53.8
+     "f_tekerlek_Hz": 2.31,
+     "f_surus_Hz": 2.18,
+     "statik_yay_cokmesi_tekerlekte_mm_onyukle_ayarlanir": 46.5
     }
    }
   }

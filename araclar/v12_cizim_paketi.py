@@ -23,7 +23,7 @@ LISTE = [  # (dosya, no, ad, rev, durum)
     (ROOT / "cizim/gobek_cnc_parcalari.pdf", "VAC-GBK-*", "Göbek CNC: porya ön G / arka E, disk taşıyıcı C, göbek, jant merkezi", "—", "V12: porya ön Rev G"),
 ]
 ACIK = ["Koltuk kesinleşmedi (kemer kulakları konumu koltukla teyit)", "Motor delik çemberi (PCD) ölçülmedi: asma plakası VCN-v8-510 taslak, pakette yok",
-        "MC2 aktüatörü organizatör cevabı bekliyor (motor/vidalı mil temsili)", "DNM göz genişliği / yay iç çapı, M10 redüksiyon burcu",
+        "MC2 aktüatörü organizatör cevabı bekliyor (motor/vidalı mil temsili)", "DNM göz genişliği, M10 redüksiyon burcu (yay 550 lb/in, dört köşe)",
         "SIKAC 10 M 13° eğim ve dış uç payı 23 mm [VARSAYIM]", "Kaz gövde çapı Ø38 ve trunyon konumu ürünle teyit"]
 
 def kapak(sayfalar):

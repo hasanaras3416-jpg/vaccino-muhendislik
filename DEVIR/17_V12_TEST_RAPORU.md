@@ -12,7 +12,7 @@
 | **MC2 beşik braketi FEA (yeni parça)** (`out/fea_v12/mc2_sonuc`) [Hesap] | ✓ 1840 N itme (47,5 bar × 7/8") tepe 58 MPa SF 4,7 (6061-T6); kaynak HAZ (≈110 MPa [VARSAYIM]) ile **≈1,9** | — | **Bulgu:** silindir yalnız beşik çentiğinde (8 mm) oturuyor, flanşı hiçbir plakaya cıvatalı değil. Eksenel itmeyi taşıyacak flanş plakası gerekli (MC1'de 8 mm bağlama plakası var). Aktüatör belli olunca eklenmeli |
 | Kremayer braketi (yeni parça) [Hesap, el] | ✓ ayak 20×30, z kuvveti ≤300 N, kol 87 mm → σ ≈9 MPa, HAZ'a göre SF >10 | — | — |
 | Kütle + AM (`araclar/kutle_v11.py` + v12 GLB) | ✓ sürücüsüz 167,9 kg (sandviç) / 179,0 (monolitik), ≤225 (45h) | 167,9 / 179,0 | Yok (±0,1) |
-| Yay frekansları (DNM 350/475) | ön 2,09 Hz, arka 2,07 Hz (sürüş) | — | Onaylı yaylarla ilk sonuç |
+| Yay frekansları (DNM 350/475) | ön 2,09 Hz, arka 2,07 Hz (sürüş) | — | Onaylı yaylarla ilk sonuç. **19 Ara: 550 lb/in dört köşe** → ön 2,61 / arka 2,18 Hz (monolitik kabuk; sandviç 2,66 / 2,25), çökme ön 12,5 mm (%24) / arka 15,8 mm (%31) [Hesap] |
 | Aks mili açıları (`aks_mili.py`) | ✓ en çok 4,2° | 4,18° | Yok |
 | Göbek el hesabı | ✓ saplama kayma güvenliği 4,2 | aynı | Yok |
 | Ağırlık dengesi | ✓ | aynı | Yok |

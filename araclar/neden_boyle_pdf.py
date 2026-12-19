@@ -176,11 +176,11 @@ h += parca("6. Göbek, rulman, jant, lastik",
 h += parca("7. Coilover (yay + amortisör) — DNM RCP2S 190×51",
     "Yay aracın ağırlığını taşır, amortisör sallanmayı söndürür.",
     ["<b>Neden hazır bisiklet (MTB) coilover?</b> Araç hafif (köşe başına ≈45–60 kg yaylanan kütle); bu yük aralığı otomobil değil, dağ bisikleti amortisörlerine denk. Ayarlı, ucuz ve bulunabilir.",
-     "<b>Neden yay ön 350, arka 475 lb/in?</b> Salıncak–amortisör oranı (MR ≈0,37) küçük olduğu için tekerde hissedilen sertlik yay sertliğinin ≈0,14 katı. Hedef sürüş frekansı ≈2 Hz (yol konforu ile kontrol dengesi). Arka daha ağır olduğu için daha sert.",
+     "<b>Neden yay 550 lb/in (dört köşe)?</b> Salıncak–amortisör oranı (MR ≈0,37) küçük olduğu için tekerde hissedilen sertlik yay sertliğinin ≈0,14 katı. Hedef sürüş frekansı ≈2 Hz idi (öneri ön 350 / arka 475); bu yaylar Türkiye'de bulunamadığı için ürünle gelen 550 lb/in seçildi (19 Ara kaptan kararı). Bedeli: ön biraz sert (≈2,6 Hz).",
      "<b>Neden göz cıvataları coilover eksenine dik (B2)?</b> Coilover yan görünüşte eğik; cıvatalar x ekseninde kalınca gözde arka 17° statik eğim oluşuyordu. Dik yapınca 1,4°'ye indi; göz yatakları zorlanmıyor."],
-    [["Sürüş frekansı", "ön 2,09 / arka 2,07 Hz", "[Hesap] kutle_v11, 17 Ara"], ["Roll gradyanı", "4,25 °/g", "[Hesap] susp_yukler"], ["Gözde eğim", "ön ≤0,5° / arka ≤1,4°", "[Ölçüm] mafsal_aci"]],
+    [["Sürüş frekansı (550 lb/in)", "ön 2,61 / arka 2,18 Hz (monolitik kabuk; sandviç 2,66 / 2,25)", "[Hesap] kutle_v11, 19 Ara"], ["Statik çökme", "ön 12,5 mm (%24) / arka 15,8 mm (%31)", "[Hesap]"], ["Roll gradyanı", "4,25 °/g", "[Hesap] susp_yukler"], ["Gözde eğim", "ön ≤0,5° / arka ≤1,4°", "[Ölçüm] mafsal_aci"]],
     ["<b>Cane Creek Kitsuma:</b> alternatifti; DNM onaylandı (16 Ara).", "<b>MR'yi büyütmek (alt kulağı dışa almak):</b> denendi, amortisör çok yatıyordu."],
-    "DNM göz genişliği ve yay iç çapı ölçülmeli; M10 redüksiyon burcu ürüne göre çizilecek.", None)
+    "DNM göz genişliği ölçülmeli; M10 redüksiyon burcu ürüne göre çizilecek.", None)
 
 h += parca("8. Direksiyon: Kaz kremayeri, rot, rot başları",
     "Simidi çevirmeyi tekerin dönmesine çevirir. Kremayer simit dönüşünü yanal harekete, rot bu hareketi porya koluna iletir.",
