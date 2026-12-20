@@ -23,7 +23,7 @@ GRUP = {
                            K / "rapor/plan/cizim/VCN-v12-500_arka_tahrik_montaji.pdf", K / "rapor/plan/cizim/VCN-v12-445_mc2_aktuator_unitesi.pdf", K / "rapor/plan/cizim/VCN-v12-445_mc2_aktuator_parcalari.pdf", K / "rapor/plan/cizim/VCN-v12-440_mc2_besik_braketi.pdf", K / "rapor/plan/cizim/VCN-v11-210_alt_salincak_v11_on_sol.pdf",
                            K / "cizim/gobek_cnc_parcalari.pdf", K / "cizim/tahrik_parcalari.pdf", K / "cizim/Malzeme_Sartnamesi.pdf"],
     "03_Siparis_Paketleri": [K / "cizim/Aks_Mili_Siparis_Paketi.pdf", K / "cizim/Gobek_CNC_Siparis.pdf"],
-    "04_Raporlar": [K / "rapor/Vaccino_Teknik_Rapor_Cilt1_Mekanik.pdf", K / "rapor/Vaccino_Teknik_Rapor_Cilt2_Elektronik.pdf", K / "rapor/Vaccino_V12_Neden_Boyle.pdf",
+    "04_Raporlar": [K / "rapor/Vaccino_V12_Proje_Dosyasi.pdf", K / "rapor/Vaccino_Teknik_Rapor_Cilt1_Mekanik.pdf", K / "rapor/Vaccino_Teknik_Rapor_Cilt2_Elektronik.pdf", K / "rapor/Vaccino_V12_Neden_Boyle.pdf",
                     K / "rapor/plan/Vaccino_Sezon_Planlama_Raporu.pdf", K / "rapor/sezon/Vaccino_Sezon_Durum_Raporu_2026-12.pdf"],
     "05_Robotaksi_2027": [K / "robotaksi/Vaccino_Robotaksi_2027_TYF.pdf", K / "robotaksi/Vaccino_Robotaksi_2027_KTR.pdf"],
     "06_Tahrik_ve_Mekanik_Detay": sorted((K / "rapor/tahrik_hat").glob("*.png")) + sorted((K / "rapor/kabuk").glob("*.png")) + sorted((K / "rapor/sekil_v2").glob("*.png")),
@@ -34,7 +34,7 @@ ACIKLAMA = {"01_Arac_Gorselleri/Kabuklu_GT_V10": "Karbon kabuklu GT tasarım (su
             "01_Arac_Gorselleri/Mekanik_Fotograflar": "Kabuksuz mekanik: şase, ön köşe, arka tahrik, fren, kokpit, koltuk/kemer",
             "02_Teknik_Cizimler": "Toplu çizim paketi (34 sayfa), genel görünüş, tahrik montajı, MC2 aktüatörü, CNC ve tahrik paftaları",
             "03_Siparis_Paketleri": "Atölyeye verilecek dosyalar: aks mili (şaft) paketi, göbek CNC siparişi",
-            "04_Raporlar": "Teknik rapor Cilt 1 (mekanik) / Cilt 2 (elektronik), 'Bu parça neden böyle?', sezon planı ve durum raporu",
+            "04_Raporlar": "V12 proje dosyası (genel anlatım için ilk açılacak), teknik rapor Cilt 1 (mekanik) / Cilt 2 (elektronik), 'Bu parça neden böyle?', sezon planı ve durum raporu",
             "05_Robotaksi_2027": "TEKNOFEST Robotaksi 2027 TYF ve KTR",
             "06_Tahrik_ve_Mekanik_Detay": "Tahrik hattı (etiketli + kesit), kabuk/koltuk detayları, hesap grafikleri",
             "07_Elektronik": "Elektrik mimarisi, fren mimarisi, PCB görselleri"}
