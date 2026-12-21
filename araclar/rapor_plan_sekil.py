@@ -21,13 +21,13 @@ GOREVLER = [  # (departman, iş, başlangıç, bitiş)
     ("Yönetim", "Sponsorluk ve tedarikçi görüşmeleri", D(2026, 12, 7), D(2027, 3, 31)),
     ("Yönetim", "Robotaksi KTR (Şubat şablonları)", D(2027, 2, 1), D(2027, 3, 15)),
     ("Yönetim", "Yarış lojistiği, kayıt, sürücü eğitimi", D(2027, 4, 1), D(2027, 5, 31)),
-    ("Mekanik", "Tasarım dondurma (v9 CAD, v5 yük kontrolü)", D(2026, 12, 7), D(2026, 12, 21)),
+    ("Mekanik", "Tasarım dondurma (V12 ✓)", D(2026, 12, 7), D(2026, 12, 21)),
     ("Mekanik", "Uzun teslimli siparişler (coilover, lastik, rulman)", D(2026, 12, 14), D(2027, 1, 31)),
     ("Mekanik", "Göbek / porya / salıncak CNC ve kaynak", D(2027, 1, 4), D(2027, 2, 7)),
     ("Mekanik", "Şase kesim, fikstür, TIG kaynak", D(2027, 1, 4), D(2027, 1, 31)),
     ("Mekanik", "Şase fiziksel testleri (burulma, 700 N)", D(2027, 2, 1), D(2027, 2, 7)),
     ("Mekanik", "Yürür şase montajı (süspansiyon, fren, tahrik)", D(2027, 2, 8), D(2027, 2, 28)),
-    ("Kabuk", "v9 CAD → Konya devri (A-yüzey, flanş)", D(2026, 12, 14), D(2027, 1, 15)),
+    ("Kabuk", "Kabuk v10 → Konya devri (A-yüzey, flanş)", D(2026, 12, 14), D(2027, 1, 15)),
     ("Kabuk", "Kalıp + laminasyon (Konya)", D(2027, 1, 15), D(2027, 3, 15)),
     ("Kabuk", "Kabuk montajı, camlar, lambalar", D(2027, 3, 16), D(2027, 3, 31)),
     ("Elektronik", "Hücre ölçümü, BMS ve STM32 seçimi", D(2026, 12, 7), D(2026, 12, 21)),
@@ -62,7 +62,7 @@ def gantt():
         x = matplotlib.dates.date2num(t); ax.axvline(x, color=KIRMIZI, lw=0.8, ls=(0, (3, 3)), alpha=0.7)
         ax.text(x, -1.0 - 1.3 * (i % 2), f"{k} {ad}", ha="center", va="bottom", fontsize=6.8, color=KIRMIZI, fontweight="bold",
                 bbox=dict(fc="white", ec="none", pad=0.6))
-    bugun = matplotlib.dates.date2num(D(2026, 12, 7)); ax.axvline(bugun, color=LACI, lw=1.4); ax.text(bugun, y + 0.2, "bugün", color=LACI, fontsize=7, ha="center")
+    bugun = matplotlib.dates.date2num(D(2026, 12, 22)); ax.axvline(bugun, color=LACI, lw=1.4); ax.text(bugun, y + 0.2, "bugün", color=LACI, fontsize=7, ha="center")
     ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=7.4); ax.invert_yaxis(); ax.set_ylim(y + 0.6, -3.4)
     ax.xaxis_date(); ax.xaxis.set_major_locator(matplotlib.dates.MonthLocator()); ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b %y"))
     ax.set_xlim(matplotlib.dates.date2num(D(2026, 12, 1)), matplotlib.dates.date2num(D(2027, 6, 5))); ax.grid(axis="y", visible=False)
@@ -167,7 +167,7 @@ def guc():
     return p1, kaydet(fig, "menzil")
 
 # ------------------------------------------------------------------ risk matrisi
-RISKLER = [("R1", "Robotaksi test videosu geç kalır", 3, 5), ("R2", "Kabuk kütlesi hedefi aşar (≈32 kg)", 4, 3), ("R3", "Mekik valf kural yorumu (51c)", 2, 5),
+RISKLER = [("R1", "Robotaksi test videosu geç kalır", 3, 5), ("R2", "Kabuk kütlesi hedefi aşar (≈42 kg)", 4, 3), ("R3", "Mekik valf kural yorumu (51c)", 2, 5),
            ("R4", "Hücre kimyası LFP çıkmaz", 2, 4), ("R5", "Şase atölye / kaynak gecikmesi", 3, 4), ("R6", "SEM-G4 ilk kart hatası", 3, 3),
            ("R7", "Uzun teslimli sensör tedariki", 3, 3), ("R8", "Kabuk üretim süresi (Konya)", 3, 3), ("R9", "Konumlama açık alanda zayıf", 2, 4)]
 def risk():
