@@ -8,7 +8,7 @@ from mathutils import Vector, Matrix
 
 GLB = sys.argv[1]
 OUT = Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "rapor/v12_mekanik"); OUT.mkdir(parents=True, exist_ok=True)
-GIZLE = ("kabuk", "cam_", "ic_camurluk", "kapi", "izgara", "sinyal", "far", "silecek", "difuzor", "mentese", "dzus", "kilit", "bagaj_paneli", "hava", "arka_maske", "arka_yazi", "plaka", "arka_valans", "teker_arkasi_kanatcik", "teker_onu_kanatcik", "otonom_lamba_bandi", "ayna_kamerasi")
+GIZLE = ("kabuk", "cam_", "ic_camurluk", "kapi", "izgara", "sinyal", "far", "silecek", "difuzor", "mentese", "dzus", "kilit", "bagaj_paneli", "hava", "arka_maske", "arka_yazi", "plaka", "arka_valans", "teker_arkasi_kanatcik", "teker_onu_kanatcik", "otonom_lamba_bandi", "ayna_kamerasi", "isik_bandi", "maske_altin_cizgi")
 M = Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))   # araç (x,y,z) → Blender (−x, z, y)
 def B(p): return M @ (Vector(p) * 0.001)
 

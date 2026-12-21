@@ -261,7 +261,7 @@ def hikaye():
           *kartlar([("174", "cm", "sürücü modeli"), ("94", "mm", "kask boşluğu (≥50)"), ("5", "nokta", "FIA kemer"), ("7\"", "", "gösterge ekranı")]),
           ikili(MK / "kokpit.png", MK / "kabin_ust.png", "Kokpit: sürücü, koltuk, kemer, direksiyon · kabin üstten (V12)", 70),
           img(OU / "oturma_basinci_adc.png", 120, "Oturma basıncı haritası [Hesap]", 60),
-          *ozet("Koltuk ürünü henüz seçilmedi; kemer omuz kulağının yeri koltukla birlikte kesinleşecek (Bölüm 8.1)."), PageBreak()]
+          *ozet("Koltuk ürünü henüz seçilmedi; kemer omuz kulağının yeri koltukla birlikte kesinleşecek (Bölüm 8)."), PageBreak()]
 
     h += [H2("3.9 Dış kabuk"),
           *kartlar([("Karbon", "", "fiber, çok parçalı"), ("30,5", "kg", "sandviç [Hesap]"), ("41,6", "kg", "3 mm monolitik [Hesap]"), ("Konya", "", "kalıp ve üretim")]),
@@ -392,8 +392,7 @@ def hikaye():
           PageBreak()]
 
     # ============================================================ 8 risk + kararlar
-    h += [H1("8. Riskler ve kararlar"),
-          H2("8.1 Karar bekleyen konular"),
+    h += [H1("8. Karar bekleyen konular"),
           P("Bu kararlar verilmeden ilgili işler başlayamaz. Kırmızı: takvimi doğrudan etkiler.", "body"), Spacer(1, 2 * mm),
           *karar("Organizatöre mekik valf sorusu (Madde 51c)", "Otonom frenin kurala uygunluğu yazılı olarak teyit edilmeli. Soru taslağı hazır, <b>gönderilmedi</b>. "
                  "Olumsuz cevapta yedek plan: pedalı çeken aktüatör.", "#b23a48", "HEMEN"),
@@ -404,14 +403,6 @@ def hikaye():
           *karar("Akü hücre kimyası ve BMS", "Dolu hücre gerilimi ölçülerek LiFePO₄ olduğu doğrulanmalı; BMS'in 15 seri ile uyumu teyit edilmeli.", "#b8962e", "OCAK"),
           *karar("Ön alt salıncak katı FEA'sı", "Coilover bağlantısı değişti; oransal hesapla SF ≈1,92. Üretimden önce bilgisayar analiziyle doğrulanacak.", "#5b6c8f", "ÜRETİM ÖNCESİ"),
           *karar("STM32 modeli", "Gaz, fren ve direksiyon kartlarının işlemcisi seçilecek (F1 / F4 / G4).", "#5b6c8f", "ŞUBAT"),
-          PageBreak(),
-          H2("8.2 Riskler"),
-          img(F["risk"], 110, "Risk matrisi (olasılık × etki)", 78),
-          tablo([["No", "Risk", "Önlem"], ["R1", "Robotaksi videosu geç kalır", "Video planı Mart'ta; son tarihten 3 hafta önce çekim"],
-                 ["R2", "Kabuk kütlesi artar (≈42 kg)", "Sandviç laminat"], ["R3", "Mekik valf kural yorumu", "Yazılı soru; yedek plan hazır"],
-                 ["R4", "Hücre kimyası LFP değil", "Ölçüm; gerekirse 14 seri"], ["R5", "Şase atölyesi gecikir", "İki atölye + okul yedek"],
-                 ["R6", "SEM-G4 ilk kart hatası", "5 kart; adım adım devreye alma"], ["R7", "Sensör tedariki gecikir", "Sipariş G2 öncesi; simülasyonda gelişim sürer"],
-                 ["R8", "Kabuk üretimi uzar", "Testler kabuksuz sürer"], ["R9", "Açık alanda konumlama zayıf", "RTK + LiDAR füzyonu"]], [12, 66, 94]),
           PageBreak()]
 
     # ============================================================ 9 muayene
