@@ -209,7 +209,7 @@ S.append(sayfa(f'''
 <li>0,8 g frenlemede ayak kuvveti ≈292 N {etk("Hesap")}</li></ul></div>
 <div><h3>Otonom fren ünitesi (MC2)</h3>
 <p class="kucuk">Hazır kit bulunamadı; kendimiz kuruyoruz. 57 mm fırçasız motor kayışla (HTD-3M, 2:1) SFU1605 bilyalı vidayı döndürür, vida somunu ana silindirin pistonunu iter. Alüminyum kap 4 parça; montaj ve parça paftaları çizildi (VCN-v12-445, 440).</p>
-{tablo([["Değer", ""], ["Sürekli itme", "≈1,45 kN " + etk("Hesap")], ["Tepe itme", "≈4,3 kN " + etk("Hesap")], ["Gereken (0,8 g)", "≈1,84 kN"], ["Hız", "≈125 mm/s " + etk("Hesap")]], None, "dar")}
+{tablo([["Değer", ""], ["Sürekli itme", "≈1,45 kN " + etk("Hesap")], ["Tepe itme", "≈4,3 kN " + etk("Hesap")], ["Gereken (0,8 g)", "≈1,61 kN " + etk("Hesap")], ["Hız", "≈125 mm/s " + etk("Hesap")]], None, "dar")}
 <p class="kucuk" style="margin-top:2mm">Ölçüler ürünler gelince teyit edilecek {etk("VARSAYIM")}. Mekik valfin kurala uygunluğu için organizatöre soru hazır.</p></div>
 </div>''', 8, "Fren"))
 

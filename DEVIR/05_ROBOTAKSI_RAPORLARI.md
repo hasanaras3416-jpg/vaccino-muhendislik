@@ -35,6 +35,7 @@
 **Biçim kuralları:** Times New Roman 12, en fazla 50 sayfa, kapak ve içindekiler zorunlu. Takım üyelerinin kişisel bilgileri yazılmaz ("üye-1", "kaptan" gibi ifadeler kullanılır).
 
 ## Güncellenmesi gerekenler (rapor araç sürümünün gerisinde kalıyor)
-- **Araç genel özellikleri tablosu:** v7 ölçüleri (3232 × 1222 × 1210, iz 1080) ve GT kabuk görselleri girilmeli. KTR hazırlanırken araç v3.2/v4 düzeyindeydi.
+- ✅ **21 Ara: TYF ve KTR V12'ye güncellendi** (genel özellikler 324 × 122,2 × 121 cm, iz 108; şase v4 FEM 12 yük durumu; coilover A; Kaz direksiyon; Wilwood fren + takım tasarımı MC2 ünitesi (57BLDC 24 V + SFU1605); DIN 808 aks; karbon kabuk ve kütle senaryoları; V12 görselleri `rapor/v12_mekanik/`, hesap şekilleri `robotaksi/sekil_v12.py`; Gantt kalite kapılarıyla). KTR 43 sayfa, TYF 10 sayfa. Sarı [[...]] yer tutucular takımın dolduracağı yerler (ekip sayıları, bütçe KTR sütunu, 2026 video geri bildirimi, yazılım simülasyon sonuçları, UMS, sensör tacı bağlantısı, F5 sigorta değeri).
+- **Elektrik açığı (yeni):** fren ünitesi motoru 24 V → 48→24 V DC-DC (≥250 W) mimariye eklendi [VARSAYIM, ürün seçilmedi]; sürücünün 48 V doğrudan beslenip beslenemeyeceği katalogla teyit edilecek. MuJoCo sonuçları hâlâ v3.1 parametreleriyle (raporda belirtildi).
 - **Test bölümü:** Geçen yıl elenme nedeni test videosuydu. Bu yıl test planı ve video erken hazırlanmalı (öncelikli).
 - **Donanım:** STM32 modeli, BMS ve hücre kimyası netleşince güncellenmeli.

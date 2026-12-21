@@ -39,12 +39,11 @@ GOREVLER = [
  ('Yazılım birimi', 'Algılama (kamera, LiDAR, derin öğrenme); haritalama, lokalizasyon ve planlama; kontrol, simülasyon ve test otomasyonu.'),
  ('PR birimi', 'Sponsorluk ve sosyal medya; rapor düzeni, bütçe takibi ve test videosu kurgusu.'),
 ]
-ARAC_TXT = ('Vaccino v3.1, takımımızın sıfırdan tasarladığı tek kişilik, dört tekerli, arkadan itişli elektrikli bir şehir aracıdır. '
- 'Kaynaklı alüminyum boru şase, dört köşede çift salıncaklı süspansiyon ve 48 V 1 kW diferansiyelli motor kullanır; motoru '
- 'kendi geliştirdiğimiz SEM-G4 sürücüsü yönetir. Direksiyon kavramalı step motorla, fren motorlu ikinci ana merkezle elektronik '
- 'kontrol edilir; sürücünün mekanik hattı her zaman önceliklidir. Çatıdaki 360° LiDAR ve stereo kamera, Jetson AGX Orin '
- 'üzerindeki ROS 2 yazılımını besler. Görevler önceden çıkarılan pist haritası, derin öğrenmeli algılama ve durum makinesiyle '
- 'yürütülecektir.')
+ARAC_TXT = ('Vaccino V12, takımımızın sıfırdan tasarladığı tek kişilik, dört tekerli, arkadan itişli, karbon fiber GT kabuklu elektrikli bir şehir aracıdır. '
+ 'Alüminyum boru uzay kafes şase, dört köşede çift salıncak ve 48 V 1 kW diferansiyelli motor kullanır; motoru kendi tasarımımız SEM-G4 '
+ 'sürücüsü yönetir. Direksiyon kavramalı step motorla, fren takım tasarımı motorlu bilyalı vida ünitesiyle elektronik kontrol edilir; '
+ 'sürücünün mekanik hattı her zaman önceliklidir. Çatıdaki 360° LiDAR ve stereo kamera, Jetson AGX Orin üzerindeki ROS 2 yazılımını '
+ 'besler. Görevler pist haritası, derin öğrenmeli algılama ve durum makinesiyle yürütülecektir.')
 for ad, txt in (('takım', TAKIM), ('araç', ARAC_TXT)):
     n = len(txt.split()); print(ad, 'kelime', n); assert n <= 100
 
@@ -112,17 +111,15 @@ def doldur_bilesen(t, veri, resimler=None, FS=FS):
     son = rows[-1]
     if resimler:
         c = uniq_cells(son)[0]
-        p = set_cell(c, 'Vaccino v3.1 CAD montajı (dış kabuk hariç): izometrik görünüş, sürücülü yan görünüş, ön köşe ve arka aks.', 8, font='Trebuchet MS', align=WD_ALIGN_PARAGRAPH.CENTER)
-        p1 = c.add_paragraph(); p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p1.add_run().add_picture(resimler[0], width=Cm(5.0))
-        p2 = c.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        for im in resimler[1:]: p2.add_run().add_picture(im, width=Cm(2.7)); p2.add_run(' ')
+        p = set_cell(c, 'Vaccino V12 CAD montajı (kabuk gizli): izometrik görünüş, sürücülü yan görünüş, ön köşe ve arka köşe.', 8, font='Trebuchet MS', align=WD_ALIGN_PARAGRAPH.CENTER)
+        p1 = c.add_paragraph(); p1.alignment = WD_ALIGN_PARAGRAPH.CENTER   # 21 Ara: dört görsel tek satırda (tablo tek sayfaya sığsın)
+        for im in resimler: p1.add_run().add_picture(im, width=Cm(3.2)); p1.add_run(' ')
     else:
         son._tr.getparent().remove(son._tr)
     return toplam
 
-S = os.path.join(V, 'rapor/sunum')
-tm = doldur_bilesen(T[1], MEKANIK, FS=8, resimler=[f'{S}/arac_iso.png', f'{S}/arac_surucu_yan.png', f'{S}/on_kose.png', f'{S}/arka_aks.png'])
+S = os.path.join(V, 'rapor/v12_mekanik')   # 21 Ara: V12 kabuksuz görüntüleri (araclar/v12_mekanik_render.py)
+tm = doldur_bilesen(T[1], MEKANIK, FS=8, resimler=[f'{S}/kabuksuz_on34.png', f'{S}/kabuksuz_yan.png', f'{S}/on_kose.png', f'{S}/arka_kose.png'])
 te = doldur_bilesen(T[2], ELEKTRONIK); ts = doldur_bilesen(T[3], SENSOR)
 print('toplamlar', tm, te, ts, tm + te + ts)
 

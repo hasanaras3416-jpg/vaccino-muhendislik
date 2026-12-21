@@ -61,8 +61,8 @@ E = [ # (a,b,label,tür)
 ]
 col = {'p48':'#d9480f','p12':'#b08a3a','veri':'#1971c2','acil':'#e03131'}
 nodes = {'AKU':'Akü 15s3p LFP\\n48 V · 864 Wh','BMS':'BMS 15s','F1':'Ana sigorta F1\\n40 A','K1':'Kontaktör K1 (NO)','JM':'Akım/enerji ölçer','SEM':'SEM-G4\\nmotor sürücü','MOT':'Motor + diferansiyel\\n48 V 1 kW',
- 'DCDC':'DC-DC 48→12 V\\n≥ 200 W','PC':'Jetson AGX Orin','LID':'Hesai JT128 LiDAR','CAM':'ZED 2i kamera','GNSS':'GNSS RTK alıcı','K1K':'Kart #1 araç\\nSTM32F103','K2':'Kart #2 fren\\nSTM32F103','K3':'Kart #3 direksiyon\\nSTM32F103',
- 'FM':'Fren motoru\\n(MC2 vidalı mil)','STEP':'Step motor\\n+ kavrama','NEX':'Nextion 7 inç','PED':'Pedal sensörleri','ENC':'AS5048A\\nkolon enkoderi','EL':'El düzenekleri\\nve pedal müdahalesi',
+ 'DCDC':'DC-DC 48→12 V ≥ 200 W\\n+ 48→24 V (fren aktüatörü)','PC':'Jetson AGX Orin','LID':'Hesai JT128 LiDAR','CAM':'ZED 2i kamera','GNSS':'GNSS RTK alıcı','K1K':'Kart #1 araç\\nSTM32F103','K2':'Kart #2 fren\\nSTM32F103','K3':'Kart #3 direksiyon\\nSTM32F103',
+ 'FM':'Fren aktüatörü 24 V BLDC\\n(SFU1605 → MC2)','STEP':'Step motor\\n+ kavrama','NEX':'Nextion 7 inç','PED':'Pedal sensörleri','ENC':'AS5048A\\nkolon enkoderi','EL':'El düzenekleri\\nve pedal müdahalesi',
  'ES1':'İç acil durdurma','ES2':'Dış acil durdurma','UMS':'UMS alıcısı','LAMP':'Turuncu otonom\\nlambası'}
 fill = {'AKU':'#fde2d4','BMS':'#fde2d4','F1':'#fde2d4','K1':'#fde2d4','JM':'#fde2d4','SEM':'#fde2d4','MOT':'#fde2d4','DCDC':'#fbf3e2','ES1':'#ffe3e3','ES2':'#ffe3e3','UMS':'#ffe3e3'}
 src = f'digraph G {{ {COMMON} rankdir=TB; nodesep=0.3; ranksep=0.55; splines=true; node [fontsize=11];\n'
@@ -107,13 +107,13 @@ ax.text(-27, 15, 'Hesai JT128\n360° yatay (menzil datasheet ile teyit)', color=
 ax.text(3.0, -1.1, 'yakın alan: tabela ve\nşerit ≈ 3–15 m', color='#7a5d1e', fontsize=8)
 ax.annotate('ön', (1.6, 0), (4.5, -3.5), arrowprops=dict(arrowstyle='->'), fontsize=9)
 ax.set_xlim(-32, 32); ax.set_ylim(-20, 20); ax.set_aspect('equal'); ax.grid(alpha=.25)
-ax.set_xlabel('x (m), araç önü +x'); ax.set_ylabel('y (m)'); ax.set_title('Sensör görüş alanları, üstten (ölçekli; araç gövdesi 2,88 × 1,23 m)', fontsize=10)
+ax.set_xlabel('x (m), araç önü +x'); ax.set_ylabel('y (m)'); ax.set_title('Sensör görüş alanları, üstten (ölçekli; araç gövdesi 3,24 × 1,22 m)', fontsize=10)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fov.png'), dpi=220); plt.close(fig)
 
 # 7) Gantt
 import datetime as dt
-gor = [('Mekanik', 'Şase kesim ve TIG kaynak', '2027-01-05', '2027-02-15', 'm'), ('Mekanik', 'Göbek/porya CNC, süspansiyon montajı', '2027-01-20', '2027-03-10', 'm'),
- ('Mekanik', 'Direksiyon, fren, aktarma montajı', '2027-02-15', '2027-03-25', 'm'), ('Mekanik', 'Dış kabuk ve sensör direği', '2027-03-01', '2027-04-15', 'm'),
+gor = [('Mekanik', 'Şase kesim ve TIG kaynak', '2027-01-04', '2027-02-07', 'm'), ('Mekanik', 'Göbek/porya CNC, aks mili, süspansiyon montajı', '2027-01-11', '2027-02-25', 'm'),
+ ('Mekanik', 'Direksiyon, fren (MC2 ünitesi), aktarma montajı', '2027-02-01', '2027-02-28', 'm'), ('Mekanik', 'Karbon kabuk (Konya) ve sensör tacı', '2027-01-15', '2027-03-31', 'm'),
  ('Elektronik', 'Batarya montajı, BMS, güç dağıtımı', '2027-01-10', '2027-02-28', 'e'), ('Elektronik', 'SEM-G4 prototip üretimi ve tezgâh testi', '2027-01-05', '2027-03-05', 'e'),
  ('Elektronik', 'Kontrol kartları, CAN, kablo demeti', '2027-02-01', '2027-03-31', 'e'), ('Yazılım', 'Simülasyonda algılama-planlama döngüsü', '2026-12-01', '2027-03-15', 'y'),
  ('Yazılım', 'Veri seti toplama ve model eğitimi', '2026-12-15', '2027-04-30', 'y'), ('Yazılım', 'Pist haritası ve lokalizasyon', '2027-03-15', '2027-05-15', 'y'),
@@ -127,10 +127,12 @@ for i, (g, ad, a, b, k) in enumerate(gor[::-1]):
 ax.set_yticks(range(len(gor))); ax.set_yticklabels([f'{g[1]}' for g in gor[::-1]], fontsize=8.5)
 ax.xaxis_date(); ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter('%b %y')); ax.xaxis.set_major_locator(matplotlib.dates.MonthLocator())
 ax.tick_params(axis='x', labelsize=8.5); ax.grid(axis='x', alpha=.3)
-ax.axvline(matplotlib.dates.date2num(dt.date(2026, 12, 4)), color='#e03131', ls='--', lw=1); ax.text(matplotlib.dates.date2num(dt.date(2026, 12, 6)), len(gor) - .6, 'bugün', color='#e03131', fontsize=8)
+ax.axvline(matplotlib.dates.date2num(dt.date(2026, 12, 21)), color='#e03131', ls='--', lw=1); ax.text(matplotlib.dates.date2num(dt.date(2026, 12, 23)), len(gor) - .6, 'bugün', color='#e03131', fontsize=8)
 from matplotlib.patches import Patch
 ax.legend(handles=[Patch(color=cc[k], label=l) for k, l in [('m', 'Mekanik'), ('e', 'Elektronik'), ('y', 'Yazılım'), ('t', 'Test'), ('r', 'Rapor')]], fontsize=8, loc='lower right', ncol=5)
 ax.set_title('Proje zaman akış çizelgesi, Aralık 2026 – Temmuz 2027 (yarışma takvimi açıklanınca güncellenecek)', fontsize=10)
+for kod, gun in (('G2', (2027, 1, 4)), ('G3', (2027, 2, 28)), ('G4', (2027, 3, 14)), ('G5', (2027, 3, 31)), ('G6', (2027, 4, 30)), ('G7', (2027, 5, 10))):   # kalite kapıları (sezon planı)
+    xg = matplotlib.dates.date2num(dt.date(*gun)); ax.axvline(xg, color='#868e96', ls=':', lw=.8); ax.text(xg, -0.9, kod, ha='center', fontsize=7.5, color='#495057')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, 'gantt.png'), dpi=220); plt.close(fig)
 
 # 8) Güvenlik katmanları

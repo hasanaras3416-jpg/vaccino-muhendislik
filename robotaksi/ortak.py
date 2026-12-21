@@ -5,29 +5,29 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-ARAC = [  # TYF/KTR genel özellikler (CAD: Cilt 1 Tablo 2.1)
- ('Araç Uzunluğu', 'cm', '288 (lastikler dahil, dış kabuksuz şase)'),
- ('Araç Genişliği', 'cm', '123 (şase); lastik dışı 114,8'),
- ('Araç Yüksekliği', 'cm', '113 (çatı borusu); LiDAR direğiyle ≈ 125'),
- ('Ön Tekerlekler Arası Açıklık', 'cm', '101 (iz genişliği)'),
- ('Arka Tekerlekler Arası Açıklık', 'cm', '101 (iz genişliği)'),
+ARAC = [  # TYF/KTR genel özellikler (21 Ara 2026: V12 CAD ölçümü, out/mesh_kural_v12.json)
+ ('Araç Uzunluğu', 'cm', '324 (karbon fiber kabuk dahil)'),
+ ('Araç Genişliği', 'cm', '122,2 (aynalar hariç)'),
+ ('Araç Yüksekliği', 'cm', '121 (LiDAR dahil)'),
+ ('Ön Tekerlekler Arası Açıklık', 'cm', '108 (iz genişliği)'),
+ ('Arka Tekerlekler Arası Açıklık', 'cm', '108 (iz genişliği)'),
 ]
 
 def fmt_tl(x):
     return f'{x:,.0f}'.replace(',', '.') + ' TL'
 
 MEKANIK = [  # bileşen, üretici, model, özellik, fiyat(TL|str)
- ('Şasi', 'Takım tasarımı ve üretimi', 'Vaccino v3.1 uzay kafes', 'Ø30×2 mm EN AW-6061-T6, 105 boru, TIG kaynak; 25,1 kg; burulma rijitliği 591 N·m/° (FEM)', 24000),
- ('Süspansiyon', 'DNM / takım üretimi', 'Burner RCP2S 190×51 coilover; çift salıncak', 'Dört köşe eşit olmayan çift salıncak, E355 çelik boru, SKF GE 10 E yatak; ±25 mm teker hareketi', 16000),
- ('Göbek ve porya', 'Takım tasarımı, CNC fason', 'Vaccino Rev B', '7075-T651 porya ve kollu merkez, 42CrMo4 göbek flanşı, DAC35720033 rulman; FEA en düşük SF 1,94', 38000),
- ('Direksiyon mekanizması', 'Hazır kremayer + takım üretimi', 'Kremayer, tek kardanlı kolon', '±48 mm strok, iç teker 29,5°, bump steer 0,0006°; çabuk sökme Ø320 simit', 7500),
+ ('Şasi', 'Takım tasarımı ve üretimi', 'Vaccino V12 uzay kafes (şase v4)', 'Ø30×2 mm EN AW-6061-T6, TIG kaynak; 25,65 kg; burulma rijitliği 706 N·m/° (FEM); sökülebilir bagaj borusu', 24000),
+ ('Süspansiyon', 'DNM / takım üretimi', 'RCP2S 190×51 coilover (550 lb/in); çift salıncak', 'Dört köşe çift salıncak, E355 çelik boru, SKF GE 10 E; hareket oranı 0,30 / 0,34, sürüş frekansı ≈ 2,1 Hz', 16000),
+ ('Göbek ve porya', 'Takım tasarımı, CNC fason', 'Vaccino porya Rev G', '7075-T651 porya ve kollu merkez, 42CrMo4 göbek flanşı ve disk taşıyıcı, DAC35720033 rulman; porya FEA SF 3,38', 38000),
+ ('Direksiyon mekanizması', 'Kaz Technologies + takım üretimi', 'Kaz FSAE kremayeri, tek kardanlı kolon', '±40,3 mm strok, teker 20,8° / 19,9°, dönüş yarıçapı 5,88 m; Ø320 simit', 7500),
  ('Direksiyon aktüatörü', 'ECUS (envanter) + kavrama', 'NEMA 23 step motor + elektromanyetik kavrama', 'Kavrama enerjisizken açık: arızada ve müdahalede sürücü direksiyonu serbestçe kullanır', 4500),
- ('Fren sistemi', 'Hazır kaliper/disk + takım', 'İki devre hidrolik, 4 × Ø160 disk', 'Pedal ana merkezi (rijit) + motorlu ikinci ana merkez, mekik valfler; 0,8 g için ön 52,5 bar', 14000),
+ ('Fren sistemi', 'Wilwood + takım', 'PS-1 kaliper ×4, 7" disk ×4, 260-14957 ana merkez ×2', 'Pedal ana merkezi (rijit, 5,5:1) + motorlu ikinci ana merkez, mekik valfler, arka oransal valf; 0,8 g için pedal 292 N', 14000),
  ('Motor ve diferansiyel', 'Satıcı (tedarik)', '48 V 1000 W fırçasız, entegre diferansiyel', 'Çıkış 450 d/dk, 7,5 kg; kardanlı iki yarım aks, Ø28 kamalı göbek', 11000),
- ('Yarım akslar', 'Takım üretimi', 'P4–P13 aks seti', '42CrMo4 +QT mil ve kovanlar, DIN 808 kardan mafsallar, kayar kovan', 6500),
- ('Teker ve lastik', 'Michelin / hazır jant', '95/80 R16, 16×2,15 jant', 'Düşük yuvarlanma dirençli lastik, R = 279 mm', 18000),
- ('Koltuk ve kemer', 'Takım (kabuk) + hazır kemer', 'Cam elyaf kabuk, FIA 8853-2016 5 noktalı kemer', 'Kaynaklı kemer kulakları, sürücü modeline göre boşluk kontrolü', 8000),
- ('Dış kabuk', 'Takım tasarımı', 'Cam elyaf/epoksi + PC cam', 'Sensör direği ve kapılar dahil; tasarım sürüyor', 15000),
+ ('Yarım akslar', 'Takım tasarımı, fason torna', 'P4–P13 aks seti', '42CrMo4 +QT mil ve kovanlar, DIN 808 iğneli kardan mafsal 20/42/82, kayar kamalı ara mil; en çok 4,5°', 6500),
+ ('Teker ve lastik', 'Michelin / hazır jant', '95/80 R16, 16×2,15 jant', 'Düşük yuvarlanma dirençli lastik', 18000),
+ ('Koltuk ve kemer', 'Hazır ürün (seçim sürüyor) + hazır kemer', 'Yarış tipi koltuk, FIA 8853-2016 5 noktalı kemer', '6 mm + 3 mm takviyeli kaynaklı kemer kulakları; kask boşluğu ≥ 94 mm', 8000),
+ ('Dış kabuk', 'Takım tasarımı, Konya’da kalıp ve üretim', 'Karbon fiber GT kabuk + PC camlar', 'Çok parçalı, sandviç ≈ 30,5 kg; kapı, bagaj, sensör tacı dahil', 15000),
 ]
 ELEKTRONIK = [
  ('Ana bilgisayar', 'NVIDIA', 'Jetson AGX Orin 64 GB', '275 TOPS, 12 çekirdekli ARM, Ubuntu 22.04 + ROS 2 Humble; 12 V, 30 W güç modu', 95000),
@@ -35,9 +35,9 @@ ELEKTRONIK = [
  ('Kontrol kartları', 'Takım tasarımı', 'STM32F103CBT6 × 3', 'Araç (gaz), fren ve direksiyon kartları; CAN 500 kbit/s', 4500),
  ('Batarya', 'HDA Power hücre + takım montajı', '15s3p 32700 LiFePO4', '48 V nominal, 18 Ah, 864 Wh; çelik tepsi, saydam PC kutu', 12000),
  ('BMS', 'Tedarik (seçim sürüyor)', '15s LFP BMS', 'Hücre gerilimi, akım ve sıcaklık koruması; paket içinde', 3000),
- ('DC-DC dönüştürücü', 'Tedarik (seçim sürüyor)', '48→12 V, ≥ 200 W', '36–60 V giriş; bilgisayar, sensör ve aktüatör beslemesi', 3500),
+ ('DC-DC dönüştürücü', 'Tedarik (seçim sürüyor)', '48→12 V ≥ 200 W ve 48→24 V (fren ünitesi)', '36–60 V giriş; bilgisayar, sensör ve aktüatör beslemesi', 5000),
  ('Güç dağıtımı ve acil durdurma', 'Tedarik + envanter', 'NO DC kontaktör, F1 40 A + 8 sigorta', 'Acil durdurma ve UMS kontakları bobin zincirinde seri; butonlar envanter', 5000),
- ('Fren aktüatörü', 'Tedarik', '12 V DC dişli motor + bilyalı vidalı mil', 'İkinci ana merkezi iter; basınç geri beslemeli kapalı çevrim', 4000),
+ ('Fren aktüatörü', 'Takım tasarımı ünite + tedarik', '57BLDC 24 V 200 W + SFU1605 bilyalı vida + HTD-3M kayış', 'İkinci ana merkezi iter; 1,45 kN sürekli, ≈ 4,3 kN tepe, ≈ 125 mm/s (hesap); basınç geri beslemeli kapalı çevrim', 9000),
  ('Sürücü ekranı', 'Nextion', 'NX8048P070 (7")', '800×480; hız, enerji, otonom durum, hata sayfaları', 'Envanter'),
  ('Haberleşme donanımı', 'Tedarik', 'USB-CAN arayüzü, gigabit ağ anahtarı', 'Jetson–CAN omurgası, LiDAR Ethernet', 3000),
  ('Otonom lambası ve arayüz röleleri', 'Tedarik', 'Turuncu LED lamba, NO röle kartı', 'Otonom durumu dışarıya bildirir', 1500),
@@ -68,9 +68,9 @@ ALGORITMA = [
  ('TTC + sağlık izleyici', 'Çarpışma süresi eşiğinde yavaşlama/duruş; sensör yayın hızı, veri sınırı ve zaman aşımı kontrolü ile güvenli duruş.'),
 ]
 OZGUN = [
- ('Şasi ve süspansiyon', 'Hazır platform yerine kendi tasarımımız: alüminyum uzay kafes, dört köşe çift salıncak; FEM, kinematik ve çakışma kontrolleriyle doğrulandı.'),
+ ('Şasi ve süspansiyon', 'Hazır platform yerine kendi tasarımımız: alüminyum uzay kafes, dört köşe çift salıncak; FEM, kinematik ve 597 parçalık tam araç çakışma kontrolleriyle doğrulandı.'),
  ('SEM-G4 motor sürücü', 'Takımın tasarladığı 48 V/1 kW FOC sürücü: donanım aşırı akım kesmesi, haberleşme bekçisi, enerji kaydı; simülasyonda 41/41 kontrol geçti.'),
- ('Brake-by-wire', 'İki ana merkezli fren: pedal hattı rijit kalır, otonom fren ayrı bir motorlu ana merkezden mekik valfle devreye girer.'),
+ ('Brake-by-wire', 'İki ana merkezli fren: pedal hattı rijit kalır; otonom fren, takımın tasarladığı fırçasız motorlu bilyalı vida ünitesinin ittiği ikinci ana merkezden mekik valfle devreye girer.'),
  ('Steer-by-wire', 'Step motor kolona kavramayla bağlanır; enerji kesilince kavrama açılır ve direksiyon tamamen mekanik kalır.'),
  ('Throttle-by-wire', 'Pedal sinyali ve otonom komut kontrol kartında birleşir; SEM-G4’e dijital tork komutu gider, analog pedal taklidi yoktur.'),
  ('Göbek ve porya', 'CNC ile işlenen 7075/42CrMo4 göbek grubu; katı model FEA ile boyutlandırıldı.'),

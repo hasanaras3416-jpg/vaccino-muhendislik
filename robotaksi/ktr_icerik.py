@@ -1,4 +1,5 @@
 # Vaccino Robotaksi 2027 KTR içeriği. Kaynak: Cilt 1 (VCN-RPT-001), Cilt 2 (VCN-RPT-002), CAD ve hesap çıktıları.
+# 21 Ara 2026: V12 tasarımına güncellendi (DEVIR/17, DEVIR/19, out/*_v12.json, src/fem_v4.py; şekiller sekil_v12.py ve rapor/v12_mekanik/).
 # [[...]] sarı vurgulu yer tutucudur: takım teyit edip dolduracak.
 import os
 from ortak import MEKANIK, ELEKTRONIK, SENSOR, fmt_tl
@@ -12,15 +13,15 @@ def yaz(b):
     # 1 ------------------------------------------------------------------
     b.h1('Giriş')
     b.p('Bu rapor, TEKNOFEST 2027 Robotaksi-Binek Otonom Araç Yarışması [1] Özgün Araç kategorisinde OİB VACCİNO takımının '
-        'geliştirdiği **Vaccino v3.1** aracının kritik tasarımını sunar. Araç; şasesi, süspansiyonu, göbek grubu, motor sürücüsü, '
+        'geliştirdiği **Vaccino V12** aracının kritik tasarımını sunar. Araç; şasesi, süspansiyonu, göbek grubu, motor sürücüsü, '
         'kontrol kartları ve otonom yazılımıyla takımımız tarafından tasarlanmıştır.')
     b.p('Takımımız 2026 sezonunda PilotCar PC-2 tabanlı aracıyla Teknik Yeterlilik Formu ve Kritik Tasarım Raporu aşamalarını geçmiş, '
         'test videosu aşamasında elenmiştir. Bu sonucu değerlendirerek 2027 planını üç ilke üzerine kurduk: (1) tasarımı erken '
         'dondurmak (mekanik tasarım Aralık 2026’da tamamlandı), (2) araç üzerinde en az on haftalık bir test dönemi ayırmak, '
         '(3) test videosunu görev listesine göre baştan kurgulayıp prova etmek (Bölüm 10.4). '
         '[[Takımın 2026 test videosu değerlendirmesi ve hakem geri bildirimi buraya özetlenecek.]]')
-    b.p('Vaccino v3.1’in temel yaklaşımı **"by-wire ama mekanik öncelikli"** olmasıdır: otonom sistem direksiyonu kavramalı bir '
-        'step motorla, freni ikinci bir motorlu ana merkezle, gazı motor sürücüsüne dijital tork komutuyla kontrol eder; buna karşın '
+    b.p('Vaccino V12’nin temel yaklaşımı **"by-wire ama mekanik öncelikli"** olmasıdır: otonom sistem direksiyonu kavramalı bir '
+        'step motorla, freni fırçasız motorlu bir bilyalı vida ünitesinin ittiği ikinci ana merkezle, gazı motor sürücüsüne dijital tork komutuyla kontrol eder; buna karşın '
         'sürücünün direksiyon kolonu ve fren pedalı her zaman mekanik olarak bağlı kalır ve otonom komutların önüne geçer. Algılama '
         'çatıdaki 360° LiDAR ve stereo kamerayla, hesaplama Jetson AGX Orin üzerinde ROS 2 ile yapılır.')
     b.p('Aynı platform Shell Eco-marathon 2027 Urban Concept sınıfında da (Otonom Sürüş ve Mileage) yarışacaktır [2]; mekanik ve elektrik tasarımın ayrıntıları takımın teknik rapor ciltlerindedir [3]. İki yarışmanın '
@@ -28,7 +29,8 @@ def yaz(b):
         'yönler ayrıntılandırılmıştır.')
     b.p('Raporda verilen yapısal, kinematik ve elektriksel sonuçların büyük kısmı **hesap ve simülasyon** sonuçlarıdır; fiziksel üretim '
         'Ocak 2027’de başlayacaktır. Hesap ile fiziksel test sonucu her tabloda ayrı belirtilmiş, fiziksel doğrulama planı Bölüm 10’da verilmiştir.')
-    b.sekil_ekle(S('rapor/sunum/arac_iso.png'), 11, 'Vaccino v3.1 CAD montajı (dış kabuk hariç, 303 parça)')
+    b.sekil_ekle(S('export/vaccino_v12/goruntu/v12_on34.png'), 11, 'Vaccino V12: karbon fiber GT kabuklu tam araç modeli (597 parça)')
+    b.sekil_ekle(S('rapor/v12_mekanik/kabuksuz_on34.png'), 12, 'Vaccino V12 CAD montajı, kabuk gizli: şase, süspansiyon, fren, tahrik, akü, elektronik, koltuk ve sürücü')
 
     # 2 ------------------------------------------------------------------
     b.h1('Takım Organizasyonu')
@@ -64,12 +66,14 @@ def yaz(b):
         'sahaya çıkmaya hazır olur.')
     b.sekil_ekle(F('gantt.png'), 16, 'Gantt çizelgesi (kırmızı kesikli çizgi: rapor hazırlık tarihi)')
     b.tablo_ekle('Kilometre taşları', ['Kilometre taşı', 'Hedef', 'Kabul ölçütü', 'Durum'], [
-        ['Mekanik tasarım dondurma', 'Aralık 2026', '303 parçalık montaj, çakışma yok, FEM/FEA tamam', 'Tamamlandı'],
+        ['Mekanik tasarım dondurma (V12)', 'Aralık 2026', '597 parçalık montaj; çakışma, boşta parça ve şartname ölçümleri; FEM/FEA', 'Tamamlandı (koltuk kulağı açık)'],
         ['Elektrik mimarisi v1', 'Aralık 2026', 'Güç bütçesi, sigortalar, CAN sözlüğü, demet ön tasarımı', 'Tamamlandı'],
-        ['Şase kaynağı', 'Şubat 2027', '8 hardpoint ±0,5 mm, PT muayenesi', 'Planlandı'],
-        ['İlk tahrik', 'Mart 2027', 'SEM-G4 ile teker havada dönüş, korumalar çalışıyor', 'Planlandı'],
+        ['Üretim başlangıcı (G2)', '4 Ocak 2027', 'Atölye seçimi, malzeme, uzun teslimli siparişler', 'Hazırlanıyor (paketler hazır)'],
+        ['Yürür şase (G3)', '28 Şubat 2027', 'Hardpoint ±1,5 mm; süspansiyon, fren, direksiyon, tahrik takılı; fren testi', 'Planlandı'],
+        ['İlk sürüş (G4)', '14 Mart 2027', 'Güç zinciri ve acil durdurma testi, SEM-G4 tezgâhta, kapalı alanda manuel sürüş', 'Planlandı'],
+        ['Kabuk takılı (G5)', '31 Mart 2027', 'Karbon kabuk, camlar, lambalar, silecek; kapı ve bagaj', 'Planlandı'],
         ['By-wire alt sistemler', 'Nisan 2027', 'Fren ±2 bar < 300 ms, direksiyon ±0,5°', 'Planlandı'],
-        ['İlk otonom tur', 'Mayıs 2027', 'Haritalı pistte şerit takibi, 3 tur kesintisiz', 'Planlandı'],
+        ['Otonom tam tur (G6)', '30 Nisan 2027', '3 ardışık müdahalesiz tur, 20/20 doğru duruş, acil durdurma senaryoları', 'Planlandı'],
         ['Görevler uçtan uca', 'Haziran 2027', 'Bütün görevler art arda, 5 tekrarda ≥ 4 başarı', 'Planlandı'],
         ['Test videosu', 'Temmuz 2027', 'Şartnamedeki sahneler, prova + asıl çekim', 'Planlandı'],
     ], [4.2, 2.5, 6.8, 2.5])
@@ -78,13 +82,13 @@ def yaz(b):
         'Tablo 3.3, 2026 aracından 2027 aracına geçişteki temel kararları ve gerekçelerini özetler.')
     b.tablo_ekle('TYF sonrası değişiklikler', ['Bileşen', 'TYF’de', 'KTR’de', 'Gerekçe'], [
         ['[[...]]', '[[...]]', '[[...]]', '[[...]]']], [3, 4, 4, 5])
-    b.tablo_ekle('2026 aracından 2027 aracına temel değişiklikler', ['Bileşen', '2026 (PilotCar PC-2)', '2027 (Vaccino v3.1)', 'Gerekçe'], [
+    b.tablo_ekle('2026 aracından 2027 aracına temel değişiklikler', ['Bileşen', '2026 (PilotCar PC-2)', '2027 (Vaccino V12)', 'Gerekçe'], [
         ['Platform', 'Hazır çelik şase', 'Özgün alüminyum uzay kafes, çift salıncak', 'Tam özgünlük, hafiflik, sensör ve kabin yerleşimi bizde'],
         ['Tahrik', '4 kW AC asenkron + Curtis 1232SE', '1 kW BLDC diferansiyelli + SEM-G4', 'Hafif araçta yeterli güç, sürücü kodu ve verisi bizde'],
         ['Batarya', '48 V 100 Ah Li-ion', '15s3p LFP 48 V 864 Wh', 'Termal güvenlik (LFP), Shell kuralları (≤ 1000 Wh)'],
         ['Bilgisayar', 'i7 12. nesil + RTX 4060', 'Jetson AGX Orin 64 GB', 'Gömülü, 12 V, 30 W; TensorRT ile hızlı çıkarım'],
         ['Kontrol kartları', 'ESP32 (tek kart)', '3 × STM32 + CAN omurgası', 'Görev ayrımı, zaman aşımı güvenliği, gürültü dayanımı'],
-        ['Fren', 'Pedalı iten lineer aktüatör (5 mm/s)', 'Motorlu ikinci ana merkez + mekik valf', 'Pedal hattı serbest, daha hızlı ve basınç geri beslemeli'],
+        ['Fren', 'Pedalı iten lineer aktüatör (5 mm/s)', 'BLDC + bilyalı vidalı ikinci ana merkez + mekik valf', 'Pedal hattı serbest; ≈125 mm/s, basınç geri beslemeli'],
         ['Direksiyon', 'Kremayere doğrudan Nema 34', 'Kolonda step motor + kavrama', 'Kavrama açılınca tam mekanik direksiyon'],
         ['LiDAR', 'Velodyne VLP-16', 'Hesai JT128', 'Daha yoğun nokta bulutu, geniş dikey görüş'],
         ['Yazılım çatısı', 'ROS Noetic', 'ROS 2 Humble', 'Noetic’in destek süresi bitti; gerçek zamanlı ve QoS özellikleri'],
@@ -105,36 +109,40 @@ def yaz(b):
 
     # 4 ------------------------------------------------------------------
     b.h1('Aracın Genel Özellikleri')
-    b.p('Ölçüler CAD montajından alınmıştır. Dış kabuk tasarımı sürdüğünden boy, genişlik ve yükseklik çıplak araç (şase ve tekerler) '
-        'değerleridir; kabuk sonrası güncellenecektir.')
-    b.genel_ozellikler({'Araç Uzunluğu': '288 (lastikler dahil)', 'Araç Genişliği': '123 (şase), 114,8 (lastik dışı)',
-        'Araç Yüksekliği': '113 (çatı borusu), ≈ 125 (LiDAR ile)', 'Ön Tekerlekler Arası Açıklık': '101',
-        'Arka Tekerlekler Arası Açıklık': '101', 'Direksiyon Sistemi': 'Kremayer; kavramalı step motorla steer-by-wire, mekanik yedekli',
+    b.p('Ölçüler V12 CAD montajından (karbon fiber kabuk dahil) otomatik ölçüm betiğiyle alınmıştır. Kütleler hesaptır; kabuk laminatına göre '
+        'iki senaryo verilmiştir (karbon sandviç / 3 mm monolitik). Fiziksel tartım yürür şase aşamasında yapılacaktır.')
+    b.genel_ozellikler({'Araç Uzunluğu': '324 (kabuk dahil)', 'Araç Genişliği': '122,2 (aynalar hariç)',
+        'Araç Yüksekliği': '121 (LiDAR dahil)', 'Ön Tekerlekler Arası Açıklık': '108',
+        'Arka Tekerlekler Arası Açıklık': '108', 'Direksiyon Sistemi': 'Kremayer; kavramalı step motorla steer-by-wire, mekanik yedekli',
         'Motor Gücü': '1,0 (48 V BLDC, diferansiyelli)', 'Batarya': 'LiFePO4, 15s3p', 'Batarya Kapasitesi': '18 (864 Wh)',
         'UMS – 1': 'Mevcut', 'Acil Durdurma Butonu': 'Mevcut (iç + dış)', 'Araçta Aşırı Akım Koruması': 'Mevcut (sigorta + SEM-G4 donanım kesmesi)'})
     b.tablo_ekle('Ek parametreler', ['Parametre', 'Değer', 'Kaynak'], [
         ['Dingil açıklığı', '200 cm', 'CAD'],
-        ['Kütle, sürücüsüz / 70 kg sürücüyle', '149,4 kg / 219,4 kg (kabuk tahmini dahil)', 'Kütle tablosu'],
-        ['Aks yükü ön / arka', '%43,2 / %56,8', 'Hesap'],
-        ['Ağırlık merkezi yüksekliği', '41,7 cm', 'Hesap'],
-        ['Lastik', 'Michelin 95/80 R16, R = 27,9 cm', 'Katalog'],
-        ['Teker açısı, tam kilit (iç / dış)', '29,5° / 25,7°', 'CAD kinematiği'],
-        ['En küçük dönüş yarıçapı (dış teker)', '≈ 4,6 m', 'Hesap: L / sin δ_dış'],
+        ['Kütle, sürücüsüz / 70 kg sürücüyle', '167,9–179,0 kg / 237,9–249,0 kg (kabuk sandviç / monolitik)', 'Kütle tablosu (hesap)'],
+        ['Aks yükü ön / arka', '%43,0 / %57,0 (sandviç)', 'Hesap'],
+        ['Ağırlık merkezi yüksekliği', '43,3 cm (sandviç), 44,8 cm (monolitik)', 'Hesap'],
+        ['Lastik', 'Michelin 95/80 R16, yüklü yarıçap ≈ 27,4 cm', 'Katalog + hesap'],
+        ['Teker açısı, tam kilit (iç / dış)', '20,8° / 19,9°', 'CAD kinematiği (Kaz kremayeri)'],
+        ['En küçük dönüş yarıçapı (dış teker)', '5,88 m (Shell kuralı ≤ 6 m)', 'Hesap'],
         ['Mekanik azami hız', '≈ 46 km/sa (yarışta yazılımla sınırlı)', 'Motor 450 d/dk çıkış'],
-        ['Fren tasarım yavaşlaması', '0,8 g (MuJoCo: 30 km/sa’ten 1,01 s)', 'Hesap + simülasyon'],
+        ['Fren tasarım yavaşlaması', '0,8 g; ilk kilitlenme ön aksta 0,88 g (oransal valf)', 'Hesap'],
+        ['Süspansiyon sürüş frekansı ön / arka', '2,17 / 2,11 Hz (sandviç)', 'Hesap'],
+        ['Yerden yükseklik (en alçak kabuk noktası)', '11,4 cm', 'CAD ölçümü'],
     ], [6, 6, 4])
-    b.sekil_ekle(S('rapor/sunum/arac_surucu_yan.png'), 10, 'Sürücü modeliyle ön görünüş (70 kg, 174 cm sürücü modeli)')
+    b.sekil_ekle(S('rapor/v12_mekanik/kabuksuz_yan.png'), 15, 'Sürücü modeliyle yan görünüş, kabuk gizli (70 kg, 174 cm sürücü modeli)')
 
     # 5 ------------------------------------------------------------------
     b.h1('Aracın Mekanik Özellikleri')
-    b.p('Vaccino v3.1, otonom sürüş arayüzlerinin (steer-by-wire, brake-by-wire, throttle-by-wire) baştan tasarıma katıldığı bir araçtır. '
+    b.p('Vaccino V12, otonom sürüş arayüzlerinin (steer-by-wire, brake-by-wire, throttle-by-wire) baştan tasarıma katıldığı bir araçtır. '
         'Bu bölüm genel CAD tasarımını, alt sistemleri, malzemeleri, otonom arayüzlerin mekanik çözümünü ve alt sistemler arası fiziksel '
         'arayüzleri anlatır. Bütün parçalar 11 alt sisteme ayrılmış, her parçanın malzemesi ve imalat yöntemi malzeme listesinde tanımlanmıştır.')
     b.h2('Genel CAD Tasarımı')
-    b.p('Montaj 303 parçadan oluşur. Hacim çakışması kontrolünde (≥ 1 mm³) çakışma bulunmamıştır; parçalar arası temas grafiğinde '
-        'bütün parçalar tek bir bağlı grupta toplanır, yani boşta kalan parça yoktur. Ön dingil burun ön yüzünden 475 mm, arka dingil '
-        '2475 mm geridedir.')
-    b.sekil_yan([S('rapor/sunum/burun_on.png'), S('rapor/sunum/arka_aks.png')], 7.3, 'Burun ve pedal bölgesi (solda), arka aks ve motor-diferansiyel (sağda)')
+    b.p('V12 montajı 597 parçadan oluşur. Her tasarım değişikliğinden sonra otomatik bir kontrol zinciri koşulur: (1) bütün parça çiftleri '
+        'için yüzey ağı çakışma taraması, şüpheli çiftlerin gerçek katı geometriyle (B-rep) doğrulanması, (2) temas grafiğiyle boşta parça '
+        'kontrolü, (3) Shell Eco-marathon geometri kurallarının modelden ölçülmesi. Son zincirde (19 Aralık 2026) boşta parça yoktur; tek '
+        'gerçek çakışma, kemer omuz kulağı ile bir kafes borusu arasındaki 192 mm³’lük bölgedir ve koltuk ürünü seçilince kulak konumuyla '
+        'birlikte çözülecektir. Ön dingil burun ön yüzünden 475 mm, arka dingil 2475 mm geridedir.')
+    b.sekil_yan([S('rapor/v12_mekanik/burun_mc2_kremayer.png'), S('rapor/v12_mekanik/arka_kose.png')], 7.3, 'Burun: pedal kutusu, MC1, otonom fren ünitesi ve kremayer (solda); arka köşe ve tahrik (sağda)')
     b.h2('Sistem Ürün Kırılımı')
     b.p('Ürün kırılımı mekanik, elektrik-elektronik ve otonom sistem olmak üzere üç dala, toplam 17 alt sisteme ayrılmıştır (Şekil 5.2). '
         'Her alt sistem kodu malzeme listesindeki ve STEP dosyasındaki ağaç yerine karşılık gelir.')
@@ -142,106 +150,134 @@ def yaz(b):
     b.h2('Şase')
     b.p('Şase, Ø30×2 mm EN AW-6061-T6 dikişsiz çekme borulardan TIG kaynaklı bir uzay kafestir. Burun kutusu ön süspansiyonu ve pedal '
         'kutusunu, kabin bölümü sürücüyü, ön halka (x = 1150) ve ana halka (x = 2150) devrilme yükünü, arka kutu motor, akü ve arka '
-        'süspansiyonu taşır. Süspansiyon, amortisör, kremayer ve kemer kulakları 5–10 mm 6061-T651 levhadan lazerle kesilip kaynatılır.')
+        'süspansiyonu taşır. Süspansiyon, amortisör, kremayer ve kemer kulakları 5–10 mm 6061-T651 levhadan lazerle kesilip kaynatılır. '
+        'Kabin kafesi (v4) GT kabuğa uyacak şekilde düzenlenmiştir. Bagaj kuralı için arka üst çapraz boru flanşlı manşon ve M8 '
+        'cıvatalarla sökülebilir yapılmıştır; sökülü hâlde de dayanım kontrol edilmiştir.')
     b.tablo_ekle('Şase malzemesi ve özellikleri', ['Özellik', 'Değer', 'Not'], [
         ['Boru', 'Ø30 × 2 mm, EN AW-6061-T6', 'Rp0,2 ≥ 241 MPa; kaynak bölgesinde 103 MPa alınmıştır'],
-        ['Boru sayısı / toplam boy', '105 / 56,9 m (eksen)', 'Kesim listesi CAD’den üretilir; 210 balık ağzı uç'],
-        ['Kütle', '25,1 kg (boru) + 2,7 kg (37 kaynaklı levha)', 'Ağırlık merkezi x 1518, y 281 mm'],
+        ['Toplam boru boyu', '54,0 m (eksen)', 'Kesim listesi CAD’den üretilir; balık ağzı uçlar'],
+        ['Kütle', '25,65 kg (boru, v4)', 'Kaynaklı levhalar ve sökülebilir boru ayrı'],
         ['Kaynak', 'TIG AC, ER4043 Ø1,6, saf argon; 24,4 m dikiş', 'Isıl işlem yok: tasarım kaynaklı dayanımla yapıldı'],
         ['Tolerans ve muayene', 'ISO 13920-BF; kulaklar ±0,5 mm', 'Gözle %100, kritik düğümlerde penetrant (PT)'],
     ], [3.5, 5.5, 7])
     b.p('Şase, her boru ekseni bir kiriş elemanı olacak şekilde (Timoshenko kirişi; izin verilen gerilmeler [18]) sonlu elemanlarla çözülmüştür. Kütleler gerçek '
         'konumlarındaki düğümlere dağıtılmış, mesnetler süspansiyon kulaklarıdır. Kaynaklı düğümlerde gerilme kaynaklı akma dayanımıyla karşılaştırılır.')
     b.tablo_ekle('Şase FEM yük durumları (hesap)', ['Durum', 'Tanım', 'En düşük SF', 'Ölçüt'], [
-        ['1g statik', 'Tam araç, dikey', '3,77', '≥ 2,0'], ['3g çukur', 'Dikey 3g tek seferlik darbe', '1,26', '≥ 1,0'],
-        ['Fren', '1g + 0,8g boyuna', '3,68', '≥ 2,0'], ['Viraj', '1g + 0,8g yanal', '3,32', '≥ 2,0'],
-        ['Devrilme', 'Halkalara 700 N, 9 yük noktası (en kötü)', '1,29', '≥ 1,0, kalıcı şekil değişimi yok'],
-        ['Çekme', 'Ön kancadan 2900 N', '5,56', '≥ 2,0'],
-        ['Burulma rijitliği', '500 N·m tek teker kalkması', '591 N·m/°', 'Yalpa rijitliğinin 3,25 katı'],
+        ['1g statik', 'Tam araç, dikey', '3,93', '≥ 2,0'], ['3g çukur', 'Dikey 3g tek seferlik darbe', '1,31', '≥ 1,0'],
+        ['Fren', '1g + 0,8g boyuna', '4,12', '≥ 2,0'], ['Viraj', '1g + 0,8g yanal', '3,41', '≥ 2,0'],
+        ['Devrilme', 'Halkalara 700 N, 9 yük noktası (en kötü)', '1,70', '≥ 1,0, kalıcı şekil değişimi yok'],
+        ['Bagaj borusu sökülü', '3g çukur', '1,32', '≥ 1,0'],
+        ['Burulma rijitliği', '500 N·m tek teker kalkması', '706 N·m/°', 'Hedef ≥ 600 N·m/°'],
     ], [3, 6.5, 2.5, 4])
-    b.sekil_ekle(S('rapor/sekil_v2/sase_sf.png'), 14.5, 'Şase FEM: yük durumlarına göre en düşük güvenlik katsayısı (kırmızı: SF = 1)')
+    b.sekil_ekle(F('v12_sase_fem.png'), 14.5, 'Şase v4 FEM: yük durumlarına göre en düşük güvenlik katsayısı (kesikli çizgi: SF = 1)')
     b.h2('Süspansiyon ve Tekerlekler')
-    b.p('Dört köşede eşit olmayan boylu çift salıncak kullanılır (alt 195 mm, üst 165 mm). Coilover alt salıncağa bağlanır '
-        '(hareket oranı ≈ 0,44). Önde rot kremayere, arkada toe kolu şaseye bağlıdır. Salıncaklar E355+N dikişsiz çelik borudan, '
-        'mafsallar SKF GE 10 E küresel yataklıdır. Bağımsız süspansiyon, LiDAR ve kameranın yoldaki sarsıntıdan daha az etkilenmesini de sağlar.')
+    b.p('Dört köşede eşit olmayan boylu çift salıncak kullanılır (alt 230 mm, üst 199 mm; iz 1080 mm). Coilover alt salıncağa bağlanır. '
+        'Önde rot kremayere, arkada toe kolu şaseye bağlıdır. Salıncaklar E355+N dikişsiz çelik borudan (ön alt Ø25×3,5), mafsallar SKF '
+        'GE 10 E küresel yataklıdır; ön köşede rotiller direksiyon eksenine (kingpin) yönlendirilmiştir. Bağımsız süspansiyon, LiDAR ve '
+        'kameranın yoldaki sarsıntıdan daha az etkilenmesini de sağlar.')
+    b.p('Coilover olarak DNM RCP2S 190×51 seçilmiştir; Türkiye’de bulunabilen yay 550 lb/in’dir ve araç için serttir. Hedef sürüş '
+        'frekansına (≈ 2,1 Hz) ulaşmak için amortisörün alt bağlantısı salıncak pivotuna yaklaştırılmış, hareket oranı önde 0,297, arkada '
+        '0,341’e düşürülmüştür. Bisiklet amortisörü olarak tasarlanan bu üründe statik amortisör kuvveti 1,31 kN, 3g darbede 3,92 kN’dur '
+        '(hesap); bu değerler ürünün bisiklette gördüğü yüklerin aralığındadır. Göz cıvataları amortisör eksenine dik yapılarak yan yük önlenmiştir.')
     b.tablo_ekle('Süspansiyon kinematiği ve yaylanma (CAD/hesap)', ['Parametre', 'Ön', 'Arka'], [
         ['KPI / kaster', '7,15° / 4,0°', '7,15° / 0,0°'], ['Scrub radius / mekanik iz', '6,2 mm / 17,2 mm', '6,2 mm / —'],
-        ['Bump steer (±25 mm)', '0,0006°', '0,0002°'], ['Yalpa merkezi (statik)', '49 mm', '49 mm'],
-        ['Coilover / yay', 'DNM Burner RCP2S 190×51 / 250 lb/in', 'Aynı / 350 lb/in'], ['Teker oranı', '8,4 N/mm', '11,4 N/mm'],
-        ['Alt salıncak SF (3g çukur / 1,2g viraj)', '2,35 / 3,68', '2,01 / 3,49'],
-        ['En küçük boşluk (tam kilit × ±25 mm)', '32,9 mm', '—'],
+        ['Bump steer (±25 mm)', '0,227°', '0,0001°'], ['Yalpa merkezi (statik)', '43,4 mm', '43,4 mm'],
+        ['Coilover / yay', 'DNM RCP2S 190×51 / 550 lb/in', 'Aynı / 550 lb/in'], ['Hareket oranı / teker oranı', '0,297 / 8,5 N/mm', '0,341 / 11,2 N/mm'],
+        ['Sürüş frekansı (sandviç kabuk)', '2,17 Hz', '2,11 Hz'],
+        ['Alt salıncak SF (3g çukur / 1,2g viraj), kiriş hesabı', '1,92 / 3,05', '1,81 / 3,17'],
+        ['Yaylanma × direksiyon taraması (110 konum)', '0 çakışma; disk–rot en az 3,4 mm', '—'],
     ], [6, 5, 5])
-    b.sekil_ekle(S('rapor/sunum/on_kose.png'), 9, 'Ön sol köşe: salıncaklar, coilover, porya, göbek ve fren')
-    b.sekil_ekle(S('rapor/sekil_v2/kinematik.png'), 15.5, 'Teker hareketine göre kamber, toe ve yalpa merkezi (hesap)')
-    b.p('Göbek grubu CNC ile işlenir: porya ve kollu merkez 7075-T651, göbek flanşı 42CrMo4 +QT; rulman DAC35720033. Katı elemanlı '
-        'FEA’da en düşük güvenlik katsayısı 1,94 (arka göbek flanşı, rulman omzu, kötümser mesnet) bulunmuştur; diğer parçalarda SF 2,2–20 arasıdır.')
+    b.sekil_ekle(S('rapor/v12_mekanik/on_kose.png'), 12, 'Ön köşe: salıncaklar, coilover, CNC porya, 7" fren diski ve kremayer rotu')
+    b.sekil_ekle(F('v12_kinematik.png'), 15.5, 'Teker hareketine göre kamber ve yalpa merkezi (hesap)')
+    b.p('Göbek grubu CNC ile işlenir: porya ve kollu merkez 7075-T651, göbek flanşı ve ön disk taşıyıcı 42CrMo4 +QT (taşıyıcı DIN 6885 '
+        'kamalı); rulman DAC35720033. Ön porya (Rev G) katı elemanlı FEA’da 3g + 0,8g fren yükünde tepe gerilme 148,8 MPa, SF 3,38; rotil '
+        'çatallarında SF ≈ 4,6 bulunmuştur. Göbek saplamalarının kayma güvenliği 4,2’dir (hesap).')
+    b.p('Coilover alt bağlantısının pivota taşınmasıyla ön alt salıncak borusundaki eğilme %19 artmıştır; boru güvenlik katsayısı oransal '
+        'hesapla ≈ 1,92’dir. Bu parçanın katı elemanlı FEA’sı üretimden önce tamamlanacaktır.')
     b.h2('Direksiyon Sistemi (Steer-by-Wire)')
-    b.p('Kremayer iki kelepçeli ayakla taban borusuna bağlıdır. Kolon tek kardan mafsalla pinyona iner; simit çabuk sökme göbeğiyle '
+    b.p('Direksiyonda Kaz Technologies FSAE kremayeri, kısa (113,9 mm) porya kolu, iç uçta QA1 GMR4T, dış uçta SKF SIKAC 10 M rot başı '
+        'kullanılır. Kremayer iki kelepçeli ayakla taban borusuna bağlıdır. Kolon tek kardan mafsalla pinyona iner; simit çabuk sökme göbeğiyle '
         'takılır. Otonom modda kolon üzerindeki bir step motor, elektromanyetik kavrama üzerinden kolonu döndürür. Kavrama yalnız '
         'enerjiliyken kapalıdır: acil durdurma, güç kaybı, kart hatası veya sürücü müdahalesinde kavrama açılır ve direksiyon tamamen '
         'mekanik kalır. Kolondaki AS5048A mutlak enkoder açıyı ölçer; komut ile ölçüm arasında adım kaybı tespit edilirse kavrama açılır ve otonom durum biter.')
     b.tablo_ekle('Direksiyon parametreleri', ['Parametre', 'Değer', 'Kaynak'], [
-        ['Kremayer stroku', '±48 mm', 'CAD'], ['Teker açısı, tam kilit (iç / dış)', '29,5° / 25,7°', 'CAD kinematiği'],
-        ['Ackermann oranı [15, 16]', '%61 (cot δ_dış − cot δ_iç = 0,311; tam Ackermann 0,505)', 'Hesap'],
+        ['Kremayer stroku', '±40,3 mm kullanılabilir (82,55 mm toplam), 119,6 mm/tur', 'Katalog + CAD'], ['Teker açısı, tam kilit (iç / dış)', '20,8° / 19,9°', 'CAD kinematiği'],
+        ['Dönüş yarıçapı', '5,88 m', 'Hesap'], ['Ackermann oranı [15, 16]', '%21,9', 'Hesap; sürüşte değerlendirilecek'],
+        ['Kremayer kuvveti (yerinde / 0,5 g)', '96 N / 118 N; simitte ≈ 11,4 N', 'Hesap'],
         ['Simit', 'Ø320, çabuk sökme göbeği', 'Katalog'],
         ['Aktüatör', 'NEMA 23 step motor + elektromanyetik kavrama (enerjisiz açık)', 'Envanter + tedarik'],
         ['Geri besleme', 'AS5048A 14 bit (0,022°) kolon açısı', 'Envanter'],
         ['Kontrol', 'Kart #3: 50 Hz konum çevrimi, CAN 0x130/0x131', 'Cilt 2'],
         ['Hedef doğruluk / tepki', '±0,5° teker açısı; tam kilitten kilide ≤ 1,5 s', '[[Ürün seçiminden sonra ölçülecek]]'],
     ], [5, 7.5, 3.5])
-    b.p('Gerekli kolon torku, ön aks yükü ve lastik–zemin sürtünmesiyle duran araçta en yüksektir; step motor ve redüksiyon oranı '
-        'bu torkun en az iki katı tutma torkuyla seçilecek ve ilk montajda kolon torku el dinamometresiyle ölçülecektir (T-K3).')
-    b.sekil_yan([S('rapor/sunum/direksiyon_hatti.png'), S('rapor/sunum/kabin_ust.png')], 7.3, 'Direksiyon hattı: simit, kolon, kardan, kremayer (solda); kabin üstten (sağda)', yuk=5.2)
-    b.sekil_ekle(S('rapor/sekil_v2/direksiyon.png'), 15.5, 'Kremayer–teker açısı ve boşluk taraması (hesap)')
+    b.p('Gerekli kolon torku, ön aks yükü ve lastik–zemin sürtünmesiyle duran araçta en yüksektir. Hesapta yerinde çevirmede kremayer '
+        'kuvveti 96 N, simit çevresinde ≈ 11,4 N’dur (Ø320 simitte ≈ 1,8 N·m). Step motor ve redüksiyon oranı bu torkun en az iki katı '
+        'tutma torkuyla seçilecek ve ilk montajda kolon torku el dinamometresiyle ölçülecektir (T-K3).')
+    b.sekil_yan([S('rapor/v12_mekanik/direksiyon_hatti.png'), S('rapor/v12_mekanik/kabin_ust.png')], 7.3, 'Direksiyon hattı: simit, kolon, kardan, kremayer (solda); kabin üstten (sağda)', yuk=5.2)
+    b.sekil_ekle(F('v12_direksiyon.png'), 15.5, 'Kremayer konumu–teker açısı ve bump steer (hesap)')
     b.h2('Fren Sistemi (Brake-by-Wire)')
-    b.p('Fren iki devreli hidrolik disk frendir (4 × Ø160 mm). Sürücü pedalı 4:1 oranla birinci ana merkezi (MC1) rijit bir itme '
-        'çubuğuyla iter. Otonom modda fren kartı bir 12 V DC dişli motoru H-köprüyle sürer; motor bilyalı vidalı mille ikinci ana '
-        'merkezi (MC2) iter. İki ana merkezin ön ve arka çıkışları mekik valflerde birleşir: hangi kaynağın basıncı yüksekse o devreye '
+    b.p('Fren iki devreli hidrolik disk frendir: dört tekerde 7" (Ø177,8 × 4,76 mm) disk ve Wilwood PS-1 kaliper (1,12" piston), iki '
+        'Wilwood 260-14957 7/8" tandem ana merkez. Arka devrede ayarlı oransal valf (Wilwood 260-8419) arka tekerin önce kilitlenmesini '
+        'önler. Sürücü pedalı 5,5:1 oranla birinci ana merkezi (MC1) rijit bir itme çubuğuyla iter. Otonom modda fren kartı, burunda enine '
+        'yerleşik ve takımımızca tasarlanan bir fren ünitesini sürer: 57 mm 24 V fırçasız motor, HTD-3M kayışla (2:1) SFU1605 bilyalı vidayı '
+        'döndürür ve vida somunu ikinci ana merkezin (MC2) pistonunu iter. Bilyalı vida kendini tutmadığı için enerji kesilince ana merkez '
+        'yayı pistonu geri iter ve otonom fren kendiliğinden bırakır. İki ana merkezin ön ve arka çıkışları mekik valflerde birleşir: hangi kaynağın basıncı yüksekse o devreye '
         'geçer. Böylece otonom fren pedal hattını kesmez ve sürücü her an daha güçlü frenleyebilir. İki basınç sensörü kapalı çevrim '
         'kontrolü ve hata tespiti sağlar.')
     b.tablo_ekle('Fren tasarım değerleri (hesap)', ['Büyüklük', 'Değer'], [
-        ['Hedef yavaşlama / dinamik ön aks payı', '0,8 g / %59,4'], ['Toplam fren torku', '472,6 N·m (teker başı ön 140,3, arka 96,0 N·m)'],
-        ['Hat basıncı ön / arka', '52,5 / 36,0 bar'], ['Ana merkez itmesi / pedal kuvveti', '1039 N / 260 N'],
-        ['Otonom fren (0,3 g / 0,8 g)', '97 / 260 N pedal eşdeğeri'], ['Park freni (%20 eğim)', '115,9 N·m toplam'],
-        ['Simülasyon (MuJoCo)', '30 km/sa’ten duruş 1,01 s, ortalama 0,85 g'],
+        ['Hedef yavaşlama / ideal ön aks payı', '0,8 g / %60,2'], ['İlk kilitlenme (oransal valf 175 psi)', 'Ön aks, 0,88 g'],
+        ['Hat basıncı ön / arka (0,8 g)', '≈ 41 / ≈ 25 bar'], ['Pedal kuvveti (0,8 g / 0,3 g)', '292 N / 88 N (pedal oranı 5,5:1)'],
+        ['Ana merkez itmesi, otonom fren (0,8 g / 0,3 g)', '1605 N / 485 N'],
+        ['Otonom fren ünitesi kapasitesi', '1,45 kN sürekli, ≈ 4,3 kN tepe; ≈ 125 mm/s'],
+        ['Park freni (%20 eğim)', '125,4 N·m toplam; 8,1 bar, pedalda 57 N'],
     ], [7, 9])
-    b.sekil_ekle(S('elektrik/fren_v1.png'), 15.5, 'Fren sistemi şeması: pedal MC1, motorlu MC2, mekik valfler ve devreler')
+    b.p('0,8 g için gereken 1,61 kN itme, ünitenin sürekli değerinin üstünde, tepe değerinin altındadır. Sert frenleme kısa sürdüğü için '
+        'motor tepe tork bölgesinde çalışır; bu, tezgâh testinde (T-F3) basınç sensörüyle doğrulanacaktır. Ünitenin kabı, montaj ve parça '
+        'resimleri (VCN-v12-445, VCN-v12-440) hazırdır; parça ölçüleri satın alınan ürünler gelince teyit edilecektir.')
+    b.sekil_ekle(S('elektrik/fren_v1.png'), 15.5, 'Fren sistemi şeması: pedal MC1, motorlu MC2, mekik valfler ve devreler (oransal valf arka devrede)')
     b.h2('Aktarma Organları ve Throttle-by-Wire')
     b.p('Tahrik, redüksiyonu ve açık diferansiyeli tek gövdede birleştiren 48 V 1000 W fırçasız motordur (çıkış 450 d/dk, 7,5 kg). '
-        'Gövde iki 6 mm 6061 asma plakasıyla şasedeki kulaklara bağlanır. Her yanda iç ve dış kardan mafsal, kayar kovanlı ara mil ve '
-        'Ø28 kamalı göbek bağlantısı vardır; ±25 mm teker hareketinde en büyük mafsal açısı 5,38°, en büyük boy değişimi 1,48 mm’dir. '
+        'Gövde iki 6 mm 6061 asma plakasıyla şasedeki kulaklara bağlanır. Her yanda iki DIN 808 iğneli kardan mafsal (Ø20 delik, Ø42 × 82 mm), '
+        'kayar kamalı ara mil ve göbek flanşına kamalı dış saplama (M20×1,5 taçlı somun) vardır; mil parçaları 42CrMo4 +QT’dir. '
+        '±25 mm teker hareketinde en büyük mafsal açısı 4,46°, boy değişimi +0,69 / −1,23 mm’dir. '
         'Motor tepkisi altında (96 N·m tepe) şase kulaklarında en düşük SF 3,35’tir.')
     b.p('**Throttle-by-wire:** Gaz pedalı mekanik olarak motora bağlı değildir; pedaldaki Hall açı sensörü araç kartına (kart #1) girer. '
         'Kart, sürücü pedalı ile otonom bilgisayarın gaz komutunu birleştirir ve SEM-G4 sürücüsüne UART üzerinden 50 Hz dijital tork/hız '
         'komutu gönderir. Sürücü pedala bastığında veya freni kullandığında otonom komut yok sayılır. Analog pedal taklidi yoktur; bu '
         'nedenle pedal kablosu koptuğunda (bant dışı değer) gaz sıfırlanır.')
-    b.sekil_ekle(S('rapor/sekil_v2/aks.png'), 15.5, 'Yarım aks mafsal açısı ve boy değişimi, ±25 mm teker hareketi (hesap)')
+    b.sekil_ekle(S('rapor/tahrik_hat/tahrik_hat_1_izometrik.png'), 14, 'Arka tahrik hattı: motor + diferansiyel, kardanlar, kayar ara mil, göbek flanşı')
+    b.sekil_ekle(F('v12_aks.png'), 15.5, 'Yarım aks mafsal açısı ve boy değişimi, ±25 mm teker hareketi (hesap)')
     b.h2('Kabin, Sürücü ve Gösterge Paneli')
-    b.p('Koltuk sürücü kalıbından cam elyaf kabuk ve EPP köpükten yapılır; kemer FIA 8853-2016 sınıfı 5 noktalıdır ve kulaklar '
-        'şaseye kaynaklıdır. Kask ile çatı arasında 125,8 mm, kask ile en yakın boru arasında 131,2 mm boşluk vardır. Motor bölmesi '
+    b.p('Yerleşim yarış tipi bir koltuk modeliyle yapılmıştır; koltuk ürünü seçim aşamasındadır. Kemer FIA 8853-2016 sınıfı 5 noktalıdır; '
+        'kemer kulakları 6 mm levha ve 3 mm takviyeyle şaseye kaynaklıdır. Kask ile en yakın yapı (bölme sacı) arasında 94,3 mm, kabuk '
+        'arasında 102 mm, en yakın boru arasında 109,5 mm boşluk vardır (kural ≥ 50 mm). Motor bölmesi '
         '1 mm alüminyum bölme sacı ve seramik yünüyle kabinden ayrılır. 7" Nextion gösterge ekranı simidin üst açıklığından tamamen '
         'görünecek şekilde yerleştirilmiştir (göz ışını taramasıyla doğrulandı); otonom durum, hız, enerji ve hatalar bu ekranda gösterilir.')
-    b.sekil_yan([S('rapor/sunum/koltuk_kemer.png'), S('rapor/panel/surucu_gozunden.png')], 7.3, 'Koltuk ve 5 noktalı kemer (solda); sürücü gözünden gösterge (sağda)')
+    b.sekil_yan([S('rapor/v12_mekanik/kokpit.png'), S('rapor/panel/surucu_gozunden.png')], 7.3, 'Kokpit: koltuk, kemer ve direksiyon (solda); sürücü gözünden gösterge (sağda)')
     b.h2('Kütle ve Ağırlık Merkezi')
-    b.p('Toplam kütle 70 kg sürücüyle 219,4 kg, sürücüsüz 149,4 kg’dır. Dış kabuk (20 kg) ve kapılar (2 × 3,8 kg) henüz tasarlanmadığı '
-        'için tahmindir. Ön aks yükü %43,2, ağırlık merkezi zeminden 417 mm’dir. Otonom donanımın (Jetson, LiDAR, kamera, direk) '
-        'yaklaşık 4 kg’lık ek kütlesi ağırlık merkezini [[≈ 10 mm]] yükseltir; kabuk tasarımıyla birlikte tablo güncellenecektir.')
-    b.sekil_ekle(S('rapor/sekil_v2/kutle.png'), 14, 'Alt sistemlere göre kütle dağılımı (kg)')
+    b.p('Kütle tablosu, her kalemin CAD konumuyla hesaplanır. Karbon fiber kabuğun kütlesi modelin yüzey alanından (8,9 m²) iki laminat '
+        'senaryosuyla bulunmuştur: sandviç ≈ 30,5 kg, 3 mm monolitik ≈ 41,6 kg. Sandviç senaryoda toplam kütle 70 kg sürücüyle 237,9 kg, '
+        'sürücüsüz 167,9 kg’dır (monolitikte 249,0 / 179,0 kg; Shell kuralı sürücüsüz ≤ 225 kg). Ön aks yükü %43,0, ağırlık merkezi zeminden '
+        '433 mm’dir. Laminat kararı kabuk üreticisiyle birlikte verilecek; araç yürür şase aşamasında tartılacaktır.')
+    b.sekil_ekle(F('v12_kutle.png'), 14.5, 'Alt sistemlere göre kütle dağılımı, sandviç kabuk senaryosu (kg)')
     b.h2('Malzeme Listesi (Özet)')
     b.tablo_ekle('Başlıca parçalar, malzemeleri ve imalat yöntemleri', ['Parça', 'Ad.', 'Malzeme', 'İmalat'], [
         ['Şase boruları', '105', 'EN AW-6061-T6 dikişsiz boru Ø30×2', 'CNC boru lazeri / balık ağzı + TIG'],
         ['Kulak ve braketler', '37', 'EN AW-6061-T651 levha 5–10 mm', 'Lazer kesim + TIG'],
         ['Taban ve bölme sacı', '4', 'EN AW-5754-H22 1 mm', 'Abkant, perçin; bölme arkasında seramik yünü'],
-        ['Salıncaklar', '8', 'E355+N dikişsiz çelik boru Ø25×2,5 / Ø20×2', 'Fikstürde kaynak'],
+        ['Salıncaklar', '8', 'E355+N dikişsiz çelik boru Ø25×3,5 (ön alt) / Ø25×2,5 / Ø20×2', 'Fikstürde kaynak'],
         ['Porya / kollu merkez', '4 / 4', 'EN AW-7075-T651', '5 eksen / 3 eksen CNC'],
-        ['Göbek flanşı, aks milleri', '4 / 2 set', '42CrMo4 +QT', 'Torna, freze, kama'],
-        ['Fren diski', '4', 'X30Cr13 paslanmaz, Ø160 × ≥ 3 mm', 'Hazır / lazer + taşlama'],
-        ['Coilover', '4', 'DNM Burner RCP2S', 'Hazır ürün'],
-        ['Kremayer, kardan, simit', '1 set', 'Hazır ürün', '—'],
-        ['Koltuk kabuğu', '1', 'Cam elyaf / epoksi + EPP köpük', 'Kalıpta el yatırması'],
+        ['Göbek flanşı, ön disk taşıyıcı, aks milleri', '4 / 2 / 2 set', '42CrMo4 +QT', 'Torna, freze, kama (DIN 6885)'],
+        ['Kardan mafsalı', '4', 'DIN 808 iğneli, 20/42/82', 'Hazır ürün'],
+        ['Fren diski', '4', 'Çelik, 7" (Ø177,8 × 4,76 mm)', 'Hazır ürün'],
+        ['Otonom fren ünitesi kabı', '1 set', 'EN AW-6061-T651 10 mm, 5754 3 mm, 7075 itme bloğu', 'Lazer, büküm, torna/freze'],
+        ['Coilover', '4', 'DNM RCP2S 190×51, 550 lb/in yay', 'Hazır ürün'],
+        ['Kremayer, direksiyon kardanı, simit', '1 set', 'Kaz FSAE kremayeri + hazır ürünler', '—'],
+        ['Koltuk', '1', '[[Ürün seçimi sürüyor]]', 'Hazır ürün'],
+        ['Dış kabuk', '1 set', 'Karbon fiber (sandviç / monolitik), PC camlar', 'Kalıpta laminasyon (Konya)'],
         ['Akü tepsisi / kutusu', '1 / 1', 'S235 çelik sac 1,5 mm / saydam PC 3 mm', 'Bükme / ısıl şekillendirme'],
         ['Motor asma plakası', '2', 'EN AW-6061-T651 6 mm', 'Lazer / su jeti'],
-        ['Sensör direği', '1', '[[6061-T6 boru + levha]]', '[[Kabuk tasarımıyla kesinleşecek]]'],
+        ['Sensör tacı', '1', '[[6061-T6 boru + levha]]', '[[Kabuk bağlantısıyla kesinleşecek]]'],
     ], [4, 1.3, 5.7, 5], size=9)
     b.h2('Elektronik Mimari ve Fiziksel Arayüzler')
     b.p('Elektronik mimari Bölüm 6’da ayrıntılandırılmıştır. Mekanik açıdan elektronik bileşenler üç bölgede toplanır: (1) arka bölme '
@@ -250,13 +286,13 @@ def yaz(b):
         'sinyal ve CAN hatları sol taraftan geçer.')
     b.tablo_ekle('Alt sistemler arası fiziksel arayüzler', ['Arayüz', 'Taraflar', 'Fiziksel bağlantı'], [
         ['Motor–şase', 'Motor gövdesi ↔ P2 kulakları', 'İki 6 mm asma plakası, M8 10.9 (25 N·m), uç kelepçesi'],
-        ['Aks–göbek', 'Diferansiyel çıkışı ↔ arka göbek', 'Kardanlı yarım aks, kayar kovan, Ø28 kamalı göbek, taçlı somun'],
+        ['Aks–göbek', 'Diferansiyel çıkışı ↔ arka göbek', 'DIN 808 kardanlı yarım aks, kayar kamalı ara mil, kamalı dış saplama, M20×1,5 taçlı somun'],
         ['Step motor–kolon', 'Direksiyon kartı ↔ kolon', 'Kolona kelepçeli braket, elektromanyetik kavrama, kolon enkoderi'],
-        ['Fren motoru–MC2', 'Fren kartı ↔ hidrolik', 'Pedal kutusu braketi, bilyalı vidalı mil, mekik valf bloğu'],
+        ['Fren ünitesi–MC2', 'Fren kartı ↔ hidrolik', 'Enine fren ünitesi (VCN-v12-445) burun taban plakasında (VCN-v12-440), B001/B019 borularına kelepçeli; mekik valf + oransal valf'],
         ['Akü–şase', 'Paket ↔ arka bölme', '1,5 mm çelik tepsi, şase borularına cıvatalı, saydam PC kapak'],
         ['Elektronik kutusu', 'SEM-G4, K1/F1 ↔ bölme sacı', 'Bölme sacının arkasında cıvatalı kutular, titreşim pulları'],
         ['Jetson', 'ICS ↔ arka bölme', 'Titreşim izolatörlü alüminyum plaka, hava akışı yönünde'],
-        ['Sensör direği', 'LiDAR + kamera ↔ çatı halkası', '[[Ø30 borulara kelepçeli direk; LiDAR tepede, kamera önde]]'],
+        ['Sensör tacı', 'LiDAR + kamera ↔ kabin üstü', '[[Çatı borularına bağlı taç; LiDAR tepede, ZED 2i önde; kabuk bağlantısıyla kesinleşecek]]'],
         ['Kablo geçişleri', 'Demet ↔ şase/sac', 'Lastik gromet, 150 mm’de bir kablo bağı, ayrı 48 V / sinyal güzergâhı'],
     ], [3.3, 4.7, 8], size=9)
 
@@ -264,7 +300,7 @@ def yaz(b):
     b.h1('Donanım Mimarisi')
     b.p('Donanım üç katmandan oluşur: güç (akü, koruma, dağıtım), araç kontrolü (SEM-G4 ve üç STM32 kartı, CAN omurgası) ve otonom '
         'sistem (Jetson AGX Orin ve sensörler). Enerji akışı: akü → paket içi BMS → ana sigorta F1 → kontaktör K1 → akım/enerji ölçer → '
-        '(a) SEM-G4 ve motor, (b) 48→12 V DC-DC ve bütün yardımcı sistemler. K1 açıldığında bütün araç elektriği enerjisiz kalır.')
+        '(a) SEM-G4 ve motor, (b) 48→12 V ve 48→24 V (fren ünitesi) DC-DC dönüştürücüler ve bütün yardımcı sistemler. K1 açıldığında bütün araç elektriği enerjisiz kalır.')
     b.sekil_ekle(S('elektrik/mimari_v1.png'), 14.5, 'Güç ve kontrol mimarisi (v1)')
     b.h2('Güç Dağıtımı')
     b.tablo_ekle('Güç bütçesi (otonom modda)', ['Tüketici', 'Gerilim', 'Sürekli (W)', 'Tepe (W)', 'Not'], [
@@ -272,13 +308,13 @@ def yaz(b):
         ['ZED 2i', '5 V (USB)', '2', '2', 'Jetson USB üzerinden'], ['GNSS + IMU', '5 V', '1', '1', ''],
         ['Ağ anahtarı', '12 V', '3', '5', 'LiDAR + telemetri'], ['Nextion 7"', '5 V', '2', '2', ''],
         ['STM32 kartları (3)', '12→3,3 V', '1,5', '2', 'Kart başı ≈ 0,5 W'], ['Step sürücü + kavrama', '12 V', '8', '25', 'Tutma akımı azaltılmış'],
-        ['Fren motoru', '12 V', '1', '90', 'Yalnız fren anında'], ['SEM-G4 lojik, BMS, K1 bobini', '48 V', '4', '5', ''],
+        ['Fren ünitesi (57BLDC + sürücü)', '24 V', '2', '200', 'Yalnız fren anında; tepe kısa süreli'], ['SEM-G4 lojik, BMS, K1 bobini', '48 V', '4', '5', ''],
         ['Turuncu otonom lambası', '12 V', '0', '6', 'Yalnız otonom durumda'],
-        ['**Toplam**', '', '**≈ 63**', '**≈ 213**', 'DC-DC %92 verimle girişte ≈ 68 W'],
+        ['**Toplam**', '', '**≈ 64**', '**≈ 323**', 'DC-DC’ler %92 verimle girişte ≈ 70 W'],
     ], [4.5, 2.2, 2.2, 2, 5.1], size=9)
     b.tablo_ekle('Sigorta tablosu', ['Kod', 'Devre', 'Değer', 'Tip / not'], [
         ['F1', 'Ana 48 V', '40 A', 'DC ≥ 80 V, ANL/MEGA; akü + kutbuna ≤ 300 mm'], ['F2', 'DC-DC girişi', '5 A', 'DC 80 V bıçak'],
-        ['F3', 'Jetson', '7,5 A', '12 V bıçak'], ['F4', 'LiDAR + ağ anahtarı', '3 A', '12 V bıçak'], ['F5', 'Fren motoru', '10 A', '12 V bıçak'],
+        ['F3', 'Jetson', '7,5 A', '12 V bıçak'], ['F4', 'LiDAR + ağ anahtarı', '3 A', '12 V bıçak'], ['F5', 'Fren ünitesi (24 V)', '[[15 A]]', '24 V bıçak; sürücü kataloğuyla teyit'],
         ['F6', 'Step sürücü', '5 A', '12 V bıçak'], ['F7', 'Araç kartı + Nextion', '2 A', '12 V bıçak'], ['F8', 'K1 bobin zinciri', '1 A', 'DC 80 V'],
     ], [1.5, 4.5, 2, 8], size=9)
     b.h2('Batarya ve Batarya Yönetim Sistemi')
@@ -311,7 +347,7 @@ def yaz(b):
         'Jetson USB-CAN arayüzü ve direksiyon kartı). Her kart, CAN’den hedef mesajı 100 ms gelmezse kendi aktüatörünü güvenli duruma alır.')
     b.tablo_ekle('Kontrol kartları', ['Kart', 'Girişler', 'Çıkışlar', 'Haberleşme'], [
         ['#1 Araç (gaz)', 'Gaz pedal sensörü, sürücü müdahale düzenekleri, mod butonları, kontak', 'SEM-G4 izin (ESTOP_IN), korna, otonom durum', 'UART-SEM-G4, UART-Nextion, CAN'],
-        ['#2 Fren', 'Fren pedal sensörü, 2 basınç sensörü (0–100 bar), motor akımı, sınır anahtarı', 'H-köprü PWM (fren motoru), stop lambası', 'CAN'],
+        ['#2 Fren', 'Fren pedal sensörü, 2 basınç sensörü (0–100 bar), motor akımı, sınır anahtarı', 'BLDC sürücüsüne hız/yön ve etkinleştirme (fren ünitesi), stop lambası', 'CAN'],
         ['#3 Direksiyon', 'AS5048A kolon enkoderi, kremayer konumu (yedek pot)', 'STEP/DIR/EN, kavrama rölesi', 'CAN'],
     ], [2.6, 5.6, 4.6, 3.2], size=9)
     b.tablo_ekle('CAN mesaj sözlüğü (taslak)', ['ID', 'Mesaj', 'Yön', 'Hız', 'İçerik'], [
@@ -340,7 +376,7 @@ def yaz(b):
         ['Ultrasonik × 6', 'JSN-SR04T', 'Kart #1, 10 Hz', '/ultrasonic/*', 'Park ve yakın alan'],
         ['Fren basıncı × 2', '0–100 bar', 'Kart #2, 50 Hz', '/brake_state', 'Otonom fren kapalı çevrimi'],
     ], [2.6, 3, 2.9, 3, 4.5], size=9)
-    b.p('LiDAR ve kamera, çatı halkasına bağlanan alüminyum bir direk üzerinde birlikte durur; LiDAR tepede, kamera onun önünde ve '
+    b.p('LiDAR ve kamera, kabin üstündeki sensör tacında birlikte durur; LiDAR tepede, kamera onun önünde ve '
         'altındadır. Kamera iç parametreleri fabrika kalibrasyonundan alınır [20, 21]; LiDAR–kamera dış kalibrasyonu dama tahtası hedefle, '
         'LiDAR–IMU kalibrasyonu sürüş verisiyle yapılır. Sensör görüş alanları Şekil 6.4’te gösterilmiştir.')
     b.sekil_ekle(F('fov.png'), 14, 'Sensör görüş alanları (üstten)')
@@ -360,7 +396,7 @@ def yaz(b):
         ['W05', 'SEM-G4 → motor', '3 faz U/V/W', '3 × 4 mm²', '0,65', '—'], ['W06', 'SEM-G4 → motor', 'Hall + NTC', '6 × 0,25 mm² ekranlı', '0,65', '—'],
         ['W07', 'Ölçer → DC-DC', '48 V yardımcı', '1 mm²', '0,94', 'F2 5 A'], ['W08', 'DC-DC → Jetson', '12 V bilgisayar', '1,5 mm²', '0,48', 'F3 7,5 A'],
         ['W09', 'DC-DC → çatı', '12 V LiDAR', '0,75 mm²', '2,45', 'F4 3 A'], ['W10', 'Jetson → çatı', 'Ethernet + USB 3', 'Cat6 + USB3', '2,35', '—'],
-        ['W11', 'DC-DC → fren kartı', '12 V fren motoru', '1,5 mm²', '2,79', 'F5 10 A'], ['W13', 'DC-DC → direksiyon kartı', '12 V step', '1 mm²', '2,32', 'F6 5 A'],
+        ['W11', 'DC-DC 24 V → fren ünitesi', '24 V BLDC sürücü', '2,5 mm²', '2,79', 'F5'], ['W13', 'DC-DC → direksiyon kartı', '12 V step', '1 mm²', '2,32', 'F6 5 A'],
         ['W15', 'DC-DC → araç kartı', '12 V kontrol + ekran', '0,75 mm²', '1,95', 'F7 2 A'], ['W16', 'Araç kartı → SEM-G4', 'UART + ESTOP_IN', '4 × 0,25 mm² ekranlı', '2,15', '—'],
         ['W18–W20', 'Jetson → #1 → #2 → #3', 'CAN omurgası', '2 × 0,25 mm² bükümlü + ekran', '4,32', '—'],
         ['W22–W23', 'İç / dış acil stop → K1', 'Bobin zinciri (NC seri)', '2 × 0,75 mm²', '3,32', 'F8 1 A'],
@@ -439,7 +475,7 @@ def yaz(b):
         'kullanılır. Boyuna kontrol PID + ileri besleme ile hız profilini izler; gerekli yavaşlama 0,15 g’yi aşarsa fren basıncı '
         'hedefi üretilir. Jetson 20 Hz’de gaz, fren basıncı ve direksiyon açısı hedefini CAN’e yazar. Kartlar 50 Hz’de kapalı çevrim '
         'kontrol yapar: fren basıncı PI, direksiyon konum P + hız sınırlı; gaz SEM-G4’ün akım çevrimine iletilir. Komutlar fiziksel '
-        'sınırlarla kırpılır (açı ±29,5°, açı değişim hızı, basınç ≤ 60 bar).')
+        'sınırlarla kırpılır (açı ±20,8°, açı değişim hızı, basınç ≤ 60 bar).')
     b.h2('Görevlerin Gerçekleştirilmesi')
     b.tablo_ekle('Görev–sensör–algoritma matrisi', ['Görev', 'Birincil sensör', 'Algoritma', 'Kontrol çıkışı'], [
         ['Şerit takibi', 'ZED 2i + harita', 'Şerit segmentasyonu + EKF + Pure Pursuit/MPC', 'Direksiyon açısı'],
@@ -471,21 +507,23 @@ def yaz(b):
     b.h2('Simülasyon')
     b.p('Aracın CAD montajından MuJoCo ve ROS 2 (URDF, RViz) modelleri üretilmiştir: dört köşe süspansiyon, Ackermann direksiyon, '
         'diferansiyel ve dört disk fren modele dahildir [17]. Model; statik oturma (ön aks %42,8), hızlanma (ilk saniye 1,03 m/s²), 20 km/sa’te '
-        'dönüş (yarıçap 10,15 m, yalpa 1,12°) ve 30 km/sa’ten frenleme (1,01 s, 0,85 g) senaryolarında çalıştırılmıştır. Yazılım ekibi '
+        'dönüş (yarıçap 10,15 m, yalpa 1,12°) ve 30 km/sa’ten frenleme (1,01 s, 0,85 g) senaryolarında çalıştırılmıştır; bu sonuçlar v3.1 '
+        'parametreleriyledir, model V12 kütle, iz ve fren değerleriyle güncellenecektir. Yazılım ekibi '
         'bu modeli kendi simülasyon ortamına aktarmış, algılama-planlama-kontrol döngüsünü bu ortamda sınamaktadır. '
         '[[Yazılım ekibinin simülasyon ortamı, senaryoları ve sonuçları (tur süresi, şerit sapması, görev başarı oranı) buraya eklenecek.]]')
 
     # 8 ------------------------------------------------------------------
     b.h1('Özgün Bileşenler')
-    b.p('Vaccino v3.1’in hazır bir platforma dayanmayan, tasarımı takımımıza ait bileşenleri ve standart çözümlerle karşılaştırması aşağıdadır.')
+    b.p('Vaccino V12’nin hazır bir platforma dayanmayan, tasarımı takımımıza ait bileşenleri ve standart çözümlerle karşılaştırması aşağıdadır.')
     b.tablo_ekle('Özgün bileşenler ve karşılaştırma', ['Bileşen', 'Standart yaklaşım', 'Vaccino çözümü', 'Kazanım'], [
         ['Şase ve süspansiyon', 'Hazır araç veya kart (go-kart) şasesi', 'Alüminyum uzay kafes, dört köşe çift salıncak; FEM, kinematik, çakışma doğrulaması', 'Hafiflik, sensör ve kabin yerleşimi üzerinde tam kontrol'],
         ['Motor sürücü SEM-G4', 'Ticari kontrolcü (ör. Curtis)', '48 V / 1 kW FOC, donanım korumaları, enerji kaydı', 'Kod ve veri bizde; bekçi zamanlayıcıyla güvenlik'],
-        ['Brake-by-wire', 'Pedalı iten lineer aktüatör', 'Motorlu ikinci ana merkez + mekik valf, basınç geri beslemesi', 'Pedal hattı serbest; sürücü her zaman öncelikli'],
+        ['Brake-by-wire', 'Pedalı iten lineer aktüatör', 'Takım tasarımı fren ünitesi (BLDC + kayış + bilyalı vida) ile ikinci ana merkez, mekik valf, basınç geri beslemesi', 'Pedal hattı serbest; ≈125 mm/s; sürücü her zaman öncelikli'],
         ['Steer-by-wire', 'Kremayere bağlı motor', 'Kolonda kavramalı step motor + mutlak enkoder', 'Kavrama açılınca tam mekanik direksiyon'],
         ['Throttle-by-wire', 'Pedal potansiyometresini taklit eden devre', 'Dijital tork komutu (UART), müdahale önceliği', 'Analog hata yok; kopuk kablo = sıfır gaz'],
         ['Kontrol kartları + CAN', 'Tek mikrodenetleyici', 'Görev ayrımlı 3 STM32 + CAN sözlüğü', 'Hata yalıtımı, zaman aşımı güvenliği'],
-        ['Göbek grubu', 'Hazır göbek', 'CNC 7075/42CrMo4, FEA ile boyutlandırma', 'Hafif, yarış lastiğine uygun'],
+        ['Göbek grubu', 'Hazır göbek', 'CNC 7075/42CrMo4, FEA ile boyutlandırma (porya SF 3,38)', 'Hafif, yarış lastiğine uygun'],
+        ['Tasarım doğrulama zinciri', 'Elle kontrol', 'Her değişiklikte 597 parçada çakışma, boşta parça ve şartname ölçümü', 'Hata üretimden önce bulunur'],
         ['Sürücü arayüzü', 'Ayrı göstergeler', 'Takım tasarımı 7" Nextion sayfaları', 'Otonom durum ve hatalar sürücüye anında görünür'],
         ['Simülasyon modeli', 'Genel araç modeli', 'CAD’den üretilen MuJoCo/URDF modeli', 'Yazılım araç hazır olmadan sınanır'],
     ], [2.8, 3.4, 5.4, 4.4], size=9)
@@ -498,7 +536,7 @@ def yaz(b):
     b.p('Üç by-wire işlevinin ortak ilkesi, otonom aktüatörün sürücünün mekanik hattına **paralel** bağlanmasıdır: fren için mekik valf, '
         'direksiyon için kavrama, gaz için araç kartındaki öncelik mantığı. Bu sayede bir otonom bileşen arızalandığında araç sıradan, '
         'tamamen mekanik bir araca dönüşür; arıza durumunun güvenli olması ekstra bir donanıma bağlı değildir.')
-    b.sekil_ekle(S('elektrik/gorsel/fren_modulu.png'), 12, 'Fren modülü: pedal ana merkezi, motorlu ikinci ana merkez ve hatlar')
+    b.sekil_ekle(S('rapor/v12_mekanik/burun_mc2_kremayer.png'), 13, 'Fren modülü: pedal kutusu ve MC1, enine yerleşik otonom fren ünitesi (MC2), hatlar')
     b.h2('Sürücü Arayüzü')
     b.sekil_yan([S('elektrik/nextion/nextion_1_surus.png'), S('elektrik/nextion/nextion_4_otonom.png')], 7.3, 'Nextion sayfaları: sürüş (solda) ve otonom durum (sağda), örnek veri')
 
@@ -511,7 +549,7 @@ def yaz(b):
     b.p('K1, normalde açık bir DC kontaktördür. Bobini; ana anahtar, iç acil durdurma, dış acil durdurma, UMS alıcısı ve BMS izin '
         'kontaklarından seri geçer. Herhangi bir kontak açıldığında veya tel koptuğunda bobin enerjisiz kalır ve K1 açılır; DC-DC de '
         'K1 sonrasında olduğu için bütün yardımcı sistemler, bilgisayar ve aktüatörler enerjisiz kalır. Bu durumda kavrama açılır '
-        '(direksiyon mekanik), fren motoru durur (pedal hattı mekanik) ve araç sürücü tarafından güvenle durdurulur.')
+        '(direksiyon mekanik), fren ünitesi bırakır (pedal hattı mekanik) ve araç sürücü tarafından güvenle durdurulur.')
     b.tablo_ekle('Donanımsal güvenlik elemanları', ['Eleman', 'Konum', 'Devreye girme', 'Etki'], [
         ['Ana sigorta F1 (40 A)', 'Akü + kutbu, ≤ 300 mm', 'Kısa devre / aşırı akım', 'Ana hattı kalıcı keser'],
         ['Kontaktör K1 (NO)', 'Sigorta sonrası', 'Bobin zinciri açılınca', 'Bütün araç elektriği kesilir'],
@@ -537,8 +575,8 @@ def yaz(b):
     ], [4, 4.2, 3, 4.8], size=9)
     b.h2('Mekanik ve Operasyonel Güvenlik')
     b.madde([
-        'Devrilme koruması: ön ve ana halka, 700 N yükte en düşük SF 1,29; kask ile borular arasında ≥ 125 mm boşluk.',
-        'Sürücü: FIA 8853-2016 5 noktalı kemer, kaynaklı kemer kulakları, motor bölmesinde alüminyum + seramik yünü yangın bariyeri.',
+        'Devrilme koruması: ön ve ana halka, 700 N yükte en düşük SF 1,70; kask ile en yakın yapı arasında 94,3 mm boşluk (kural ≥ 50 mm).',
+        'Sürücü: FIA 8853-2016 5 noktalı kemer, 6 mm + 3 mm takviyeli kaynaklı kemer kulakları, motor bölmesinde alüminyum + seramik yünü yangın bariyeri.',
         'Akü: LFP kimyası, çelik tepsi, saydam kutu, BMS sıcaklık kesmesi.',
         'Testler: her sürüşten önce kontrol listesi (acil durdurmalar, fren basıncı, kavrama, sensör sağlığı); ilk otonom denemeler kapalı alanda, 10 km/sa sınırıyla ve dışarıda bir gözlemciyle yapılır.',
     ])
@@ -550,23 +588,26 @@ def yaz(b):
         'ölçüm değerleriyle bu bölüme işlenecektir. Hesap sonuçları fiziksel test sonucu olarak sunulmamıştır.')
     b.h2('Tamamlanan Tasarım Doğrulamaları (Hesap ve Simülasyon)')
     b.tablo_ekle('Tamamlanan doğrulamalar', ['Doğrulama', 'Yöntem', 'Sonuç', 'Neden yapıldı'], [
-        ['Şase dayanımı', 'Kiriş elemanlı FEM, 7 yük durumu', 'En düşük SF 1,26 (3g çukur), 1,29 (700 N)', 'Devrilme ve darbe güvenliği'],
-        ['Göbek ve porya', 'Katı elemanlı FEA', 'En düşük SF 1,94', 'Yarış yüklerinde teker kopmaması'],
-        ['Süspansiyon kinematiği', 'Hardpoint tabanlı çözücü', 'Bump steer 0,0006°, yalpa merkezi 49 mm', 'Sensör kararlılığı ve sürüş'],
-        ['Direksiyon boşlukları', 'Kilit × yaylanma ızgarası', 'En küçük boşluk 32,9 mm', 'Teker–salıncak teması olmaması'],
-        ['Montaj çakışması', '303 parça hacim kontrolü', 'Çakışma yok', 'Üretimde montaj hatasını önlemek'],
-        ['Sürüş dinamiği', 'MuJoCo', 'Fren 30→0 km/sa 1,01 s (0,85 g); dönüş 10,15 m', 'Fren ve kontrol parametreleri'],
+        ['Şase dayanımı', 'Kiriş elemanlı FEM, 12 yük durumu', 'En düşük SF 1,31 (3g çukur), 1,70 (700 N); burulma 706 N·m/°', 'Devrilme ve darbe güvenliği'],
+        ['Göbek ve porya', 'Katı elemanlı FEA + el hesabı', 'Porya SF 3,38; saplama kayma 4,2', 'Yarış yüklerinde teker kopmaması'],
+        ['Süspansiyon kinematiği', 'Hardpoint tabanlı çözücü', 'Bump steer ön 0,227°, yalpa merkezi 43 mm, sürüş frekansı ≈ 2,1 Hz', 'Sensör kararlılığı ve sürüş'],
+        ['Mafsal açıları', 'Bütün rotil ve rot başları, tüm konumlar', 'Hepsi ürün sınırı içinde', 'Mafsal kilitlenmesi olmaması'],
+        ['Direksiyon boşlukları', 'Kilit × yaylanma taraması, 110 konum', '0 çakışma; disk–rot en az 3,4 mm', 'Teker–salıncak teması olmaması'],
+        ['Montaj çakışması', '597 parça yüzey ağı + B-rep doğrulama', 'Tek bilinen çakışma (kemer kulağı, 192 mm³; koltukla çözülecek); boşta parça yok', 'Üretimde montaj hatasını önlemek'],
+        ['Şartname geometrisi', 'Modelden otomatik ölçüm', 'Boyut, iz, yerden yükseklik, kask boşluğu, kapı, bagaj, teker açıklığı: hepsi geçti', 'Teknik kontrolde sürpriz olmaması'],
+        ['Sürüş dinamiği', 'MuJoCo (v3.1 parametreleri)', 'Fren 30→0 km/sa 1,01 s (0,85 g); dönüş 10,15 m', 'Fren ve kontrol parametreleri'],
         ['SEM-G4', 'SPICE, birim testleri, sanal sürüş', '20/22, 612/612, 41/41; MOSFET ≤ 34 °C', 'Sürücü korumalarının doğruluğu'],
         ['Ekran görünürlüğü', 'Göz ışını taraması', 'Aktif alanın %100’ü görünür', 'Otonom durum uyarısının okunması'],
     ], [3, 3.8, 5, 4.2], size=9)
     b.h2('Planlanan Donanım Testleri')
     b.tablo_ekle('Donanım test planı', ['Kod', 'Test', 'Yöntem', 'Başarı ölçütü'], [
         ['T-S1', 'Şase boyut kontrolü', 'Fikstürde 8 hardpoint ölçümü', '±1 mm (kulaklar ±0,5 mm)'],
-        ['T-S2', 'Şase burulma rijitliği', 'Arka sabit, öne 500 N·m, komparatör', '≥ 472 N·m/° (hesabın %80’i)'],
+        ['T-S2', 'Şase burulma rijitliği', 'Arka sabit, öne 500 N·m, komparatör', '≥ 565 N·m/° (hesabın %80’i)'],
         ['T-S3', 'Devrilme yükü', 'Halkalara 700 N', 'Kalıcı sehim yok'],
         ['T-K1', 'Süspansiyon kinematiği', 'Coilover sökülü ±25 mm, kamber/toe ölçümü', 'Hesap ±0,2°'],
         ['T-K3', 'Direksiyon kolon torku', 'Duran araçta el dinamometresi', 'Step motor seçimi için ölçüm'],
-        ['T-F1', 'Fren hat basıncı', '260 N pedal, manometre', 'Ön ≥ 52 bar'],
+        ['T-F1', 'Fren hat basıncı', '292 N pedal, manometre', 'Ön ≥ 40 bar; oransal valf ayarı'],
+        ['T-F3', 'Otonom fren ünitesi (tezgâh)', 'Basınç sensörüyle 0–50 bar, 10 mm yol süresi, enerji kesme', '≤ 0,25 s; enerji kesilince fren bırakır'],
         ['T-F2', 'Otonom fren', 'Hedef basınç adımları', '±2 bar, < 300 ms'],
         ['T-D1…D4', 'SEM-G4 devreye alma', 'Akım sınırlı kaynak, teker havada, korumalar, verim', 'Raylar ±%3, verim ≥ %97'],
         ['T-P1', 'Acil durdurma zinciri', 'Her kontağı ayrı açma, tel çıkarma, UMS', 'K1 < 100 ms açılır'],
@@ -600,9 +641,10 @@ def yaz(b):
     ], [4.5, 6, 5.5])
     b.h2('Test Sonuçlarına Göre İyileştirmeler')
     b.p('[[Fiziksel testler tamamlandıkça ölçülen değerler, hesapla farklar ve yapılan iyileştirmeler buraya eklenecek.]] '
-        'Şimdiden belirlenen iyileştirme alanları: (1) 3g çukur durumunda SF 1,26 olan kaynak düğümleri ilk sürüşte uzama ölçerle '
-        'izlenecek; (2) motorun diferansiyelle birlikte süzülmede dönmesinin kaybı ölçülecek; (3) step motor ve fren motoru ürün seçimleri '
-        'ölçülen kolon torku ve tepki sürelerine göre kesinleşecek.')
+        'Şimdiden belirlenen iyileştirme alanları: (1) 3g çukur durumunda SF 1,31 olan kaynak düğümleri ilk sürüşte uzama ölçerle '
+        'izlenecek; (2) motorun diferansiyelle birlikte süzülmede dönmesinin kaybı ölçülecek; (3) step motor seçimi ölçülen kolon torkuna, '
+        'fren ünitesinin parça ölçüleri gelen ürünlere göre kesinleşecek; (4) ön alt salıncağın (coilover bağlantısı yenilendi) katı '
+        'elemanlı FEA’sı üretimden önce tamamlanacak; (5) Ackermann oranı (%21,9) ilk sürüşte lastik aşınması ve dönüş davranışıyla değerlendirilecek.')
 
     # 11 -----------------------------------------------------------------
     b.h1('Referanslar')

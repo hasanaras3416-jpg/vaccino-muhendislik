@@ -42,7 +42,12 @@ GORUNUS = {  # ad: (kamera, hedef, odak mm)
     "burun_mc2_kremayer": ((-700, 1100, 1300), (180, 60, 0), 35),
     "on_kose": ((-500, 650, 1750), (480, 120, 430), 35),
     "arka_kose": ((3700, 900, 1650), (2400, 120, 420), 35),
+    "kabin_ust": ((1650, 4200, 900), (1450, 250, 0), 45),        # KTR: kabin üstten
+    "kokpit": ((900, 1500, 1500), (1700, 350, 0), 32),           # KTR: koltuk, kemer, direksiyon
+    "direksiyon_hatti": ((350, 1000, 1100), (750, 250, 0), 32),  # KTR: simit, kolon, kremayer
 }
+import os
+if os.environ.get("SADECE"): GORUNUS = {k: v for k, v in GORUNUS.items() if k in os.environ["SADECE"].split(",")}
 for ad, (p, t, f) in GORUNUS.items():
     kam.lens = f; ko.location = B(p)
     yon = B(t) - B(p); ko.rotation_euler = yon.to_track_quat("-Z", "Y").to_euler()
