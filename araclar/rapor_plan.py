@@ -7,19 +7,23 @@ from rapor_ortak import *
 import rapor_plan_sekil as SK
 
 R = ROOT
-V9, V8 = R / "tasarim/gt3d/render/v9", R / "tasarim/gt3d/render/v8"
+V9, V8 = R / "tasarim/gt3d/render/v10", R / "tasarim/gt3d/render/v8"   # Rev B: kabuk görselleri son tasarım (v10)
 PS = R / "rapor/plan/sekil"
 SU, S2, OU, EL = R / "rapor/sunum", R / "rapor/sekil_v2", R / "out", R / "elektrik"
-FO = R / "rapor/plan/foto"          # en son STEP (v8 mekanik) render'ları: araclar/mekanik_render.py
+FO = R / "rapor/plan/foto"          # Rev A (v8) render'ları; Rev B'de yalnız web sitesi ekran görüntüleri buradan
+MK = R / "rapor/v12_mekanik"        # Rev B: V12 renkli kabuksuz render'lar (araclar/v12_mekanik_render.py)
+RS = R / "robotaksi/sekil"          # Rev B: V12 hesap şekilleri (robotaksi/sekil_v12.py)
+V12G = R / "export/vaccino_v12/goruntu"
 CZ = R / "rapor/plan/cizim"         # en son STEP'ten teknik resimler: araclar/teknik_resim_v8.py
 
 META = dict(baslik="Sezon Planlama Raporu 2026–2027",
             alt="Vaccino · Shell Eco-marathon 2027 (Urban Concept, ADC + Mileage) ve TEKNOFEST Robotaksi 2027 — "
                 "bütün departmanların hedefleri, hesapları, takvimi, malzeme listeleri, test ve risk planı",
-            no="VCN-PLN-001", rev="A", tarih="7 Aralık 2026")
+            no="VCN-PLN-001", rev="B", tarih="22 Aralık 2026")
 ONAY = [["Hazırlayan", "OİB VACCİNO mekanik · elektronik · yazılım", "07.12.2026", ""], ["Kontrol", "Takım kaptanı", "", ""],
         ["Onay", "Hasan Aras Aslan · Takım Kaptanı", "", ""]]
-REV = [["A", "07.12.2026", "İlk yayın: sezon planı, departman planları, takvim, malzeme listeleri, riskler"]]
+REV = [["A", "07.12.2026", "İlk yayın: sezon planı, departman planları, takvim, malzeme listeleri, riskler"],
+       ["B", "22.12.2026", "V12 görselleri ve teknik resimleri, Bölüm 0.1 V12 güncel durum; bölüm metinleri Rev A planıdır"]]
 DAG = [["Okul idaresi", "Planın onayı, kaynak ve izin talepleri"], ["Takım (bütün departmanlar)", "Ortak plan: kim, neyi, ne zaman, hangi ölçütle"],
        ["Sponsor ve tedarikçiler (özet bölümler)", "Projenin olgunluğu ve ihtiyaçlar"]]
 
@@ -54,7 +58,9 @@ KT = F["kutle_toplam"]
 
 def hikaye():
     h = [NextPageTemplate("normal")] + kapak_icerik(META, ONAY, REV, DAG) + [PageBreak()]
-    h += [img(V9 / "gt_on_34.png", 172, None, 118), Spacer(1, 4 * mm),
+    h += [img(V9 / "koyu/gt_on_34.png", 172, None, 104), Spacer(1, 2 * mm),
+          img(MK / "kabuksuz_on34.png", 172, "Vaccino V12 — karbon fiber GT kabuk (üstte) ve kabuğun altındaki 597 parçalık mekanik model (altta)", 84),
+          Spacer(1, 2 * mm),
           alinti("“Plan, bir hedefi takvime, takvimi işe, işi de ölçülebilir bir sonuca bağlamaktır.”"),
           P("Bu belge Vaccino'nun 2026–2027 sezonunun tamamını tek yerde toplar. Her başlık bir <b>ÖZET</b> kutusuyla açılır; "
             "acelesi olan okuyucu yalnızca bu kutuları okuyarak planı eksiksiz kavrar. Ardından gelen <b>DETAYLI</b> bölüm ise hesapları, "
@@ -84,7 +90,26 @@ def hikaye():
                  ["Elektrik", "Mimari v1; 15s3p LiFePO₄ 864 Wh [VARSAYIM kimya]; SEM-G4 rev0.2", "G1 hücre ölçümü"],
                  ["Yazılım", "Gazebo 1:1 pist, FAST-LIO2, Lanelet2; konumlama sürüyor", "G6 otonom tam tur"],
                  ["Raporlar", "Robotaksi TYF/KTR taslak; sezon durum raporu verildi", "Şubat şablonları"]], [34, 104, 34]),
-          Spacer(1, 3 * mm), ikili(V9 / "gt_arka_34.png", V9 / "gt_yan.png", "Vaccino v9 tasarımı (Blender, kaptan onaylı 7 Aralık)", 58), PageBreak()]
+          Spacer(1, 3 * mm), ikili(V9 / "gt_arka_34.png", V9 / "gt_yan.png", "Vaccino tasarımı: arkadan üç çeyrek ve yandan (Blender, son tasarım v10)", 58), PageBreak()]
+    h += [H2("0.1 Güncel durum: Vaccino V12 (22 Aralık 2026)"),
+          *ozet("Rev A'dan bu yana tasarım <b>V12</b>'ye ulaştı: seçilen ürünler modele girdi, 597 parçalık tam araç her değişiklikten sonra "
+                "otomatik olarak çakışma, boşta parça ve şartname ölçümüyle kontrol ediliyor. Son kontrolde tek bilinen çakışma kalan "
+                "kemer omuz kulağı (koltuk seçilince çözülecek); boşta parça yok; ölçülen şartname kuralları geçti. [Hesap / Ölçüm: CAD]",
+                "Bu rapordaki bölüm metinleri Rev A (7 Aralık) planıdır; takvim ve kalite kapıları değişmedi. Değişen teknik değerler aşağıda."),
+          detay(),
+          tablo([["Alan", "Rev A (7 Aralık)", "V12 (22 Aralık)"],
+                 ["Ölçüler", "3250 × 1219 × 1210 mm", "3240 × 1222 × 1210 mm, iz 1080 [Ölçüm: CAD]"],
+                 ["Kütle (sürücüsüz)", "154,4 kg (kabuk 20 kg tahmini)", "167,9 kg sandviç / 179,0 kg monolitik kabuk; kural ≤225 [Hesap]"],
+                 ["Süspansiyon", "Yay seçilmedi", "DNM RCP2S 190×51, 550 lb/in; alt göz pivota (MR 0,30 / 0,34) → ≈2,1 Hz [Hesap]"],
+                 ["Direksiyon", "Kremayer seçilmedi, R 5,65 m", "Kaz FSAE kremayeri, kısa porya kolu; R 5,88 m, bump steer ≤0,23° [Hesap]"],
+                 ["Fren", "Ø160 disk, MC1 + MC2 kavramı", "7\" disk, Wilwood PS-1 ×4, 260-14957 ×2, oransal valf; MC2 için takım tasarımı BLDC + bilyalı vida ünitesi"],
+                 ["Tahrik", "Kardanlı aks milleri", "DIN 808 iğneli mafsal 20/42/82; aks mili sipariş paketi hazır"],
+                 ["Kabuk", "v9 Blender onayı", "v10 tasarım dondu; karbon fiber, Konya'da kalıp"],
+                 ["Teknik resim", "v8 seti", "V12 çizim paketi 34 sayfa (Bölüm 6)"]], [30, 52, 90]),
+          Spacer(1, 3 * mm),
+          uclu(MK / "on_kose.png", MK / "burun_mc2_kremayer.png", MK / "arka_kose.png",
+               "Şekil 0.1 — V12: ön köşe, burun (pedal kutusu, otonom fren ünitesi, kremayer) ve arka köşe [CAD]", 46),
+          PageBreak()]
 
     # ============================================================ 1
     h += [H1("1. Hedefler, kurallar ve başarı ölçütleri"),
@@ -138,8 +163,8 @@ def hikaye():
           *ozet("Mekanik tasarım tamamlandı ve hesaplarla doğrulandı. Şase, süspansiyon, direksiyon, göbek, fren ve tahrik için her parça "
                 "yük durumlarında güvenlik faktörüyle kontrol edildi; ayrıntılar alt başlıklarda.",
                 "Kalan işler üretim ve fiziksel doğrulama: 21 Aralık'a kadar tasarım dondurma, Ocak'ta üretim, Şubat sonu yürür şase."),
-          img(FO / "arac_on34.png", 172, "Şekil 3.1 — v8 mekanik montaj (kabuksuz): şase v4, süspansiyon v5, göbek, fren, tahrik, PFD koltuk", 110),
-          ikili(FO / "arac_arka34.png", FO / "arac_surucu_yan.png", "Şekil 3.2 — Arkadan üç çeyrek ve sürücüyle yandan görünüş (en son STEP)", 62), PageBreak()]
+          img(MK / "kabuksuz_on34.png", 172, "Şekil 3.1 — V12 mekanik montaj (kabuk gizli): şase v4, çift salıncak + coilover, göbek, fren, tahrik, koltuk ve sürücü", 110),
+          ikili(MK / "kabuksuz_arka34.png", MK / "kabuksuz_yan.png", "Şekil 3.2 — Arkadan üç çeyrek ve sürücüyle yandan görünüş (V12)", 62), PageBreak()]
 
     # 4.1 genel
     h += [H2("3.1 Araç genel ölçüleri ve kütle"),
@@ -159,8 +184,8 @@ def hikaye():
                 "FEM bütün yük durumlarında geçti: 1 g SF 3,93; 3 g çukur SF 1,31; burulma 706 N·m/°; 700 N tavan yükünde en kötü SF 1,70 (v4).",
                 "Hesap yöntemi bağımsız bir çözücüyle (PyNite) 10⁻¹¹ mm farkla doğrulandı; kritik düğüm katı FEA ile ayrıca çözüldü ve köşebent kararı alındı.",
                 "Üretim: kesim + balık ağzı → fikstür → punta → TIG kaynak → muayene → fiziksel testler (burulma, 700 N). Atölye seçimi G2'den önce."),
-          detay(), img(FO / "sase.png", 170, "Şekil 3.4 — Kaynaklı şase v4: 6061-T6 Ø30×2 kafes, taban ve bölme sacları, salıncak kulakları (en son STEP)", 95),
-          ikili(FO / "sase_ust.png", S2 / "sase_sf.png", "Şekil 3.5 — Şase üstten ve yük durumlarına göre güvenlik faktörleri [Hesap]", 58),
+          detay(), img(MK / "sase_iso.png", 170, "Şekil 3.4 — Kaynaklı şase v4: 6061-T6 Ø30×2 kafes, taban ve bölme sacları, salıncak ve amortisör kulakları (V12)", 95),
+          ikili(MK / "sase_ust.png", RS / "v12_sase_fem.png", "Şekil 3.5 — Şase üstten ve yük durumlarına göre güvenlik faktörleri [Hesap]", 58),
           H3("Kabul ölçütleri ve yük durumları"),
           tablo([["Durum", "Ölçüt", "Kaynağı"], ["1 g işletme (tam araç, 0,8 g fren, 0,8 g viraj)", "SF ≥2,0", "Mühendislik uygulaması"],
                  ["Madde 26d 700 N, 29d 200 N, 46j çeki", "Kalıcı iz yok (SF ≥1,0), hedef ≥1,5", "Şartname"], ["3 g çukur", "SF ≥1,0", "Mühendislik uygulaması"],
@@ -199,8 +224,8 @@ def hikaye():
                 "Amortisör oranı 0,372 / 0,367'ye düştüğü için aynı teker rijitliğini (8,5 / 11,2 kN/m) korumak için yaylar <b>350 / 475 lb/in</b> "
                 "olmalı [Hesap]. Doğal frekans ≈2,3 Hz (konforlu, kararlı).",
                 "G1'de: v5 boylarıyla salıncak yükleri yeniden kontrol edilecek, yay ve coilover siparişi verilecek."),
-          detay(), ikili(FO / "on_kose.png", FO / "arka_kose.png", "Şekil 3.7 — Ön sol köşe ve arka sol köşe: salıncaklar, coilover, porya, göbek, fren (en son STEP)", 62),
-          img(FO / "on_kose_tekerli.png", 150, "Şekil 3.8 — Ön köşe, Michelin 95/80 R16 ve 5 kollu jant merkeziyle", 80),
+          detay(), ikili(MK / "on_kose.png", MK / "arka_kose.png", "Şekil 3.7 — Ön köşe ve arka köşe: salıncaklar, coilover, porya, göbek, 7\" disk ve kaliper (V12)", 62),
+          img(V12G / "v12_yan.png", 150, "Şekil 3.8 — Yandan: Michelin 95/80 R16 ve 5 kollu jant merkezi, kabuk teker kanatçıklarıyla (V12)", 80),
           img(F["susp"], 170, "Şekil 3.9 — v5 kinematiği: kamber, roll merkezi ve iz değişimi [Hesap]", 52),
           H3("Hardpoint tablosu (sol ön köşe, mm; sağ taraf z → −z)"),
           tablo([["Nokta", "x", "y", "z"]] + [[k, f(v[0], 1), f(v[1], 1), f(v[2], 1)] for k, v in hp.items()], [60, 37, 37, 38]),
@@ -229,7 +254,7 @@ def hikaye():
           *ozet("Kremayer-pinyon, kolon ortadan gelir; önde tek kardan mafsal. Ackermann ≈%70.",
                 "Kremayer ±48 mm'de iç teker 23,6°, dış teker 20,7°; dış teker dönüş yarıçapı <b>5,65 m</b> (hedef ≤6 m). Stoper ±24,5°.",
                 "Otonom sürüş için kolona kayışla bağlı NEMA 34 step motor; elektromanyetik kavrama enerjisizken açık → arızada araç elle sürülür (Madde 32d)."),
-          detay(), ikili(F["dir"], FO / "direksiyon.png", "Şekil 3.10 — Kremayer stroku ile teker açısı [Hesap] ve direksiyon hattı (en son STEP)", 58),
+          detay(), ikili(RS / "v12_direksiyon.png", MK / "direksiyon_hatti.png", "Şekil 3.10 — Kaz kremayeri: stroka göre teker açısı ve bump steer [Hesap]; direksiyon hattı (V12)", 58),
           tablo([["Parametre", "Değer", "Kaynak"], ["Kremayer stroku (çalışma / stoper)", "±48 / ±50,5 mm", "[Hesap]"],
                  ["İç / dış teker açısı", "23,6° / 20,7°", "[Hesap]"], ["Dönüş yarıçapı (dış teker)", "5,65 m", "[Hesap], sim: gövde merkezi 5,45 m"],
                  ["Direksiyon simidi", "Ø320 mm", "Tasarım"], ["Otonom aktüatör", "NEMA 34 + kayış + elektromanyetik kavrama", "Mimari v1"],
@@ -242,7 +267,7 @@ def hikaye():
                 "Göbek: sabit porya (7075-T6) içinde DAC35720033 çift sıra rulman; dönen 42CrMo4 flanş, 4×M10 PCD 80; disk Ø160×3,5.",
                 "Bütün parçalar 1,2 g viraj / 3 g çukur / 1 g fren durumlarında <b>SF ≥3,1</b>; flanş yorulmada sonsuz ömür (SF 1,76). Köşe başına yaysız kütle ≈7,1 kg.",
                 "CNC sipariş paketi hazır (çizimler + STEP)."),
-          detay(), img(FO / "gobek.png", 150, "Şekil 3.11 — Göbek grubu: porya, DAC35720033 rulman, 42CrMo4 flanş, 5 kollu merkez, disk taşıyıcı, Ø160 disk, kaliper (en son STEP)", 88),
+          detay(), img(MK / "gobek.png", 150, "Şekil 3.11 — Ön göbek grubu (teker sökülü): CNC porya, DAC35720033 rulman, 42CrMo4 flanş ve disk taşıyıcı, 7\" disk, PS-1 kaliper (V12)", 88),
           tablo([["Parça", "Kritik durum", "σ maks", "SF"], ["Porya (7075-T6)", "1,2 g viraj", "149 MPa", "3,4"],
                  ["Kollu merkez + flanş (gerçek yük yolu)", "1,2 g viraj", "161 MPa", "3,1"], ["Göbek flanşı boyun R5 (42CrMo4)", "1,2 g viraj", "174 MPa", "3,7 (yorulma 1,76)"],
                  ["Rulman DAC35720033", "L10, tipik sürüş", "—", "≈4,5 milyon km"], ["Saplamalar 4×M10 10.9", "Fren torku kayma", "—", "4,2"]], [62, 40, 30, 40]),
@@ -258,7 +283,7 @@ def hikaye():
                 f"pedal kuvveti {fj['pedal_ayak_kuvveti_N']} N. Park freni %20 eğimde {fj['park_egim20_tork_toplam_Nm']:.0f} N·m.",
                 "Kural yorumu riski (R3): organizatöre yazılı soru gönderilecek; yedek plan pedalı çeken aktüatör."),
           detay(), img(F["fren"], 170, "Şekil 3.12 — Teker başına fren torku ve hat basıncı ihtiyacı [Hesap]", 58),
-          ikili(EL / "fren_v1.png", FO / "fren.png", "Şekil 3.13 — Fren mimarisi (MC1 + MC2 + mekik valf) ve pedal kutusu, ana silindirler, mekik valf (en son STEP)", 62),
+          ikili(EL / "fren_v1.png", MK / "burun_mc2_kremayer.png", "Şekil 3.13 — Fren mimarisi (MC1 + MC2 + mekik valf) ve burun: pedal kutusu, MC1, enine otonom fren ünitesi (V12)", 62),
           tablo([["Hesap", "Değer", "Not"], ["Ön aks dinamik payı (0,8 g)", f"%{fj['on_aks_dinamik_pay']*100:.0f}", "Yük transferi dahil"],
                  ["Ana silindir itmesi", f"{fj['ana_silindir_itme_N']} N", "Pedal oranıyla"], ["Otonom aktüatör, pedal eşdeğeri", f"0,3 g: {fj['otonom_aktuator_pedal_kuvveti_03g_N']} N · 0,8 g: {fj['otonom_aktuator_pedal_kuvveti_08g_N']} N", "STM32 #2 kapalı döngü"],
                  ["Disk", fj["disk"], "Madde 51c"], ["Aktüatör dinamiği", "ölü zaman 0,15 s, τ 0,20 s", "[VARSAYIM] — ölçülecek"]], [58, 58, 56]),
@@ -270,7 +295,8 @@ def hikaye():
                 "Michelin Ø558 ile ≈47 km/sa tepe hız; seyir 25 km/sa.",
                 "Aks milleri: iki iğne yataklı kardan + kayar kamalı ara mil; en büyük mafsal açısı 5,4°, kayma sınırında ara mil SF 2,02.",
                 "Motor asma plakası 6 mm 6061-T6; tepe tork ×1,5 + 3 g + 0,8 g yanal durumda SF 3,17 [Hesap]."),
-          detay(), img(FO / "arka_tahrik.png", 160, "Şekil 3.14 — Arka tahrik: motor-diferansiyel, asma plakalar, kardanlı aks milleri, akü tepsisi, SEM-G4 (en son STEP)", 92),
+          detay(), img(MK / "arka_tahrik.png", 160, "Şekil 3.14 — Arka tahrik: motor-diferansiyel, asma plakalar, DIN 808 kardanlı aks milleri, akü tepsisi, SEM-G4 (V12)", 92),
+          img(R / "rapor/tahrik_hat/tahrik_hat_1_izometrik.png", 160, "Şekil 3.14b — Motor çıkışından göbek flanşına güç yolu, parça etiketli (V12)", 92),
           img(F["tahrik"], 100, "Şekil 3.15 — Hız–devir ilişkisi [Hesap]", 55),
           tablo([["Kontrol", "Değer", "Sonuç"], ["Teker kayma sınırı torku", "149,4 N·m / teker", "Tasarım yükü"],
                  ["Ara mil kama kökü Ø16 (kayma sınırı)", "185,8 MPa", "SF 2,02 ✓"], ["Aynı yer, motor tepe torku 32 N·m", "39,8 MPa", "Yorulma SF ≈3,4 ✓"],
@@ -284,20 +310,20 @@ def hikaye():
           *ozet("Ekibin 174 cm / 70 kg sürücü modeli araca yerleştirildi; ADC ve Mileage duruşları ayrı kontrol edildi.",
                 "PFD yarış koltuğu + 5 noktalı kemer (FIA 8853), kulaklar şaseye kaynaklı; kask–boru ve kask–kabuk boşluğu 115 mm (≥50 ✓).",
                 "Kapılar ≥500×800 mm; göğüs panelinde 7\" Nextion ekran."),
-          detay(), ikili(FO / "koltuk_kemer.png", FO / "kokpit.png", "Şekil 3.16 — PFD koltuk, 5 noktalı kemer, direksiyon, pedallar, gösterge; kokpit şasede (en son STEP)", 64),
-          ikili(FO / "arac_surucu_yan.png", OU / "oturma_basinci_adc.png",
+          detay(), ikili(MK / "kokpit.png", MK / "kabin_ust.png", "Şekil 3.16 — Kokpit: sürücü, koltuk, 5 noktalı kemer, direksiyon; kabin üstten (V12)", 64),
+          ikili(MK / "kabuksuz_yan.png", OU / "oturma_basinci_adc.png",
                         "Şekil 3.17 — 174 cm sürücü yerleşimi ve oturma basıncı haritası [Hesap]", 58),
           
           PageBreak()]
 
     # 4.9 kabuk
-    h += [H2("3.9 Dış kabuk (v8 → v9)"),
+    h += [H2("3.9 Dış kabuk"),
           *ozet("Çok parçalı karbon GT gövde. v8 CAD + STEP depoda; v9 (A direği, silecek, amber pençe sinyaller, gömme kapı kolu, aletsiz bagaj paneli) "
                 "Blender'da kaptan onayı aldı ve CAD'e aktarılıyor.",
                 "Kütle hedefi kabuk + camlar ≤18 kg: büyük panellerde 2 kat karbon + 3–5 mm köpük çekirdek (sandviç), bağlantı bölgeleri 3 mm monolitik, camlar 3 mm PC.",
                 "Kalıp ve laminasyon Konya'da: A-yüzey, 2–3 mm derzler, 20 mm flanşlar, iç takviyeler ve LED cepleri devir paketiyle."),
-          detay(), ikili(V9 / "gt_on_34.png", V9 / "gt_arka_34.png", "Şekil 3.18 — v9 ön ve arka üç çeyrek (Blender)", 60),
-          ikili(V9 / "gt_yan.png", R / "export/vaccino_v8/goruntu/v8_kabuk_130_20.png", "Şekil 3.19 — v9 yandan ve v8 CAD arka blok (ışık bandı, pençeler, tampon, plaka, difüzör)", 58),
+          detay(), ikili(V9 / "gt_on_34.png", V9 / "gt_arka_34.png", "Şekil 3.18 — Ön ve arka üç çeyrek (Blender, son tasarım v10)", 60),
+          ikili(V12G / "v12_on34.png", V12G / "v12_arka34.png", "Şekil 3.19 — Aynı tasarım mühendislik modelinde (V12 CAD): ışık bandı, pençeler, tampon, plaka, difüzör", 58),
           tablo([["v9 değişikliği", "Neden (kural)"], ["A direği (≈70 mm, mat karbon)", "Kapı ön-üst kenarı, karbon bağ, Madde 28a görüş"],
                  ["Ön cam sileceği", "Madde 46g, 52b–c"], ["Amber pençe sinyaller + ön sinyal; ışık bandı konum + fren", "Madde 50"],
                  ["Gömme kapı kolu (dıştan tek hareket)", "Madde 30c"], ["Aletsiz bagaj paneli (arka cam, 4 kelebek mandal)", "Madde 46h"]], [86, 86]),
@@ -342,7 +368,7 @@ def hikaye():
           *ozet("15s3p HDA 32700 (6 Ah) → 48 V / 18 Ah / <b>864 Wh</b> (≤1000 ✓), en yüksek 54,75 V (≤60 ✓) — hücrelerin LiFePO₄ olduğu varsayımıyla.",
                 "G1'den önce dolu bir hücrenin gerilimi ölçülerek kimya doğrulanacak; NMC çıkarsa dizilim 14s'e iner (R4).",
                 "Menzil tahmini: Mileage modunda ≈88 km, ADC modunda ≈70 km (25 km/sa) [VARSAYIM seyir gücü]."),
-          detay(), ikili(FO / "elektronik.png", F["menzil"], "Şekil 4.2 — Arka bölme: 15s3p akü, BMS, SEM-G4, joulemetre, bilgisayar (en son STEP) ve tahmini menzil", 58),
+          detay(), ikili(MK / "elektronik.png", F["menzil"], "Şekil 4.2 — Arka bölme: 15s3p akü, BMS, SEM-G4, joulemetre, bilgisayar (V12) ve tahmini menzil", 58),
           tablo([["Parametre", "Değer", "Kaynak"], ["Hücre", "HDA Power 32700, 6000 mAh", "[Beyan]"], ["Kimya", "LiFePO₄, 3,2 V nominal", "[VARSAYIM] — ölçüm G1"],
                  ["Dizilim / enerji", "15s3p / 864 Wh", "[Hesap]"], ["En yüksek gerilim", "54,75 V", "[Hesap] ✓ 60 V"], ["Kütle", "hücreler + BMS ≈5–7,5 kg, çelik tepsi ≈1,5 kg", "[Hesap]"],
                  ["Yerleşim", "Arka bölme, kesintisiz çelik tepsi, x 2575–2795", "Madde 57"]], [42, 82, 48]),
@@ -420,18 +446,23 @@ def hikaye():
         if sayfa is not None: yol = [yol[sayfa]] if len(yol) > sayfa else []
         return [img(y, 172, cap, 236) for y in yol]
     h += [H1("6. Teknik resimler"),
-          *ozet("Genel görünüş, şase ve salıncak resimleri en son mekanik STEP'ten (v8) projeksiyonla üretildi: model değişince resim de "
-                "aynı kaynaktan yeniden üretilir. Göbek grubu resimleri CNC sipariş paketinden (Rev B); v5'te bu parçaların geometrisi değişmedi, "
-                "yalnızca konumu 35 mm dışa alındı.",
+          *ozet("Resimler V12 CAD modelinden projeksiyonla üretildi: model değişince resim de aynı kaynaktan yeniden üretilir. Tam set "
+                "<b>V12 çizim paketi</b>nde (34 sayfa: genel görünüş, şase, salıncaklar, rot, kremayer braketi, otonom fren ünitesi, kemer kulakları, "
+                "tahrik, göbek CNC). Burada sunum için seçilmiş paftalar var.",
                 "Bütün resimler ISO 2768-m genel toleransla, üçüncü açı izdüşümle; ölçüler mm. Tam boy PDF'ler depoda: rapor/plan/cizim/ ve cizim/."),
           PageBreak()]
-    for png, cap in ((CZ / "VCN-v8-000_genel_dikey.png", "VCN-v8-000 — Genel görünüş (kabuksuz), en son STEP, 1:15"),
-                     (CZ / "VCN-v8-100_sase_dikey.png", "VCN-v8-100 — Kaynaklı şase v4, 1:15")):
+    for png, cap in ((CZ / "VCN-v12-000_genel_dikey.png", "VCN-v12-000 Rev A — Genel görünüş (kabuksuz), V12 CAD, 1:15"),):
         if Path(png).exists(): h += [img(png, 172, cap, 236), PageBreak()]
-    for pdf, cap in ((CZ / "VCN-v8-210_alt_salincak_on_sol.pdf", "VCN-v8-210 — Alt salıncak ön sol (v5)"),
-                     (CZ / "VCN-v8-220_ust_salincak_on_sol.pdf", "VCN-v8-220 — Üst salıncak ön sol (v5)"),
-                     (CZ / "VCN-v8-510_P1_asma_plaka_sag.pdf", "VCN-v8-510 — Motor asma plakası sağ")):
-        if Path(pdf).exists(): h += cizim(pdf, None, cap) + [PageBreak()]
+    h += cizim(CZ / "VCN-v8-100_sase.pdf", 0, "VCN-v8-100 Rev B — Kaynaklı şase v4 + 46h sökülebilir boru") + [PageBreak()]
+    for pdf, sf, cap in ((CZ / "VCN-v11-210_alt_salincak_v11_on_sol.pdf", None, "VCN-v11-210 Rev C — Ön sol alt salıncak Ø25×3,5 (coilover gözü pivota)"),
+                         (CZ / "VCN-v11-220_ust_salincak_v11_on_sol.pdf", None, "VCN-v11-220 Rev B — Ön sol üst salıncak"),
+                         (CZ / "VCN-v12-430_kremayer_braketi.pdf", None, "VCN-v12-430 Rev A — Kremayer braketi"),
+                         (CZ / "VCN-v12-445_mc2_aktuator_unitesi.pdf", None, "VCN-v12-445 Rev B — Otonom fren (MC2) aktüatör ünitesi, montaj"),
+                         (CZ / "VCN-v12-445_mc2_aktuator_parcalari.pdf", 0, "VCN-v12-445-A1 — Aktüatör kabı parçası"),
+                         (CZ / "VCN-v12-440_mc2_besik_braketi.pdf", None, "VCN-v12-440 Rev B — MC2 ünitesi taban plakası (enine)"),
+                         (CZ / "VCN-v12-500_arka_tahrik_montaji.pdf", None, "VCN-v12-500 Rev A — Arka tahrik montajı (balonlu, parça listeli)"),
+                         (CZ / "VCN-v12-505_kardan_mafsal.pdf", None, "VCN-v12-505 Rev A — Kardan mafsal DIN 808 20/42/82")):
+        if Path(pdf).exists(): h += cizim(pdf, sf, cap) + [PageBreak()]
     for i, cap in ((0, "Göbek CNC — Porya ön (7075-T6)"), (2, "Göbek CNC — Göbek flanşı ön (42CrMo4)"), (4, "Göbek CNC — Kollu merkez (7075-T6)"),
                    (5, "Göbek CNC — Disk taşıyıcı ön")):
         h += cizim(R / "cizim/gobek_cnc_parcalari.pdf", i, cap) + [PageBreak()]
@@ -512,7 +543,7 @@ def hikaye():
                  ["51", "Fren", "4 disk, MC1 + MC2 + mekik valf", "✓ / R3"], ["52", "Silecek", "v9'da tek kol", "v9 CAD"],
                  ["56–57", "Elektrik güvenliği", "60 V / 1000 Wh, BMS, çelik tepsi", "✓ (ölçüm G1)"], ["IV-412", "Otonom güvenlik", "Pedal sensörü, turuncu lamba", "✓"]],
                 [16, 50, 70, 36]),
-          Spacer(1, 4 * mm), img(V9 / "gt_on.png", 120, "Şekil 11.1 — Vaccino v9 önden", 70), PageBreak()]
+          Spacer(1, 4 * mm), img(V9 / "gt_on.png", 120, "Şekil 11.1 — Vaccino önden (son tasarım v10)", 70), PageBreak()]
 
     # ============================================================ 11 sonuç
     h += [H1("12. Sonuç"),

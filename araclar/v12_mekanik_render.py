@@ -15,8 +15,13 @@ def B(p): return M @ (Vector(p) * 0.001)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 bpy.ops.import_scene.gltf(filepath=GLB)
 kok = bpy.data.objects.new("kok", None); sc.collection.objects.link(kok)
+import os as _os
+GIZLE = GIZLE + tuple(x for x in _os.environ.get("EKGIZLE", "").split(",") if x)          # 22 Ara: görünüşe özel ek gizleme
+GOSTER = tuple(x for x in _os.environ.get("GOSTER", "").split(",") if x)                  # doluysa yalnız bu önekli parçalar
 for o in list(sc.objects):
     if o is kok: continue
+    if GOSTER and o.type == "MESH" and not any(o.name.startswith(g) or ("/" + g) in o.name for g in GOSTER):
+        o.hide_render = True; continue
     if any(o.name.startswith(g) or ("/" + g) in o.name for g in GIZLE):
         o.hide_render = True; continue
     if o.parent is None: o.parent = kok
@@ -45,6 +50,11 @@ GORUNUS = {  # ad: (kamera, hedef, odak mm)
     "kabin_ust": ((1650, 4200, 900), (1450, 250, 0), 45),        # KTR: kabin üstten
     "kokpit": ((900, 1500, 1500), (1700, 350, 0), 32),           # KTR: koltuk, kemer, direksiyon
     "direksiyon_hatti": ((350, 1000, 1100), (750, 250, 0), 32),  # KTR: simit, kolon, kremayer
+    "sase_iso": ((-2000, 1700, 2700), (1500, 300, 0), 40),        # sezon raporu: GOSTER=sase,... ile yalnız şase
+    "sase_ust": ((1650, 4600, 700), (1500, 250, 0), 42),
+    "gobek": ((250, 250, 1450), (475, 120, 560), 50),              # EKGIZLE=jant,lastik,kollu ile göbek grubu
+    "elektronik": ((3700, 1500, 1000), (2450, 150, 0), 35),        # arka bölme: akü, SEM-G4, bilgisayar
+    "arka_tahrik": ((3500, 1300, -1100), (2450, 100, 0), 35),      # arka sağdan üstten tahrik
 }
 import os
 if os.environ.get("SADECE"): GORUNUS = {k: v for k, v in GORUNUS.items() if k in os.environ["SADECE"].split(",")}
