@@ -1,4 +1,4 @@
-# 20 — İç pivot: Fiat 124 kauçuk-metal burç (23 Ara 2026, Hesap A)
+# 20 — İç pivot: Fiat 124 burcu denendi → karar D: GE 10 E (23 Ara 2026, Hesap A)
 
 İstek (kaptan, oturumlar arası): iç pivotlarda elimdeki Fiat 124 (Murat 124) salıncak burçları; dış uç (rotil) GE 10 E kalsın. Detay tasarımı, kütle/sertlik etkisi, 210/220 paftalarına ekleme + arka salıncak paftaları, alt salıncak Rev C FEA. Sipariş yok.
 
@@ -47,3 +47,37 @@
 
 ## 6. Bekleyen
 Sert nokta seçeneği (A/B/C/D) → seçilince: kinematik (A/B), salıncak CAD, VCN-v11-210 Rev D, 220 Rev C, arka VCN-v12-230/240, köşe taraması + V12 zinciri.
+
+## 7. KARAR (23 Ara akşam, kaptan): D — GE 10 E'de kalıyoruz. Fiat 124 burcu ve VCN-v12-470 Rev A iptal.
+Yapılanlar (sert noktalar ve kinematik DEĞİŞMEDİ):
+- **İç pivot Rev D** (`src/suspansiyon_cad.py`, `rapor/plan/cizim/VCN-v12-470_ic_pivot_GE10E.pdf` Rev B):
+  - Yuva Ø30×36 torna parçası, iç Ø19 H7.
+  - Ortada SKF GE 10 E pres + iki DIN 472-19 segman. Öneri: bakım gerektirmeyen GE 10 C.
+  - İki ara burç Ø14/Ø10,2 × 17,5: iç bilezikten kulak iç yüzüne, eğim payı ≈8°.
+  - Kulak 6061 5 mm çift kesme, iç aralık 44.
+  - M10×70 10.9 + pul + nyloc, 60 N·m [VARSAYIM]; montajda gres, toz için O-halka önerisi.
+  - Eski modelde ara burç yuva yüzüne dayanıyordu (GE yoktu). Düzeltildi.
+- **Ön alt salıncak takviyesi:**
+  - Amortisör kulak taban plakası boru boyunca 26 → 100 mm, rotile doğru 20 mm kaçık.
+  - Bacağa alt yarım kovan Ø29×2 × 100.
+  - Arka plaka kenarı 16 mm (0,12 mm'lik teğet kenar giderildi).
+- **FEA Rev D** (`out/fea_v12/revc/sonuc_revd_denge/`; amortisör kuvveti moment dengesinden 7,4 kN yük olarak, pivotlar sabit; 3 g + 0,8 g fren):
+  - Boru gövdesi 160 MPa → **SF 2,22 ✓**.
+  - Rotil yuvası bölgesi 154 MPa → SF 2,3 ✓.
+  - Pivotlar ≤82 MPa.
+  - Kulak dik plakası–taban plakası iç köşesinde tepe 278 MPa (keskin köşe tekilliği; 3–6 mm ötede 153 MPa → SF 2,3). Paftada a4 köşe dikişi şart notu var.
+  - Ara adımlar:
+    - Rev C kulak sabit: 266 MPa, SF 1,34.
+    - Plaka 60 mm: 218 MPa.
+    - Plaka 60 mm + yarım kovan: 203 MPa.
+- **Paftalar:**
+  - `VCN-v11-210_alt_salincak_on_sol.pdf` Rev D
+  - `VCN-v11-220_ust_salincak_on_sol.pdf` Rev C
+  - `VCN-v12-230_alt_salincak_arka_sol.pdf` Rev A (A2 1:2)
+  - `VCN-v12-240_ust_salincak_arka_sol.pdf` Rev A
+  - Kaynak: `araclar/salincak_paftalari_v12.py`, STEP'ler `out/pivot_v12/`.
+- **Kütle [Hesap]:**
+  - İç pivot başına 0,180 → 0,151 kg (yuva iç çapı büyüdü; GE + uzun ara burçlar eklendi), 16 pivotta −0,46 kg.
+  - Ön alt salıncak 1,294 → 1,342 kg (plaka + yarım kovan, yuva boşaltması dahil); ×2 → +0,10 kg.
+  - Net ≈ **−0,36 kg** (ihmal edilebilir).
+- **Açık:** arka alt salıncak FEA (ön takviyenin arkada gerekip gerekmediği), V12 zinciri (başlatıldı) ve köşe taraması.

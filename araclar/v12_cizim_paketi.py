@@ -11,8 +11,11 @@ C = ROOT / "rapor/plan/cizim"
 LISTE = [  # (dosya, no, ad, rev, durum)
     (C / "VCN-v12-000_genel.pdf", "VCN-v12-000", "Genel görünüş (kabuksuz), A3 1:15", "A", "V12 CAD'inden"),
     (C / "VCN-v8-100_sase.pdf", "VCN-v8-100", "Kaynaklı şase v4 + 46h sökülebilir boru (3 sayfa)", "B", "Değişmedi, geçerli"),
-    (C / "VCN-v11-210_alt_salincak_v11_on_sol.pdf", "VCN-v11-210", "Ön sol alt salıncak Ø25×3,5", "C", "19 Ara: coilover kulağı pivota 22 mm"),
-    (C / "VCN-v11-220_ust_salincak_v11_on_sol.pdf", "VCN-v11-220", "Ön sol üst salıncak Ø20×2", "B", "Değişmedi, geçerli"),
+    (C / "VCN-v11-210_alt_salincak_on_sol.pdf", "VCN-v11-210", "Ön sol alt salıncak Ø25×3,5", "D", "23 Ara: GE 10 E iç pivot, kulak plakası 100 + yarım kovan"),
+    (C / "VCN-v11-220_ust_salincak_on_sol.pdf", "VCN-v11-220", "Ön sol üst salıncak Ø20×2", "C", "23 Ara: GE 10 E iç pivot"),
+    (C / "VCN-v12-230_alt_salincak_arka_sol.pdf", "VCN-v12-230", "Arka sol alt salıncak Ø25×2,5", "A", "23 Ara: yeni pafta"),
+    (C / "VCN-v12-240_ust_salincak_arka_sol.pdf", "VCN-v12-240", "Arka sol üst salıncak Ø20×2", "A", "23 Ara: yeni pafta"),
+    (C / "VCN-v12-470_ic_pivot_GE10E.pdf", "VCN-v12-470", "Salıncak iç pivotu (GE 10 E, 16 adet)", "B", "23 Ara: yeni pafta"),
     (C / "VCN-v11-410_rot_ic_adaptor.pdf", "VCN-v11-410", "Rot iç uç adaptörü 1/4-28 / M10 SOL", "A", "QA1 GMR4T ile uyumlu"),
     (C / "VCN-v11-420_rot_cubugu.pdf", "VCN-v11-420", "Ön rot çubuğu Ø14 (boy pim–göze göre)", "C", "V12: boy 271,8"),
     (C / "VCN-v12-430_kremayer_braketi.pdf", "VCN-v12-430", "Kremayer braketi sol (sağ ayna)", "A", "V12: yeni pafta"),
