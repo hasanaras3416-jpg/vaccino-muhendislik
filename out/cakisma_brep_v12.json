@@ -1,56 +1,8 @@
 {
  "not_": "mesh_mm3: GLB üçgen ağı kesişimi · brep_mm3: CAD katı kesişimi (gerçek). >1 mm³ gerçek çakışma sayılır.",
- "cift": 89,
- "gercek_cakisma": 10,
+ "cift": 81,
+ "gercek_cakisma": 2,
  "gercekler": [
-  {
-   "a": "GE10E_ic_pivot_on_LF_sol",
-   "b": "rotil_GE10E_ic_pivot_on_LF_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_LR_sol",
-   "b": "rotil_GE10E_ic_pivot_on_LR_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UF_sol",
-   "b": "rotil_GE10E_ic_pivot_on_UF_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UR_sol",
-   "b": "rotil_GE10E_ic_pivot_on_UR_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_LF_sag",
-   "b": "rotil_GE10E_ic_pivot_on_LF_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_LR_sag",
-   "b": "rotil_GE10E_ic_pivot_on_LR_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UF_sag",
-   "b": "rotil_GE10E_ic_pivot_on_UF_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UR_sag",
-   "b": "rotil_GE10E_ic_pivot_on_UR_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
   {
    "a": "kemer_omuz_sag",
    "b": "sase/B102_D8",
@@ -66,29 +18,29 @@
  ],
  "hepsi": [
   {
-   "a": "koltuk_pfd/Document.1_b063b7",
-   "b": "koltuk_pfd/Document.2_da6478",
+   "a": "koltuk_pfd/Document.1_730c64",
+   "b": "koltuk_pfd/Document.2_23add0",
    "hacim_mm3": 124551.5,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
-   "a": "koltuk_pfd/Document.1_b063b7",
-   "b": "koltuk_pfd/Document.1_ef29e9",
+   "a": "koltuk_pfd/Document.1_730c64",
+   "b": "koltuk_pfd/Document.1_f5a7c1",
    "hacim_mm3": 40221.9,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_kulagi_bacak",
-   "b": "koltuk_pfd/Document.1_b063b7",
+   "b": "koltuk_pfd/Document.1_730c64",
    "hacim_mm3": 5930.6,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.1_b063b7",
+   "b": "koltuk_pfd/Document.1_730c64",
    "hacim_mm3": 4163.3,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -125,7 +77,7 @@
   },
   {
    "a": "kemer_toka_doner_kilit",
-   "b": "koltuk_pfd/Document.1_b063b7",
+   "b": "koltuk_pfd/Document.1_730c64",
    "hacim_mm3": 2040.0,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -137,63 +89,15 @@
    "brep_mm3": null
   },
   {
-   "a": "GE10E_ic_pivot_on_LF_sol",
-   "b": "rotil_GE10E_ic_pivot_on_LF_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_LR_sol",
-   "b": "rotil_GE10E_ic_pivot_on_LR_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UF_sol",
-   "b": "rotil_GE10E_ic_pivot_on_UF_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UR_sol",
-   "b": "rotil_GE10E_ic_pivot_on_UR_sol_on_sol",
-   "hacim_mm3": 1841.5,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_LF_sag",
-   "b": "rotil_GE10E_ic_pivot_on_LF_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_LR_sag",
-   "b": "rotil_GE10E_ic_pivot_on_LR_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UF_sag",
-   "b": "rotil_GE10E_ic_pivot_on_UF_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
-   "a": "GE10E_ic_pivot_on_UR_sag",
-   "b": "rotil_GE10E_ic_pivot_on_UR_sol_on_sag",
-   "hacim_mm3": 1838.9,
-   "brep_mm3": 1844.9
-  },
-  {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_b063b7",
+   "b": "koltuk_pfd/Document.1_730c64",
    "hacim_mm3": 1664.1,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_b063b7",
+   "b": "koltuk_pfd/Document.1_730c64",
    "hacim_mm3": 1331.7,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -284,14 +188,14 @@
   },
   {
    "a": "kemer_omuz_sol",
-   "b": "koltuk_pfd/Document.1_2bceba",
+   "b": "koltuk_pfd/Document.1_80c166",
    "hacim_mm3": 547.3,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
   },
   {
    "a": "kemer_omuz_sag",
-   "b": "koltuk_pfd/Document.1_2bceba",
+   "b": "koltuk_pfd/Document.1_80c166",
    "hacim_mm3": 547.1,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -333,8 +237,8 @@
    "brep_mm3": null
   },
   {
-   "a": "koltuk_pfd/Document.1_b063b7",
-   "b": "koltuk_pfd/Document.1_ff79ac",
+   "a": "koltuk_pfd/Document.1_730c64",
+   "b": "koltuk_pfd/Document.1_992397",
    "hacim_mm3": 419.7,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -347,7 +251,7 @@
   },
   {
    "a": "kemer_bacak_arasi",
-   "b": "koltuk_pfd/Document.2_da6478",
+   "b": "koltuk_pfd/Document.2_23add0",
    "hacim_mm3": 369.8,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -497,8 +401,8 @@
    "brep_mm3": null
   },
   {
-   "a": "koltuk_pfd/Document.1_ef29e9",
-   "b": "koltuk_pfd/Document.1_ff79ac",
+   "a": "koltuk_pfd/Document.1_992397",
+   "b": "koltuk_pfd/Document.1_f5a7c1",
    "hacim_mm3": 114.9,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
@@ -564,8 +468,8 @@
    "brep_mm3": null
   },
   {
-   "a": "koltuk_pfd/Document.1_2bceba",
-   "b": "koltuk_pfd/Document.1_ef29e9",
+   "a": "koltuk_pfd/Document.1_80c166",
+   "b": "koltuk_pfd/Document.1_f5a7c1",
    "hacim_mm3": 72.7,
    "brep_mm3": null,
    "not_": "parça bulunamadı (alt gövde)"
