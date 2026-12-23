@@ -1,0 +1,47 @@
+{
+ "material": {
+  "name": "E355+N / S355",
+  "E_MPa": 210000,
+  "nu": 0.3,
+  "yield_MPa": 355,
+  "density_t_per_mm3": 7.85e-09
+ },
+ "margin": 2,
+ "fixtures": [
+  {
+   "faces": [
+    "alt_salincak_revc/face 41",
+    "alt_salincak_revc/face 53"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "alt_salincak_revc/face 52"
+   ],
+   "type": "force",
+   "vector_N": [
+    1038.0,
+    2234.0,
+    251.7
+   ]
+  },
+  {
+   "faces": [
+    "alt_salincak_revc/face 63",
+    "alt_salincak_revc/face 65"
+   ],
+   "type": "force",
+   "vector_N": [
+    813.3,
+    -6124.8,
+    4120.5
+   ]
+  }
+ ],
+ "mesh": {
+  "size_mm": 4
+ }
+}

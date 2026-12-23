@@ -1,0 +1,83 @@
+[fea] reading the parts
+[fea] read 1 parts; looking for pairs within 1.0 mm
+[fea] checking 0 part pairs whose boxes meet for overlap
+[fea] found 0 overlapping pairs
+[fea] checking 0 close part pairs for touching faces
+[fea] found 0 touching or near pairs
+alt_salincak_revc.step: 1 parts, 0 touching pairs
+  alt_salincak_revc alt_salincak_revc  1.71e+05 mm^3
+alt_salincak_revc: 74 faces
+  alt_salincak_revc/face 1      47.37 mm^2  at (467.82, 16.50, 433.76)  plane, normal +Y, 55th largest
+  alt_salincak_revc/face 2   14239.41 mm^2  at (431.57, 15.00, 382.39)  cylinder, largest
+  alt_salincak_revc/face 3    6925.69 mm^2  at (494.77, 15.63, 396.69)  cylinder, 4th largest
+  alt_salincak_revc/face 4      23.14 mm^2  at (467.64, 15.00, 429.74)  plane, normal -Z, 61st largest
+  alt_salincak_revc/face 5     934.44 mm^2  at (459.54, 14.97, 490.33)  cylinder, 16th largest
+  alt_salincak_revc/face 6      84.92 mm^2  at (454.08, 15.00, 479.33)  plane, normal (-0.31, 0.00, -0.95), 47th largest
+  alt_salincak_revc/face 7      47.37 mm^2  at (467.82, 13.50, 433.76)  plane, normal -Y, 56th largest
+  alt_salincak_revc/face 8    3832.06 mm^2  at (461.26, 14.71, 347.89)  cylinder, 6th largest
+  alt_salincak_revc/face 9     408.88 mm^2  at (413.00, 15.00, 281.51)  plane, normal +X, 26th largest
+  alt_salincak_revc/face 10    2808.86 mm^2  at (393.99, 15.00, 279.23)  cylinder, 10th largest
+  alt_salincak_revc/face 11    2820.44 mm^2  at (525.74, 15.00, 279.29)  cylinder, 9th largest
+  alt_salincak_revc/face 12     105.31 mm^2  at (514.50, 8.56, 320.19)  plane, normal (0.27, -0.00, -0.96), 44th largest
+  alt_salincak_revc/face 13     215.42 mm^2  at (513.32, 20.00, 371.72)  plane, normal +Y, 33rd largest
+  alt_salincak_revc/face 14     105.31 mm^2  at (487.98, 8.56, 416.61)  plane, normal (-0.27, 0.00, 0.96), 45th largest
+  alt_salincak_revc/face 15      45.24 mm^2  at (484.55, 15.00, 478.46)  plane, normal (0.23, 0.00, -0.97), 60th largest
+  alt_salincak_revc/face 16     913.65 mm^2  at (478.64, 14.97, 489.91)  cylinder, 17th largest
+  alt_salincak_revc/face 17     125.62 mm^2  at (483.63, 20.00, 385.17)  plane, normal +Y, 43rd largest
+  alt_salincak_revc/face 18      14.80 mm^2  at (491.08, 20.82, 358.99)  plane, normal (0.09, -1.00, -0.00), 66th largest
+  alt_salincak_revc/face 19       2.41 mm^2  at (490.84, 21.43, 362.21)  plane, normal +Z, 72nd largest
+  alt_salincak_revc/face 20      58.96 mm^2  at (488.81, 22.00, 365.77)  plane, normal -Y, 50th largest
+  alt_salincak_revc/face 21     390.59 mm^2  at (487.30, 25.40, 360.01)  plane, normal -X, 27th largest
+  alt_salincak_revc/face 22       5.42 mm^2  at (489.60, 27.61, 416.94)  cylinder, 69th largest
+  alt_salincak_revc/face 23     138.45 mm^2  at (506.49, 25.16, 418.40)  plane, normal +Z, 40th largest
+  alt_salincak_revc/face 24    1121.12 mm^2  at (514.79, 22.00, 388.09)  plane, normal -Y, 15th largest
+  alt_salincak_revc/face 25     536.46 mm^2  at (523.12, 25.02, 368.69)  plane, normal +X, 20th largest
+  alt_salincak_revc/face 26      20.37 mm^2  at (521.96, 26.45, 320.89)  cylinder, 62nd largest
+  alt_salincak_revc/face 27      96.57 mm^2  at (500.83, 25.38, 318.40)  plane, normal -Z, 46th largest
+  alt_salincak_revc/face 28     289.87 mm^2  at (494.71, 22.00, 328.45)  plane, normal -Y, 28th largest
+  alt_salincak_revc/face 29      51.10 mm^2  at (499.26, 20.00, 328.30)  plane, normal +Y, 53rd largest
+  alt_salincak_revc/face 30      75.26 mm^2  at (469.48, 24.18, 481.63)  sphere, 48th largest
+  alt_salincak_revc/face 31      75.26 mm^2  at (469.48, 5.82, 481.63)  sphere, 49th largest
+  alt_salincak_revc/face 32    1334.37 mm^2  at (470.14, 14.98, 515.31)  cylinder, 13th largest
+  alt_salincak_revc/face 33      14.95 mm^2  at (459.00, 14.57, 503.49)  plane, normal (0.31, -0.00, 0.95), 65th largest
+  alt_salincak_revc/face 34     255.81 mm^2  at (470.64, 25.09, 512.24)  plane, normal (0.07, 0.99, -0.12), 30th largest
+  alt_salincak_revc/face 35       0.12 mm^2  at (469.35, 23.24, 497.43)  cylinder, 74th largest
+  alt_salincak_revc/face 36       4.75 mm^2  at (492.40, 21.52, 338.45)  plane, normal (0.99, 0.09, -0.06), 71st largest
+  alt_salincak_revc/face 37      16.34 mm^2  at (490.48, 20.83, 338.24)  plane, normal (0.09, -1.00, -0.00), 63rd largest
+  alt_salincak_revc/face 38       5.95 mm^2  at (488.39, 21.35, 338.50)  plane, normal (-0.99, -0.09, 0.06), 68th largest
+  alt_salincak_revc/face 39       8.07 mm^2  at (489.66, 21.37, 359.18)  plane, normal (-0.99, -0.09, 0.06), 67th largest
+  alt_salincak_revc/face 40    5300.12 mm^2  at (501.70, 7.65, 369.44)  cylinder, 5th largest
+  alt_salincak_revc/face 41    2148.85 mm^2  at (395.00, 15.00, 282.00)  cylinder, 11th largest
+  alt_salincak_revc/face 42     423.33 mm^2  at (377.00, 15.00, 282.00)  plane, normal -X, 23rd largest
+  alt_salincak_revc/face 43     423.33 mm^2  at (507.00, 15.00, 282.00)  plane, normal -X, 24th largest
+  alt_salincak_revc/face 44     423.33 mm^2  at (543.00, 15.00, 282.00)  plane, normal +X, 25th largest
+  alt_salincak_revc/face 45       1.95 mm^2  at (473.00, 23.70, 500.89)  plane, normal (-0.23, -0.00, 0.97), 73rd largest
+  alt_salincak_revc/face 46      15.26 mm^2  at (480.00, 12.92, 502.57)  plane, normal (-0.23, -0.00, 0.97), 64th largest
+  alt_salincak_revc/face 47    3351.85 mm^2  at (505.29, 28.00, 369.65)  plane, normal +Y, 7th largest
+  alt_salincak_revc/face 48      47.12 mm^2  at (489.12, 25.00, 320.22)  cylinder, 58th largest
+  alt_salincak_revc/face 49      47.12 mm^2  at (521.30, 25.00, 416.58)  cylinder, 59th largest
+  alt_salincak_revc/face 50       4.76 mm^2  at (490.16, 21.40, 336.20)  plane, normal -Z, 70th largest
+  alt_salincak_revc/face 51     289.03 mm^2  at (469.31, 5.10, 513.24)  plane, normal (-0.07, -0.99, 0.12), 29th largest
+  alt_salincak_revc/face 52    1193.81 mm^2  at (470.00, 15.00, 512.00)  cylinder, 14th largest
+  alt_salincak_revc/face 53    2148.85 mm^2  at (525.00, 15.00, 282.00)  cylinder, 12th largest
+  alt_salincak_revc/face 54      47.43 mm^2  at (490.72, 33.91, 362.18)  plane, normal +Z, 54th largest
+  alt_salincak_revc/face 55     492.64 mm^2  at (491.45, 39.13, 349.11)  plane, normal (0.99, 0.09, -0.06), 21st largest
+  alt_salincak_revc/face 56      47.14 mm^2  at (489.13, 33.87, 336.23)  plane, normal -Z, 57th largest
+  alt_salincak_revc/face 57     483.15 mm^2  at (487.45, 38.98, 349.35)  plane, normal (-0.99, -0.09, 0.06), 22nd largest
+  alt_salincak_revc/face 58      57.29 mm^2  at (517.67, 35.13, 360.53)  plane, normal +Z, 51st largest
+  alt_salincak_revc/face 59     556.69 mm^2  at (518.41, 40.16, 347.45)  plane, normal (0.99, 0.09, -0.06), 18th largest
+  alt_salincak_revc/face 60      57.00 mm^2  at (516.08, 35.10, 334.58)  plane, normal -Z, 52nd largest
+  alt_salincak_revc/face 61     547.20 mm^2  at (514.42, 40.00, 347.70)  plane, normal (-0.99, -0.09, 0.06), 19th largest
+  alt_salincak_revc/face 62     163.36 mm^2  at (488.63, 48.02, 349.25)  cylinder, 38th largest
+  alt_salincak_revc/face 63     130.69 mm^2  at (489.38, 39.77, 349.23)  cylinder, 41st largest
+  alt_salincak_revc/face 64     163.36 mm^2  at (515.47, 50.47, 347.60)  cylinder, 39th largest
+  alt_salincak_revc/face 65     130.69 mm^2  at (516.22, 42.23, 347.57)  cylinder, 42nd largest
+  alt_salincak_revc/face 66   10236.23 mm^2  at (432.77, 15.00, 383.32)  cylinder, 2nd largest
+  alt_salincak_revc/face 67     179.35 mm^2  at (464.11, 15.00, 472.80)  plane, normal (-0.35, -0.00, -0.94), 36th largest
+  alt_salincak_revc/face 68    9963.09 mm^2  at (497.39, 15.00, 383.10)  cylinder, 3rd largest
+  alt_salincak_revc/face 69    3240.38 mm^2  at (463.02, 15.00, 348.37)  cylinder, 8th largest
+  alt_salincak_revc/face 70     167.23 mm^2  at (430.52, 15.00, 347.27)  plane, normal +X, 37th largest
+  alt_salincak_revc/face 71     254.47 mm^2  at (401.00, 15.00, 298.00)  plane, normal (0.35, 0.00, 0.94), 31st largest
+  alt_salincak_revc/face 72     195.00 mm^2  at (474.51, 15.00, 472.48)  plane, normal (0.27, -0.00, -0.96), 35th largest
+  alt_salincak_revc/face 73     254.47 mm^2  at (520.60, 15.00, 298.00)  plane, normal (-0.27, 0.00, 0.96), 32nd largest
+  alt_salincak_revc/face 74     200.89 mm^2  at (495.25, 15.00, 348.39)  plane, normal -X, 34th largest

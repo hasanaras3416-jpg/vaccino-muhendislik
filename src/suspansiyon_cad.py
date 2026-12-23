@@ -85,21 +85,12 @@ def _serit(a, b, v, L, w):
     return bd.extrude(pl * bd.Rectangle(L, 2 * w, align=(bd.Align.MIN, bd.Align.CENTER)), t).solid()
 
 # ---------------- bağlantı elemanları ve detay yardımcıları (v2, 2 Ara 2026)
-# 23 Ara 2026 (kaptan kararı): iç pivotlarda Fiat 124 (Murat 124) kauçuk-metal salıncak burcu; dış uç (rotil) GE 10 E kalır.
-# Burç ölçüleri ÖLÇÜLMEDİ [VARSAYIM, katalog: dış kovan Ø32,6 (Fiat 4150502 alt salıncak burcu, satıcı ölçüsü min 32,6),
-# dış kovan boyu 44, iç kovan Ø16,5 × 50, delik Ø12,2 → M12]. Ölçülünce yalnız bu blok değişir. DEVIR/20.
-# BULGU (23 Ara): iç pivot eksenleri şase dikmesine 32 mm → Ø42 kovan sığmıyor; sert nokta kararı bekleniyor (DEVIR/20).
-# Bu yüzden varsayılan hâlâ GE 10 E yuvası; Fiat 124 düzeni VACCINO_IC_PIVOT=FIAT124 ile açılır (analiz/çizim varyantı).
-import os as _os
-IC_PIVOT = _os.environ.get("VACCINO_IC_PIVOT", "GE10E")
-BURC = dict(D=32.6, L_dis=44.0, d_ic_kovan=16.5, d_delik=12.2, L_ic=50.0, pres=0.15)
-if IC_PIVOT == "FIAT124":
-    KOVAN_R = 21.0                                   # E355+N Ø42×5 dikişsiz boru, iç çap Ø(D − pres) tornalanır
-    H_YUVA = BURC["L_dis"] / 2                       # kovan yarı boyu (44 mm): bacak boruları kovan içinde biter
-    X_KULAK = (BURC["L_ic"] / 2, BURC["L_ic"] / 2 + 5.0)  # şase kulağı iç/dış yüzü: iç kovan uçlarına oturur; 5 mm 6061 kulak
-    R_KULAK = 14.0
-else:                                                # GE 10 E (v12): yuva Ø30×36, M10, 4 mm ara burç + 5 mm kulak
-    KOVAN_R, H_YUVA, X_KULAK, R_KULAK = 15.0, 18.0, (22.0, 27.0), 13.0
+# 23 Ara 2026: Fiat 124 burcu denendi, sert noktalara sığmadı (pivot–şase dikmesi 32 mm); kaptan kararı D: GE 10 E kalır (DEVIR/20).
+# İç pivot (Rev D): yuva Ø30×36 torna parçası, iç Ø19 H7; ortada SKF GE 10 E (d10 D19 B9 C6) pres + iki DIN 472-19 segman;
+# iki ara burç (Ø14/Ø10,2) iç bilezikten kulak iç yüzüne (17,5 mm) → eğim payı ≈8°; M10×70 10.9 çift kesme.
+KOVAN_R, H_YUVA, X_KULAK, R_KULAK = 15.0, 18.0, (22.0, 27.0), 13.0
+GE = dict(D=19.0, d=10.0, B=9.0)
+L_PLAKA, KAY_PLAKA = 100.0, 20.0   # ön alt salıncak amortisör kulağı taban plakası boyu (boru boyunca) ve rotile doğru kaçıklığı
 
 def _pl(origin, z_dir, x_dir=None):
     z = np.asarray(z_dir, float); z /= np.linalg.norm(z)
@@ -122,11 +113,10 @@ def civata_takimi(p, axis, x_bas, x_somun, ara=None, d=10.0):
         sh += cyl(p + a * x0, p + a * x1, 7.0, d / 2 + 0.1)
     return sh
 
-def burc_fiat124(P):
-    """Fiat 124 kauçuk-metal burç (dış kovan + kauçuk + iç kovan tek katı; x ekseni). Dış yüz kovan deliğine pres (temas)."""
-    P = np.asarray(P, float); X = np.array([1.0, 0, 0]); Ro = (BURC["D"] - BURC["pres"]) / 2
-    return (cyl(P - X * BURC["L_dis"] / 2, P + X * BURC["L_dis"] / 2, Ro, BURC["d_ic_kovan"] / 2)
-            + cyl(P - X * BURC["L_ic"] / 2, P + X * BURC["L_ic"] / 2, BURC["d_ic_kovan"] / 2, BURC["d_delik"] / 2))
+def ge10e_ic_pivot(P):
+    """İç pivot GE 10 E (sadeleştirilmiş: dış bilezik yuvaya, iç bilezik cıvataya oturur; x ekseni)."""
+    P = np.asarray(P, float); X = np.array([1.0, 0, 0])
+    return cyl(P - X * GE["B"] / 2, P + X * GE["B"] / 2, GE["D"] / 2, GE["d"] / 2)
 
 def kulak_cifti(P, Qs, xs=(-1, 1), x_ic=X_KULAK[0], x_dis=X_KULAK[1], r=R_KULAK, delik=5.2):
     """x ekseni mafsalı için iki kulak: x = P.x ± (x_ic..x_dis) düzlemlerinde P çevresi (r) ile Q (boru) arasında kapsül."""
@@ -196,7 +186,7 @@ def corner(ad, side, teker=True):
         pl = bd.Plane(origin=tuple(a_ - n * t / 2), x_dir=tuple((b_ - a_) / np.linalg.norm(b_ - a_)), z_dir=tuple(n))
         loc = [pl.to_local_coords(bd.Vector(*q)) for q in (a_, b_, c_)]
         return bd.extrude(pl * bd.Polygon(*[(v.X, v.Y) for v in loc], align=None), t).solid()
-    def yuva(p):    # 23 Ara: iç pivot burç kovanı Ø42 × 44 (Fiat 124 burcu preslenir; delik aşağıda)
+    def yuva(p):    # iç pivot yuvası Ø30 × 36 (23 Ara Rev D: iç Ø19 H7, ortada GE 10 E; delik aşağıda)
         return housing(p, [1, 0, 0], KOVAN_R, 2 * H_YUVA)
     # 12 Ara: borular önce DOLU kaynaştırılır, iç boşluk en sonda çıkarılır (içi boş borular uçlardan kapanınca kapalı iç kabuk
     # oluşuyor, sonraki birleştirme salıncağı siliyordu: v8–v10 ön alt salıncakta yalnız çatal kalmıştı).
@@ -208,9 +198,11 @@ def corner(ad, side, teker=True):
     shl = h["SH_L"]
     # taban plakası (6 mm, bacak borusunun üstüne kaynaklı) + iki dik kulak (4 mm); göz ekseni x
     x_bacak = (Pr if ad == "on" else Pf)[0]                       # bacağın göz yüksekliğinde (z) geçtiği x
-    x0_, x1_ = min(shl[0] - 15.5, x_bacak - 14), max(shl[0] + 15.5, x_bacak + 14)
+    mb = 14.0 if ad == "on" else 16.0                              # 23 Ara: arkada plaka kenarı boruya teğet kalıp 0,12 mm kenar bırakıyordu → 16
+    x0_, x1_ = min(shl[0] - 15.5, x_bacak - mb), max(shl[0] + 15.5, x_bacak + mb)
     e_co = goz_ekseni(h["SH_U"], shl)                              # B2: göz ekseni coilover'a dik
-    lug = bd.Box(x1_ - x0_, 6, 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2]))).solid()
+    # 23 Ara (FEA Rev C: kulak plakası ucunda boru SF 1,34): ön taban plakası boru boyunca 26 → L_PLAKA mm uzatıldı
+    lug = bd.Box(x1_ - x0_, 6, L_PLAKA if ad == "on" else 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2] + (KAY_PLAKA if ad == "on" else 0)))).solid()
     if ad == "on":                                                 # B3 (12 Ara, kaptan onayı): taban plakası köşeleri R5
         lug = bd.fillet(lug.edges().filter_by(bd.Axis.Y), 5.0)
     kl = None
@@ -219,6 +211,11 @@ def corner(ad, side, teker=True):
         kl = k if kl is None else kl + k
     lug += x_den_e(kl, shl, e_co)
     lug -= cyl(shl - e_co * 17, shl + e_co * 17, 5.2) + cyl(shl - e_co * 11.5, shl + e_co * 11.5, 12.0)
+    if ad == "on":                                                 # 23 Ara (FEA): bacak borusuna alt yarım kovan Ø29×2 × 60 (y < 20), kulak altında
+        Pl = h["LR"]; u_ = (LBJc - Pl) / np.linalg.norm(LBJc - Pl); c_ = Pl + u_ * (shl[2] + KAY_PLAKA - Pl[2]) / u_[2]
+        yk = cyl(c_ - u_ * L_PLAKA / 2, c_ + u_ * L_PLAKA / 2, 14.5)
+        yk = yk.intersect(bd.Box(400, 60, 400, align=(bd.Align.CENTER, bd.Align.MAX, bd.Align.CENTER)).moved(bd.Location((c_[0], 20.0, c_[2]))).solid())
+        lug += yk
     alt += lug + takviye(LBJc, h["LF"], h["LR"])
     add(alt, f"alt_salincak_{tag}", "#d97706")
     ust = cyl(h["UF"], UBJc, 10) + cyl(h["UR"], UBJc, 10)
@@ -226,8 +223,8 @@ def corner(ad, side, teker=True):
     ri_alt = 9.0 if ad == "on" else 10.0                           # B3 (12 Ara, kaptan kararı a): ön alt bacaklar Ø25×3,5 (arka Ø25×2,5)
     alt = alt - bosalt(h["LF"], LBJc, ri_alt) - bosalt(h["LR"], LBJc, ri_alt) - bosalt(Pf, Pr, 8, 0.15, 0.15)
     ust = ust - bosalt(h["UF"], UBJc, 8) - bosalt(h["UR"], UBJc, 8)
-    for k in ("LF", "LR", "UF", "UR"):                              # 23 Ara: kovan iç çapı burca pres (D − 0,15)
-        p = h[k]; c_ = cyl(p - [H_YUVA + 1, 0, 0], p + [H_YUVA + 1, 0, 0], (BURC["D"] - BURC["pres"]) / 2 if IC_PIVOT == "FIAT124" else 5.2)
+    for k in ("LF", "LR", "UF", "UR"):                              # 23 Ara Rev D: yuva iç çapı Ø19 H7 (GE 10 E)
+        p = h[k]; c_ = cyl(p - [H_YUVA + 1, 0, 0], p + [H_YUVA + 1, 0, 0], GE["D"] / 2)
         if k[0] == "L": alt = alt - c_
         else: ust = ust - c_
     parts[-1] = alt; alt.label = f"alt_salincak_{tag}"; alt.color = "#d97706"
@@ -257,14 +254,10 @@ def corner(ad, side, teker=True):
         P = h[k]
         Qs = [_boru_kesisimi(P, P[0] + sx * (X_KULAK[0] + X_KULAK[1]) / 2, side) for sx in (-1, 1)]
         sd = 'sol' if side > 0 else 'sag'
-        if IC_PIVOT == "FIAT124":
-            add(kulak_cifti(P, Qs, delik=6.2), f"salincak_kulagi_{ad}_{k}_{sd}", "#94a3b8")
-            add(burc_fiat124(P), f"salincak_burcu_fiat124_{ad}_{k}_{sd}", "#27272a")
-            add(civata_takimi(P, [1, 0, 0], X_KULAK[1], X_KULAK[1], d=12.0), f"civata_M12x80_{ad}_{k}_{sd}", "#52525b")
-        else:
-            add(kulak_cifti(P, Qs), f"salincak_kulagi_{ad}_{k}_{sd}", "#94a3b8")
-            add(civata_takimi(P, [1, 0, 0], X_KULAK[1], X_KULAK[1], ara=[(-X_KULAK[0], -H_YUVA), (H_YUVA, X_KULAK[0])]),
-                f"civata_M10x70_{ad}_{k}_{sd}", "#52525b")
+        add(kulak_cifti(P, Qs), f"salincak_kulagi_{ad}_{k}_{sd}", "#94a3b8")
+        add(ge10e_ic_pivot(P), f"GE10E_ic_pivot_{ad}_{k}_{sd}", "#9ca3af")
+        add(civata_takimi(P, [1, 0, 0], X_KULAK[1], X_KULAK[1], ara=[(-X_KULAK[0], -GE["B"] / 2), (GE["B"] / 2, X_KULAK[0])]),
+            f"civata_M10x70_{ad}_{k}_{sd}", "#52525b")
     add(civata_takimi(a, -e_u, 16.5, 16.5), f"civata_M10x50_amortisor_ust_{tag}", "#52525b")
     add(civata_takimi(b, e_u, 15.5, 15.5), f"civata_M10x50_amortisor_alt_{tag}", "#52525b")
     # rot / toe kolu

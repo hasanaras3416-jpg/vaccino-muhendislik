@@ -218,7 +218,7 @@ def gorsel(aci):
     """Sunum: Z yukarı (görüntüleyici için), lastik ve jant yarı saydam, kremayer gövdesi gizli."""
     out = []
     for q in kose(aci).children:
-        if q.label in ("kremayer_govdesi",) or q.label.startswith(("salincak_kulagi", "civata_M10x70", "civata_M12x80", "salincak_burcu", "lastik", "kollu_merkez")): continue
+        if q.label in ("kremayer_govdesi",) or q.label.startswith(("salincak_kulagi", "civata_M10x70", "GE10E_ic_pivot", "lastik", "kollu_merkez")): continue
         if q.label == "kremayer_mili":                                  # yalnız köşeye yakın uç
             q2 = kesis(q, cyl([H["TRi"][0], H["TRi"][1], 100], [H["TRi"][0], H["TRi"][1], 420], 30))
             if q2 is None: continue

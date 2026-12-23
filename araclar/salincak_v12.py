@@ -1,4 +1,4 @@
-"""23 Ara 2026: iç pivotlar Fiat 124 kauçuk-metal burcu (kaptan kararı). Salıncakları dışa aktarır ve köşe çakışmasını kontrol eder.
+"""23 Ara 2026: salıncakları (Rev D iç pivot GE 10 E, ön kulak plakası 60 mm) dışa aktarır, köşe parçalarını şase borularıyla karşılaştırır, kütle farkını yazar.
 Çıktı: out/pivot_v12/{alt,ust}_salincak_{on,arka}_sol.step, kontrol.json
 Çalıştır: cad run araclar/salincak_v12.py"""
 import json, sys
@@ -8,7 +8,6 @@ import build123d as bd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import os; os.environ.setdefault("VACCINO_IC_PIVOT", "FIAT124")
 import sase_v3 as SV                 # şase v4 düğümleri (arac_v7 ile aynı düzen; kulaklar bu borulara kaynar)
 G4 = json.loads((ROOT / "out/v4_graph.json").read_text()); SV.X = np.array(G4["nodes"], float); _y = []
 for p in SV.BORULAR:
@@ -21,8 +20,6 @@ import suspansiyon_cad as SC
 
 import os
 OUT = ROOT / "out/pivot_v12"; OUT.mkdir(parents=True, exist_ok=True)
-if os.environ.get("ESKI"):                     # karşılaştırma: eski yuva boyutu (Ø30×36, M10 delik)
-    SC.KOVAN_R, SC.H_YUVA = 15.0, 18.0; SC.BURC = dict(SC.BURC, D=10.55, pres=0.15, L_dis=36.0); OUT = OUT / "eski"; OUT.mkdir(exist_ok=True)
 on = {p.label: p for p in OK.sabit_parcalar()}
 arka = {p.label: p for p in SC.corner("arka", 1, teker=False)}
 
@@ -49,7 +46,7 @@ for b in SV.BORULAR:
     boru.append((f"{b['a']}-{b['b']}", SC.cyl(a_, b_, 15.0)))
 sonuc = {}
 for grup, parcalar in (("on", on), ("arka", arka)):
-    L = [(k, v) for k, v in parcalar.items() if k.startswith(("salincak_kulagi", "salincak_burcu", "civata_M12", "alt_salincak", "ust_salincak"))]
+    L = [(k, v) for k, v in parcalar.items() if k.startswith(("salincak_kulagi", "GE10E_ic_pivot", "civata_M10x70", "alt_salincak", "ust_salincak"))]
     bul = []
     for i in range(len(L)):
         for j in range(i + 1, len(L)):
@@ -57,16 +54,16 @@ for grup, parcalar in (("on", on), ("arka", arka)):
                 v = hacim(L[i][1], L[j][1])
                 if abs(v) > 1.0: bul.append([L[i][0], L[j][0], round(v, 1)])
         for bn, bs in boru:
-            if L[i][0].startswith(("alt_salincak", "ust_salincak", "salincak_burcu")):
+            if L[i][0].startswith(("alt_salincak", "ust_salincak")):
                 v = hacim(L[i][1], bs)
                 if abs(v) > 1.0: bul.append([L[i][0], "sase_" + bn, round(v, 1)])
     sonuc[grup] = bul
-# kütle: eski (GE 10 E yuvası Ø30×36 + yatak + 2 ara burç + M10×70) ↔ yeni (kovan Ø42×44 + burç + M12×80)
+# kütle (23 Ara Rev D): yuva iç çapı Ø10,4 → Ø19 (−), GE 10 E 0,012 kg (+), ara burç 4 → 17,5 mm (+)
 rho = 7.85e-6
-eski = (np.pi * (15**2 - 9.5**2) * 36 * rho + 0.012 + 2 * np.pi * (7**2 - 5.1**2) * 4 * rho + 0.085)
-yeni = (np.pi * (21**2 - ((SC.BURC["D"] - SC.BURC["pres"]) / 2)**2) * SC.BURC["L_dis"] * rho + 0.13 + 0.115)
-sonuc["kutle_pivot_kg"] = {"eski_GE10E": round(eski, 3), "yeni_fiat124": round(yeni, 3), "fark_16_pivot": round(16 * (yeni - eski), 2),
-                           "not_": "burç 0,13 kg [VARSAYIM, tartılacak]; kulak kütlesi farkı ihmal (5 mm 6061, +1 mm yarıçap)"}
+yuva_eski = np.pi * (15**2 - 5.2**2) * 36 * rho; yuva_yeni = np.pi * (15**2 - 9.5**2) * 36 * rho
+ara_eski = 2 * np.pi * (7**2 - 5.1**2) * 4 * rho; ara_yeni = 2 * np.pi * (7**2 - 5.1**2) * 17.5 * rho
+sonuc["kutle_pivot_kg"] = {"eski": round(yuva_eski + ara_eski, 3), "yeni": round(yuva_yeni + 0.012 + ara_yeni, 3),
+                           "fark_16_pivot": round(16 * (yuva_yeni + 0.012 + ara_yeni - yuva_eski - ara_eski), 3)}
 sonuc["salincak_kutle_kg"] = {k: round(v.volume * rho, 3) for k, v in P.items()}
 (OUT / "kontrol.json").write_text(json.dumps(sonuc, ensure_ascii=False, indent=1))
 print(json.dumps(sonuc, ensure_ascii=False, indent=1))

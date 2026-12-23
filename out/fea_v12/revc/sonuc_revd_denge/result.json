@@ -1,0 +1,242 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v12/revc/alt_salincak_revd.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "low_margin",
+   "message": "It holds, but only 1.2\u00d7 the load: under the 2\u00d7 margin",
+   "location": "alt_salincak_revc/face 58",
+   "hint": "safety factor 1.2, margin 2",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved alt_salincak_revc of alt_salincak_revd.step: peak 278.411 MPa, safety factor 1.275",
+ "measurements": {
+  "max_von_mises_MPa": 278.411,
+  "max_von_mises_gauss_MPa": 297.5763,
+  "max_von_mises_at_mm": [
+   516.15,
+   29.76,
+   360.638
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.715732,
+  "max_displacement_at_mm": [
+   467.475,
+   6.893,
+   526.497
+  ],
+  "applied_force_N": [
+   1851.3,
+   -3890.8,
+   4372.2
+  ],
+  "reaction_force_N": [
+   -1851.3,
+   3890.8,
+   -4372.2
+  ],
+  "deformation_scale": 22.0,
+  "safety_factor": 1.275,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 278.411,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 0.784314,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "close",
+    "where": {
+     "ref": "alt_salincak_revc/face 58",
+     "at": [
+      516.15,
+      29.76,
+      360.638
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 22627,
+   "straightened": 0,
+   "nodes": 44701,
+   "dofs": 134103,
+   "size_mm": 3.6359,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 4.658,
+   "solve_s": 12.105,
+   "stress_s": 0.042
+  },
+  "study": {
+   "material": {
+    "name": "E355+N / S355",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "alt_salincak_revc/face 41",
+      "alt_salincak_revc/face 53"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "alt_salincak_revc/face 52"
+     ],
+     "type": "force",
+     "vector_N": [
+      1038.0,
+      2234.0,
+      251.7
+     ]
+    },
+    {
+     "faces": [
+      "alt_salincak_revc/face 63",
+      "alt_salincak_revc/face 65"
+     ],
+     "type": "force",
+     "vector_N": [
+      813.3,
+      -6124.8,
+      4120.5
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 4
+   }
+  },
+  "material": {
+   "name": "E355+N / S355",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "alt_salincak_revc/face 41",
+     "alt_salincak_revc/face 53"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -1851.3,
+     3890.8,
+     -4372.2
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 4.0,
+   "from_max_von_mises_MPa": 277.833,
+   "size_mm": 3.6359,
+   "max_von_mises_MPa": 278.411
+  },
+  "named_faces": {
+   "alt_salincak_revc/face 41": {
+    "ref": "alt_salincak_revc/face 41",
+    "ordinal": 41,
+    "area": 2148.8493750555594,
+    "center": [
+     395.0,
+     15.0,
+     282.0000000000006
+    ]
+   },
+   "alt_salincak_revc/face 53": {
+    "ref": "alt_salincak_revc/face 53",
+    "ordinal": 53,
+    "area": 2148.8493750555594,
+    "center": [
+     525.0,
+     15.0,
+     282.0000000000006
+    ]
+   },
+   "alt_salincak_revc/face 52": {
+    "ref": "alt_salincak_revc/face 52",
+    "ordinal": 52,
+    "area": 1193.8052083641687,
+    "center": [
+     469.99999999999267,
+     15.000000000000496,
+     511.99999999998965
+    ]
+   },
+   "alt_salincak_revc/face 63": {
+    "ref": "alt_salincak_revc/face 63",
+    "ordinal": 63,
+    "area": 130.69025438959022,
+    "center": [
+     489.38120102336495,
+     39.77331283525058,
+     349.2252712429444
+    ]
+   },
+   "alt_salincak_revc/face 65": {
+    "ref": "alt_salincak_revc/face 65",
+    "ordinal": 65,
+    "area": 130.6902543892634,
+    "center": [
+     516.2187989766398,
+     42.22668716474847,
+     347.57472875704246
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "alt_salincak_revc",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v12/revc/sonuc_revd_denge/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v12/revc/sonuc_revd_denge/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v12/revc/sonuc_revd_denge/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

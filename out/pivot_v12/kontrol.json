@@ -1,98 +1,15 @@
 {
- "on": [
-  [
-   "alt_salincak_v11",
-   "sase_2-3",
-   261.7
-  ],
-  [
-   "alt_salincak_v11",
-   "sase_49-50",
-   840.7
-  ],
-  [
-   "alt_salincak_v11",
-   "sase_53-54",
-   840.7
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_49-50",
-   420.4
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_53-54",
-   420.4
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_4-50",
-   963.0
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_50-54",
-   1926.1
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_54-12",
-   860.6
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_8-50",
-   564.0
-  ],
-  [
-   "ust_salincak_v11",
-   "sase_54-3",
-   593.3
-  ]
- ],
- "arka": [
-  [
-   "alt_salincak_arka_sol",
-   "sase_46-41",
-   261.7
-  ],
-  [
-   "alt_salincak_arka_sol",
-   "sase_57-61",
-   840.7
-  ],
-  [
-   "alt_salincak_arka_sol",
-   "sase_63-67",
-   840.7
-  ],
-  [
-   "alt_salincak_arka_sol",
-   "sase_63-40",
-   994.0
-  ],
-  [
-   "ust_salincak_arka_sol",
-   "sase_57-61",
-   840.7
-  ],
-  [
-   "ust_salincak_arka_sol",
-   "sase_63-67",
-   840.7
-  ]
- ],
+ "on": [],
+ "arka": [],
  "kutle_pivot_kg": {
-  "eski_GE10E": 0.221,
-  "yeni_fiat124": 0.438,
-  "fark_16_pivot": 3.47,
-  "not_": "burç 0,13 kg [VARSAYIM, tartılacak]; kulak kütlesi farkı ihmal (5 mm 6061, +1 mm yarıçap)"
+  "eski": 0.18,
+  "yeni": 0.151,
+  "fark_16_pivot": -0.461
  },
  "salincak_kutle_kg": {
-  "alt_salincak_on_sol": 1.278,
-  "ust_salincak_on_sol": 0.764,
-  "alt_salincak_arka_sol": 1.187,
-  "ust_salincak_arka_sol": 0.797
+  "alt_salincak_on_sol": 1.342,
+  "ust_salincak_on_sol": 0.643,
+  "alt_salincak_arka_sol": 1.094,
+  "ust_salincak_arka_sol": 0.678
  }
 }

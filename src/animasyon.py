@@ -91,7 +91,7 @@ def kose_gruplari(ad, side):
     alt, ust, rot, ubr = bul("alt_salincak"), bul("ust_salincak"), bul("rot", "toe_kolu"), bul("amortisor_ust_braketi")
     _, yay, gov, mil = SC.coilover(h["SH_U"], h["SH_L"], ayri=True)
     gov.color = "#dc2626"; mil.color = "#9ca3af"; yay.color = "#111827"
-    sabit = [ubr] + [x for x in c if (x.label or "").startswith(("salincak_kulagi", "civata_M10x70", "civata_M12x80", "salincak_burcu", "civata_M10x50_amortisor_ust", "toe_kulagi", "civata_M10x45_toe"))]
+    sabit = [ubr] + [x for x in c if (x.label or "").startswith(("salincak_kulagi", "civata_M10x70", "GE10E_ic_pivot", "civata_M10x50_amortisor_ust", "toe_kulagi", "civata_M10x45_toe"))]
     alt_civata = [x for x in c if (x.label or "").startswith("civata_M10x50_amortisor_alt")]
     dik = [GB.porya(ad), GB.kaliper(ad), GB.rulman(ad)]
     don = [GB.gobek_flansi(ad), GB.disk_tasiyici(ad), GB.disk(ad), GB.kollu_merkez(ad), GB.jant_vidalari(ad), GB.jant(ad), GB.lastik(ad)] + ([GB.kilit_somunu(ad)] if ad == "on" else [])
