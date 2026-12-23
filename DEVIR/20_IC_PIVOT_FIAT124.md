@@ -81,3 +81,8 @@ Yapılanlar (sert noktalar ve kinematik DEĞİŞMEDİ):
   - Ön alt salıncak 1,294 → 1,342 kg (plaka + yarım kovan, yuva boşaltması dahil); ×2 → +0,10 kg.
   - Net ≈ **−0,36 kg** (ihmal edilebilir).
 - **Açık:** arka alt salıncak FEA (ön takviyenin arkada gerekip gerekmediği), V12 zinciri (başlatıldı) ve köşe taraması.
+
+## 8. Zincir sonucu (23 Ara gece)
+- Zincir #4'te ön iç pivotlar çift sayılmıştı (montaj kodu hatası, 5ee9f35 ile düzeltildi). Zincir #5: 613 parça, B-rep gerçek çakışma yalnız bilinen kemer omuz–B102, boşta 0, kurallar ✓, STEP zip güncel [Ölçüm, CAD].
+- Ön köşe taraması (`out/kose_tarama_v12.json`): 110 poz, 0 çakışma.
+- **Açık:** arka alt salıncak FEA.
