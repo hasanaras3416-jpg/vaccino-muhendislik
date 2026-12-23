@@ -28,7 +28,7 @@ def _ad(ad, yan):
 def on_kose_v11_parcalar():
     out = []
     for q in OK.kose(0.0).children:
-        if not L(q).startswith(YENI): continue
+        if not L(q).startswith(YENI) or L(q).startswith("GE10E_ic_pivot"): continue   # 23 Ara: iç pivot A10 gövdesinde zaten var (çift sayılıyordu)
         s = q.moved(bd.Location()); s.label, s.color = _ad(L(q), "sol"), q.color; out.append(s)
         m = q.mirror(bd.Plane.XY); m.label, m.color = _ad(L(q), "sag"), q.color; out.append(m)
     return out
