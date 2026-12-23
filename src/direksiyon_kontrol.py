@@ -18,7 +18,7 @@ _, yay, gov, mil = SC.coilover(h["SH_U"], h["SH_L"], ayri=True)
 grup = {"alt": [L["alt_salincak_on_sol"]], "ust": [L["ust_salincak_on_sol"]], "rot": [L["rot_on_sol"]],
         "yay_govde": [gov, yay], "yay_mil": [mil],
         "dik": [GB.porya(ad), GB.kaliper(ad)], "don": [GB.jant(ad), GB.lastik(ad)]}
-sabit = [x for x in c if x.label.startswith(("salincak_kulagi", "amortisor_ust", "civata_M10x70", "civata_M10x50_amortisor_ust"))]
+sabit = [x for x in c if x.label.startswith(("salincak_kulagi", "amortisor_ust", "civata_M10x70", "civata_M12x80", "salincak_burcu", "civata_M10x50_amortisor_ust"))]
 sabit += [t for t in sase_konfig.kur(True).children if t.bounding_box().min.X < 700 and t.bounding_box().max.X > 250 and t.bounding_box().max.Z > 200]
 kr = SC.kremayer()
 CIFT = [("don", "alt"), ("don", "ust"), ("don", "rot"), ("don", "yay_govde"), ("don", "yay_mil"), ("don", "sabit"),

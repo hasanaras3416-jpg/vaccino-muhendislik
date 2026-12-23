@@ -1,0 +1,98 @@
+{
+ "on": [
+  [
+   "alt_salincak_v11",
+   "salincak_burcu_fiat124_on_LF_sol",
+   3489.3
+  ],
+  [
+   "alt_salincak_v11",
+   "civata_M12x80_on_LF_sol",
+   1013.4
+  ],
+  [
+   "alt_salincak_v11",
+   "salincak_burcu_fiat124_on_LR_sol",
+   3489.3
+  ],
+  [
+   "alt_salincak_v11",
+   "civata_M12x80_on_LR_sol",
+   1013.4
+  ],
+  [
+   "ust_salincak_v11",
+   "salincak_burcu_fiat124_on_UF_sol",
+   3489.3
+  ],
+  [
+   "ust_salincak_v11",
+   "civata_M12x80_on_UF_sol",
+   1013.4
+  ],
+  [
+   "ust_salincak_v11",
+   "salincak_burcu_fiat124_on_UR_sol",
+   3489.3
+  ],
+  [
+   "ust_salincak_v11",
+   "civata_M12x80_on_UR_sol",
+   1013.4
+  ]
+ ],
+ "arka": [
+  [
+   "alt_salincak_arka_sol",
+   "salincak_burcu_fiat124_arka_LF_sol",
+   3489.3
+  ],
+  [
+   "alt_salincak_arka_sol",
+   "civata_M12x80_arka_LF_sol",
+   1013.4
+  ],
+  [
+   "alt_salincak_arka_sol",
+   "salincak_burcu_fiat124_arka_LR_sol",
+   3489.3
+  ],
+  [
+   "alt_salincak_arka_sol",
+   "civata_M12x80_arka_LR_sol",
+   1013.4
+  ],
+  [
+   "ust_salincak_arka_sol",
+   "salincak_burcu_fiat124_arka_UF_sol",
+   3489.3
+  ],
+  [
+   "ust_salincak_arka_sol",
+   "civata_M12x80_arka_UF_sol",
+   1013.4
+  ],
+  [
+   "ust_salincak_arka_sol",
+   "salincak_burcu_fiat124_arka_UR_sol",
+   3489.3
+  ],
+  [
+   "ust_salincak_arka_sol",
+   "civata_M12x80_arka_UR_sol",
+   1013.4
+  ]
+ ],
+ "kutle_pivot_kg": {
+  "eski_GE10E": 0.221,
+  "yeni_fiat124": 0.613,
+  "fark_16_pivot": 6.26,
+  "not_": "burç 0,13 kg [VARSAYIM, tartılacak]; kulak kütlesi farkı ihmal (5 mm 6061, +1 mm yarıçap)"
+ },
+ "salincak_kutle_kg": {
+  "alt_salincak_on_sol": 1.294,
+  "ust_salincak_on_sol": 0.755,
+  "alt_salincak_arka_sol": 1.205,
+  "ust_salincak_arka_sol": 0.79
+ }
+}

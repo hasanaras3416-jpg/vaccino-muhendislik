@@ -28,7 +28,7 @@ for node in sc.graph.nodes_geometry:
     a = node.split("#")[0]; P[a] = trimesh.util.concatenate([P[a], m]) if a in P else m
 
 def grup(a):
-    if a.startswith(("salincak_kulagi", "amortisor_ust", "civata_M10x70", "kremayer_govdesi", "civata_M10x50_amortisor_ust")): return "sabit"
+    if a.startswith(("salincak_kulagi", "amortisor_ust", "civata_M10x70", "civata_M12x80", "salincak_burcu", "kremayer_govdesi", "civata_M10x50_amortisor_ust")): return "sabit"
     if a.startswith(("alt_salincak", "GE10E_dis_bilezik_alt", "civata_M10x50_amortisor_alt")): return "alt"
     if a.startswith(("ust_salincak", "GE10E_dis_bilezik_ust")): return "ust"
     if a.startswith(("rot_ara_burc", "rot_basi_ic")): return "porya"          # B1: burç ve iç bilezik cıvatada, poryayla döner
