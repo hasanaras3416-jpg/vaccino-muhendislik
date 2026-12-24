@@ -1,0 +1,272 @@
+{
+ "ok": false,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v12/arka/alt_salincak_arka_t1.step",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The alt_salincak_arka_t1 yields: peak stress 476 MPa is above the 355 MPa yield strength of E355+N / S355",
+   "location": "alt_salincak_arka/face 2",
+   "hint": "safety factor 0.7",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "mesh_not_converged",
+   "message": "The peak kept rising on a finer mesh (398 to 476 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
+   "location": "alt_salincak_arka/face 2",
+   "hint": "half the mesh size moved the nodal peak 19.6%",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the automatic finer check used 177606 degrees of freedom, so this study took longer",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved alt_salincak_arka of alt_salincak_arka_t1.step: peak 476.2742 MPa, safety factor 0.745",
+ "measurements": {
+  "max_von_mises_MPa": 476.2742,
+  "max_von_mises_gauss_MPa": 445.4916,
+  "max_von_mises_at_mm": [
+   2446.092,
+   22.0,
+   415.63
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.654165,
+  "max_displacement_at_mm": [
+   2379.67,
+   22.0,
+   445.994
+  ],
+  "applied_force_N": [
+   2519.0,
+   -1118.3,
+   4071.1
+  ],
+  "reaction_force_N": [
+   -2519.0001,
+   1118.3,
+   -4071.1001
+  ],
+  "deformation_scale": 24.0,
+  "safety_factor": 0.745,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 476.2742,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 1.342282,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "alt_salincak_arka/face 2",
+     "at": [
+      2446.092,
+      22.0,
+      415.63
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 30324,
+   "straightened": 0,
+   "nodes": 59202,
+   "dofs": 177606,
+   "size_mm": 3.2151,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 5.275,
+   "solve_s": 13.696,
+   "stress_s": 0.046
+  },
+  "study": {
+   "material": {
+    "name": "E355+N / S355",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "alt_salincak_arka/face 79",
+      "alt_salincak_arka/face 32"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "alt_salincak_arka/face 13"
+     ],
+     "type": "force",
+     "vector_N": [
+      947.7,
+      2145.0,
+      245.8
+     ]
+    },
+    {
+     "faces": [
+      "alt_salincak_arka/face 53",
+      "alt_salincak_arka/face 60"
+     ],
+     "type": "force",
+     "vector_N": [
+      1571.3,
+      -3263.3,
+      3825.3
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 4
+   }
+  },
+  "material": {
+   "name": "E355+N / S355",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "alt_salincak_arka/face 79",
+     "alt_salincak_arka/face 32"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -2519.0001,
+     1118.3,
+     -4071.1001
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 4.0,
+   "from_max_von_mises_MPa": 398.0637,
+   "size_mm": 3.2151,
+   "max_von_mises_MPa": 476.2742
+  },
+  "named_faces": {
+   "alt_salincak_arka/face 79": {
+    "ref": "alt_salincak_arka/face 79",
+    "ordinal": 79,
+    "area": 2144.1395090232677,
+    "center": [
+     2384.979172829899,
+     14.999999992087252,
+     281.9792502395485
+    ]
+   },
+   "alt_salincak_arka/face 32": {
+    "ref": "alt_salincak_arka/face 32",
+    "ordinal": 32,
+    "area": 2144.1395090157575,
+    "center": [
+     2565.0208271698284,
+     14.999999992086758,
+     281.97925023954963
+    ]
+   },
+   "alt_salincak_arka/face 13": {
+    "ref": "alt_salincak_arka/face 13",
+    "ordinal": 13,
+    "area": 408.4070449667,
+    "center": [
+     2475.0,
+     15.0,
+     477.00000000000034
+    ]
+   },
+   "alt_salincak_arka/face 53": {
+    "ref": "alt_salincak_arka/face 53",
+    "ordinal": 53,
+    "area": 130.69025437787354,
+    "center": [
+     2407.8854568455145,
+     43.613409538432286,
+     376.63649017135117
+    ]
+   },
+   "alt_salincak_arka/face 60": {
+    "ref": "alt_salincak_arka/face 60",
+    "ordinal": 60,
+    "area": 130.69025437778518,
+    "center": [
+     2382.1145431545406,
+     38.38659046145762,
+     382.7635098287602
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "alt_salincak_arka",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v12/arka/sonuc_t1/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v12/arka/sonuc_t1/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v12/arka/sonuc_t1/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

@@ -1,0 +1,257 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/fea_v12/arka/alt_salincak_arka_t4.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "low_margin",
+   "message": "It holds, but only 1.6\u00d7 the load: under the 2\u00d7 margin",
+   "location": "alt_salincak_arka/face 68",
+   "hint": "safety factor 1.6, margin 2",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the automatic finer check used 181596 degrees of freedom, so this study took longer",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved alt_salincak_arka of alt_salincak_arka_t4.step: peak 216.2421 MPa, safety factor 1.641",
+ "measurements": {
+  "max_von_mises_MPa": 216.2421,
+  "max_von_mises_gauss_MPa": 248.2494,
+  "max_von_mises_at_mm": [
+   2384.519,
+   31.382,
+   395.717
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.242306,
+  "max_displacement_at_mm": [
+   2486.5,
+   13.359,
+   491.91
+  ],
+  "applied_force_N": [
+   2519.0,
+   -1118.3,
+   4071.1
+  ],
+  "reaction_force_N": [
+   -2519.0,
+   1118.2999,
+   -4071.0999
+  ],
+  "deformation_scale": 65.0,
+  "safety_factor": 1.641,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 216.2421,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 0.609385,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "close",
+    "where": {
+     "ref": "alt_salincak_arka/face 68",
+     "at": [
+      2384.519,
+      31.382,
+      395.717
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 31475,
+   "straightened": 0,
+   "nodes": 60532,
+   "dofs": 181596,
+   "size_mm": 3.2819,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 5.771,
+   "solve_s": 17.292,
+   "stress_s": 0.046
+  },
+  "study": {
+   "material": {
+    "name": "E355+N / S355",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "margin": 2,
+   "fixtures": [
+    {
+     "faces": [
+      "alt_salincak_arka/face 61",
+      "alt_salincak_arka/face 12"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "alt_salincak_arka/face 30"
+     ],
+     "type": "force",
+     "vector_N": [
+      947.7,
+      2145.0,
+      245.8
+     ]
+    },
+    {
+     "faces": [
+      "alt_salincak_arka/face 66",
+      "alt_salincak_arka/face 73"
+     ],
+     "type": "force",
+     "vector_N": [
+      1571.3,
+      -3263.3,
+      3825.3
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 4
+   }
+  },
+  "material": {
+   "name": "E355+N / S355",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "alt_salincak_arka/face 61",
+     "alt_salincak_arka/face 12"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -2519.0,
+     1118.2999,
+     -4071.0999
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 4.0,
+   "from_max_von_mises_MPa": 213.6892,
+   "size_mm": 3.2819,
+   "max_von_mises_MPa": 216.2421
+  },
+  "named_faces": {
+   "alt_salincak_arka/face 61": {
+    "ref": "alt_salincak_arka/face 61",
+    "ordinal": 61,
+    "area": 2151.8387651440175,
+    "center": [
+     2385.035420661314,
+     14.999999991543906,
+     282.0126065955785
+    ]
+   },
+   "alt_salincak_arka/face 12": {
+    "ref": "alt_salincak_arka/face 12",
+    "ordinal": 12,
+    "area": 2151.8388358102097,
+    "center": [
+     2564.9645788407624,
+     14.999999990067225,
+     282.0126065951666
+    ]
+   },
+   "alt_salincak_arka/face 30": {
+    "ref": "alt_salincak_arka/face 30",
+    "ordinal": 30,
+    "area": 408.4070449667,
+    "center": [
+     2475.0,
+     15.0,
+     477.00000000000034
+    ]
+   },
+   "alt_salincak_arka/face 66": {
+    "ref": "alt_salincak_arka/face 66",
+    "ordinal": 66,
+    "area": 130.69025437778518,
+    "center": [
+     2382.1145431545406,
+     38.38659046145762,
+     382.7635098287602
+    ]
+   },
+   "alt_salincak_arka/face 73": {
+    "ref": "alt_salincak_arka/face 73",
+    "ordinal": 73,
+    "area": 130.69025437787354,
+    "center": [
+     2407.8854568455145,
+     43.613409538432286,
+     376.63649017135117
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "alt_salincak_arka",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/fea_v12/arka/sonuc_t4/result.json",
+  "/home/user/vaccino-muhendislik/out/fea_v12/arka/sonuc_t4/result.glb",
+  "/home/user/vaccino-muhendislik/out/fea_v12/arka/sonuc_t4/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

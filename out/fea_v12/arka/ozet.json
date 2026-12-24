@@ -1,0 +1,12 @@
+{
+ "aciklama": "Arka alt salıncak (VCN-v12-230) FEA, 24 Ara 2026 [Hesap]. Yük: 3 g çukur + 0,8 g fren, arka statik aks yükü (frende boşalma ihmal, zarf) [VARSAYIM]; LBJ [948; 2145; 246] N, amortisör 5,27 kN (pivot ekseni moment dengesi). Pivot delikleri sabit. S355, akma 355 MPa. Değerler VTU köşe düğümü en yüksekleri (MPa); tekil köşeler ayrı.",
+ "varyantlar": {
+  "mevcut (Rev A)": {"tanim": "26 mm taban plakası 6 mm, bacak Ø25×2,5", "boru": 988, "SF_boru": 0.36, "hacim_cm3": 124.9, "sonuc": "YETERSİZ: kulak plakası ucunda bacak borusu akıyor"},
+  "t1": {"tanim": "öndeki takviye: plaka 100 mm (+20 kaçık), R5, alt yarım kovan", "boru": 476, "SF_boru": 0.75, "hacim_cm3": 161.4},
+  "t2": {"tanim": "t1 + bacak Ø25×3,5", "boru_kaynak_bandi": "≈205", "SF": 1.73, "hacim_cm3": 180.2},
+  "t3": {"tanim": "t2 + taban plakası 8 mm", "boru_kaynak_bandi": "172-183", "SF": 1.94, "hacim_cm3": 192.9},
+  "t4 (önerilen)": {"tanim": "t3 + plaka x yönünde bacağı z boyunca tümüyle örter (bacak çapraz, x/z 0,46)", "boru": 127, "SF_boru": 2.8, "amortisor_kulagi": 155, "SF_kulak": 2.3, "rotil_yuvasi": 152, "SF_rotil": 2.3, "pivotlar": 114, "SF_pivot": 3.1, "tekil_tepe": "216 (kulak–plaka iç köşesi, 3 mm ötede 155)", "hacim_cm3": 221.5, "kutle_kg": 1.815, "kutle_farki_kg_iki_salincak": 1.45, "sasi_cakisma": 0},
+  "t5": {"tanim": "t4 ama bacak Ø25×2,5", "boru": 185, "SF_boru": 1.92, "hacim_cm3": 202.7}
+ },
+ "not_": "Varyantlar src/suspansiyon_cad.py VACCINO_ARKA_TAKVIYE=1..5 ile üretilir; varsayılan (0) tasarım değişmedi. t4 arka teker/aks mili çakışması tam araç zincirinde denetlenmedi."
+}

@@ -86,3 +86,18 @@ Yapılanlar (sert noktalar ve kinematik DEĞİŞMEDİ):
 - Zincir #4'te ön iç pivotlar çift sayılmıştı (montaj kodu hatası, 5ee9f35 ile düzeltildi). Zincir #5: 613 parça, B-rep gerçek çakışma yalnız bilinen kemer omuz–B102, boşta 0, kurallar ✓, STEP zip güncel [Ölçüm, CAD].
 - Ön köşe taraması (`out/kose_tarama_v12.json`): 110 poz, 0 çakışma.
 - **Açık:** arka alt salıncak FEA.
+
+## 9. Arka alt salıncak FEA (24 Ara, oturumlar arası kaptan: "FEA yaptır") — `out/fea_v12/arka/ozet.json`
+- Yük [Hesap, VARSAYIM]: 3 g çukur + 0,8 g fren; arka statik aks yükü kullanıldı (frende arka boşalır, ihmal edildi → zarf). LBJ [948; 2145; 246] N, amortisör 5,27 kN (pivot ekseni moment dengesi). Pivot delikleri sabit, S355. Girdi `araclar/arka_alt_salincak_fea_v12.py`.
+- **Bulgu: mevcut arka alt salıncak (VCN-v12-230 Rev A) yetersiz.** Amortisör kulağı bacağın 35 mm yanında; 26 mm taban plakası ucunda Ø25×2,5 bacak 700–990 MPa (SF ≈0,36–0,5). El hesabı nominal ≈276 MPa, sonuç tutarlı.
+- Varyantlar (`VACCINO_ARKA_TAKVIYE=1..5`, varsayılan tasarım DEĞİŞMEDİ):
+  | | Tanım | Boru (MPa) | SF | Hacim cm³ |
+  |---|---|---|---|---|
+  | mevcut | plaka 26 mm, bacak Ø25×2,5 | 988 | 0,36 | 125 |
+  | t1 | öndeki takviye (plaka 100 mm, R5, alt yarım kovan) | 476 | 0,75 | 161 |
+  | t2 | t1 + bacak Ø25×3,5 | ≈205 | 1,73 | 180 |
+  | t3 | t2 + plaka 8 mm | 172–183 | 1,94 | 193 |
+  | **t4** | t3 + plaka bacağı z boyunca tümüyle örter | **127** | **2,8** | 222 |
+  | t5 | t4 ama bacak Ø25×2,5 | 185 | 1,92 | 203 |
+- **Öneri t4:** boru SF 2,8, kulak 2,3, rotil yuvası 2,3, pivotlar 3,1; tek tepe 216 MPa kulak–plaka iç köşesinde (tekil, 3 mm ötede 155; a4 dikiş). Kütle 1,09 → 1,82 kg/salıncak (iki arka +1,45 kg). Şase borularıyla çakışma 0; arka teker/aks mili denetimi tam araç zincirinde yapılmadı.
+- **Kaptan kararı bekleniyor:** t4 uygulanırsa: varsayılan yapılır, VCN-v12-230 Rev B, köşe/zincir, kütle tablosu.

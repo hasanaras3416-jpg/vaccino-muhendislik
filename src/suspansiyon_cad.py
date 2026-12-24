@@ -90,7 +90,9 @@ def _serit(a, b, v, L, w):
 # iki ara burç (Ø14/Ø10,2) iç bilezikten kulak iç yüzüne (17,5 mm) → eğim payı ≈8°; M10×70 10.9 çift kesme.
 KOVAN_R, H_YUVA, X_KULAK, R_KULAK = 15.0, 18.0, (22.0, 27.0), 13.0
 GE = dict(D=19.0, d=10.0, B=9.0)
-L_PLAKA, KAY_PLAKA = 100.0, 20.0   # ön alt salıncak amortisör kulağı taban plakası boyu (boru boyunca) ve rotile doğru kaçıklığı
+L_PLAKA, KAY_PLAKA = 100.0, 20.0
+import os as _os
+ARKA_TAKVIYE = _os.environ.get("VACCINO_ARKA_TAKVIYE", "0")   # 24 Ara FEA varyantı (kaptan onayı bekliyor): 1 = ön kulak takviyesi arkada, 2 = + Ø25×3,5 bacak, 3 = + 8 mm taban plakası, 4 = + plaka bacağı z boyunca tümüyle örter, 5 = 4 ama bacak Ø25×2,5 kalır   # ön alt salıncak amortisör kulağı taban plakası boyu (boru boyunca) ve rotile doğru kaçıklığı
 
 def _pl(origin, z_dir, x_dir=None):
     z = np.asarray(z_dir, float); z /= np.linalg.norm(z)
@@ -202,8 +204,13 @@ def corner(ad, side, teker=True):
     x0_, x1_ = min(shl[0] - 15.5, x_bacak - mb), max(shl[0] + 15.5, x_bacak + mb)
     e_co = goz_ekseni(h["SH_U"], shl)                              # B2: göz ekseni coilover'a dik
     # 23 Ara (FEA Rev C: kulak plakası ucunda boru SF 1,34): ön taban plakası boru boyunca 26 → L_PLAKA mm uzatıldı
-    lug = bd.Box(x1_ - x0_, 6, L_PLAKA if ad == "on" else 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2] + (KAY_PLAKA if ad == "on" else 0)))).solid()
-    if ad == "on":                                                 # B3 (12 Ara, kaptan onayı): taban plakası köşeleri R5
+    tam = ad == "on" or ARKA_TAKVIYE != "0"
+    if ad == "arka" and ARKA_TAKVIYE in ("4", "5"):                       # plaka, z boyunca bacağı tümüyle örtsün (bacak çapraz: x/z ≈ 0,46)
+        z_uc = shl[2] + KAY_PLAKA + L_PLAKA / 2; x_uc = h["LF"][0] + (LBJc[0] - h["LF"][0]) * (z_uc - h["LF"][2]) / (LBJc[2] - h["LF"][2])
+        x1_ = max(x1_, x_uc + mb)
+    t_pl = 8.0 if (ad == "arka" and ARKA_TAKVIYE in ("3", "4", "5")) else 6.0
+    lug = bd.Box(x1_ - x0_, t_pl, L_PLAKA if tam else 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2] + (KAY_PLAKA if tam else 0)))).solid()
+    if tam:                                                 # B3 (12 Ara, kaptan onayı): taban plakası köşeleri R5
         lug = bd.fillet(lug.edges().filter_by(bd.Axis.Y), 5.0)
     kl = None
     for x0 in (shl[0] - 15.5, shl[0] + 11.5):
@@ -211,8 +218,8 @@ def corner(ad, side, teker=True):
         kl = k if kl is None else kl + k
     lug += x_den_e(kl, shl, e_co)
     lug -= cyl(shl - e_co * 17, shl + e_co * 17, 5.2) + cyl(shl - e_co * 11.5, shl + e_co * 11.5, 12.0)
-    if ad == "on":                                                 # 23 Ara (FEA): bacak borusuna alt yarım kovan Ø29×2 × 60 (y < 20), kulak altında
-        Pl = h["LR"]; u_ = (LBJc - Pl) / np.linalg.norm(LBJc - Pl); c_ = Pl + u_ * (shl[2] + KAY_PLAKA - Pl[2]) / u_[2]
+    if tam:                                                        # 23 Ara (FEA): bacak borusuna alt yarım kovan Ø29×2 × 60 (y < 20), kulak altında
+        Pl = h["LR"] if ad == "on" else h["LF"]; u_ = (LBJc - Pl) / np.linalg.norm(LBJc - Pl); c_ = Pl + u_ * (shl[2] + KAY_PLAKA - Pl[2]) / u_[2]
         yk = cyl(c_ - u_ * L_PLAKA / 2, c_ + u_ * L_PLAKA / 2, 14.5)
         yk = yk.intersect(bd.Box(400, 60, 400, align=(bd.Align.CENTER, bd.Align.MAX, bd.Align.CENTER)).moved(bd.Location((c_[0], 20.0, c_[2]))).solid())
         lug += yk
@@ -220,7 +227,7 @@ def corner(ad, side, teker=True):
     add(alt, f"alt_salincak_{tag}", "#d97706")
     ust = cyl(h["UF"], UBJc, 10) + cyl(h["UR"], UBJc, 10)
     ust += yuva(h["UF"]) + yuva(h["UR"]) + catal(h["UBJ"], (h["UF"] + h["UR"]) / 2) + takviye(UBJc, h["UF"], h["UR"], 45.0)
-    ri_alt = 9.0 if ad == "on" else 10.0                           # B3 (12 Ara, kaptan kararı a): ön alt bacaklar Ø25×3,5 (arka Ø25×2,5)
+    ri_alt = 9.0 if (ad == "on" or ARKA_TAKVIYE in ("2", "3", "4")) else 10.0                           # B3 (12 Ara, kaptan kararı a): ön alt bacaklar Ø25×3,5 (arka Ø25×2,5)
     alt = alt - bosalt(h["LF"], LBJc, ri_alt) - bosalt(h["LR"], LBJc, ri_alt) - bosalt(Pf, Pr, 8, 0.15, 0.15)
     ust = ust - bosalt(h["UF"], UBJc, 8) - bosalt(h["UR"], UBJc, 8)
     for k in ("LF", "LR", "UF", "UR"):                              # 23 Ara Rev D: yuva iç çapı Ø19 H7 (GE 10 E)

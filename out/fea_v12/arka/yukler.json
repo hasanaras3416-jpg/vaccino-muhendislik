@@ -1,0 +1,45 @@
+{
+ "aciklama": "Arka alt salıncak (VCN-v12-230) FEA girdisi (24 Ara 2026, oturumlar arası kaptan: \"FEA yaptır\").",
+ "arka_aks_kg": 143.6,
+ "Fz0_N": 704.4,
+ "durumlar": {
+  "3g_cukur_0.8g_fren_zarf": {
+   "teker_N": [
+    563.5,
+    2113.1,
+    0.0
+   ],
+   "LBJ_salincaga_N": [
+    947.7,
+    2145.0,
+    245.8
+   ],
+   "LBJ_buyukluk_N": 2357.9,
+   "amortisor_N": -5268.0,
+   "amortisor_salincaga_N": [
+    1571.3,
+    -3263.3,
+    3825.3
+   ]
+  },
+  "3g_cukur": {
+   "teker_N": [
+    0.0,
+    2113.1,
+    0.0
+   ],
+   "LBJ_salincaga_N": [
+    0.0,
+    2146.6,
+    227.8
+   ],
+   "LBJ_buyukluk_N": 2158.7,
+   "amortisor_N": -5271.8,
+   "amortisor_salincaga_N": [
+    1572.5,
+    -3265.7,
+    3828.1
+   ]
+  }
+ }
+}
