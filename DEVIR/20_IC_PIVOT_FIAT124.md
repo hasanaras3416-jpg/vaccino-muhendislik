@@ -100,4 +100,9 @@ Yapılanlar (sert noktalar ve kinematik DEĞİŞMEDİ):
   | **t4** | t3 + plaka bacağı z boyunca tümüyle örter | **127** | **2,8** | 222 |
   | t5 | t4 ama bacak Ø25×2,5 | 185 | 1,92 | 203 |
 - **Öneri t4:** boru SF 2,8, kulak 2,3, rotil yuvası 2,3, pivotlar 3,1; tek tepe 216 MPa kulak–plaka iç köşesinde (tekil, 3 mm ötede 155; a4 dikiş). Kütle 1,09 → 1,82 kg/salıncak (iki arka +1,45 kg). Şase borularıyla çakışma 0; arka teker/aks mili denetimi tam araç zincirinde yapılmadı.
-- **Kaptan kararı bekleniyor:** t4 uygulanırsa: varsayılan yapılır, VCN-v12-230 Rev B, köşe/zincir, kütle tablosu.
+- ✅ **25 Ara kaptan (oturumlar arası): "Takviyeyi uygula" → t4 VARSAYILAN** (`VACCINO_ARKA_TAKVIYE` varsayılanı "4"; "0" eski Rev A).
+  - VCN-v12-230 **Rev B** çizildi (Ø25×3,5 / Ø20×2, plaka 8×100 rotile doğru 20 mm kaçık, R5, yarım kovan Ø29×2×100 a3; a4 köşe dikişi şart). Çizim paketi 37 sayfa yenilendi.
+  - Kütle tablosu: iki arka salıncak +1,45 kg → monolitik toplam 250,1 kg, sürücüsüz 180,1 kg ✓ (45h payı 44,9), frekans ön 2,13 / arka 2,03 Hz [Hesap, `out/kutle_v11.json`].
+  - **Bulgu + düzeltme (4a34d4c):** sağ arka köşe z<0'da ayrı kurulduğu için plaka kaçıklığı ters yöndeydi (sağ 202,8 / sol 230,7 cm³, zincir #6 parça hacmi HATA). `sgz` işaretiyle düzeltildi; sağ/sol fark hacmi 0.
+  - V12 zinciri #7: 613 parça, B-rep gerçek çakışma yalnız bilinen kemer omuz–B102 (192 mm³ ×2); **arka alt salıncak ↔ arka teker / aks mili / porya çakışması yok** [Ölçüm, mesh + B-rep]; boşta 0; şartname kuralları ✓; parça hacmi ✓ (arka alt salıncak 230,7 / 230,7 cm³). Şase borularıyla 0 çakışma (`out/pivot_v12/kontrol.json`).
+  - Köşe taraması: ön köşe aracı (`kose_tarama`) arka değişiklikten etkilenmez; arka köşe için tarama aracı yok, arka kontrol tam araç zinciriyle yapıldı (statik tasarım konumu; hareket aralığı taranmadı [VARSAYIM: plaka y 22–30, aks mili WC yüksekliğinde y≈115]). Sipariş yok.
