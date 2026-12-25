@@ -1,4 +1,4 @@
-"""Salıncak paftaları (23 Ara 2026): ön VCN-v11-210 Rev D / 220 Rev C, arka VCN-v12-230 / 240 Rev A.
+"""Salıncak paftaları (23 Ara 2026): ön VCN-v11-210 Rev D / 220 Rev C, arka VCN-v12-230 Rev B (25 Ara: t4 takviyesi) / 240 Rev A.
 Rev D: iç pivot GE 10 E detayı (yuva iç Ø19 H7, VCN-v12-470); ön alt: amortisör kulağı taban plakası 100 mm + bacağa alt yarım kovan (FEA SF ≥2).
 Girdi: araclar/salincak_v12.py'nin STEP'leri (out/pivot_v12/). Çalıştır: cad run araclar/salincak_paftalari_v12.py [ad_öneki]"""
 import sys, json
@@ -69,11 +69,12 @@ PAFTALAR = [
           [("B", "2026-12-12", "İMALAT REVİZYONU"), ("C", "2026-12-23", "GE 10 E İÇ PİVOT (Ø19 H7, VCN-v12-470)")],
           "ÜST SALINCAK ÖN SOL", "E355+N DİKİŞSİZ ÇELİK BORU",
           ["BORULAR Ø20×2 EN 10305-1 E355+N.", "YÜK KÜÇÜK (UBJ 0,51 kN); EL HESABI SF >50.", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ."], ("UF", "UR", "UBJ"), gizli=False),
-    pafta("alt_salincak_arka_sol", "arka", "VCN-v12-230", "A", [("A", "2026-12-23", "İLK YAYIN")], "ALT SALINCAK ARKA SOL",
-          "E355+N Ø25×2,5 / Ø20×2 BORU, S355 KULAK",
-          ["BACAKLAR Ø25×2,5 EN 10305-1 E355+N; BAĞ BORUSU Ø20×2. AMORTİSÖR KULAK TABAN PLAKASI 6 × 26, DİK KULAKLAR 4 mm S355.",
-           "AMORTİSÖR ALT GÖZ (2395,0; 41,0; 379,7): COILOVER A, z 15,3 mm İÇERİ.", "DIŞ UÇ: ÇATAL (ARKA PORYA, DİREKSİYON YOK).",
-           "FEA YAPILMADI (AÇIK): ÖNDEKİ KULAK TAKVİYESİNİN ARKADA GEREKİP GEREKMEDİĞİ KONTROL EDİLECEK.", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ."], ("LF", "LR", "LBJ"), gizli=False, kagit="A2", olcek=1 / 2),
+    pafta("alt_salincak_arka_sol", "arka", "VCN-v12-230", "B", [("A", "2026-12-23", "İLK YAYIN"), ("B", "2026-12-25", "TAKVİYE t4: Ø25×3,5, PLAKA 8×100, YARIM KOVAN")],
+          "ALT SALINCAK ARKA SOL", "E355+N Ø25×3,5 / Ø20×2 BORU, S355 KULAK",
+          ["BACAKLAR Ø25×3,5 EN 10305-1 E355+N; BAĞ BORUSU Ø20×2. DİK KULAKLAR 4 mm S355, DELİK EKSENİ COILOVER'A DİK.",
+           "REV B: KULAK TABAN PLAKASI 8 mm × 100 (BORU BOYUNCA, ROTİLE DOĞRU 20 mm KAÇIK), ÖN BACAĞI BOYUNCA TÜMÜYLE ÖRTER, KÖŞELER R5; ALTINDA BACAĞA YARIM KOVAN Ø29×2 × 100, a3.",
+           "FEA REV B (3 g + 0,8 g FREN ZARFI, AMORTİSÖR 5,27 kN DENGESİ): BORU 127 MPa SF 2,8; KULAK/ROTİL SF 2,3; PİVOT SF 3,1. KULAK–PLAKA İÇ KÖŞESİ a4 KÖŞE DİKİŞİ ŞART.",
+           "AMORTİSÖR ALT GÖZ (2395,0; 41,0; 379,7). DIŞ UÇ: ÇATAL (ARKA PORYA).", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ."], ("LF", "LR", "LBJ"), gizli=False, kagit="A2", olcek=1 / 2),
     pafta("ust_salincak_arka_sol", "arka", "VCN-v12-240", "A", [("A", "2026-12-23", "İLK YAYIN")], "ÜST SALINCAK ARKA SOL", "E355+N DİKİŞSİZ ÇELİK BORU",
           ["BORULAR Ø20×2 EN 10305-1 E355+N.", "GİZLİ ÇİZGİLER GÖSTERİLMEDİ."], ("UF", "UR", "UBJ"), gizli=False),
 ]

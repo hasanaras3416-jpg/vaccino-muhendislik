@@ -66,7 +66,9 @@ def hesap(kabuk_kg, kabuk_am, etiket):
                               ("A1_46h_flans_manson_civata (eski boruya göre net)", 0.20, [2680.0, 722.0, 0.0], "yaylanan"),
                               ("A2_kemer_kulaklari_farki (6 mm + takviye, 3 kulak)", 0.10, [1460.0, 20.0, 0.0], "yaylanan"),
                               ("B3_on_alt_salincak_Ø25x3,5_farki (2 salıncak)", 0.43, [475.0, 15.0, 0.0], "yari"),
-                              ("B1_rot_cata_burc_civata_farki (4 köşe)", 0.16, [1475.0, 100.0, 0.0], "yari")):
+                              ("B1_rot_cata_burc_civata_farki (4 köşe)", 0.16, [1475.0, 100.0, 0.0], "yari"),
+                              ("23Ara_ic_pivot_RevD_ve_on_kulak_takviyesi (net, DEVIR/20 §7)", -0.36, [1475.0, 100.0, 0.0], "yari"),
+                              ("25Ara_arka_alt_salincak_t4_farki (2 salıncak, 1,092→1,815 kg)", 1.45, [2475.0, 15.0, 0.0], "yari")):
         rows.append(dict(ad=ad_, kg=kg_, AM_mm=am_, grup=g_, kaynak="Hesap (12 Ara kararları)"))
     m = np.array([r["kg"] for r in rows]); c = np.array([r["AM_mm"] for r in rows])
     mT = m.sum(); cT = (m[:, None] * c).sum(0) / mT

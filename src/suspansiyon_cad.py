@@ -90,9 +90,9 @@ def _serit(a, b, v, L, w):
 # iki ara burç (Ø14/Ø10,2) iç bilezikten kulak iç yüzüne (17,5 mm) → eğim payı ≈8°; M10×70 10.9 çift kesme.
 KOVAN_R, H_YUVA, X_KULAK, R_KULAK = 15.0, 18.0, (22.0, 27.0), 13.0
 GE = dict(D=19.0, d=10.0, B=9.0)
-L_PLAKA, KAY_PLAKA = 100.0, 20.0
+L_PLAKA, KAY_PLAKA = 100.0, 20.0   # ön alt salıncak amortisör kulağı taban plakası boyu (boru boyunca) ve rotile doğru kaçıklığı
 import os as _os
-ARKA_TAKVIYE = _os.environ.get("VACCINO_ARKA_TAKVIYE", "0")   # 24 Ara FEA varyantı (kaptan onayı bekliyor): 1 = ön kulak takviyesi arkada, 2 = + Ø25×3,5 bacak, 3 = + 8 mm taban plakası, 4 = + plaka bacağı z boyunca tümüyle örter, 5 = 4 ama bacak Ø25×2,5 kalır   # ön alt salıncak amortisör kulağı taban plakası boyu (boru boyunca) ve rotile doğru kaçıklığı
+ARKA_TAKVIYE = _os.environ.get("VACCINO_ARKA_TAKVIYE", "4")   # 25 Ara kaptan onayı ("Takviyeyi uygula"): arka alt salıncak t4 VARSAYILAN (DEVIR/20 §9). Varyantlar: 0 = eski Rev A, 1 = ön kulak takviyesi arkada, 2 = + Ø25×3,5 bacak, 3 = + 8 mm taban plakası, 4 = + plaka bacağı z boyunca tümüyle örter, 5 = 4 ama bacak Ø25×2,5 kalır
 
 def _pl(origin, z_dir, x_dir=None):
     z = np.asarray(z_dir, float); z /= np.linalg.norm(z)
