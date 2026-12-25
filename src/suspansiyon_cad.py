@@ -205,11 +205,12 @@ def corner(ad, side, teker=True):
     e_co = goz_ekseni(h["SH_U"], shl)                              # B2: göz ekseni coilover'a dik
     # 23 Ara (FEA Rev C: kulak plakası ucunda boru SF 1,34): ön taban plakası boru boyunca 26 → L_PLAKA mm uzatıldı
     tam = ad == "on" or ARKA_TAKVIYE != "0"
+    sgz = float(np.sign(shl[2]))                                   # 25 Ara: sağ köşe (z < 0) ayrı kuruluyor; kaçıklık yönü z işaretiyle
     if ad == "arka" and ARKA_TAKVIYE in ("4", "5"):                       # plaka, z boyunca bacağı tümüyle örtsün (bacak çapraz: x/z ≈ 0,46)
-        z_uc = shl[2] + KAY_PLAKA + L_PLAKA / 2; x_uc = h["LF"][0] + (LBJc[0] - h["LF"][0]) * (z_uc - h["LF"][2]) / (LBJc[2] - h["LF"][2])
+        z_uc = shl[2] + sgz * (KAY_PLAKA + L_PLAKA / 2); x_uc = h["LF"][0] + (LBJc[0] - h["LF"][0]) * (z_uc - h["LF"][2]) / (LBJc[2] - h["LF"][2])
         x1_ = max(x1_, x_uc + mb)
     t_pl = 8.0 if (ad == "arka" and ARKA_TAKVIYE in ("3", "4", "5")) else 6.0
-    lug = bd.Box(x1_ - x0_, t_pl, L_PLAKA if tam else 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2] + (KAY_PLAKA if tam else 0)))).solid()
+    lug = bd.Box(x1_ - x0_, t_pl, L_PLAKA if tam else 26, align=(bd.Align.MIN, bd.Align.MIN, bd.Align.CENTER)).moved(bd.Location((x0_, 22, shl[2] + sgz * (KAY_PLAKA if tam else 0)))).solid()
     if tam:                                                 # B3 (12 Ara, kaptan onayı): taban plakası köşeleri R5
         lug = bd.fillet(lug.edges().filter_by(bd.Axis.Y), 5.0)
     kl = None
@@ -219,7 +220,7 @@ def corner(ad, side, teker=True):
     lug += x_den_e(kl, shl, e_co)
     lug -= cyl(shl - e_co * 17, shl + e_co * 17, 5.2) + cyl(shl - e_co * 11.5, shl + e_co * 11.5, 12.0)
     if tam:                                                        # 23 Ara (FEA): bacak borusuna alt yarım kovan Ø29×2 × 60 (y < 20), kulak altında
-        Pl = h["LR"] if ad == "on" else h["LF"]; u_ = (LBJc - Pl) / np.linalg.norm(LBJc - Pl); c_ = Pl + u_ * (shl[2] + KAY_PLAKA - Pl[2]) / u_[2]
+        Pl = h["LR"] if ad == "on" else h["LF"]; u_ = (LBJc - Pl) / np.linalg.norm(LBJc - Pl); c_ = Pl + u_ * (shl[2] + sgz * KAY_PLAKA - Pl[2]) / u_[2]
         yk = cyl(c_ - u_ * L_PLAKA / 2, c_ + u_ * L_PLAKA / 2, 14.5)
         yk = yk.intersect(bd.Box(400, 60, 400, align=(bd.Align.CENTER, bd.Align.MAX, bd.Align.CENTER)).moved(bd.Location((c_[0], 20.0, c_[2]))).solid())
         lug += yk
