@@ -55,6 +55,28 @@ def varyant(ad):
         p += kutu(-xa, xa, 25, 31, -15, 21)
         p += kutu(-xa, xa, -31, -25, -15, 21)
         for s in (-1, 1): p += kulak(s*(G/2 + t/2), t, 21.0)
+    elif ad == "V6_gercek_catal44_yan_plaka_kesik":     # alt_sase_v13 kelepçesi: çatal 44 (yuva 36), yan plaka kulak arasında kesik, enine 30x50
+        t = 6.0; g = 44.0; p += enine50(0.0); xa = g/2 + t + 15
+        u = kutu(-xa, xa, -31, 31, 15, 21) + kutu(-xa, xa, 25, 31, -15, 21) + kutu(-xa, xa, -31, -25, -15, 21)
+        u -= kutu(-g/2, g/2, -32, 32, 14.99, 21.5)
+        p += u
+        for s in (-1, 1):
+            xm = s*(g/2 + t/2)
+            sk = bd.Sketch() + bd.Rectangle(PZ - 15.0, 62).moved(bd.Location(((15.0+PZ)/2, 0)))
+            sk += bd.Circle(R).moved(bd.Location((PZ, PY))); sk -= bd.Circle(5.1).moved(bd.Location((PZ, PY)))
+            pl = bd.Plane(origin=(xm + t/2, 0, 0), x_dir=(0, 0, 1), z_dir=(-1, 0, 0))
+            p += bd.extrude(pl * sk, amount=t)
+    elif ad == "V7_catal44_kanatlar_tam":               # V6 ama kanatlar tam; yalnız yan plakanın ortası (y ±25,5) kesik — yuva kanatlara değmez
+        t = 6.0; g = 44.0; p += enine50(0.0); xa = g/2 + t + 15
+        u = kutu(-xa, xa, -31, 31, 15, 21) + kutu(-xa, xa, 25, 31, -15, 21) + kutu(-xa, xa, -31, -25, -15, 21)
+        u -= kutu(-g/2, g/2, -25.5, 25.5, 14.99, 21.5)
+        p += u
+        for s in (-1, 1):
+            xm = s*(g/2 + t/2)
+            sk = bd.Sketch() + bd.Rectangle(PZ - 15.0, 62).moved(bd.Location(((15.0+PZ)/2, 0)))
+            sk += bd.Circle(R).moved(bd.Location((PZ, PY))); sk -= bd.Circle(5.1).moved(bd.Location((PZ, PY)))
+            pl = bd.Plane(origin=(xm + t/2, 0, 0), x_dir=(0, 0, 1), z_dir=(-1, 0, 0))
+            p += bd.extrude(pl * sk, amount=t)
     return p
 
 if __name__ == "__main__":

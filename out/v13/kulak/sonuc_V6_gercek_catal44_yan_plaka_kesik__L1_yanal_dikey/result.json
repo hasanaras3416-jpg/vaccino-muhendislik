@@ -1,0 +1,258 @@
+{
+ "ok": false,
+ "path": "/home/user/vaccino-muhendislik/out/v13/kulak/V6_gercek_catal44_yan_plaka_kesik.step",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The V6_gercek_catal44_yan_plaka_kesik yields: peak stress 440 MPa is above the 240 MPa yield strength of 6061-T6",
+   "location": "COMPOUND/face 13",
+   "hint": "safety factor 0.5",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "653196 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 653,196 degrees of freedom at 2.5 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved COMPOUND of V6_gercek_catal44_yan_plaka_kesik.step: peak 439.7309 MPa, safety factor 0.545",
+ "measurements": {
+  "max_von_mises_MPa": 439.7309,
+  "max_von_mises_gauss_MPa": 513.0566,
+  "max_von_mises_at_mm": [
+   21.993,
+   25.0,
+   14.995
+  ],
+  "yield_MPa": 240.0,
+  "max_displacement_mm": 0.095845,
+  "max_displacement_at_mm": [
+   22.0,
+   16.255,
+   47.951
+  ],
+  "applied_force_N": [
+   1260.0,
+   -560.0,
+   2035.0
+  ],
+  "reaction_force_N": [
+   -1260.0,
+   560.0,
+   -2035.0
+  ],
+  "deformation_scale": 229.99999999999997,
+  "safety_factor": 0.545,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 439.7309,
+    "limit": 240.0,
+    "unit": "MPa",
+    "ratio": 1.834862,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "COMPOUND/face 13",
+     "at": [
+      21.993,
+      25.0,
+      14.995
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 113423,
+   "straightened": 0,
+   "nodes": 217732,
+   "dofs": 653196,
+   "size_mm": 2.5,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 17.892,
+   "solve_s": 89.618,
+   "stress_s": 0.196
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "COMPOUND/face 1",
+      "COMPOUND/face 3",
+      "COMPOUND/face 34"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "COMPOUND/face 8",
+      "COMPOUND/face 18"
+     ],
+     "type": "force",
+     "vector_N": [
+      1260,
+      -560,
+      2035
+     ]
+    }
+   ],
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 240,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "mesh": {
+    "size_mm": 2.5
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 240.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "COMPOUND/face 1",
+     "COMPOUND/face 3",
+     "COMPOUND/face 34"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -1260.0,
+     560.0,
+     -2035.0
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "COMPOUND/face 1": {
+    "ref": "COMPOUND/face 1",
+    "ordinal": 1,
+    "area": 304.0000000000002,
+    "center": [
+     -180.0,
+     -4.011411086342997e-15,
+     -2.991758887410946e-15
+    ]
+   },
+   "COMPOUND/face 3": {
+    "ref": "COMPOUND/face 3",
+    "ordinal": 3,
+    "area": 304.0000000000002,
+    "center": [
+     180.0,
+     -4.011411086342997e-15,
+     -2.991758887410946e-15
+    ]
+   },
+   "COMPOUND/face 34": {
+    "ref": "COMPOUND/face 34",
+    "ordinal": 34,
+    "area": 304.0000000000002,
+    "center": [
+     -2.991758887410946e-15,
+     3.003445445564895e-15,
+     -215.0
+    ]
+   },
+   "COMPOUND/face 8": {
+    "ref": "COMPOUND/face 8",
+    "ordinal": 8,
+    "area": 192.26547039970802,
+    "center": [
+     25.0,
+     15.0,
+     32.000000000000334
+    ]
+   },
+   "COMPOUND/face 18": {
+    "ref": "COMPOUND/face 18",
+    "ordinal": 18,
+    "area": 192.26547039970802,
+    "center": [
+     -25.0,
+     15.0,
+     32.000000000000334
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "COMPOUND",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V6_gercek_catal44_yan_plaka_kesik__L1_yanal_dikey/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V6_gercek_catal44_yan_plaka_kesik__L1_yanal_dikey/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V6_gercek_catal44_yan_plaka_kesik__L1_yanal_dikey/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

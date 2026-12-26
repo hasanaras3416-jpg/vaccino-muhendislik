@@ -170,5 +170,115 @@
   },
   "kelepce": null,
   "deplasman_maks": 0.101
+ },
+ "V6_gercek_catal44_yan_plaka_kesik__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 400.3,
+   "p99": 56.8
+  },
+  "kurtagzi": {
+   "maks": 42.9,
+   "p99": 19.7
+  },
+  "kulak": {
+   "maks": 66.7,
+   "p99": 44.2
+  },
+  "kelepce": {
+   "maks": 308.3,
+   "p99": 32.8
+  },
+  "tekilden_uzak": {
+   "ray_3mm_uzak": {
+    "maks": 44.6,
+    "p99": 17.8
+   },
+   "kulak_3mm_uzak": {
+    "maks": 46.5,
+    "p99": 40.3
+   }
+  },
+  "deplasman_maks": 0.096
+ },
+ "V6_gercek_catal44_yan_plaka_kesik__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 443.1,
+   "p99": 86.0
+  },
+  "kurtagzi": {
+   "maks": 20.8,
+   "p99": 9.0
+  },
+  "kulak": {
+   "maks": 73.0,
+   "p99": 57.1
+  },
+  "kelepce": {
+   "maks": 338.4,
+   "p99": 56.6
+  },
+  "tekilden_uzak": {
+   "ray_3mm_uzak": {
+    "maks": 46.8,
+    "p99": 24.2
+   },
+   "kulak_3mm_uzak": {
+    "maks": 66.4,
+    "p99": 55.1
+   }
+  },
+  "deplasman_maks": 0.124
+ },
+ "V7_catal44_kanatlar_tam__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 150.2,
+   "p99": 31.3
+  },
+  "kurtagzi": {
+   "maks": 45.5,
+   "p99": 19.7
+  },
+  "kulak": {
+   "maks": 61.1,
+   "p99": 39.5
+  },
+  "kelepce": null,
+  "tekilden_uzak": {
+   "ray_3mm_uzak": {
+    "maks": 32.9,
+    "p99": 16.2
+   },
+   "kulak_3mm_uzak": {
+    "maks": 61.1,
+    "p99": 38.5
+   }
+  },
+  "deplasman_maks": 0.089
+ },
+ "V7_catal44_kanatlar_tam__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 148.3,
+   "p99": 38.6
+  },
+  "kurtagzi": {
+   "maks": 23.3,
+   "p99": 9.0
+  },
+  "kulak": {
+   "maks": 78.6,
+   "p99": 55.9
+  },
+  "kelepce": null,
+  "tekilden_uzak": {
+   "ray_3mm_uzak": {
+    "maks": 38.9,
+    "p99": 22.2
+   },
+   "kulak_3mm_uzak": {
+    "maks": 78.6,
+    "p99": 56.2
+   }
+  },
+  "deplasman_maks": 0.116
  }
 }

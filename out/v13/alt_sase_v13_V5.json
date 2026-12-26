@@ -1,0 +1,434 @@
+{
+ "parca_sayisi": 57,
+ "kutle_kg": 24.8,
+ "parcalar": [
+  {
+   "ad": "halka_30x50",
+   "tur": "profil",
+   "hacim_cm3": 2302.3
+  },
+  {
+   "ad": "cubuk_1",
+   "tur": "profil",
+   "hacim_cm3": 112.0
+  },
+  {
+   "ad": "cubuk_2",
+   "tur": "profil",
+   "hacim_cm3": 112.0
+  },
+  {
+   "ad": "cubuk_4",
+   "tur": "profil",
+   "hacim_cm3": 56.0
+  },
+  {
+   "ad": "cubuk_6",
+   "tur": "profil",
+   "hacim_cm3": 79.2
+  },
+  {
+   "ad": "cubuk_7",
+   "tur": "profil",
+   "hacim_cm3": 79.2
+  },
+  {
+   "ad": "cubuk_11",
+   "tur": "profil",
+   "hacim_cm3": 56.0
+  },
+  {
+   "ad": "cubuk_12",
+   "tur": "profil",
+   "hacim_cm3": 56.0
+  },
+  {
+   "ad": "cubuk_13",
+   "tur": "profil",
+   "hacim_cm3": 56.0
+  },
+  {
+   "ad": "cubuk_16",
+   "tur": "profil",
+   "hacim_cm3": 311.3
+  },
+  {
+   "ad": "cubuk_17",
+   "tur": "profil",
+   "hacim_cm3": 311.3
+  },
+  {
+   "ad": "cubuk_20",
+   "tur": "profil",
+   "hacim_cm3": 112.0
+  },
+  {
+   "ad": "cubuk_21",
+   "tur": "profil",
+   "hacim_cm3": 112.0
+  },
+  {
+   "ad": "cubuk_24",
+   "tur": "profil",
+   "hacim_cm3": 67.2
+  },
+  {
+   "ad": "cubuk_25",
+   "tur": "profil",
+   "hacim_cm3": 67.2
+  },
+  {
+   "ad": "cubuk_26",
+   "tur": "profil",
+   "hacim_cm3": 67.2
+  },
+  {
+   "ad": "cubuk_27",
+   "tur": "profil",
+   "hacim_cm3": 67.2
+  },
+  {
+   "ad": "cubuk_30",
+   "tur": "profil",
+   "hacim_cm3": 280.0
+  },
+  {
+   "ad": "cubuk_31",
+   "tur": "profil",
+   "hacim_cm3": 280.0
+  },
+  {
+   "ad": "cubuk_91",
+   "tur": "profil",
+   "hacim_cm3": 150.2
+  },
+  {
+   "ad": "cubuk_93",
+   "tur": "profil",
+   "hacim_cm3": 98.9
+  },
+  {
+   "ad": "cubuk_96",
+   "tur": "profil",
+   "hacim_cm3": 474.9
+  },
+  {
+   "ad": "cubuk_98",
+   "tur": "profil",
+   "hacim_cm3": 474.9
+  },
+  {
+   "ad": "cubuk_99",
+   "tur": "profil",
+   "hacim_cm3": 98.9
+  },
+  {
+   "ad": "cubuk_100",
+   "tur": "profil",
+   "hacim_cm3": 364.8
+  },
+  {
+   "ad": "cubuk_101",
+   "tur": "profil",
+   "hacim_cm3": 268.8
+  },
+  {
+   "ad": "cubuk_102",
+   "tur": "profil",
+   "hacim_cm3": 150.7
+  },
+  {
+   "ad": "cubuk_125",
+   "tur": "profil",
+   "hacim_cm3": 268.8
+  },
+  {
+   "ad": "enine_30x50_x395",
+   "tur": "profil",
+   "hacim_cm3": 142.9
+  },
+  {
+   "ad": "enine_30x50_x525",
+   "tur": "profil",
+   "hacim_cm3": 142.9
+  },
+  {
+   "ad": "enine_30x50_x2385",
+   "tur": "profil",
+   "hacim_cm3": 142.9
+  },
+  {
+   "ad": "enine_30x50_x2565",
+   "tur": "profil",
+   "hacim_cm3": 142.9
+  },
+  {
+   "ad": "enine_30x30_x290_kremayer",
+   "tur": "profil",
+   "hacim_cm3": 105.3
+  },
+  {
+   "ad": "yan_kiris_30x50_arka_sol",
+   "tur": "profil",
+   "hacim_cm3": 188.5
+  },
+  {
+   "ad": "yan_kiris_30x50_arka_sag",
+   "tur": "profil",
+   "hacim_cm3": 188.5
+  },
+  {
+   "ad": "kelepce_on_LF_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_arka_LF_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_on_LR_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_arka_LR_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_on_UF_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 48.7
+  },
+  {
+   "ad": "kelepce_on_UR_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 48.7
+  },
+  {
+   "ad": "kelepce_arka_UF_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 33.3
+  },
+  {
+   "ad": "kelepce_arka_UR_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 29.0
+  },
+  {
+   "ad": "amortisor_askisi_on_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 46.5
+  },
+  {
+   "ad": "amortisor_askisi_arka_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 57.5
+  },
+  {
+   "ad": "kremayer_braketi_sol",
+   "tur": "kelepce",
+   "hacim_cm3": 109.7
+  },
+  {
+   "ad": "kelepce_on_LF_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_arka_LF_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_on_LR_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_arka_LR_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 56.4
+  },
+  {
+   "ad": "kelepce_on_UF_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 48.7
+  },
+  {
+   "ad": "kelepce_on_UR_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 48.7
+  },
+  {
+   "ad": "kelepce_arka_UF_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 33.3
+  },
+  {
+   "ad": "kelepce_arka_UR_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 29.0
+  },
+  {
+   "ad": "amortisor_askisi_on_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 46.5
+  },
+  {
+   "ad": "amortisor_askisi_arka_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 57.5
+  },
+  {
+   "ad": "kremayer_braketi_sag",
+   "tur": "kelepce",
+   "hacim_cm3": 109.7
+  }
+ ],
+ "cakisma": [
+  {
+   "sase": "halka_30x50",
+   "parca": "fren_motorlu_mc_braketi",
+   "hacim_mm3": 3600.0
+  },
+  {
+   "sase": "halka_30x50",
+   "parca": "aku_celik_tepsi",
+   "hacim_mm3": 1071.0
+  },
+  {
+   "sase": "halka_30x50",
+   "parca": "aku_kutu_saydam_PC",
+   "hacim_mm3": 3858.0
+  },
+  {
+   "sase": "halka_30x50",
+   "parca": "aku_BMS_15s_LFP_metal",
+   "hacim_mm3": 840.0
+  },
+  {
+   "sase": "halka_30x50",
+   "parca": "fren_hatlari_arka_ana",
+   "hacim_mm3": 728.2
+  },
+  {
+   "sase": "halka_30x50",
+   "parca": "fren_hatlari_arka_sag",
+   "hacim_mm3": 588.2
+  },
+  {
+   "sase": "halka_30x50",
+   "parca": "kablolar",
+   "hacim_mm3": 320.0
+  },
+  {
+   "sase": "cubuk_2",
+   "parca": "P2_kulak_sol_2565",
+   "hacim_mm3": 357.6
+  },
+  {
+   "sase": "cubuk_2",
+   "parca": "P2_kulak_sag_2565",
+   "hacim_mm3": 357.6
+  },
+  {
+   "sase": "cubuk_20",
+   "parca": "P2_kulak_sol_2385",
+   "hacim_mm3": 108.4
+  },
+  {
+   "sase": "cubuk_20",
+   "parca": "P2_kulak_sag_2385",
+   "hacim_mm3": 108.4
+  },
+  {
+   "sase": "cubuk_21",
+   "parca": "montaj_braketi_isik_korna_silecek_ayna",
+   "hacim_mm3": 278.5
+  },
+  {
+   "sase": "cubuk_30",
+   "parca": "montaj_braketi_BMS_kontaktor_sigorta_acil_durdurma",
+   "hacim_mm3": 248.3
+  },
+  {
+   "sase": "cubuk_31",
+   "parca": "montaj_braketi_joulemetre",
+   "hacim_mm3": 268.0
+  },
+  {
+   "sase": "cubuk_96",
+   "parca": "fren_hatlari_arka_ana",
+   "hacim_mm3": 382.8
+  },
+  {
+   "sase": "cubuk_96",
+   "parca": "kablolar",
+   "hacim_mm3": 1874.4
+  },
+  {
+   "sase": "cubuk_96",
+   "parca": "montaj_braketi_kablolar_3",
+   "hacim_mm3": 773.7
+  },
+  {
+   "sase": "cubuk_98",
+   "parca": "fren_hatlari_arka_ana",
+   "hacim_mm3": 382.8
+  },
+  {
+   "sase": "cubuk_98",
+   "parca": "kablolar",
+   "hacim_mm3": 1874.4
+  },
+  {
+   "sase": "cubuk_100",
+   "parca": "fren_hatlari_arka_ana",
+   "hacim_mm3": 294.1
+  },
+  {
+   "sase": "cubuk_100",
+   "parca": "kablolar",
+   "hacim_mm3": 1440.0
+  },
+  {
+   "sase": "enine_30x50_x525",
+   "parca": "fren_oransal_valf_braketi",
+   "hacim_mm3": 1164.0
+  },
+  {
+   "sase": "enine_30x50_x2385",
+   "parca": "P12_aku_kablosu_arti",
+   "hacim_mm3": 209.1
+  },
+  {
+   "sase": "enine_30x50_x2385",
+   "parca": "P12_aku_kablosu_eksi",
+   "hacim_mm3": 209.1
+  },
+  {
+   "sase": "enine_30x50_x2565",
+   "parca": "P12_aku_kablosu_arti",
+   "hacim_mm3": 84.0
+  },
+  {
+   "sase": "enine_30x50_x2565",
+   "parca": "P12_aku_kablosu_eksi",
+   "hacim_mm3": 83.8
+  },
+  {
+   "sase": "enine_30x50_x2565",
+   "parca": "aku_celik_tepsi",
+   "hacim_mm3": 1041.0
+  },
+  {
+   "sase": "enine_30x50_x2565",
+   "parca": "aku_kutu_saydam_PC",
+   "hacim_mm3": 5338.0
+  }
+ ],
+ "dis_parca_sayisi": 171
+}

@@ -112,3 +112,40 @@
   - Sert nokta / salıncak / pafta değişmez.
 - **Salıncak arasını açmak:** kulakları kurtağzından uzaklaştırır, ama kulak tipini düzeltmez (V1 ↔ V2 farkı küçük: 328 → 296). Kol geometrisi, salıncak paftaları (210/220/230/240), FEA, mafsal açıları ve kinematik yeniden yapılır. Önerilmez.
 - Açık: yorulma (kaynaklı Al) bu statik zarfla ölçülmedi; kaynak sırası ve fikstürde U kelepçenin önce puntalanması paftaya yazılacak.
+
+## 7. V5 uygulandı + eksikler eklendi + tekerli montaj (27 Ara, kaptan: "olur, başka eksik yoksa ekleyelim; tekerlere oturmuş alt şaseyi görmek istiyorum")
+- Model: `src/alt_sase_v13.py`, girdisi `out/v13/alt_sase_v13.step`.
+  - Çıktı `out/v13/alt_sase_v13_V5.{step,json}`: 57 parça, ≈24,8 kg (6061) [Hesap].
+  - Görüntüler `rapor/v13_alt_sase/` (6 görünüş, `araclar/v13_alt_sase_render.py`).
+  - Tekerli GLB: `out/v13/alt_sase_v13_tekerli.glb` (V12 01b süspansiyon/direksiyon/teker + 01c tahrik).
+- **Yapılan değişiklikler** (arkadaşın kuleli çizimine göre):
+  - Taban enine x 175 / 475 / 2300 / 2600 kalktı. Yerine **30×50×2 enine** x 395, 525, 2385, 2565 (pivot istasyonları) ve **30×30×2 enine** x 290 (kremayer braketi tabanı) geldi.
+  - **Dikmeler amortisörden açıklık için kaydırıldı** [Ölçüm, B-rep mesafesi]:
+    - Ön arka dikme x 525 → 550: amortisöre 20,7 mm. Eskisi değiyordu.
+    - Arka ön dikme + üst enine x 2385 → 2410: 16,6 mm. Eskisi alt kısımda değiyordu.
+    - Ön dikmenin üst ucu, eğimli kirişe açılı kesimle oturur.
+  - **Arka yan kiriş 30×50** (x 2165–2785, y 206–256, z ±250), arka üst pivotlar ve amortisör askısı için. Dikmelerde bölünür.
+  - **Kulak = 6 mm U kelepçe** (16 adet, alt + üst pivot). Çatal aralığı 44 mm (V12 salıncak yuvası 36 + 2×4 ara burç [Ölçüm, 01b STEP]), kulak 6 mm, M10.
+    - Yuva, ray yüzüne yalnız 2 mm uzakta. Bu yüzden yan plakanın iki kulak arası kesik; üst ve alt kanatlar tam.
+    - Dikme ayağında/başında kanatlar dikmenin iki yanına bölünür.
+  - **Amortisör üst askısı** (4 adet): kirişin altına sarılı 6 mm askı + iki kulak, çatal 42 (göz 36) [Ölçüm].
+    - Ön askı üst kirişten (göz 46 mm aşağıda), arka askı yeni 30×50 yan kirişten (54 mm).
+    - Dış yan plaka yok, çünkü üst salıncak yuvası oraya giriyor.
+  - **Kremayer braketi:** x 290 enine üstünde 50×97×30 blok, Ø39 yuva (Kaz gövdesi Ø38).
+- **Çakışma denetimi** [Ölçüm, B-rep, >1 mm³]: şase ↔ süspansiyon / teker / rotil / rot / kremayer / direksiyon / motor-diferansiyel / kardan / aks: **0**. Kalanlar, eski şaseye göre yerleşmiş ve yeniden bağlanacak parçalar:
+  - motor asma kulakları P2 (eski enine yerlerine göre),
+  - MC2 motorlu ana silindir braketi (halkayla 3600 mm³),
+  - oransal valf braketi (x 525 enine),
+  - akü kutusu/tepsisi (arka halka ve x 2565 enine),
+  - kablo ve fren hatları, eski montaj braketleri.
+  - Bunlar Aşama 1 bitmeden yeni şaseye göre yerleştirilecek.
+- **Kulak FEA son hâl** (`out/v13/kulak/`, V6–V7):
+  - V6 (yan plaka ve kanatlar kulak arasında kesik): kesik köşesinde 400–443 MPa tekil çentik. Reddedildi.
+  - **V7 (yalnız yan plakanın ortası kesik, kanatlar tam)**, tekil köşelerden 3 mm uzakta: rayda 33 / 39, kurtağzında 46 / 23, kulak kökünde 41 / 60 MPa (L1 / L2). Kaynak bölgesi akmasına (≈105) **SF ≥ 1,75** [Hesap].
+  - Kesik köşesinde tekil tepe 148–150 MPa var. **Paftaya: kesik köşeleri R3, kulak kökü ↔ kanat köşesinde dolanan a4 dikiş.**
+- **Açıklar:**
+  - Hareket taraması yapılmadı, yalnız statik konum. Arka amortisör ↔ dikme 16,6 mm; ön üst salıncak ↔ dikme 2 mm (yuva eş eksenli, dönmede değişmez).
+  - Direksiyon kolonu yatağının (x 970, y 416) desteği yok, Aşama 2 / gösterge kemeri.
+  - Ön üst kirişin kırılma noktası (x 525) UR kelepçesinin altında. Öneri: düz kiriş x ≥ 580'e uzatılsın, eğim dikmeden (x 550) sonra başlasın (arkadaşla konuşulacak).
+  - Arkadaşın çizimi bittiğinde f3d yeniden okunacak (z kaçıklıkları).
+  - Kesim listesi (Yep Metal): alt taraf bitince.
