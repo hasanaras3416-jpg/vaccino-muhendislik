@@ -73,3 +73,42 @@
    - Delik eşleşme ve tolerans tablosu.
    - Tek atımlık CNC için son kontrol.
 4. **Aşama 2:** üst Ø30 kafes.
+
+## 5. Kuleli alt şase (26.12.26 f3d, arkadaşın çizimi) — `out/v13/alt_sase_v13.{step,json}`, `alt_sase_v13_sert_nokta.png`
+- 32 parça, ≈19,9 kg (6061, 2 mm) [Hesap]. Okuyucu: `araclar/f3d_okuyucu/alt_sase_v13.py`.
+- Fusion bileşen dönüşümleri BREP'te yok. 7 kule gövdesi z≈0'da, bir enine boru 15 mm kaçık duruyordu. Önizlemedeki simetriye göre yerlerine kondu [VARSAYIM]; arkadaş çizimi bitirince yeniden okunacak.
+- **Kule dikmeleri zaten pivot eksenlerinde:** ön x 395 / 525, arka x 2385 / 2565. Üst kirişler y 246 civarında, üst pivotlarla (y 246) uyumlu.
+- **Eksikler:**
+  - Amortisör üst noktalarında eleman yok. Ön SH_U (483; 189; ±249), iki dikmenin arasında. Arka SH_U (2342; 152; ±250), 2385 dikmesinin önünde. Kulelere amortisör üst kirişi ya da braketi eklenecek.
+  - Taban enine boruları hâlâ x 175 / 475 / 2300 / 2600'de, dikmelerin altında değil.
+
+## 6. Salıncak kulağı karşılaştırması (26 Ara, kaptan: "kulaklar kaynak yerinden kırılır gibi; içi dolu kalın / U şeklinde bağlı değerlendirelim")
+- Model `araclar/v13_kulak_fea.py`, sonuçlar `out/v13/kulak/`:
+  - 360 mm 30×50×2 ray + 200 mm enine boru + bir çatal kulak (aralık 24 mm [VARSAYIM], M10).
+  - Ray uçları ve enine boru ucu sabit; 6061-T6.
+- Yük, pivot başına [Hesap, arka zarf 3 g + 0,8 g fren, `out/fea_v12/arka/yukler.json`, iki pivota eşit]:
+  - L1 = [1260; −560; 2035] N: yanal/dikey, kulağı dışa çeker.
+  - L2 = [2250; 0; 500] N: 1 g fren boyuna (`susp_yukler` ön 1 g fren pivotu 2250 N).
+- **Kaynak bölgesi ölçütü:** 6061-T6 kaynak etkisi bölgesinde akma ≈105 MPa (kaynaksız 240) [VARSAYIM: Al tasarım el kitabı değeri]. Hedef ≤ 70 MPa (SF 1,5).
+- Bölge en büyük gerilmesi (MPa, L1 / L2) [Hesap, `bolge_ozet.json`]:
+  | Varyant | Rayda kulak çevresi | Kurtağzı (enine boru girişi) | Kulak | Ray sehimi mm |
+  |---|---|---|---|---|
+  | V1 ayrı 5 mm kulak, kurtağzı 35 mm ötede (şu anki gibi) | **328 / 422** | 204 / 49 | 174 / 245 | 0,38 / 0,53 |
+  | V2 ayrı 6 mm kulak, enine boru eksende | **296 / 364** | 182 / 64 | 140 / 185 | 0,28 / 0,39 |
+  | V3 U kelepçe 6 mm (rayı üst-yan-alt sarar, kulaklar bağlı) | 35 / 38 | **132** / 49 | 39 / 59 | 0,13 / 0,11 |
+  | V4 U + dolu 10 mm kulak | 35 / 37 | **128** / 46 | 21 / 27 | 0,12 / 0,06 |
+  | **V5 U kelepçe 6 mm + pivot hizasında enine boru 30×50** | **26 / 35** | **41 / 25** | 42 / 58 | 0,09 / 0,10 |
+- Okuma:
+  - Ayrı plaka kulak 2 mm ray etini kulak dibinden yırtar. Kaptanın korkusu doğru (V1/V2 kaynaksız akmayı bile aşıyor).
+  - U kelepçe yükü rayın üst ve alt yüzlerine yayıyor: 10 kat düşüş.
+  - Dolu/kalın kulak (V4) kaynak bölgelerine katkı yapmıyor, yalnız kulağın kendisini rahatlatıyor. Gerek yok.
+  - Kalan sıcak nokta, 30×30 enine borunun 30×50 rayın ince yan duvarına ortadan girmesi. Pivot hizasındaki enine boru 30×50 olunca, yani duvarlar hizalanınca, 41 MPa'ya iniyor.
+- **Öneri V5:**
+  - Pivot istasyonları kapalı çerçeve olur: taban enine 30×50 + iki kule dikmesi + üst kiriş. Ön x 395 / 525, arka x 2385 / 2565.
+  - Kulak: 6 mm U kelepçe (rayın üst, yan ve alt yüzünü sarar, kulaklar ona kaynaklı), kulak 6 mm.
+  - Bütün kaynak bölgeleri ≤ 41 MPa → kaynak bölgesi akmasına SF ≥ 2,5.
+  - Kurtağzı iç köşesinde tekil tepe 65 MPa (SF 1,6, tekil).
+  - 4 enine boru 30×50 olur; kalan 30×30 kuralı bozulmaz.
+  - Sert nokta / salıncak / pafta değişmez.
+- **Salıncak arasını açmak:** kulakları kurtağzından uzaklaştırır, ama kulak tipini düzeltmez (V1 ↔ V2 farkı küçük: 328 → 296). Kol geometrisi, salıncak paftaları (210/220/230/240), FEA, mafsal açıları ve kinematik yeniden yapılır. Önerilmez.
+- Açık: yorulma (kaynaklı Al) bu statik zarfla ölçülmedi; kaynak sırası ve fikstürde U kelepçenin önce puntalanması paftaya yazılacak.

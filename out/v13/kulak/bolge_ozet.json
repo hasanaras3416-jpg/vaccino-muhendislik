@@ -1,0 +1,174 @@
+{
+ "V1_ayri_kulak_kurtagzi_yaninda__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 327.7,
+   "p99": 87.7
+  },
+  "kurtagzi": {
+   "maks": 203.9,
+   "p99": 118.1
+  },
+  "kulak": {
+   "maks": 174.3,
+   "p99": 79.8
+  },
+  "kelepce": null,
+  "deplasman_maks": 0.38
+ },
+ "V1_ayri_kulak_kurtagzi_yaninda__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 421.7,
+   "p99": 137.1
+  },
+  "kurtagzi": {
+   "maks": 49.0,
+   "p99": 25.1
+  },
+  "kulak": {
+   "maks": 245.0,
+   "p99": 125.5
+  },
+  "kelepce": null,
+  "deplasman_maks": 0.532
+ },
+ "V2_ayri_kulak_enine_eksende__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 295.5,
+   "p99": 80.1
+  },
+  "kurtagzi": {
+   "maks": 181.5,
+   "p99": 121.6
+  },
+  "kulak": {
+   "maks": 140.3,
+   "p99": 60.7
+  },
+  "kelepce": null,
+  "deplasman_maks": 0.285
+ },
+ "V2_ayri_kulak_enine_eksende__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 364.1,
+   "p99": 114.3
+  },
+  "kurtagzi": {
+   "maks": 63.8,
+   "p99": 37.3
+  },
+  "kulak": {
+   "maks": 185.1,
+   "p99": 98.5
+  },
+  "kelepce": null,
+  "deplasman_maks": 0.389
+ },
+ "V3_U_kelepce_6mm__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 35.0,
+   "p99": 24.8
+  },
+  "kurtagzi": {
+   "maks": 131.8,
+   "p99": 97.2
+  },
+  "kulak": {
+   "maks": 39.1,
+   "p99": 33.3
+  },
+  "kelepce": {
+   "maks": 46.5,
+   "p99": 21.7
+  },
+  "deplasman_maks": 0.133
+ },
+ "V3_U_kelepce_6mm__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 37.8,
+   "p99": 21.8
+  },
+  "kurtagzi": {
+   "maks": 48.7,
+   "p99": 29.2
+  },
+  "kulak": {
+   "maks": 58.8,
+   "p99": 48.5
+  },
+  "kelepce": {
+   "maks": 51.4,
+   "p99": 34.7
+  },
+  "deplasman_maks": 0.107
+ },
+ "V4_U_kelepce_dolu_10mm__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 35.0,
+   "p99": 24.0
+  },
+  "kurtagzi": {
+   "maks": 127.7,
+   "p99": 97.0
+  },
+  "kulak": {
+   "maks": 20.8,
+   "p99": 14.6
+  },
+  "kelepce": {
+   "maks": 29.5,
+   "p99": 16.3
+  },
+  "deplasman_maks": 0.121
+ },
+ "V4_U_kelepce_dolu_10mm__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 36.6,
+   "p99": 20.1
+  },
+  "kurtagzi": {
+   "maks": 45.5,
+   "p99": 28.2
+  },
+  "kulak": {
+   "maks": 26.6,
+   "p99": 19.6
+  },
+  "kelepce": {
+   "maks": 29.3,
+   "p99": 16.6
+  },
+  "deplasman_maks": 0.062
+ },
+ "V5_U_kelepce_6mm_enine_30x50__L1_yanal_dikey": {
+  "ray_kulak_bolgesi": {
+   "maks": 25.9,
+   "p99": 14.9
+  },
+  "kurtagzi": {
+   "maks": 40.6,
+   "p99": 20.6
+  },
+  "kulak": {
+   "maks": 42.2,
+   "p99": 29.9
+  },
+  "kelepce": null,
+  "deplasman_maks": 0.086
+ },
+ "V5_U_kelepce_6mm_enine_30x50__L2_fren_boyuna": {
+  "ray_kulak_bolgesi": {
+   "maks": 34.7,
+   "p99": 19.6
+  },
+  "kurtagzi": {
+   "maks": 24.7,
+   "p99": 12.7
+  },
+  "kulak": {
+   "maks": 58.4,
+   "p99": 44.9
+  },
+  "kelepce": null,
+  "deplasman_maks": 0.101
+ }
+}

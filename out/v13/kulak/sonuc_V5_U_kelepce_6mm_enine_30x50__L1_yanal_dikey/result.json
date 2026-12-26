@@ -1,0 +1,228 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/kulak/V5_U_kelepce_6mm_enine_30x50.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "616077 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved COMPOUND of V5_U_kelepce_6mm_enine_30x50.step: peak 65.3566 MPa, safety factor 3.672",
+ "measurements": {
+  "max_von_mises_MPa": 65.3566,
+  "max_von_mises_gauss_MPa": 70.3508,
+  "max_von_mises_at_mm": [
+   -15.0,
+   25.0,
+   -16.25
+  ],
+  "yield_MPa": 240.0,
+  "max_displacement_mm": 0.085685,
+  "max_displacement_at_mm": [
+   -18.0,
+   18.735,
+   47.558
+  ],
+  "applied_force_N": [
+   1260.0,
+   -560.0,
+   2035.0
+  ],
+  "reaction_force_N": [
+   -1260.0,
+   560.0,
+   -2035.0
+  ],
+  "deformation_scale": 260.0,
+  "safety_factor": 3.672,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 65.3566,
+    "limit": 240.0,
+    "unit": "MPa",
+    "ratio": 0.272331,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "COMPOUND/face 37",
+     "at": [
+      -15.0,
+      25.0,
+      -16.25
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 105599,
+   "straightened": 0,
+   "nodes": 205359,
+   "dofs": 616077,
+   "size_mm": 2.5,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 14.54,
+   "solve_s": 84.852,
+   "stress_s": 0.183
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "COMPOUND/face 1",
+      "COMPOUND/face 3",
+      "COMPOUND/face 30"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "COMPOUND/face 8",
+      "COMPOUND/face 14"
+     ],
+     "type": "force",
+     "vector_N": [
+      1260,
+      -560,
+      2035
+     ]
+    }
+   ],
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 240,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "mesh": {
+    "size_mm": 2.5
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 240.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "COMPOUND/face 1",
+     "COMPOUND/face 3",
+     "COMPOUND/face 30"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -1260.0,
+     560.0,
+     -2035.0
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "COMPOUND/face 1": {
+    "ref": "COMPOUND/face 1",
+    "ordinal": 1,
+    "area": 304.0000000000002,
+    "center": [
+     -180.0,
+     -4.011411086342997e-15,
+     -2.991758887410946e-15
+    ]
+   },
+   "COMPOUND/face 3": {
+    "ref": "COMPOUND/face 3",
+    "ordinal": 3,
+    "area": 304.0000000000002,
+    "center": [
+     180.0,
+     -4.011411086342997e-15,
+     -2.991758887410946e-15
+    ]
+   },
+   "COMPOUND/face 30": {
+    "ref": "COMPOUND/face 30",
+    "ordinal": 30,
+    "area": 304.0000000000002,
+    "center": [
+     -2.991758887410946e-15,
+     3.003445445564895e-15,
+     -215.0
+    ]
+   },
+   "COMPOUND/face 8": {
+    "ref": "COMPOUND/face 8",
+    "ordinal": 8,
+    "area": 192.26547039970802,
+    "center": [
+     15.0,
+     15.0,
+     32.000000000000334
+    ]
+   },
+   "COMPOUND/face 14": {
+    "ref": "COMPOUND/face 14",
+    "ordinal": 14,
+    "area": 192.26547039970802,
+    "center": [
+     -15.0,
+     15.0,
+     32.000000000000334
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "COMPOUND",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V5_U_kelepce_6mm_enine_30x50__L1_yanal_dikey/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V5_U_kelepce_6mm_enine_30x50__L1_yanal_dikey/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V5_U_kelepce_6mm_enine_30x50__L1_yanal_dikey/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

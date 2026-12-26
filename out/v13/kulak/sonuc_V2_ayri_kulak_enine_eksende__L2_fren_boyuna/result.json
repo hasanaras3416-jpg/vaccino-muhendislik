@@ -1,0 +1,258 @@
+{
+ "ok": false,
+ "path": "/home/user/vaccino-muhendislik/out/v13/kulak/V2_ayri_kulak_enine_eksende.step",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The V2_ayri_kulak_enine_eksende yields: peak stress 364 MPa is above the 240 MPa yield strength of 6061-T6",
+   "location": "COMPOUND/face 3",
+   "hint": "safety factor 0.6",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "533007 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 533,007 degrees of freedom at 2.5 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved COMPOUND of V2_ayri_kulak_enine_eksende.step: peak 364.1274 MPa, safety factor 0.659",
+ "measurements": {
+  "max_von_mises_MPa": 364.1274,
+  "max_von_mises_gauss_MPa": 296.4948,
+  "max_von_mises_at_mm": [
+   -18.0,
+   25.0,
+   15.0
+  ],
+  "yield_MPa": 240.0,
+  "max_displacement_mm": 0.389147,
+  "max_displacement_at_mm": [
+   12.0,
+   16.255,
+   47.951
+  ],
+  "applied_force_N": [
+   2250.0,
+   0.0,
+   500.0
+  ],
+  "reaction_force_N": [
+   -2250.0,
+   -0.0,
+   -500.0
+  ],
+  "deformation_scale": 58.0,
+  "safety_factor": 0.659,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 364.1274,
+    "limit": 240.0,
+    "unit": "MPa",
+    "ratio": 1.517451,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "fails",
+    "where": {
+     "ref": "COMPOUND/face 3",
+     "at": [
+      -18.0,
+      25.0,
+      15.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 89122,
+   "straightened": 0,
+   "nodes": 177669,
+   "dofs": 533007,
+   "size_mm": 2.5,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 12.108,
+   "solve_s": 60.58,
+   "stress_s": 0.141
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "COMPOUND/face 1",
+      "COMPOUND/face 15",
+      "COMPOUND/face 28"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "COMPOUND/face 24",
+      "COMPOUND/face 31"
+     ],
+     "type": "force",
+     "vector_N": [
+      2250,
+      0,
+      500
+     ]
+    }
+   ],
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 240,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "mesh": {
+    "size_mm": 2.5
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 240.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "COMPOUND/face 1",
+     "COMPOUND/face 15",
+     "COMPOUND/face 28"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -2250.0,
+     -0.0,
+     -500.0
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "COMPOUND/face 1": {
+    "ref": "COMPOUND/face 1",
+    "ordinal": 1,
+    "area": 304.0000000000002,
+    "center": [
+     -180.0,
+     -4.011411086342997e-15,
+     -2.991758887410946e-15
+    ]
+   },
+   "COMPOUND/face 15": {
+    "ref": "COMPOUND/face 15",
+    "ordinal": 15,
+    "area": 304.0000000000002,
+    "center": [
+     180.0,
+     -4.011411086342997e-15,
+     -2.991758887410946e-15
+    ]
+   },
+   "COMPOUND/face 28": {
+    "ref": "COMPOUND/face 28",
+    "ordinal": 28,
+    "area": 224.00000000000023,
+    "center": [
+     -3.0451831532575693e-15,
+     2.696255916946806e-16,
+     -215.0
+    ]
+   },
+   "COMPOUND/face 24": {
+    "ref": "COMPOUND/face 24",
+    "ordinal": 24,
+    "area": 192.26547039970802,
+    "center": [
+     -15.0,
+     15.0,
+     32.000000000000334
+    ]
+   },
+   "COMPOUND/face 31": {
+    "ref": "COMPOUND/face 31",
+    "ordinal": 31,
+    "area": 192.26547039970802,
+    "center": [
+     15.0,
+     15.0,
+     32.000000000000334
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "COMPOUND",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V2_ayri_kulak_enine_eksende__L2_fren_boyuna/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V2_ayri_kulak_enine_eksende__L2_fren_boyuna/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/kulak/sonuc_V2_ayri_kulak_enine_eksende__L2_fren_boyuna/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}
