@@ -33,9 +33,11 @@
     - Arka dar bölüm x 2165…2815, dış en 530.
     - Ön geçiş açılı (x 764→1144), arka geçiş basamak.
   - **30×50×2:** x 1150 enine, iki büyük çapraz (orta X).
-  - **30×30×2:** ön enine x 175 / 475, arka enine x 2300 / 2600, orta enine x 1450 / 1850, ön V çaprazları, arka X çaprazları. Hacim/boy = 224 mm² = 30×30×2. **Kaptana soru:** bunlar bilerek mi 30×30, yoksa 30×50 mi olacak?
+  - **30×30×2:** ön enine x 175 / 475, arka enine x 2300 / 2600, orta enine x 1450 / 1850, ön V çaprazları, arka X çaprazları. Hacim/boy = 224 mm² = 30×30×2. ✅ **26 Ara kaptan: bilerek.** Dış çerçeve ve kabin X'i 30×50 (en dayanıklı kısım), alt şasenin geri kalanı 30×30 kare profil. Amaç: kaynak imalatını kolaylaştırmak, tekere hızlı oturmak, sağlamlık, sonra üst şaseye boru profil eklemek.
   - Toplam hacim 5101 cm³ → **≈13,8 kg** (6061, 2 mm et) [Hesap].
 - `alt_iskelet_ekran.png` ekran görüntüsünde ön ve arkada dik çerçeveler (kule) görünüyor. Gönderilen f3d'lerde bunlar **yok**, yalnız taban var.
+
+- **Tanım (26 Ara kaptan):** "alt şase" = `alt_iskelet_ekran.png`'deki bütün yapı (taban + ön/arka dik çerçeveler). "Üst şase" = sonradan eklenecek Ø30 borular.
 
 ## 2. Salıncak kulakları ↔ iskelet [Ölçüm, `cerceve_pivot_ust.png`]
 - Alt iç pivotlar: z ±282, y 15. Ray dış yüzü z 265, yani pivot ekseni ray yan yüzünün 17 mm dışında, üst yüzün 10 mm altında. Ray, kulak taşımaya uygun yerde.
