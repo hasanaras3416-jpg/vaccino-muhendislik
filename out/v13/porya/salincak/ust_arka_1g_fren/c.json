@@ -1,0 +1,1 @@
+{"material": {"name": "E355+N", "E_MPa": 210000, "nu": 0.3, "yield_MPa": 355}, "margin": 1.01, "fixtures": [{"faces": ["kol/face 5", "kol/face 22"], "type": "fixed"}], "loads": [{"faces": ["kol/face 17"], "type": "force", "vector_N": [-485.6, -8.1, -66.5]}], "mesh": {"size_mm": 4}}

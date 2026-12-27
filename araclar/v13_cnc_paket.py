@@ -5,7 +5,9 @@ D = "export/v13_RevD/3_CNC"; [os.makedirs(f"{D}/{x}", exist_ok=True) for x in ("
 import gobek_cnc as C, tahrik_parca as T, rot_adaptor as RA
 def sag(s): return s.mirror(bd.Plane.XY)
 AL, CE = "EN AW-7075-T651", "42CrMo4 +QT 28–34 HRC"
-L = [("PO-F_porya_on_sol", lambda: C.porya("on"), AL, 1), ("PO-F_porya_on_SAG", lambda: sag(C.porya("on")), AL, 1), ("PO-R_porya_arka_sol", lambda: C.porya("arka"), AL, 1), ("PO-R_porya_arka_SAG", lambda: sag(C.porya("arka")), AL, 1),
+import porya_revh as PH
+L = [("PO-HF_porya_govde_on_sol", lambda: PH.govde("on"), AL, 1), ("PO-HF_porya_govde_on_SAG", lambda: sag(PH.govde("on")), AL, 1), ("PO-HR_porya_govde_arka_sol", lambda: PH.govde("arka"), AL, 1), ("PO-HR_porya_govde_arka_SAG", lambda: sag(PH.govde("arka")), AL, 1),
+     ("PO-HU_ust_catal", PH.ust_catal, AL, 4), ("PO-HA_alt_catal", PH.alt_catal, AL, 4),
      ("FL-F_gobek_flansi_on", lambda: C.flans("on"), CE, 2), ("FL-R_gobek_flansi_arka", lambda: C.flans("arka"), CE, 2), ("KM_kollu_merkez", C.kollu, AL, 4),
      ("DT-F_disk_tasiyici_on", lambda: C.tasiyici("on"), CE, 2), ("DT-R_disk_tasiyici_arka", lambda: C.tasiyici("arka"), "EN AW-7075-T6511", 2),
      ("P4_ic_saplama", T.p4, CE, 2), ("P6_kayar_ara_mil", T.p6, CE, 2), ("P7_kayar_kovan", T.p7, CE, 2), ("P8_dis_saplama", T.p8, CE, 2), ("410_rot_ic_adaptor", RA.adaptor, CE, 2)]

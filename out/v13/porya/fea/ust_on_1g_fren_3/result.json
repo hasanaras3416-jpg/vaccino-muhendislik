@@ -1,0 +1,212 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/ust_catal.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved ust_catal of ust_catal.step: peak 32.0127 MPa, safety factor 15.712",
+ "measurements": {
+  "max_von_mises_MPa": 32.0127,
+  "max_von_mises_gauss_MPa": 28.5969,
+  "max_von_mises_at_mm": [
+   14.0,
+   -35.981,
+   21.689
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.07618,
+  "max_displacement_at_mm": [
+   4.354,
+   20.0,
+   -14.354
+  ],
+  "applied_force_N": [
+   557.25,
+   38.3,
+   99.23
+  ],
+  "reaction_force_N": [
+   -557.25,
+   -38.3,
+   -99.23
+  ],
+  "deformation_scale": 69.0,
+  "safety_factor": 15.712,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 32.0127,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.063646,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "ust_catal/face 12",
+     "at": [
+      14.0,
+      -35.981,
+      21.689
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 7892,
+   "straightened": 0,
+   "nodes": 13832,
+   "dofs": 41496,
+   "size_mm": 3.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 1.212,
+   "solve_s": 2.313,
+   "stress_s": 0.025
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "ust_catal/face 12",
+      "ust_catal/face 13",
+      "ust_catal/face 14"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "ust_catal/face 22",
+      "ust_catal/face 23"
+     ],
+     "type": "force",
+     "vector_N": [
+      557.25,
+      38.3,
+      99.23
+     ]
+    }
+   ],
+   "material": {
+    "name": "7075-T6",
+    "E_MPa": 71700,
+    "nu": 0.33,
+    "yield_MPa": 503
+   },
+   "mesh": {
+    "size_mm": 3.0
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "7075-T6",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "ust_catal/face 12",
+     "ust_catal/face 13",
+     "ust_catal/face 14"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -557.25,
+     -38.3,
+     -99.23
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "ust_catal/face 12": {
+    "ref": "ust_catal/face 12",
+    "ordinal": 12,
+    "area": 276.4601535159146,
+    "center": [
+     14.0,
+     -39.26459143968695,
+     15.733463035019254
+    ]
+   },
+   "ust_catal/face 13": {
+    "ref": "ust_catal/face 13",
+    "ordinal": 13,
+    "area": 276.4601535159146,
+    "center": [
+     -14.0,
+     -39.26459143968695,
+     15.733463035019254
+    ]
+   },
+   "ust_catal/face 14": {
+    "ref": "ust_catal/face 14",
+    "ordinal": 14,
+    "area": 276.46015351590825,
+    "center": [
+     -2.9891623700602005e-17,
+     -56.132295719836975,
+     13.61673151751038
+    ]
+   },
+   "ust_catal/face 22": {
+    "ref": "ust_catal/face 22",
+    "ordinal": 22,
+    "area": 192.26547039970802,
+    "center": [
+     3.829719753121854e-17,
+     -17.0,
+     3.3661962106634746e-13
+    ]
+   },
+   "ust_catal/face 23": {
+    "ref": "ust_catal/face 23",
+    "ordinal": 23,
+    "area": 192.26547039970802,
+    "center": [
+     3.829719753121854e-17,
+     17.0,
+     3.3661962106634746e-13
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "ust_catal",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/ust_on_1g_fren_3/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/ust_on_1g_fren_3/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/ust_on_1g_fren_3/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

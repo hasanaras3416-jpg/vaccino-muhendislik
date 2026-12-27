@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
-FILE_NAME('DT-F_disk_tasiyici_on','2026-12-27T16:43:12',('Author'),(
+FILE_NAME('DT-F_disk_tasiyici_on','2026-12-27T18:44:55',('Author'),(
     'Open CASCADE'),'Open CASCADE STEP processor 8.0','build123d',
   'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
@@ -1222,7 +1222,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #1022 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #1023 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',
   #1024);
-#1024 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('8','DT-F_disk_tasiyici_on','',#5
+#1024 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('4','DT-F_disk_tasiyici_on','',#5
   ,#27,$);
 #1025 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 ENDSEC;

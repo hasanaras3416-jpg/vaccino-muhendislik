@@ -1,0 +1,241 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_on.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "mesh_not_converged",
+   "message": "The peak kept rising on a finer mesh (162 to 180 MPa), which usually means a sharp corner or the fixed edge: fillet it or judge the stress a little away from it",
+   "location": "kol/face 58",
+   "hint": "half the mesh size moved the nodal peak 10.8%",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved kol of alt_on.step: peak 180.0561 MPa, safety factor 1.971",
+ "measurements": {
+  "max_von_mises_MPa": 180.0561,
+  "max_von_mises_gauss_MPa": 188.3626,
+  "max_von_mises_at_mm": [
+   516.15,
+   29.76,
+   360.638
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.4744,
+  "max_displacement_at_mm": [
+   467.302,
+   6.902,
+   526.47
+  ],
+  "applied_force_N": [
+   547.0,
+   -2579.7,
+   1058.1
+  ],
+  "reaction_force_N": [
+   -547.0,
+   2579.7,
+   -1058.1001
+  ],
+  "deformation_scale": 33.0,
+  "safety_factor": 1.971,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 180.0561,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 0.507357,
+    "close_at": 0.990099,
+    "margin": 1.01,
+    "status": "passes",
+    "where": {
+     "ref": "kol/face 58",
+     "at": [
+      516.15,
+      29.76,
+      360.638
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 19080,
+   "straightened": 2,
+   "nodes": 37709,
+   "dofs": 113127,
+   "size_mm": 4.0228,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 3.293,
+   "solve_s": 7.1,
+   "stress_s": 0.03
+  },
+  "study": {
+   "material": {
+    "name": "E355+N",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355
+   },
+   "margin": 1.01,
+   "fixtures": [
+    {
+     "faces": [
+      "kol/face 41",
+      "kol/face 53"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "kol/face 52"
+     ],
+     "type": "force",
+     "vector_N": [
+      7.7,
+      1481.2,
+      -1673.9
+     ]
+    },
+    {
+     "faces": [
+      "kol/face 63",
+      "kol/face 65"
+     ],
+     "type": "force",
+     "vector_N": [
+      539.3,
+      -4060.9,
+      2732.0
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 5
+   }
+  },
+  "material": {
+   "name": "E355+N",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "kol/face 41",
+     "kol/face 53"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -547.0,
+     2579.7,
+     -1058.1001
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 5.0,
+   "from_max_von_mises_MPa": 162.4332,
+   "size_mm": 4.0228,
+   "max_von_mises_MPa": 180.0561
+  },
+  "named_faces": {
+   "kol/face 41": {
+    "ref": "kol/face 41",
+    "ordinal": 41,
+    "area": 2148.8493750555594,
+    "center": [
+     395.0,
+     15.0,
+     282.0000000000006
+    ]
+   },
+   "kol/face 53": {
+    "ref": "kol/face 53",
+    "ordinal": 53,
+    "area": 2148.8493750555594,
+    "center": [
+     525.0,
+     15.0,
+     282.0000000000006
+    ]
+   },
+   "kol/face 52": {
+    "ref": "kol/face 52",
+    "ordinal": 52,
+    "area": 1193.8052083641687,
+    "center": [
+     469.99999999999267,
+     15.000000000000496,
+     511.99999999998965
+    ]
+   },
+   "kol/face 63": {
+    "ref": "kol/face 63",
+    "ordinal": 63,
+    "area": 130.69025438959022,
+    "center": [
+     489.38120102336495,
+     39.77331283525058,
+     349.2252712429444
+    ]
+   },
+   "kol/face 65": {
+    "ref": "kol/face 65",
+    "ordinal": 65,
+    "area": 130.6902543892634,
+    "center": [
+     516.2187989766398,
+     42.22668716474847,
+     347.57472875704246
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "kol",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_on_3g_1.2g_yanal/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_on_3g_1.2g_yanal/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_on_3g_1.2g_yanal/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

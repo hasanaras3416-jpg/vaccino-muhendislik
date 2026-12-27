@@ -1,7 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**(27 Ara gece) V13 Rev D geçerli, Rev C KESİLMEZ (`DEVIR/25` gece eki).** Paket `export/v13_RevD`. Porya Rev H eskizi kaptan onayında. Eski kinematik json'u okuyan porya/salıncak/aks hesapları yeniden denetlenecek.
+**(27 Ara gece) V13 Rev D geçerli, Rev C KESİLMEZ (`DEVIR/25` gece eki).** Paket `export/v13_RevD`. Porya Rev H CAD + FEA + DFM tamam; sırada hafifletme (+2,6 kg), FL-F kama kanalı, P7/P8/410 DFM, aks mili yükleri (v5), sonra bütün parçaların araca eklenmesi (yeni porya ve arka salıncaklar dahil).
 **(27 Ara akşam 3, Rev D ile değişti)** Alt şase kesilebilir (kremayer bloğu hariç); üst şase borusu kaynaktan sonra kesilir; **CNC parçaları işletilmez** (poryalar CNC'ye uygun değil). Sıradaki iş alt takım: poryalar, FL-F kama kanalı, donanımın +10/+15 mm uyarlanması, taban/bölme sacı, fren hattı, kabuk kapı çizgisi (46d).
 **(27 Ara, son) V13 Rev C tek geçerli sürüm: `DEVIR/24`, paket `export/v13_RevD/`.** Kabin 1010 mm, V12 kabuğu aynen. A 1230 paketi iptal. Açık: cıvata boyları, motor askı kelepçesi, kemer/koltuk/taban/pedal/çeki kancası, kaynak fikstürü.
 ~~(27 Ara) V13 kabuk eskizi (`DEVIR/22`): 1230 mm şase içi…~~ (İPTAL: `DEVIR/24`)

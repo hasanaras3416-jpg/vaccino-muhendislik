@@ -13,8 +13,24 @@
 
 M2–M5 yeni yükle yeniden çözülmedi (eskisi 7–68 MPa, sınırdan uzak). Ağ 4–5 mm (M7/M9'da kulak ucu sade çokgen). Çubuk modelde arka yan kiriş 125 MPa görünür; model yan plakaları saymaz, katı modelde aynı yer ≤100.
 **Kök neden:** enine, rayın 2 mm duvarına basıyordu. Çözüm: 6 mm sürekli iç plaka + dikme takviyeleri (+0,6 kg). Rev D: 65 profil, 149 plaka; iç içe 0, hareket taraması 42 poz 0 çakışma, donanımla yeni çakışma yok.
-**Porya:** Rev H önerisi `rapor/porya_revH_eskiz.png` (`araclar/porya_eskiz.py`), kaptan onayı bekliyor.
-**Aynı hatayı taşıyabilecek yerler:** `porya_yukler.py`, `susp_yukler.py`, `aks_mili*.py` hâlâ eski json'u okuyor; alt takım turunda denetlenecek.
+**Porya Rev H CAD'de (kaptan: "yeni porya bana çok daha mantıklı geldi, sağlamlıkta kusur yoksa yapılabilir").** `src/porya_revh.py`; yük `araclar/porya_yuk_revh.py`, FEA `porya_fea.py`, tarama `porya_montaj_mesh.py` + `porya_tarama.py`, pafta `porya_cizim.py`; çıktı `out/v13/porya/`.
+
+| Parça | En yüksek MPa (akma 503) | Durum | SF |
+|---|---|---|---|
+| Arka gövde | 118 | 3 g + 1,2 g yanal | 4,3 |
+| Ön gövde | 88 | aynı | 5,7 |
+| Alt çatal | 117 | arka, aynı | 4,3 |
+| Üst çatal | 66 | arka, 1,2 g viraj | 7,7 |
+
+- M8 grubu: ayrılma payı ≥7,5, kayma payı ≥2,9 (önyük 15 kN, sürtünme 0,15 [VARSAYIM]). Çatal ucu esnemesi en çok 0,46 mm.
+- DFM 3 eksen: dört parçada 0 hata (eski PO-F 23, PO-R 3). Tarama ±40 mm × tam direksiyon: 0 çakışma. En dar: arka alt salıncak–disk ±25'te 1,8, ±40'ta 0,4; ön alt salıncak–çatal ±25'te 1,15, ±40'ta 0,1 mm.
+- **Kütle:** gövde + çatallar 1,38 (ön) / 1,54 (arka) kg; eskisi 0,80 / 0,81. Araçta **+2,6 kg**, cıvatalar ~0,5 kg [VARSAYIM]. SF ≥4 olduğu için cep açıp hafifletme yeri var; yapılmadı.
+- Eski poryada rulman eksende 1,5 mm boştaydı (omuz 1 + segman 0,5); Rev H'de 0.
+- Arka salıncak uçları öndeki düzene geçti (GE 10 E salıncakta, kingpin yönünde). Bütün araç modeline işlenmedi.
+- **Salıncaklar doğru iz (rotil +35 mm) ile yeniden çözüldü** (`araclar/salincak_fea_v13.py`, 3 g + 0,8 g fren, E355 355 MPa): alt arka tepe 235 MPa (SF 1,5; amortisör kulağı iç köşesi, 3 mm ötede 151 → 2,3), alt ön tepe 219 (3 mm ötede 136; boru 173 → 2,05), Ø15 boyun 153 → 2,3; üstler ≤36. Kulak köşesinde SF hedefi 2 tepe değerle sağlanmıyor; a4 dikiş şart.
+
+**3B baskı** (kaptan: "baskı tamamen gösterim için, şasenin tam hali lazım, çok fazla parça var"): 10 dosyalık gösterim seti, `araclar/v13_gosterim_baski.py`; eski poz poz set kaldırıldı.
+**Aynı hatayı taşıyabilecek yerler:** `aks_mili*.py`, `susp_yukler.py` (`porya_yukler.py` yerine `araclar/porya_yuk_revh.py`) hâlâ eski json'u okuyor; alt takım turunda denetlenecek.
 
 ---
 # Rev C kaydı (akşam)

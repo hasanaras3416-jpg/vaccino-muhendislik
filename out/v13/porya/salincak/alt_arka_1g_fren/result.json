@@ -1,0 +1,221 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_arka.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved kol of alt_arka.step: peak 70.372 MPa, safety factor 5.044",
+ "measurements": {
+  "max_von_mises_MPa": 70.372,
+  "max_von_mises_gauss_MPa": 86.9729,
+  "max_von_mises_at_mm": [
+   2465.392,
+   7.733,
+   482.354
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.174895,
+  "max_displacement_at_mm": [
+   2479.877,
+   6.645,
+   525.736
+  ],
+  "applied_force_N": [
+   1818.4,
+   -572.0,
+   1612.1
+  ],
+  "reaction_force_N": [
+   -1818.4,
+   572.0,
+   -1612.1
+  ],
+  "deformation_scale": 98.0,
+  "safety_factor": 5.044,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 70.372,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 0.198255,
+    "close_at": 0.990099,
+    "margin": 1.01,
+    "status": "passes",
+    "where": {
+     "ref": "kol/face 44",
+     "at": [
+      2465.392,
+      7.733,
+      482.354
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 15135,
+   "straightened": 4,
+   "nodes": 29643,
+   "dofs": 88929,
+   "size_mm": 5.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 2.641,
+   "solve_s": 6.471,
+   "stress_s": 0.021
+  },
+  "study": {
+   "material": {
+    "name": "E355+N",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355
+   },
+   "margin": 1.01,
+   "fixtures": [
+    {
+     "faces": [
+      "kol/face 2",
+      "kol/face 55"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "kol/face 49"
+     ],
+     "type": "force",
+     "vector_N": [
+      1196.3,
+      720.0,
+      97.6
+     ]
+    },
+    {
+     "faces": [
+      "kol/face 13",
+      "kol/face 20"
+     ],
+     "type": "force",
+     "vector_N": [
+      622.1,
+      -1292.0,
+      1514.5
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 5
+   }
+  },
+  "material": {
+   "name": "E355+N",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "kol/face 2",
+     "kol/face 55"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -1818.4,
+     572.0,
+     -1612.1
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "kol/face 2": {
+    "ref": "kol/face 2",
+    "ordinal": 2,
+    "area": 2148.8493750555594,
+    "center": [
+     2385.0,
+     15.0,
+     282.0000000000006
+    ]
+   },
+   "kol/face 55": {
+    "ref": "kol/face 55",
+    "ordinal": 55,
+    "area": 2148.8493750555594,
+    "center": [
+     2565.0,
+     15.0,
+     282.0000000000006
+    ]
+   },
+   "kol/face 49": {
+    "ref": "kol/face 49",
+    "ordinal": 49,
+    "area": 1193.805208364211,
+    "center": [
+     2475.0,
+     15.000000000000174,
+     512.0000000000014
+    ]
+   },
+   "kol/face 13": {
+    "ref": "kol/face 13",
+    "ordinal": 13,
+    "area": 130.69025437788213,
+    "center": [
+     2407.8854568455145,
+     43.613409538432286,
+     376.6364901713515
+    ]
+   },
+   "kol/face 20": {
+    "ref": "kol/face 20",
+    "ordinal": 20,
+    "area": 130.69025437779376,
+    "center": [
+     2382.1145431545406,
+     38.38659046145762,
+     382.76350982876056
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "kol",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_arka_1g_fren/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_arka_1g_fren/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/alt_arka_1g_fren/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

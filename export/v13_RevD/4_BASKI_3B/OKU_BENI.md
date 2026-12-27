@@ -1,16 +1,14 @@
-# 3B baskı seti (STL, mm, taban z = 0)
-"2:1" iki kat büyük demektir. Yarı boy istiyorsanız adı **1:2**'dir; dosyalar buna göre hazır, dilimleyicide ölçek değiştirmeyin.
+# 3B baskı (yalnız gösterim için)
+Önce `BASKI_REHBERI.png` resmine bakın. **Sergi için A ve C1 yeter; ikisi de tek parça, birleştirme yok.** Ölçek dosyada hazır, dilimleyicide değiştirmeyin.
 
-| Klasör | Ölçek | Ne için |
+| Resimde | Dosya | Ne |
 |---|---|---|
-| `1_CNC_1e1` | 1:1 | Rulman, mil, disk denemesi. Atölyeye göstermek için |
-| `2_CNC_1e2_yarim` | 1:2 | 256 mm tablaya 1:1 sığmayanlar (poryalar 301 ve 287 mm, kollu merkez 356 mm) ve uzun miller |
-| `3_plakalar_1e1` | 1:1 | 40 plaka + 2 mastar. Kesimden önce delik ve yuva kontrolü |
-| `4_sase_1e5` | 1:5 | Bütün şase, poz poz. Adet dosya adında. Profiller **dolu**: 2 mm et 0,4 mm'ye iner, basılmaz |
-| `5_pivot_kosesi_1e1` | 1:1 | Arka sol alt pivotun profil kesiti. Üstüne 1:1 kanat + kulak + mastar takılıp prova yapılır |
+| **A** | `1_SASE/SASE_TAM_1e12_TEK_PARCA` | Alt + üst şasenin tamamı, tek parça, 242 mm |
+| B1–B3 | `1_SASE/SASE_BUYUK_1e5_parca1…3` | Aynı şasenin büyüğü (yaklaşık 58 cm), üç parça. Kesit yüzlerindeki 2 mm deliklere 1,75 filament parçası sokup yapıştırın |
+| **C1** | `2_TEKER_KOSESI_1e2/ON_KOSE_TOPLU` | Göbek, porya, disk, kaliper ve salıncaklar **birleşik**, tek parça |
+| C2 | `2_TEKER_KOSESI_1e2/ARKA_KOSE_TOPLU` | Arkanın aynısı |
+| D1–D4 | `3_PORYA_1e1/` | İsteğe bağlı: yeni porya gerçek boyda. Bir köşe için 1 gövde + `ust_catal` + `alt_catal` |
 
-- **Önce bunu basın:** `5_pivot_kosesi_1e1`, `D-L13`, `D-L16`, 1 adet `D-L23`, 1 adet `D-L24`, 2 adet `D-L33` ve `M_arka_pivot_mastari`. Yuva sistemini kesimden önce gösterir.
-- PLA, 0,2 mm katman, 3 duvar, %15–20 dolgu. Baskı delikleri 0,1–0,3 mm dar çıkar; mil denemesinden önce delin.
-- Sağ/sol: STL'de "SAG" yazan ayna parçadır. Plakalarda ayna gerekmez, ters çevrilir.
-- **Baskı dayanım kanıtı değildir**; yalnız oturma ve erişim gösterir. Yük taşıyan yere takmayın.
-- **Şimdilik basmayın:** `PO-F`, `PO-R` (poryalar) ve `FL-F` (ön göbek flanşı). Biçimleri değişecek.
+- PLA, 0,2 mm katman, 3 duvar, %15 dolgu. A, B ve C **ağaç destek** ister. A'da borular 2,5 mm: yavaş basın, desteği yan keskiyle alın.
+- Tabla 256 mm varsayıldı [VARSAYIM].
+- Gösterim için borular dolu, küçük boşluklar kapalı. Ölçü almak için bu modelleri kullanmayın; ölçü `1_ALT_SASE` ve `3_CNC` klasörlerinde.

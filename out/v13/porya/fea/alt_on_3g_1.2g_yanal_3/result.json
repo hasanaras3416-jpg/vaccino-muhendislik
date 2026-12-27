@@ -1,0 +1,224 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/alt_catal.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved alt_catal of alt_catal.step: peak 79.4013 MPa, safety factor 6.334",
+ "measurements": {
+  "max_von_mises_MPa": 79.4013,
+  "max_von_mises_gauss_MPa": 77.7621,
+  "max_von_mises_at_mm": [
+   15.0,
+   14.0,
+   11.238
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.098508,
+  "max_displacement_at_mm": [
+   0.0,
+   14.0,
+   -15.0
+  ],
+  "applied_force_N": [
+   95.46,
+   -1674.62,
+   1477.33
+  ],
+  "reaction_force_N": [
+   -95.46,
+   1674.62,
+   -1477.33
+  ],
+  "deformation_scale": 55.0,
+  "safety_factor": 6.334,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 79.4013,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.157878,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "alt_catal/face 16",
+     "at": [
+      15.0,
+      14.0,
+      11.238
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 11546,
+   "straightened": 0,
+   "nodes": 19748,
+   "dofs": 59244,
+   "size_mm": 3.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 2.709,
+   "solve_s": 4.913,
+   "stress_s": 0.018
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "alt_catal/face 11",
+      "alt_catal/face 12",
+      "alt_catal/face 22",
+      "alt_catal/face 23"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "alt_catal/face 19",
+      "alt_catal/face 27"
+     ],
+     "type": "force",
+     "vector_N": [
+      95.46,
+      -1674.62,
+      1477.33
+     ]
+    }
+   ],
+   "material": {
+    "name": "7075-T6",
+    "E_MPa": 71700,
+    "nu": 0.33,
+    "yield_MPa": 503
+   },
+   "mesh": {
+    "size_mm": 3.0
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "7075-T6",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "alt_catal/face 11",
+     "alt_catal/face 12",
+     "alt_catal/face 22",
+     "alt_catal/face 23"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -95.46,
+     1674.62,
+     -1477.33
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "alt_catal/face 11": {
+    "ref": "alt_catal/face 11",
+    "ordinal": 11,
+    "area": 301.5928947446517,
+    "center": [
+     22.0,
+     -23.945525291825476,
+     14.12840466926094
+    ]
+   },
+   "alt_catal/face 12": {
+    "ref": "alt_catal/face 12",
+    "ordinal": 12,
+    "area": 301.5928947446517,
+    "center": [
+     -22.0,
+     -23.945525291825476,
+     14.12840466926094
+    ]
+   },
+   "alt_catal/face 22": {
+    "ref": "alt_catal/face 22",
+    "ordinal": 22,
+    "area": 301.59289474463293,
+    "center": [
+     22.0,
+     32.610894941635635,
+     21.22568093385208
+    ]
+   },
+   "alt_catal/face 23": {
+    "ref": "alt_catal/face 23",
+    "ordinal": 23,
+    "area": 301.59289474463293,
+    "center": [
+     -22.0,
+     32.610894941635635,
+     21.22568093385208
+    ]
+   },
+   "alt_catal/face 19": {
+    "ref": "alt_catal/face 19",
+    "ordinal": 19,
+    "area": 192.26547039970802,
+    "center": [
+     3.829719753121854e-17,
+     -17.0,
+     3.3661962106634746e-13
+    ]
+   },
+   "alt_catal/face 27": {
+    "ref": "alt_catal/face 27",
+    "ordinal": 27,
+    "area": 192.26547039970802,
+    "center": [
+     3.829719753121854e-17,
+     17.0,
+     3.3661962106634746e-13
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "alt_catal",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/alt_on_3g_1.2g_yanal_3/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/alt_on_3g_1.2g_yanal_3/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/alt_on_3g_1.2g_yanal_3/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

@@ -1,0 +1,189 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/salincak/ust_arka.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved kol of ust_arka.step: peak 28.2868 MPa, safety factor 12.55",
+ "measurements": {
+  "max_von_mises_MPa": 28.2868,
+  "max_von_mises_gauss_MPa": 28.3397,
+  "max_von_mises_at_mm": [
+   2459.187,
+   266.211,
+   441.645
+  ],
+  "yield_MPa": 355.0,
+  "max_displacement_mm": 0.03015,
+  "max_displacement_at_mm": [
+   2475.0,
+   261.759,
+   494.64
+  ],
+  "applied_force_N": [
+   -485.6,
+   -8.1,
+   -66.5
+  ],
+  "reaction_force_N": [
+   485.6,
+   8.1,
+   66.5
+  ],
+  "deformation_scale": 530.0,
+  "safety_factor": 12.55,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 28.2868,
+    "limit": 355.0,
+    "unit": "MPa",
+    "ratio": 0.079681,
+    "close_at": 0.990099,
+    "margin": 1.01,
+    "status": "passes",
+    "where": {
+     "ref": "kol/face 1",
+     "at": [
+      2459.187,
+      266.211,
+      441.645
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 11949,
+   "straightened": 5,
+   "nodes": 24006,
+   "dofs": 72018,
+   "size_mm": 4.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 3.255,
+   "solve_s": 4.22,
+   "stress_s": 0.017
+  },
+  "study": {
+   "material": {
+    "name": "E355+N",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 355
+   },
+   "margin": 1.01,
+   "fixtures": [
+    {
+     "faces": [
+      "kol/face 5",
+      "kol/face 22"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "kol/face 17"
+     ],
+     "type": "force",
+     "vector_N": [
+      -485.6,
+      -8.1,
+      -66.5
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 4
+   }
+  },
+  "material": {
+   "name": "E355+N",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 355.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "kol/face 5",
+     "kol/face 22"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     485.6,
+     8.1,
+     66.5
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "kol/face 5": {
+    "ref": "kol/face 5",
+    "ordinal": 5,
+    "area": 2148.8493750555594,
+    "center": [
+     2385.0,
+     246.00000000000003,
+     282.0000000000006
+    ]
+   },
+   "kol/face 22": {
+    "ref": "kol/face 22",
+    "ordinal": 22,
+    "area": 2148.8493750555594,
+    "center": [
+     2565.0,
+     246.00000000000003,
+     282.0000000000006
+    ]
+   },
+   "kol/face 17": {
+    "ref": "kol/face 17",
+    "ordinal": 17,
+    "area": 1193.805208363973,
+    "center": [
+     2475.0,
+     269.99999999999517,
+     480.00000000000125
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "kol",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/ust_arka_1g_fren/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/ust_arka_1g_fren/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/salincak/ust_arka_1g_fren/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

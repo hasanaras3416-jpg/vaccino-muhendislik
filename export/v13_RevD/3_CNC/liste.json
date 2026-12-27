@@ -1,51 +1,75 @@
 [
  {
-  "parca": "PO-F_porya_on_sol",
+  "parca": "PO-HF_porya_govde_on_sol",
   "malzeme": "EN AW-7075-T651",
   "adet": 1,
   "zarf": [
-   187.1,
-   300.8,
-   103.1
+   184.2,
+   271.5,
+   57.5
   ],
-  "kg": 0.803,
-  "dosya": "PO-F_porya_on_sol_1ADET.step"
+  "kg": 1.117,
+  "dosya": "PO-HF_porya_govde_on_sol_1ADET.step"
  },
  {
-  "parca": "PO-F_porya_on_SAG",
+  "parca": "PO-HF_porya_govde_on_SAG",
   "malzeme": "EN AW-7075-T651",
   "adet": 1,
   "zarf": [
-   187.1,
-   300.8,
-   103.1
+   184.2,
+   271.5,
+   57.5
   ],
-  "kg": 0.803,
-  "dosya": "PO-F_porya_on_SAG_1ADET.step"
+  "kg": 1.117,
+  "dosya": "PO-HF_porya_govde_on_SAG_1ADET.step"
  },
  {
-  "parca": "PO-R_porya_arka_sol",
+  "parca": "PO-HR_porya_govde_arka_sol",
   "malzeme": "EN AW-7075-T651",
   "adet": 1,
   "zarf": [
-   225.4,
-   287.0,
-   85.0
+   223.0,
+   269.0,
+   58.5
   ],
-  "kg": 0.809,
-  "dosya": "PO-R_porya_arka_sol_1ADET.step"
+  "kg": 1.28,
+  "dosya": "PO-HR_porya_govde_arka_sol_1ADET.step"
  },
  {
-  "parca": "PO-R_porya_arka_SAG",
+  "parca": "PO-HR_porya_govde_arka_SAG",
   "malzeme": "EN AW-7075-T651",
   "adet": 1,
   "zarf": [
-   225.4,
-   287.0,
-   85.0
+   223.0,
+   269.0,
+   58.5
   ],
-  "kg": 0.809,
-  "dosya": "PO-R_porya_arka_SAG_1ADET.step"
+  "kg": 1.28,
+  "dosya": "PO-HR_porya_govde_arka_SAG_1ADET.step"
+ },
+ {
+  "parca": "PO-HU_ust_catal",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 4,
+  "zarf": [
+   44.0,
+   84.8,
+   43.7
+  ],
+  "kg": 0.114,
+  "dosya": "PO-HU_ust_catal_4ADET.step"
+ },
+ {
+  "parca": "PO-HA_alt_catal",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 4,
+  "zarf": [
+   62.0,
+   78.9,
+   43.4
+  ],
+  "kg": 0.146,
+  "dosya": "PO-HA_alt_catal_4ADET.step"
  },
  {
   "parca": "FL-F_gobek_flansi_on",

@@ -1,0 +1,122 @@
+{
+ "on|3g_cukur|UBJ": {
+  "civata_eksenel_max_N": 372,
+  "civata_kesme_max_N": 40,
+  "ayrilma_SF": 40.4,
+  "kayma_SF": 55.03
+ },
+ "on|3g_cukur|LBJ": {
+  "civata_eksenel_max_N": 372,
+  "civata_kesme_max_N": 394,
+  "ayrilma_SF": 40.4,
+  "kayma_SF": 5.57
+ },
+ "on|3g_cukur+0.8g_fren|UBJ": {
+  "civata_eksenel_max_N": 744,
+  "civata_kesme_max_N": 565,
+  "ayrilma_SF": 20.2,
+  "kayma_SF": 3.78
+ },
+ "on|3g_cukur+0.8g_fren|LBJ": {
+  "civata_eksenel_max_N": 649,
+  "civata_kesme_max_N": 553,
+  "ayrilma_SF": 23.1,
+  "kayma_SF": 3.89
+ },
+ "on|1g_fren|UBJ": {
+  "civata_eksenel_max_N": 705,
+  "civata_kesme_max_N": 719,
+  "ayrilma_SF": 21.3,
+  "kayma_SF": 2.98
+ },
+ "on|1g_fren|LBJ": {
+  "civata_eksenel_max_N": 530,
+  "civata_kesme_max_N": 450,
+  "ayrilma_SF": 28.3,
+  "kayma_SF": 4.83
+ },
+ "on|1.2g_viraj_dis|UBJ": {
+  "civata_eksenel_max_N": 1338,
+  "civata_kesme_max_N": 58,
+  "ayrilma_SF": 11.2,
+  "kayma_SF": 35.26
+ },
+ "on|1.2g_viraj_dis|LBJ": {
+  "civata_eksenel_max_N": 717,
+  "civata_kesme_max_N": 203,
+  "ayrilma_SF": 20.9,
+  "kayma_SF": 10.58
+ },
+ "on|3g+1.2g_yanal|UBJ": {
+  "civata_eksenel_max_N": 1177,
+  "civata_kesme_max_N": 70,
+  "ayrilma_SF": 12.7,
+  "kayma_SF": 29.7
+ },
+ "on|3g+1.2g_yanal|LBJ": {
+  "civata_eksenel_max_N": 837,
+  "civata_kesme_max_N": 373,
+  "ayrilma_SF": 17.9,
+  "kayma_SF": 5.69
+ },
+ "arka|3g_cukur|UBJ": {
+  "civata_eksenel_max_N": 545,
+  "civata_kesme_max_N": 9,
+  "ayrilma_SF": 27.5,
+  "kayma_SF": 232.32
+ },
+ "arka|3g_cukur|LBJ": {
+  "civata_eksenel_max_N": 480,
+  "civata_kesme_max_N": 540,
+  "ayrilma_SF": 31.2,
+  "kayma_SF": 4.03
+ },
+ "arka|3g_cukur+0.8g_fren|UBJ": {
+  "civata_eksenel_max_N": 735,
+  "civata_kesme_max_N": 499,
+  "ayrilma_SF": 20.4,
+  "kayma_SF": 4.29
+ },
+ "arka|3g_cukur+0.8g_fren|LBJ": {
+  "civata_eksenel_max_N": 734,
+  "civata_kesme_max_N": 629,
+  "ayrilma_SF": 20.4,
+  "kayma_SF": 3.4
+ },
+ "arka|1g_fren|UBJ": {
+  "civata_eksenel_max_N": 563,
+  "civata_kesme_max_N": 617,
+  "ayrilma_SF": 26.7,
+  "kayma_SF": 3.51
+ },
+ "arka|1g_fren|LBJ": {
+  "civata_eksenel_max_N": 477,
+  "civata_kesme_max_N": 403,
+  "ayrilma_SF": 31.5,
+  "kayma_SF": 5.41
+ },
+ "arka|1.2g_viraj_dis|UBJ": {
+  "civata_eksenel_max_N": 1993,
+  "civata_kesme_max_N": 34,
+  "ayrilma_SF": 7.5,
+  "kayma_SF": 57.21
+ },
+ "arka|1.2g_viraj_dis|LBJ": {
+  "civata_eksenel_max_N": 927,
+  "civata_kesme_max_N": 276,
+  "ayrilma_SF": 16.2,
+  "kayma_SF": 7.64
+ },
+ "arka|3g+1.2g_yanal|UBJ": {
+  "civata_eksenel_max_N": 1757,
+  "civata_kesme_max_N": 30,
+  "ayrilma_SF": 8.5,
+  "kayma_SF": 66.07
+ },
+ "arka|3g+1.2g_yanal|LBJ": {
+  "civata_eksenel_max_N": 1085,
+  "civata_kesme_max_N": 510,
+  "ayrilma_SF": 13.8,
+  "kayma_SF": 4.09
+ }
+}
