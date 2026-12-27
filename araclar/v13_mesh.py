@@ -6,9 +6,17 @@ def ekle(ad, s):
     v, t = s.tessellate(0.15, 0.25); k = ad; i = 1
     while k + "|v" in O: i += 1; k = f"{ad}#{i}"
     O[k + "|v"] = np.array([[q.X, q.Y, q.Z] for q in v], np.float32); O[k + "|t"] = np.array(t, np.uint32)
-if sys.argv[2:]:
+if sys.argv[2:] == ['ust']:
+    import ust_sase_v13 as U
+    for a, s, _, _ in U.kati(): ekle('ust_' + a, s)
+elif sys.argv[2:]:
     for f in sys.argv[2:]:
-        for ch in bd.import_step(f).children:
+        kok = bd.import_step(f)
+        if not kok.children:
+            for n, q in enumerate(kok.solids() or kok.faces()): ekle(f"govde_{n}", q)
+        for ch in kok.children:
+            if not ch.solids():
+                for n, q in enumerate(ch.faces()): ekle(f"{ch.label or "yuzey"}_{n}", q)
             if ch.label and ch.label not in ("sase",):
                 for q in ch.solids(): ekle(ch.label, q)
 else:

@@ -1,0 +1,40 @@
+{
+ "eski_kg": 28.44,
+ "yeni": {
+  "V13_alt_sase_profil_plaka_kremayer_blogu": 25.36,
+  "V13_ust_sase_O30x2": 8.7,
+  "kaynak_dolgusu": 0.35,
+  "pivot_civatalari_4_kose": 2.0
+ },
+ "yeni_kg": 36.41,
+ "senaryolar": [
+  {
+   "kabuk": "sandviç",
+   "V12_toplam": 238.9,
+   "V12_surucusuz": 168.9,
+   "toplam": 246.9,
+   "surucusuz": 176.9,
+   "pay_225": 48.1,
+   "AM_x": 1619,
+   "AM_zeminden": 427,
+   "on_aks": 105.6,
+   "arka_aks": 141.2
+  },
+  {
+   "kabuk": "3 mm monolitik",
+   "V12_toplam": 250.1,
+   "V12_surucusuz": 180.1,
+   "toplam": 258.1,
+   "surucusuz": 188.1,
+   "pay_225": 36.9,
+   "AM_x": 1632,
+   "AM_zeminden": 442,
+   "on_aks": 108.8,
+   "arka_aks": 149.3
+  }
+ ],
+ "cikarilabilir": {
+  "ön göğüs çaprazları (on_ray_gogus)": 0.87,
+  "arka yan çaprazlar (30-33, 32-35)": 0.59
+ }
+}

@@ -9,7 +9,11 @@ def oku(f):
     z = np.load(f); return {k[:-2]: (z[k], z[k[:-1] + "t"]) for k in z.files if k.endswith("|v")}
 def man(v, t):
     m = m3.Mesh(np.asarray(v, np.float32), np.asarray(t, np.uint32)); m.merge(); x = m3.Manifold(m); return x if x.status() == m3.Error.NoError and abs(x.volume()) > 0 else None
-S = {a: man(*vt) for a, vt in oku(SA).items()}; assert all(S.values()), [a for a in S if S[a] is None]
+S = {}
+for a, (v, t) in oku(SA).items():
+    S[a] = man(v, t)
+    if S[a] is None and a.startswith('ust_'): S[a] = m3.Manifold.hull_points(np.asarray(v, np.float32)); print('ağ açık, dışbükey zarfı kullanıldı:', a)
+assert all(S.values()), [a for a in S if S[a] is None]
 D = {}
 for f in sorted(glob.glob(KL + "/m_01*.npz")): D.update(oku(f))
 ESKI = ("salincak_kulagi", "amortisor_ust_braketi", "kremayer_braketi", "toe_kulagi", "P2_kulak", "montaj_braketi", "bolme_saci", "taban_saci", "bagaj", "kablolar", "fren_hatlari", "P12_", "kapi", "panel")

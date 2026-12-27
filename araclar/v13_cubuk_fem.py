@@ -1,7 +1,7 @@
 """V13 alt şase (yalnız Aşama 1, üst Ø30 kafes YOK) 3B kiriş FEM'i, rijit düğüm. 27 Ara 2026. cad run araclar/v13_cubuk_fem.py
 Düğümler: profil uçları + eksen yakınlıkları (≤45 mm kaçıklık rijit kol). Yük: out/v13/pivot_yukleri.json + sürücü/akü/tahrik atalet.
 Ölçüt: kaynaklı 6061-T6 akma ≈105 MPa [VARSAYIM], kaynaktan uzak 240."""
-import build123d, sys, json; sys.path.insert(0, "src")
+import build123d, sys, json, os; sys.path.insert(0, "src")
 import numpy as np, alt_sase_v13 as A
 E, NU = 68900.0, 0.33; GG = E / 2 / (1 + NU); g = 9.81
 P = A.profiller(); Y = json.load(open("out/v13/pivot_yukleri.json"))
@@ -32,6 +32,12 @@ KUT = [("surucu+koltuk", 78, [("enine_x1450_orta", (1450, 150, 120)), ("enine_x1
        ("motor+dif", 10, [("arka_ust_enine_x2385", (2385, 120, 67)), ("arka_ust_enine_x2385", (2385, 120, -67)), ("arka_ust_enine_x2565", (2565, 120, 67)), ("arka_ust_enine_x2565", (2565, 120, -67))]),
        ("pedal+fren", 8, [("enine_x395_pivot", (395, 60, -60)), ("enine_x525_pivot", (525, 60, -60)), ("cerceve_on", (0, 40, 0)), ("enine_x175", (175, 40, 0))]),
        ("kabuk+ust kafes", 75, [(f"cerceve_{a}", q) for ys, sg in (("sol", 1), ("sag", -1)) for a, q in ((f"on_yan_{ys}", (60, 300, sg*250)), (f"kabin_yan_{ys}", (1200, 300, sg*A.KZ)), (f"kabin_yan_{ys}", (2100, 300, sg*A.KZ)), (f"arka_yan_{ys}", (2700, 300, sg*250)))])]
+KAFES = "kafes" in sys.argv; AYK = {}; UC = []
+if KAFES:
+    import ust_sase_v13 as U
+    UC = U.cubuklar(); var = {n for k, *_ in UC for n in k}
+    AYK = {n: ekle(ad, q) for n, (q, ad) in U.AYAK.items() if n in var}
+    KUT = [k if k[0] != "kabuk+ust kafes" else ("alt kabuk", 24, k[2]) for k in KUT]
 KN = [(ad, mk, [ekle(*q) for q in qs]) for ad, mk, qs in KUT]
 # ağ
 N = []; def_ = {}; EL = []
@@ -54,22 +60,25 @@ for i, n0, n1 in EL:
         q = E * I / L**3; B = q * np.array([[12, 6*L*sgn, -12, 6*L*sgn], [6*L*sgn, 4*L*L, -6*L*sgn, 2*L*L], [-12, -6*L*sgn, 12, -6*L*sgn], [6*L*sgn, 2*L*L, -6*L*sgn, 4*L*L]]); ix = [d1, r1, d2, r2]; k[np.ix_(ix, ix)] += B
     R = np.array([p.u, p.v, p.w]); T = np.kron(np.eye(4), R); d = np.r_[6*n0:6*n0+6, 6*n1:6*n1+6]; KM[np.ix_(d, d)] += T.T @ k @ T; SAK.append((i, n0, n1, k, T, d, (ar, Iv, Iw, J, Am)))
 for i, s, j, t, d in bag: rijit(KM, bul(i, s), bul(j, t))
-KAF = []
-if "kafes" in sys.argv:                                  # Aşama 2 vekili: V12 kafesinin üst çubukları (out/v4_graph.json), Ø30x2, z ±505 → ±KZ
-    g4 = json.load(open("out/v4_graph.json")); Q = np.array(g4["nodes"], float); Q[np.abs(np.abs(Q[:, 2]) - 505) < 1, 2] *= A.KZ / 505
-    ust = lambda i: Q[i][1] > 355 or i in (71, 72); mem = [m[:2] for m in g4["members"] if ust(m[0]) or ust(m[1])]; n00 = len(N); mp = {}; XN = np.array(N)
-    alt_bag = []
-    for i in sorted({i for m in mem for i in m}):
-        mp[i] = dug(Q[i])
-        if not ust(i): j = int(np.linalg.norm(XN - Q[i], axis=1).argmin()); alt_bag.append((j, mp[i])); print("  kafes ayağı", Q[i].round(), "→ alt şase", XN[j].round())
+KAF = []; UN = {}
+if KAFES:
+    for (i, j), p, q in UC:
+        for n, r in ((i, p), (j, q)):
+            if n not in UN: UN[n] = None
+    n00 = nn
+    for n in UN: UN[n] = dug(next(p if x[0] == n else q for x, p, q in UC if n in x))
+    # ana halka tek boru: ara düğümler (71, 39 / 72, 38)
+    CB = []
+    for (i, j), p, q in UC:
+        ara_ = sorted([m for m in UN if m not in (i, j) and np.linalg.norm(np.cross(N[UN[m]] - p, q - p)) / np.linalg.norm(q - p) < 1 and 0 < (N[UN[m]] - p) @ (q - p) < (q - p) @ (q - p)] , key=lambda m: (N[UN[m]] - p) @ (q - p)); z = [i, *ara_, j]; CB += list(zip(z[:-1], z[1:]))
     Kb = np.zeros((6*len(N), 6*len(N))); Kb[:6*nn, :6*nn] = KM; KM = Kb; nn = len(N)
     ar = np.pi/4*(30**2-26**2); I0 = np.pi/64*(30**4-26**4)
-    for i, j in mem:
-        a, b = N[mp[i]], N[mp[j]]; L = np.linalg.norm(b-a); u = (b-a)/L; h = np.array([0, 1., 0]) if abs(u[1]) < .9 else np.array([1., 0, 0]); w = np.cross(u, h); w /= np.linalg.norm(w); v = np.cross(w, u); k = np.zeros((12, 12))
+    for i, j in CB:
+        a, b = N[UN[i]], N[UN[j]]; L = np.linalg.norm(b-a); u = (b-a)/L; h = np.array([0, 1., 0]) if abs(u[1]) < .9 else np.array([1., 0, 0]); w = np.cross(u, h); w /= np.linalg.norm(w); v = np.cross(w, u); k = np.zeros((12, 12))
         for p0, p1, val in ((0, 6, E*ar/L), (3, 9, GG*2*I0/L)): k[p0, p0] += val; k[p1, p1] += val; k[p0, p1] -= val; k[p1, p0] -= val
         for ix, sgn in (([1, 5, 7, 11], 1), ([2, 4, 8, 10], -1)): k[np.ix_(ix, ix)] += E*I0/L**3 * np.array([[12, 6*L*sgn, -12, 6*L*sgn], [6*L*sgn, 4*L*L, -6*L*sgn, 2*L*L], [-12, -6*L*sgn, 12, -6*L*sgn], [6*L*sgn, 2*L*L, -6*L*sgn, 4*L*L]])
-        T = np.kron(np.eye(4), np.array([u, v, w])); d = np.r_[6*mp[i]:6*mp[i]+6, 6*mp[j]:6*mp[j]+6]; KM[np.ix_(d, d)] += T.T @ k @ T; KAF.append((mp[i], mp[j], k, T, d, ar, I0))
-    for i, j in alt_bag: rijit(KM, i, j)
+        T = np.kron(np.eye(4), np.array([u, v, w])); d = np.r_[6*UN[i]:6*UN[i]+6, 6*UN[j]:6*UN[j]+6]; KM[np.ix_(d, d)] += T.T @ k @ T; KAF.append((UN[i], UN[j], k, T, d, ar, I0, f"UST_{i}_{j}"))
+    for n, y in AYK.items(): rijit(KM, bul(*y[:2]), UN[n])
 def coz(F):
     # serbest gövde: 6 rijit hareketi yumuşak yay (toprak) ile tut; yük dengeli olduğu için etkisiz
     K = KM.copy(); K[np.diag_indices(6*nn)] += 1e-3; U = np.linalg.solve(K, F); return U
@@ -85,9 +94,9 @@ def gerilme(U):
         for n, h in ((n0, f[:6]), (n1, f[6:])):
             sg = abs(h[0]) / ar + abs(h[5]) * p.a / 2 / Iw + abs(h[4]) * p.b / 2 / Iv; ta = abs(h[3]) / (2 * Am * 2) + np.hypot(h[1], h[2]) / (ar / 2)
             out.append((np.sqrt(sg**2 + 3 * ta**2), p.ad, N[n].round(0).tolist()))
-    for i, j, k, T, d, ar, I0 in KAF:
+    for i, j, k, T, d, ar, I0, adk in KAF:
         f = k @ (T @ U[d])
-        for n, h in ((i, f[:6]), (j, f[6:])): out.append((abs(h[0])/ar + np.hypot(h[4], h[5])*15/I0, f"KAFES_{i}_{j}", N[n].round(0).tolist()))
+        for n, h in ((i, f[:6]), (j, f[6:])): out.append((abs(h[0])/ar + np.hypot(h[4], h[5])*15/I0, adk, N[n].round(0).tolist()))
     return sorted(out, key=lambda x: -x[0])
 durum = {"3g_cukur": (3, 0, 0), "3g_cukur+0.8g_fren": (3, .8, 0), "1.2g_viraj": (1, 0, 1.2)}; son = {}
 for dn, (gy, gx, gz) in durum.items():
@@ -98,13 +107,27 @@ for dn, (gy, gx, gz) in durum.items():
             for k, v in Y[key].items(): kuvvet(F, YN[ad, k, ys], np.array(v) * [1, 1, sg])
     for ad, m, yer in KN:
         for y in yer: kuvvet(F, y, np.array([-gx, -gy, gz]) * m * g / len(yer))
+    if KAFES:                                             # üst kabuk + camlar 42 kg + boru öz kütlesi 9 kg, üst düğümlere
+        ud = [UN[n] for n in UN if n not in U.AYAK]
+        for n in ud: F[6*n:6*n+3] += np.array([-gx, -gy, gz]) * 51 * g / len(ud)
     Ft, Mt = denge(F); r = gerilme(coz(F)); gor = {}
     for s, a, q in r: gor.setdefault(a, (round(float(s), 1), q))
     print("==", dn, "dengesiz kalan N", Ft.round(0), "Nm", (Mt / 1e3).round(0)); [print("  ", a, *v) for a, v in list(gor.items())[:9]]; son[dn] = {a: v for a, v in list(gor.items())}
+if KAFES:                                                # Madde 26d: 700 N, devrilme korumasının tepe düğümlerine her yönde; pivotlar mesnetli
+    KS = KM.copy()
+    for ad in ("on", "arka"):
+        for ys in ("sol", "sag"):
+            for k in ("LF", "LR"): n = bul(*YN[ad, k, ys][:2]); KS[range(6*n, 6*n+3), range(6*n, 6*n+3)] += 1e7
+    KI = np.linalg.inv(KS); en = (0,)
+    for n in (31, 32, 21, 85, 20, 16):
+        if n not in UN: continue
+        for y in np.r_[np.eye(3), -np.eye(3)]:
+            F = np.zeros(6*nn); F[6*UN[n]:6*UN[n]+3] = 700 * y; U_ = KI @ F; r = gerilme(U_)[0]; en = max(en, (round(float(r[0]), 1), r[1], f"düğüm {n} yön {y.astype(int).tolist()}", f"sehim {np.abs(U_[6*UN[n]:6*UN[n]+3]).max():.2f} mm"), key=lambda x: x[0])
+    print("== 700 N (26d)", *en); son["700N"] = en
 # burulma rijitliği: arka LF/LR sabit benzeri → öne ±, dengeli çift
 F = np.zeros(6*nn); q = 1000.0
 for ad, s0 in (("on", 1), ("arka", -1)):
     for ys, sg in (("sol", 1), ("sag", -1)): kuvvet(F, YN[ad, "LF", ys], [0, s0*sg*q/2, 0]); kuvvet(F, YN[ad, "LR", ys], [0, s0*sg*q/2, 0])
 U = coz(F); al = lambda ad: np.mean([(U[6*bul(*YN[ad, k, "sol"][:2])+1] - U[6*bul(*YN[ad, k, "sag"][:2])+1]) / 500 for k in ("LF", "LR")])
 Tq = q * 564 / 1000; kt = Tq / abs(np.degrees(al("on") - al("arka"))); print("burulma rijitliği", round(kt), "N·m/°", "kafesli" if KAF else "kafessiz"); son["burulma_Nm_derece"] = round(float(kt))
-json.dump(son, open("out/v13/cubuk_fem"+A.EK+("_kafes" if KAF else "")+".json", "w"), indent=1, ensure_ascii=False)
+if not os.environ.get("VACCINO_UST_CIKAR"): json.dump(son, open("out/v13/cubuk_fem"+A.EK+("_kafes" if KAF else "")+".json", "w"), indent=1, ensure_ascii=False)

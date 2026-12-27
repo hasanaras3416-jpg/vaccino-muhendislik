@@ -1,0 +1,35 @@
+# 23 — V13 üst şase (Aşama 2) taslağı ve net kütle (27 Ara 2026)
+
+Kaptan: "üst şase eklendiğinde nasıl olacak; ağırlık çok artıyor, net sayıyı görelim; üst şaseyi de 30 mm çapta boru ile yapalım, yine aynı olsun." Kabuk işi (`DEVIR/22`) beklemede.
+
+## Üst şase — `src/ust_sase_v13.py`, `out/v13/tam_sase_v13_taslak.step`, `rapor/v13_tam_sase/`
+- 39 boru, Ø30×2 6061-T6, 18,8 m, **8,7 kg** [Hesap, CAD hacmi]. V12 kafesinin üst düğümleri aynen (z ±505), yalnız ayaklar yeni: x 1150 eninesi, x 2150 basamağı, ön geçiş, ön dikme x 760, ön üst ray, arka üst ray.
+- Alt şaseyle iç içe girme 0. Süspansiyon, teker, direksiyon ve tahrikle çakışma 0 (±40 mm yaylanma dahil) [Ölçüm, mesh]. Direksiyon kolon yatağı göğüs borusuna oturuyor (V12'deki kaynak yeri).
+- **Alt şasenin kesim listesi değişmiyor.**
+
+## Dayanım [Hesap, kiriş FEM; kaynaklı 6061 akma ≈105 MPa VARSAYIM]
+| | Alt şase tek | Üst şaseyle |
+|---|---|---|
+| 3 g + 0,8 g fren, en büyük | 298 MPa (kabin ön köşesi) | 108 (arka amortisör kirişi; aynı yer katı FEA'da 64), kabin köşesi sorunu kalkıyor |
+| Üst borularda en büyük (3 g) | – | 69 |
+| 700 N tavan (Madde 26d) | – | 58 MPa, sehim 2,4 mm |
+| Burulma rijitliği | 224 N·m/° | 641 N·m/° (V12: 706) |
+
+## Net kütle — `araclar/kutle_v13.py`, `out/v13/kutle_v13.json`
+| | V12 | V13 | Fark |
+|---|---|---|---|
+| Şase (borular/profiller) | 25,8 | 21,2 alt + 8,7 üst = 29,9 | +4,1 |
+| Kulak, plaka, blok, pivot cıvatası, kaynak | 2,6 | 6,5 | +3,9 |
+| **Toplam şase** | **28,4** | **36,4** | **+8,0** |
+| Araç sürücüsüz, 3 mm monolitik kabuk | 180,1 | **188,1** | pay (225): 36,9 kg |
+| Araç sürücüsüz, sandviç kabuk | 168,9 | **176,9** | pay (225): 48,1 kg |
+- Sürücü 70 kg ile 258,1 / 246,9 kg. AM yerden 442 / 427 mm. Tablodaki bazı kalemler [VARSAYIM] (kapı, kablo, elektronik); kabuğun 1230 mm'ye genişlemesi dahil değil.
+
+## Hafifletme seçenekleri (kaptan kararı)
+1. Sandviç kabuk: −11,1 kg (12 Ara'da onaylanan A3).
+2. Ön göğüs çaprazları (ön ray → göğüs, 2 boru): −0,87 kg. Gerilmeler değişmiyor; raya 11° ile yatan ağız kesimi, kafesin en zor birleşimi.
+3. Arka yan çaprazlar (30–33, 32–35): −0,59 kg. 2 + 3 birlikte: en büyük gerilme 108 → 110 MPa, 700 N 58 → 62, burulma 641 → 578.
+- Denenip bırakılanlar: göğüs–A direği bağı (700 N'de 107 MPa), dört ön borunun birlikte çıkması (172 MPa).
+
+## Açık
+- Üst boru kesim listesi / ağız şablonları, 46h sökülür boru (B066) flanşı, kemer kulakları, kabuk ve sürücü/kask açıklığı yeni ayaklarla; taslak onayından sonra.
