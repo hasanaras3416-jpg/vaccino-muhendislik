@@ -157,7 +157,8 @@
 - 65 profil (26 poz, ≈21,2 kg A / 20,2 kg B) + 126 plaka (27 poz, ≈4,1 kg) + 2 kremayer bloğu. Parçalar arasında iç içe girme 0 [Ölçüm, B-rep].
 - 6 m ihtiyaç: 30×50 → 3 boy, 30×30 → 3 boy (+1'er yedek önerilir).
 
-### 8.1 KAPTAN KARARI BEKLİYOR: kabin genişliği
+### 8.1 ✅ KARAR (27 Ara, kaptan): A, kabin dış genişliği 1230 mm
+- B takımı depodan kaldırıldı (gerekirse `VACCINO_KABIN_Z=490` ile yeniden üretilir). **Sonuç: V12 dış kabuğu bu şaseye uymaz; kabuk alt bölümü (marşpiyel, kapı altı, ön/arka geçiş) genişletilecek, V12 kabuk kalıbı yapılmaz.**
 - Çizim z ±600 ekseninde (dış **1230 mm**). V12 kabuğunun iç yüzü tabanda z ±520 [Ölçüm, 02a STEP]; V12 şasesi bu yüzden ±505'e daraltılmıştı (`src/sase_v4_graf.py`).
 - **Takım A:** 1230 mm, kabuktan her yanda ≈95 mm taşar; kabuk yeniden tasarlanır. **Takım B:** 1010 mm, ≈15 mm payla sığar. `VACCINO_KABIN_Z=490` ile üretilir.
 
@@ -178,4 +179,4 @@
 - **Bütün şase kiriş FEM** (`araclar/v13_cubuk_fem.py`) [Hesap]: V12 üst kafesiyle en çok 107 MPa (arka yan kiriş, askı yükü tek nokta; aynı yer katı FEA'da 64). **Üst kafes yokken 3 g'de A 298, B 116 MPa → alt şase tek başına yüklü sürülmez**, tekere oturtup yürütmek uygundur. Burulma 617 N·m/° kafesli, ≈220 kafessiz.
 
 ### 8.5 Açık
-- Kabin genişliği (A/B). Çeki kancası (01a) taranmadı, eski Ø30 ön boruya göreydi: yeni ön çerçeveye bağlantısı çizilecek. Direksiyon kolon yatağı, elektronik kutular: üst şase. Taban sacı y −15,5 → −25 altına. Pedal grubu tabanı/taban plakası x 395–525 arası. Cıvata boyları M10x80 / M10x85 ürün teyidi. Kaynak sırası + fikstür paftası.
+- Kabuğun 1230 mm çerçeveye göre yeniden tasarımı. Çeki kancası (01a) taranmadı, eski Ø30 ön boruya göreydi: yeni ön çerçeveye bağlantısı çizilecek. Direksiyon kolon yatağı, elektronik kutular: üst şase. Taban sacı y −15,5 → −25 altına. Pedal grubu tabanı/taban plakası x 395–525 arası. Cıvata boyları M10x80 / M10x85 ürün teyidi. Kaynak sırası + fikstür paftası.

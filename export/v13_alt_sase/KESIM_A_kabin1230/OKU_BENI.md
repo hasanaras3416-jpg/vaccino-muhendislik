@@ -1,8 +1,8 @@
 # VACCINO V13 alt şase, kesim takımı A: kabin dış genişliği 1230 mm (kaptanın çizdiği genişlik)
 
-⚠️ V12 KABUĞUNA SIĞMAZ: çerçeve dışı z ±615, kabuk iç yüzü tabanda z ±520 → her yanda ≈95 mm dışarı taşar [Ölçüm]. Bu takım seçilirse kabuk (marşpiyel, kapılar) yeniden tasarlanır.
+✅ **27 Ara 2026, kaptan kararı: kesime BU takım gider.** (B / 1010 mm takımı iptal; elinizde kopyası varsa kullanmayın.)
 
-**A ve B takımlarının parçaları karıştırılamaz.** Poz numaraları A- ile başlar. Yalnız seçilen takım kesime gider.
+Kabuk notu: çerçeve dışı z ±615, V12 kabuğunun iç yüzü tabanda z ±520 [Ölçüm]. Kabuk (marşpiyel, kapılar) bu genişliğe göre yeniden tasarlanacak; V12 kabuk kalıbı yapılmaz.
 
 ## İçerik
 - `A_Olculu_Kesim_Paftasi.pdf`: yerleşim, kesim listesi, her pozun ölçülü çizimi, 6 m boya yerleşim, plakalar.
