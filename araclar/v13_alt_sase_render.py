@@ -6,8 +6,9 @@ from pathlib import Path
 import bpy
 from mathutils import Vector, Matrix
 GLB = sys.argv[1]; OUT = Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
-GIZLE = ("P12_", "aku_", "fren_hat", "fren_ana", "fren_itme", "fren_mc2", "fren_mekik", "fren_motorlu", "fren_oransal", "fren_pedal", "montaj_braketi", "kablolar", "semg4", "joulemetre", "ADC_", "BMS_", "isik_korna")
+GIZLE = ("P12_", "yok_", "fren_hat", "fren_ana", "fren_itme", "fren_mc2", "fren_mekik", "fren_motorlu", "fren_oransal", "fren_pedal", "montaj_braketi", "kablolar", "semg4", "joulemetre", "ADC_", "BMS_", "isik_korna")
 M = Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+YUK = M @ Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))   # içe aktarım glTF (x, y, z) → Blender (x, −z, y); araç eksenine geri çevir
 def B(p): return M @ (Vector(p) * 0.001)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 bpy.ops.import_scene.gltf(filepath=GLB)
@@ -16,8 +17,8 @@ for o in list(sc.objects):
     if o is kok: continue
     if any(o.name.startswith(g) for g in GIZLE): o.hide_render = True; continue
     if o.parent is None: o.parent = kok
-kok.matrix_world = M
-sc.render.engine = "CYCLES"; sc.cycles.samples = 40; sc.cycles.use_denoising = True
+kok.matrix_world = YUK if '--gltf' in sys.argv else M
+sc.render.engine = "CYCLES"; sc.cycles.samples = int(os.environ.get('ORNEK', 40)); sc.cycles.use_denoising = True
 sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = 2000, 1150
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (0.17, 0.19, 0.23, 1); bg.inputs[1].default_value = 1.0
@@ -32,6 +33,7 @@ GORUNUS = {
     "2_yan": ((1400, 300, 6200), (1400, 150, 0), 45),
     "3_ust": ((1400, 5200, 1), (1400, 0, 0), 40),
     "4_arka_sag_34": ((4300, 1500, -2400), (1400, 120, 0), 35),
+    "7_sase_taban": ((300, 2600, 2600), (1400, 60, 0), 38),
     "5_on_kose": ((-300, 800, 1500), (470, 140, 300), 32),
     "6_arka_kose": ((3500, 900, 1500), (2450, 140, 300), 32),
 }

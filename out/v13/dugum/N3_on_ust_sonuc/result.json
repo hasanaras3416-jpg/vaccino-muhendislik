@@ -1,0 +1,299 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/dugum/N3_on_ust.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "373083 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 373,083 degrees of freedom at 3 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved SOLID of N3_on_ust.step: peak 111.8506 MPa, safety factor 2.145",
+ "measurements": {
+  "max_von_mises_MPa": 111.8506,
+  "max_von_mises_gauss_MPa": 103.4159,
+  "max_von_mises_at_mm": [
+   445.0,
+   215.0,
+   235.0
+  ],
+  "yield_MPa": 240.0,
+  "max_displacement_mm": 0.161041,
+  "max_displacement_at_mm": [
+   453.425,
+   172.214,
+   247.707
+  ],
+  "applied_force_N": [
+   -649.0,
+   4235.2,
+   -2393.1
+  ],
+  "reaction_force_N": [
+   649.0,
+   -4235.2,
+   2393.1
+  ],
+  "deformation_scale": 98.0,
+  "safety_factor": 2.145,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 111.8506,
+    "limit": 240.0,
+    "unit": "MPa",
+    "ratio": 0.4662,
+    "close_at": 1.0,
+    "margin": 1.0,
+    "status": "passes",
+    "where": {
+     "ref": "SOLID/face 4",
+     "at": [
+      445.0,
+      215.0,
+      235.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 63679,
+   "straightened": 0,
+   "nodes": 124361,
+   "dofs": 373083,
+   "size_mm": 3.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 7.175,
+   "solve_s": 29.89,
+   "stress_s": 0.095
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "SOLID/face 1",
+      "SOLID/face 3",
+      "SOLID/face 21",
+      "SOLID/face 25",
+      "SOLID/face 32"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "SOLID/face 99",
+      "SOLID/face 101"
+     ],
+     "type": "force",
+     "vector_N": [
+      -554.3,
+      4174.1,
+      -2808.2
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 81",
+      "SOLID/face 88"
+     ],
+     "type": "force",
+     "vector_N": [
+      -94.7,
+      61.1,
+      415.1
+     ]
+    }
+   ],
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 240,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "mesh": {
+    "size_mm": 3.0
+   },
+   "margin": 1
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 240.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "SOLID/face 1",
+     "SOLID/face 3",
+     "SOLID/face 21",
+     "SOLID/face 25",
+     "SOLID/face 32"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     649.0,
+     -4235.2,
+     2393.1
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "SOLID/face 1": {
+    "ref": "SOLID/face 1",
+    "ordinal": 1,
+    "area": 3754.0,
+    "center": [
+     380.0,
+     164.18087373468302,
+     250.0
+    ]
+   },
+   "SOLID/face 3": {
+    "ref": "SOLID/face 3",
+    "ordinal": 3,
+    "area": 224.00000000000023,
+    "center": [
+     395.0,
+     100.0,
+     250.00000000000006
+    ]
+   },
+   "SOLID/face 21": {
+    "ref": "SOLID/face 21",
+    "ordinal": 21,
+    "area": 224.00000000000023,
+    "center": [
+     550.0,
+     100.0,
+     250.00000000000006
+    ]
+   },
+   "SOLID/face 25": {
+    "ref": "SOLID/face 25",
+    "ordinal": 25,
+    "area": 538.0,
+    "center": [
+     579.0,
+     227.82156133828997,
+     249.34758364312273
+    ]
+   },
+   "SOLID/face 32": {
+    "ref": "SOLID/face 32",
+    "ordinal": 32,
+    "area": 224.00000000000023,
+    "center": [
+     483.00000000000006,
+     250.00000000000003,
+     120.00000000000001
+    ]
+   },
+   "SOLID/face 99": {
+    "ref": "SOLID/face 99",
+    "ordinal": 99,
+    "area": 320.4424506663281,
+    "center": [
+     509.0436128438949,
+     190.96250861358686,
+     247.51058871727182
+    ]
+   },
+   "SOLID/face 101": {
+    "ref": "SOLID/face 101",
+    "ordinal": 101,
+    "area": 320.4424506663282,
+    "center": [
+     457.3563871560951,
+     186.23749138640315,
+     250.68941128271823
+    ]
+   },
+   "SOLID/face 81": {
+    "ref": "SOLID/face 81",
+    "ordinal": 81,
+    "area": 192.26547039970802,
+    "center": [
+     550.0,
+     246.0,
+     282.00000000000034
+    ]
+   },
+   "SOLID/face 88": {
+    "ref": "SOLID/face 88",
+    "ordinal": 88,
+    "area": 192.26547039970802,
+    "center": [
+     500.0,
+     246.0,
+     282.00000000000034
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "SOLID",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/dugum/N3_on_ust_sonuc/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/dugum/N3_on_ust_sonuc/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/dugum/N3_on_ust_sonuc/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

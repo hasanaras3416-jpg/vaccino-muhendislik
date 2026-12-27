@@ -113,6 +113,8 @@
 - **Salıncak arasını açmak:** kulakları kurtağzından uzaklaştırır, ama kulak tipini düzeltmez (V1 ↔ V2 farkı küçük: 328 → 296). Kol geometrisi, salıncak paftaları (210/220/230/240), FEA, mafsal açıları ve kinematik yeniden yapılır. Önerilmez.
 - Açık: yorulma (kaynaklı Al) bu statik zarfla ölçülmedi; kaynak sırası ve fikstürde U kelepçenin önce puntalanması paftaya yazılacak.
 
+> ⚠️ §6–§7'deki kulak SF ≥ 1,75 değeri **geçersiz**: yük iki pivota eşit bölünmüştü. Doğrusu §8. `alt_sase_v13_V5` yerini `RevB`'ye bıraktı.
+
 ## 7. V5 uygulandı + eksikler eklendi + tekerli montaj (27 Ara, kaptan: "olur, başka eksik yoksa ekleyelim; tekerlere oturmuş alt şaseyi görmek istiyorum")
 - Model: `src/alt_sase_v13.py`, girdisi `out/v13/alt_sase_v13.step`.
   - Çıktı `out/v13/alt_sase_v13_V5.{step,json}`: 57 parça, ≈24,8 kg (6061) [Hesap].
@@ -149,3 +151,31 @@
   - Ön üst kirişin kırılma noktası (x 525) UR kelepçesinin altında. Öneri: düz kiriş x ≥ 580'e uzatılsın, eğim dikmeden (x 550) sonra başlasın (arkadaşla konuşulacak).
   - Arkadaşın çizimi bittiğinde f3d yeniden okunacak (z kaçıklıkları).
   - Kesim listesi (Yep Metal): alt taraf bitince.
+
+## 8. Rev B: kesime hazır alt şase (27 Ara, kaptan: "braketler + tarama, sonra bütün profillerin ayrı STEP'i ve ölçüsü, bugün bitsin")
+**Kesim paketi:** `export/v13_alt_sase/` (iki takım, her biri zip + ölçülü pafta PDF + xlsx + tek tek STEP + plaka DXF + montaj). Model `src/alt_sase_v13.py`, paket `araclar/v13_kesim.py`.
+- 65 profil (26 poz, ≈21,2 kg A / 20,2 kg B) + 126 plaka (27 poz, ≈4,1 kg) + 2 kremayer bloğu. Parçalar arasında iç içe girme 0 [Ölçüm, B-rep].
+- 6 m ihtiyaç: 30×50 → 3 boy, 30×30 → 3 boy (+1'er yedek önerilir).
+
+### 8.1 KAPTAN KARARI BEKLİYOR: kabin genişliği
+- Çizim z ±600 ekseninde (dış **1230 mm**). V12 kabuğunun iç yüzü tabanda z ±520 [Ölçüm, 02a STEP]; V12 şasesi bu yüzden ±505'e daraltılmıştı (`src/sase_v4_graf.py`).
+- **Takım A:** 1230 mm, kabuktan her yanda ≈95 mm taşar; kabuk yeniden tasarlanır. **Takım B:** 1010 mm, ≈15 mm payla sığar. `VACCINO_KABIN_Z=490` ile üretilir.
+
+### 8.2 Düzeltmeler
+- **Pivot yükü:** 26 Ara'da iki pivota eşit alınmıştı (2,5 kN). Arka amortisör LF'ye yakın: gerçek **LF 6,1 kN, LR 2,1 kN** (3 g + 0,8 g fren) [Hesap, `araclar/v13_pivot_yuk.py`].
+- **Arka toe kulağı** V5 modelinde yoktu → x 2615 dikmesine eklendi. **Amortisör askı kulakları** amortisör eksenine dik değildi (arkada 17°) → eğik, 10 mm; arkada kiriş iki yandan plakalı U.
+- Dikmeler: ön x 0 / 395 / 550 / 760, arka x 2150 / 2280 / 2410 / 2615 / 2800. Kirişle üst ray arasındaki 29 mm'lik parçalar kaldırıldı.
+- 30×50'ye geçenler (kaptan kuralına ek): 4 pivot eninesi, arka yan kiriş, **ön üst ray**. Kalan 30×30.
+- Ön üst ray x 580'e kadar düz (kırılma UR kelepçesinden çıktı). Ön üst enine x 395 → 483 (amortisör hizası). x 175 ve x 290 eninelerinin üstü y 25.
+- Alt kelepçe üst kanadı z 271 → 268 (salıncak yuvasına 0 → 2,2 mm).
+
+### 8.3 Braketler
+- Pedal / MC1 / MC2 / mekik + oransal valf grubu **+10 mm** yukarı (taban üst yüzü y 15 → 25); braketler aynen kullanılır. Akü +15 mm, iki 40×5 lama üstünde. Motor asma kulakları V12 yerinde (M8), P3 askısı y 231'de bitecek şekilde ≈2 mm kısalır. ADC kutusu 15 mm öne.
+
+### 8.4 Denetimler
+- **Hareket taraması** (`araclar/v13_tarama.py`, `out/v13/tarama*.json`) [Ölçüm, mesh]: ön 35 poz (teker ±40 mm × kremayer tam strok), arka 7 poz: **çakışma 0**, iki takımda da. En dar: arka alt salıncak ↔ kulak 1,0 mm (yanal, V12'deki gibi), yuva ↔ ray 2,0, amortisör ↔ dikme/kiriş ≥ 7,9 mm. Kısıt: sol köşeler tarandı; kardan milleri yalnız statik.
+- **Düğüm FEA** (3 g + 0,8 g fren, kaynaktan 3–25 mm) [Hesap, `out/v13/dugum/ozet.txt`]: arka alt pivot 86, arka amortisör/üst pivot 91, ön amortisör/üst pivot 73 MPa; kaynak bölgesi akması ≈105 [VARSAYIM] → **SF 1,2 / 1,15 / 1,45**. Kaynak köşesinde tekil tepeler 112–255 MPa. Yorulma hesaplanmadı.
+- **Bütün şase kiriş FEM** (`araclar/v13_cubuk_fem.py`) [Hesap]: V12 üst kafesiyle en çok 107 MPa (arka yan kiriş, askı yükü tek nokta; aynı yer katı FEA'da 64). **Üst kafes yokken 3 g'de A 298, B 116 MPa → alt şase tek başına yüklü sürülmez**, tekere oturtup yürütmek uygundur. Burulma 617 N·m/° kafesli, ≈220 kafessiz.
+
+### 8.5 Açık
+- Kabin genişliği (A/B). Çeki kancası (01a) taranmadı, eski Ø30 ön boruya göreydi: yeni ön çerçeveye bağlantısı çizilecek. Direksiyon kolon yatağı, elektronik kutular: üst şase. Taban sacı y −15,5 → −25 altına. Pedal grubu tabanı/taban plakası x 395–525 arası. Cıvata boyları M10x80 / M10x85 ürün teyidi. Kaynak sırası + fikstür paftası.
