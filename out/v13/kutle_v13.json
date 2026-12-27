@@ -1,35 +1,35 @@
 {
  "eski_kg": 28.44,
  "yeni": {
-  "V13_alt_sase_profil_plaka_kremayer_blogu": 25.36,
-  "V13_ust_sase_O30x2": 7.13,
+  "V13_alt_sase_profil_plaka_kremayer_blogu": 24.65,
+  "V13_ust_sase_O30x2": 8.82,
   "kaynak_dolgusu": 0.35,
   "pivot_civatalari_4_kose": 2.0
  },
- "yeni_kg": 34.84,
+ "yeni_kg": 35.82,
  "senaryolar": [
   {
    "kabuk": "sandviç",
    "V12_toplam": 238.9,
    "V12_surucusuz": 168.9,
-   "toplam": 245.3,
-   "surucusuz": 175.3,
-   "pay_225": 49.7,
-   "AM_x": 1622,
-   "AM_zeminden": 425,
-   "on_aks": 104.7,
-   "arka_aks": 140.6
+   "toplam": 246.3,
+   "surucusuz": 176.3,
+   "pay_225": 48.7,
+   "AM_x": 1617,
+   "AM_zeminden": 428,
+   "on_aks": 105.6,
+   "arka_aks": 140.7
   },
   {
    "kabuk": "3 mm monolitik",
    "V12_toplam": 250.1,
    "V12_surucusuz": 180.1,
-   "toplam": 256.5,
-   "surucusuz": 186.5,
-   "pay_225": 38.5,
-   "AM_x": 1634,
-   "AM_zeminden": 440,
-   "on_aks": 107.8,
+   "toplam": 257.5,
+   "surucusuz": 187.5,
+   "pay_225": 37.5,
+   "AM_x": 1630,
+   "AM_zeminden": 443,
+   "on_aks": 108.8,
    "arka_aks": 148.7
   }
  ]

@@ -3,7 +3,7 @@ import build123d as bd, sys, os, shutil, math; sys.path.insert(0, "src")
 import numpy as np, ust_sase_v13 as U, alt_sase_v13 as A
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.backends.backend_pdf import PdfPages
 from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector; from OCP.gp import gp_Lin, gp_Pnt, gp_Dir
-D = "export/v13_ust_sase/KESIM_UST_SASE"; shutil.rmtree(D, ignore_errors=True); [os.makedirs(f"{D}/{x}") for x in ("1_borular_STEP", "2_flans_STEP_DXF", "3_montaj")]
+D = "export/v13_RevC/2_UST_SASE"; shutil.rmtree(D, ignore_errors=True); [os.makedirs(f"{D}/{x}") for x in ("1_borular_STEP", "2_flans_STEP_DXF", "3_montaj")]
 tr = lambda v, n=1: f"{v:.{n}f}".replace(".", ","); R = 15.0; NT = 360; TH = np.arange(NT) * 2 * np.pi / NT; CEV = 2 * np.pi * R
 C = {k: (p, q) for k, p, q in U.cubuklar()}; K = U.kati(); C["s", "s"] = None
 def eksen(ad, s, k):
@@ -44,7 +44,7 @@ for r in sorted(SAT, key=lambda r: -r["L"]):
     c[0] -= r["L"] + 5; c[1].append(f"{r['poz']} ({tr(r['L'])})")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8}); W = lambda ax, *a, **k: ax.text(*a, **k)
 with PdfPages(f"{D}/U_Kesim_Listesi_ve_Yerlesim.pdf") as pdf:
-    f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, "VACCINO V13 üst şase – yerleşim (Ø30×2, 6061-T6)", size=13, weight="bold"); f.text(.04, .93, "Kalın: üst şase boruları. Gri: alt şase. Sol ve sağ aynadır; yandan görünüşte sol pozlar yazılıdır.", size=9)
+    f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, "VACCINO V13 Rev C üst şase – yerleşim (Ø30×2, 6061-T6)", size=13, weight="bold"); f.text(.04, .93, "Kalın: üst şase boruları. Gri: alt şase. Sol ve sağ aynadır; yandan görünüşte sol pozlar yazılıdır.", size=9)
     def ciz(ax, i, j, sec, bas):
         for p in A.profiller():
             for e in p.kati().edges(): a, b = tuple(e.start_point()), tuple(e.end_point()); ax.plot([a[i], b[i]], [a[j], b[j]], c="#cfd4da", lw=.4)
@@ -56,14 +56,14 @@ with PdfPages(f"{D}/U_Kesim_Listesi_ve_Yerlesim.pdf") as pdf:
     ciz(f.add_axes([.05, .05, .58, .38]), 0, 2, lambda r: min(r["p"][1], r["q"][1]) > 380, "ÜSTTEN (x–z), yalnız y > 380")
     ciz(f.add_axes([.68, .05, .29, .38]), 2, 1, lambda r: abs(r["p"][2] + r["q"][2]) < 60 or r["ad"].startswith("ana_halka"), "ÖNDEN (z–y): enineler ve ana halka"); pdf.savefig(f); plt.close(f)
     f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, f"Üst şase kesim listesi: {len(SAT)} boru, {tr(sum(r['kg'] for r in SAT), 2)} kg + 4 flanş ({tr(4 * fl.volume * 2.7e-6, 2)} kg)", size=13, weight="bold"); ax = f.add_axes([.03, .07, .94, .87]); ax.axis("off")
-    t = ax.table([[r["poz"], r["ad"], tr(r["L"]), ucy(r["uc"][0]), ucy(r["uc"][1]), r["ref"], tr(r["kg"], 2)] for r in SAT], colLabels=["Poz", "Yer", "L uçtan uca", "1. uç", "2. uç", "0° çizgisinin baktığı yön (montajda)", "kg"], loc="upper center", cellLoc="center", colWidths=[.06, .22, .1, .18, .18, .2, .06]); t.auto_set_font_size(False); t.set_fontsize(7.5); t.scale(1, 1.22)
+    t = ax.table([[r["poz"], r["ad"], tr(r["L"]), ucy(r["uc"][0]), ucy(r["uc"][1]), r["ref"], tr(r["kg"], 2)] for r in SAT], colLabels=["Poz", "Yer", "L uçtan uca", "1. uç", "2. uç", "0° çizgisinin baktığı yön (montajda)", "kg"], loc="upper center", cellLoc="center", colWidths=[.06, .22, .1, .18, .18, .2, .06]); t.auto_set_font_size(False); t.set_fontsize(7.5); t.scale(1, 1.22 * min(1, 33 / len(SAT)))
     f.text(.04, .045, "Düz: testerede tek açılı kesim (açı dikten sapma). Ağız: başka boruya oturan uç, şablonla ya da boru lazeriyle. Bütün uçların şablonu U_Sablon_1e1.pdf'te.", size=7.5); f.text(.04, .02, "6 m boylar: " + "   ".join(f"{i}) {len(c[1])} parça, artan {tr(c[0], 0)}" for i, c in enumerate(cu, 1)), size=7.5); pdf.savefig(f); plt.close(f)
 def sab(ax, r, uc, x0, y0):
     """1:1 sarma şablonu; yatay = çevre (θ artışı sağa, dıştan bakış), düşey = boru ekseni. T çizgisi: düz taban."""
     t = r["t0"] if uc == 0 else r["L"] - r["t1"]; T = math.ceil((t.max() + 12) / 5) * 5; th = np.r_[TH, 2 * np.pi] * R; tt = np.r_[t, t[0]]; X = th if uc == 1 else CEV - th     # 1. uç şablonunda uç yukarı çizilir: eksen ters → sağ/sol döner
     o = np.argsort(X); X, Yk = X[o] + x0, y0 + T - tt[o]; ax.plot(X, Yk, c="k", lw=.8); ax.plot([x0, x0, x0 + CEV, x0 + CEV], [Yk[0], y0, y0, Yk[-1]], c="k", lw=.5); ax.plot([x0, x0 + CEV], [y0, y0], c="r", lw=1)
     for q, a in ((0, "0°"), (.25, "90°"), (.5, "180°"), (.75, "270°"), (1, "0°")): xq = x0 + (CEV * q if uc == 1 else CEV * (1 - q)); ax.plot([xq] * 2, [y0, y0 + 7], c="b" if q in (0, 1) else "gray", lw=.9 if q in (0, 1) else .4); W(ax, xq + (.8 if xq < x0 + CEV - 1 else -.8), y0 + 1, a, size=5.5, color="b", ha="left" if xq < x0 + CEV - 1 else "right")
-    W(ax, x0 + CEV / 2, y0 + 5.6, f"{r['poz']}  {D1[uc]}   T = {T}", ha="center", size=8.5, weight="bold"); W(ax, x0 + CEV * .625, y0 + 1, ucy(r["uc"][uc]), ha="center", size=5.5); W(ax, x0 + CEV / 2, min(Yk) - 2, "kes ↑ at", ha="center", va="top", size=5.5, color="gray"); return T
+    W(ax, x0 + CEV / 2, y0 + 8, f"{r['poz']}  {D1[uc]}   T = {T}", ha="center", size=8.5, weight="bold"); W(ax, x0 + CEV * .625, y0 + 3.6, ucy(r["uc"][uc]), ha="center", size=5.5); W(ax, x0 + CEV / 2, min(Yk) - 2, "kes ↑ at", ha="center", va="top", size=5.5, color="gray"); return T
 with PdfPages(f"{D}/U_Sablon_1e1.pdf") as pdf:
     y = -1; ax = None; f = None
     def yeni():
@@ -85,18 +85,18 @@ for r in SAT: ws.append([r["poz"], r["ad"], "Ø30x2", "6061-T6", 1, round(r["L"]
 ws.append(["U-F1", "46h flanşı Ø64, 2×Ø8,5", "levha 6 mm", "6061-T6", 4, "", "", "", "", "", round(fl.volume * 2.7e-6, 3), "U-F1_46h_flans_t6_4ADET"])
 for c in ws[1]: c.font = Font(bold=True)
 for col in ws.columns: ws.column_dimensions[col[0].column_letter].width = min(48, max(len(str(c.value or "")) for c in col) + 2)
-wb.save(f"{D}/U_Kesim_Listesi.xlsx"); open(f"{D}/OKU_BENI.md", "w").write(f"""# VACCINO V13 üst şase kesim paketi (Ø30x2, 6061-T6)
+wb.save(f"{D}/U_Kesim_Listesi.xlsx"); open(f"{D}/OKU_BENI.md", "w").write(f"""# VACCINO V13 Rev C üst şase kesim paketi (Ø30x2, 6061-T6)
 - `1_borular_STEP/`: {len(SAT)} boru, her biri ayrı STEP (U01–U{len(SAT)}). `2_flans_STEP_DXF/`: 46h sökülür boru flanşı, 4 adet, 6 mm. `3_montaj/`: üst şase ve alt + üst şase.
 - `U_Kesim_Listesi.xlsx`, `U_Kesim_Listesi_ve_Yerlesim.pdf`: ölçüler, uç açıları, borunun yeri. `U_Sablon_1e1.pdf`: boruya sarılan gerçek boyutlu kesim şablonları.
 - 6 m boy: {len(cu)} adet + 1 yedek önerilir. **Et 2 mm; farklı et alınırsa şablon yine geçerlidir (dış yüzeye göre), kütle ve dayanım değişir.**
 
 ## ÖNEMLİ: üst boruları alt şase kaynağından SONRA kesin
-Kaynak çekmesi alt şaseyi birkaç mm oynatabilir. Alt şase tekere oturduktan sonra ayak noktaları ölçülür (x 838, 1150, 2150, 2800 ve ön dikme x 760), fark 2 mm'yi geçerse liste yenilenir. Malzeme şimdiden alınabilir.
+Kaynak çekmesi alt şaseyi birkaç mm oynatabilir. Alt şase tekere oturduktan sonra ayak noktaları ölçülür (ön ray x 95, ön dikme x 760, çerçeve x 838, 1150, 2150, arka ray x 2797), fark 2 mm'yi geçerse liste yenilenir. Malzeme şimdiden alınabilir.
 
 ## Şablon kullanımı
 1. %100 boyutta yazdırın, 100 mm kontrol çizgisini cetvelle ölçün. 2. Yazı dışta kalacak şekilde sarın, kırmızı T çizgisi boruya dik olsun. 3. İki uçtaki 0° çizgisi boru boyunca aynı doğruda, T çizgileri arası yazılı ölçüde olsun. 4. Çizgi boyunca kesip eğeleyin. Boru lazeri varsa STEP yeterlidir.
 
 ## Kaynak sırası (öneri)
-Ana halka (U11–U13, U16, U17, U01) düz tezgâhta → A direkleri → tavan yanları → enineler → tavan X'i → arka. Önce bütün kafes puntalanır, sonra karşılıklı köşelerden kaynatılır.
+Ana halka ({", ".join(sorted(r["poz"] for r in SAT if r["ad"].startswith("ana_halka")))}) düz tezgâhta → A direkleri → tavan yanları → enineler → tavan X'i → arka. Önce bütün kafes puntalanır, sonra karşılıklı köşelerden kaynatılır.
 """); print(len(SAT), "boru, 6 m boy:", len(cu), [round(c[0]) for c in cu], "düz uç", sum(c[0] == "düz" for r in SAT for c in r["uc"]), "ağız", sum(c[0] == "ağız" for r in SAT for c in r["uc"]))
 for r in SAT: print(r["poz"], r["ad"], round(r["L"], 1), "|", ucy(r["uc"][0]), "|", ucy(r["uc"][1]))

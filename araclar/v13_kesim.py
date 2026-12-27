@@ -1,9 +1,9 @@
 """V13 alt şase kesim paketi: her profil/plaka pozisyonu için ayrı STEP (plakada DXF de), ölçülü pafta PDF, xlsx liste, 6 m yerleşim.
-[VACCINO_KABIN_Z=490] cad run --with openpyxl araclar/v13_kesim.py"""
+cad run --with openpyxl araclar/v13_kesim.py"""
 import build123d as bd, sys, os, csv, json, shutil, math; sys.path.insert(0, "src")
 import numpy as np, alt_sase_v13 as A
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.backends.backend_pdf import PdfPages
-SET = "A" if A.KZ == 600 else "B"; GEN = int(2 * A.KZ + 30); D = f"export/v13_alt_sase/KESIM_{SET}_kabin{GEN}"
+SET = "A" if A.KZ == 600 else "C"; GEN = int(2 * A.KZ + 30); D = "export/v13_RevC/1_ALT_SASE" if SET == "C" else f"export/v13_alt_sase/KESIM_{SET}_kabin{GEN}"
 shutil.rmtree(D, ignore_errors=True); [os.makedirs(f"{D}/{x}") for x in ("1_profiller_STEP", "2_plakalar_STEP_DXF", "3_montaj")]
 RHO = 2.7e-6; tr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")
 P = A.profiller(); G = {}
@@ -70,7 +70,7 @@ def parca_ciz(ax, r):
     W(ax, -58, 72, f"{r['poz']}", size=15, weight="bold", va="top"); W(ax, 5, 72, f"{r['kesit']}  6061-T6     ADET: {r['adet']}     {tr(r['kg'],2)} kg/adet     {r['kesim']}", size=10, va="top"); W(ax, -58, -h - 34, "Yer: " + r["yerler"], size=6.5, va="top", wrap=True)
 PAFTA = f"{D}/{SET}_Olculu_Kesim_Paftasi.pdf"
 def sayfa(b, alt=""):
-    f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, f"VACCINO V13 alt şase – Takım {SET} (kabin dış genişliği {GEN} mm)", size=13, weight="bold"); f.text(.04, .93, b, size=9.5); f.text(.04, .02, alt or "Ölçüler mm, net (kaynak boşluğu eklenmedi). Açı: dik kesimden sapma (0° = dik). Kesik çizgi = iç yüzey (et 2). Genel tolerans: boy ±0,5 · açı ±0,3° [öneri]", size=7.5); return f
+    f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, f"VACCINO V13 alt şase – Rev {SET} (kabin dış genişliği {GEN} mm)", size=13, weight="bold"); f.text(.04, .93, b, size=9.5); f.text(.04, .02, alt or "Ölçüler mm, net (kaynak boşluğu eklenmedi). Açı: dik kesimden sapma (0° = dik). Kesik çizgi = iç yüzey (et 2). Genel tolerans: boy ±0,5 · açı ±0,3° [öneri]", size=7.5); return f
 YR = {p.ad: p for p in P}
 def yerlesim(ax, sec, i, j, bas):
     for ad, p in YR.items():

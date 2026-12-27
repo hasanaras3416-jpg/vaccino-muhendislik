@@ -1,15 +1,15 @@
 {
- "ust_kg": 7.13,
+ "ust_kg": 8.82,
  "ust_AM": [
-  1732.2,
-  589.9,
-  -0.0
+  1646.7,
+  576.1,
+  0.0
  ],
- "alt_kg": 25.36,
- "alt_profil_kg": 21.23,
+ "alt_kg": 24.65,
+ "alt_profil_kg": 20.34,
  "alt_AM": [
-  1480.4,
-  77.8,
+  1459.1,
+  83.3,
   0.0
  ],
  "boru": [
@@ -80,43 +80,43 @@
   },
   {
    "ad": "on_ayak_sol",
-   "mm": 458,
-   "kg": 0.218
+   "mm": 463,
+   "kg": 0.22
   },
   {
    "ad": "on_ayak_sag",
-   "mm": 458,
-   "kg": 0.218
+   "mm": 463,
+   "kg": 0.22
   },
   {
    "ad": "on_cam_yan_sol",
-   "mm": 387,
-   "kg": 0.171
+   "mm": 730,
+   "kg": 0.324
   },
   {
    "ad": "on_cam_yan_sag",
-   "mm": 387,
-   "kg": 0.172
+   "mm": 730,
+   "kg": 0.323
   },
   {
    "ad": "arka_egim_sol",
    "mm": 555,
-   "kg": 0.257
+   "kg": 0.258
   },
   {
    "ad": "arka_egim_sag",
    "mm": 555,
-   "kg": 0.257
+   "kg": 0.258
   },
   {
    "ad": "arka_ayak_sol",
-   "mm": 425,
-   "kg": 0.204
+   "mm": 424,
+   "kg": 0.202
   },
   {
    "ad": "arka_ayak_sag",
-   "mm": 425,
-   "kg": 0.204
+   "mm": 424,
+   "kg": 0.202
   },
   {
    "ad": "ana_halka_kemer_enine",
@@ -126,17 +126,37 @@
   {
    "ad": "gogus_enine",
    "mm": 844,
-   "kg": 0.39
+   "kg": 0.388
   },
   {
    "ad": "on_cati_enine",
    "mm": 600,
-   "kg": 0.276
+   "kg": 0.275
   },
   {
    "ad": "tavan_X_tam",
    "mm": 648,
    "kg": 0.286
+  },
+  {
+   "ad": "on_ray_gogus_sol",
+   "mm": 901,
+   "kg": 0.421
+  },
+  {
+   "ad": "on_ray_gogus_sag",
+   "mm": 901,
+   "kg": 0.421
+  },
+  {
+   "ad": "arka_capraz_sag",
+   "mm": 626,
+   "kg": 0.282
+  },
+  {
+   "ad": "arka_capraz_sol",
+   "mm": 626,
+   "kg": 0.282
   },
   {
    "ad": "46h_manson_sol",
@@ -161,37 +181,37 @@
   {
    "ad": "tavan_X_yarim_arka",
    "mm": 324,
-   "kg": 0.139
+   "kg": 0.141
   },
   {
    "ad": "gogus_kule_bagi_sag",
-   "mm": 277,
-   "kg": 0.127
+   "mm": 284,
+   "kg": 0.113
   },
   {
    "ad": "gogus_kule_bagi_sol",
-   "mm": 277,
-   "kg": 0.127
+   "mm": 284,
+   "kg": 0.113
   },
   {
    "ad": "halka_kule_bagi_sol",
-   "mm": 240,
-   "kg": 0.109
+   "mm": 233,
+   "kg": 0.106
   },
   {
    "ad": "halka_kule_bagi_sag",
-   "mm": 240,
-   "kg": 0.109
+   "mm": 233,
+   "kg": 0.106
   },
   {
    "ad": "gogus_A_bagi_sag",
    "mm": 225,
-   "kg": 0.086
+   "kg": 0.092
   },
   {
    "ad": "gogus_A_bagi_sol",
    "mm": 225,
-   "kg": 0.086
+   "kg": 0.092
   }
  ]
 }

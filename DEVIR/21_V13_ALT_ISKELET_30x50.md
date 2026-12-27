@@ -1,5 +1,7 @@
 # 21 — V13: 30×50 alüminyum alt iskelet ve üretime geçiş (26 Ara 2026)
 
+> ⛔ **27 Ara: genişlik, kabuk ve kafes kararı değişti. Geçerli olan `DEVIR/24` (Rev C, 1010 mm).**
+
 ## 0. Kaptanın notları (26 Ara, `girdiler/alt_iskelet_30x50_26Ara/`)
 - Alt iskelet 30×50 alüminyum profile geçti. Üst taraf Ø30 boru. **İki ayrı aşama:**
   - **Aşama 1:** alt şase + salıncak + göbek, araç tekerleri üstüne oturur.

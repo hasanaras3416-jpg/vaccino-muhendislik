@@ -1,0 +1,449 @@
+{
+ "uc_sayisi": 204,
+ "bosluklu": [
+  [
+   "UST arka_egim_sol",
+   "1",
+   "0.41",
+   "UST ana_halka_omuz_sol",
+   "97",
+   "[2157.0, 891.3, 262.4]"
+  ],
+  [
+   "UST arka_egim_sag",
+   "1",
+   "0.41",
+   "UST ana_halka_omuz_sag",
+   "97",
+   "[2157.0, 891.3, -262.4]"
+  ],
+  [
+   "UST on_cati_enine",
+   "1",
+   "0.685",
+   "UST tavan_yan_on_sol",
+   "89",
+   "[1555.6, 864.3, 295.0]"
+  ],
+  [
+   "UST on_cati_enine",
+   "2",
+   "0.685",
+   "UST tavan_yan_on_sag",
+   "88",
+   "[1555.6, 864.3, -295.0]"
+  ],
+  [
+   "UST on_ray_gogus_sol",
+   "2",
+   "0.737",
+   "UST on_cam_yan_sol",
+   "89",
+   "[951.3, 465.3, 426.7]"
+  ],
+  [
+   "UST on_ray_gogus_sag",
+   "2",
+   "0.737",
+   "UST on_cam_yan_sag",
+   "89",
+   "[951.3, 465.3, -426.7]"
+  ],
+  [
+   "UST tavan_X_yarim_arka",
+   "1",
+   "0.772",
+   "UST tavan_X_tam",
+   "89",
+   "[1687.6, 857.5, 3.3]"
+  ],
+  [
+   "UST gogus_A_bagi_sag",
+   "1",
+   "0.377",
+   "UST on_ayak_sag",
+   "91",
+   "[964.7, 444.1, -433.9]"
+  ],
+  [
+   "UST gogus_A_bagi_sol",
+   "1",
+   "0.377",
+   "UST on_ayak_sol",
+   "91",
+   "[964.7, 444.1, 433.9]"
+  ]
+ ],
+ "hepsi": {
+  "UST ana_halka_dikme_sol|1": [
+   0.0,
+   "cerceve_kabin_yan_sol",
+   100
+  ],
+  "UST ana_halka_dikme_sol|2": [
+   0.0,
+   "UST ana_halka_omuz_sol",
+   100
+  ],
+  "UST ana_halka_dikme_sag|1": [
+   0.0,
+   "UST ana_halka_omuz_sag",
+   100
+  ],
+  "UST ana_halka_dikme_sag|2": [
+   0.0,
+   "cerceve_kabin_yan_sag",
+   100
+  ],
+  "UST ana_halka_omuz_sol|1": [
+   0.0,
+   "UST ana_halka_ust",
+   100
+  ],
+  "UST ana_halka_omuz_sol|2": [
+   0.0,
+   "UST ana_halka_dikme_sol",
+   100
+  ],
+  "UST ana_halka_omuz_sag|1": [
+   0.0,
+   "UST ana_halka_ust",
+   100
+  ],
+  "UST ana_halka_omuz_sag|2": [
+   0.0,
+   "UST ana_halka_dikme_sag",
+   100
+  ],
+  "UST ana_halka_ust|1": [
+   0.0,
+   "UST ana_halka_omuz_sag",
+   100
+  ],
+  "UST ana_halka_ust|2": [
+   0.0,
+   "UST ana_halka_omuz_sol",
+   100
+  ],
+  "UST A_diregi_alt_sol|1": [
+   0.0,
+   "cerceve_kabin_yan_sol",
+   100
+  ],
+  "UST A_diregi_alt_sol|2": [
+   0.0,
+   "UST A_diregi_ust_sol",
+   100
+  ],
+  "UST A_diregi_alt_sag|1": [
+   0.0,
+   "UST A_diregi_ust_sag",
+   100
+  ],
+  "UST A_diregi_alt_sag|2": [
+   0.0,
+   "cerceve_kabin_yan_sag",
+   100
+  ],
+  "UST A_diregi_ust_sol|1": [
+   0.0,
+   "UST A_diregi_alt_sol",
+   100
+  ],
+  "UST A_diregi_ust_sol|2": [
+   0.0,
+   "UST tavan_yan_on_sol",
+   100
+  ],
+  "UST A_diregi_ust_sag|1": [
+   0.0,
+   "UST A_diregi_alt_sag",
+   100
+  ],
+  "UST A_diregi_ust_sag|2": [
+   0.0,
+   "UST tavan_yan_on_sag",
+   100
+  ],
+  "UST tavan_yan_on_sol|1": [
+   0.0,
+   "UST A_diregi_ust_sol",
+   100
+  ],
+  "UST tavan_yan_on_sol|2": [
+   0.0,
+   "UST tavan_yan_arka_sol",
+   100
+  ],
+  "UST tavan_yan_on_sag|1": [
+   0.0,
+   "UST A_diregi_ust_sag",
+   100
+  ],
+  "UST tavan_yan_on_sag|2": [
+   0.0,
+   "UST tavan_yan_arka_sag",
+   100
+  ],
+  "UST tavan_yan_arka_sol|1": [
+   0.0,
+   "UST ana_halka_ust",
+   100
+  ],
+  "UST tavan_yan_arka_sol|2": [
+   0.0,
+   "UST tavan_yan_on_sol",
+   100
+  ],
+  "UST tavan_yan_arka_sag|1": [
+   0.0,
+   "UST ana_halka_omuz_sag",
+   100
+  ],
+  "UST tavan_yan_arka_sag|2": [
+   0.0,
+   "UST tavan_yan_on_sag",
+   100
+  ],
+  "UST on_ayak_sol|1": [
+   0.078,
+   "cerceve_on_gecis_sol",
+   100
+  ],
+  "UST on_ayak_sol|2": [
+   0.0,
+   "UST on_cam_yan_sol",
+   100
+  ],
+  "UST on_ayak_sag|1": [
+   0.0,
+   "UST on_cam_yan_sag",
+   100
+  ],
+  "UST on_ayak_sag|2": [
+   0.07,
+   "cerceve_on_gecis_sag",
+   100
+  ],
+  "UST on_cam_yan_sol|1": [
+   0.0,
+   "UST on_ayak_sol",
+   100
+  ],
+  "UST on_cam_yan_sol|2": [
+   0.0,
+   "UST A_diregi_ust_sol",
+   100
+  ],
+  "UST on_cam_yan_sag|1": [
+   0.0,
+   "UST on_ayak_sag",
+   100
+  ],
+  "UST on_cam_yan_sag|2": [
+   0.0,
+   "UST A_diregi_ust_sag",
+   100
+  ],
+  "UST arka_egim_sol|1": [
+   0.41,
+   "UST ana_halka_omuz_sol",
+   97
+  ],
+  "UST arka_egim_sol|2": [
+   0.0,
+   "UST arka_ayak_sol",
+   100
+  ],
+  "UST arka_egim_sag|1": [
+   0.41,
+   "UST ana_halka_omuz_sag",
+   97
+  ],
+  "UST arka_egim_sag|2": [
+   0.0,
+   "UST arka_ayak_sag",
+   100
+  ],
+  "UST arka_ayak_sol|1": [
+   0.0,
+   "UST arka_egim_sol",
+   100
+  ],
+  "UST arka_ayak_sol|2": [
+   0.025,
+   "arka_ust_ray_sol",
+   100
+  ],
+  "UST arka_ayak_sag|1": [
+   0.0,
+   "UST arka_egim_sag",
+   100
+  ],
+  "UST arka_ayak_sag|2": [
+   0.025,
+   "arka_ust_ray_sag",
+   100
+  ],
+  "UST ana_halka_kemer_enine|1": [
+   0.0,
+   "UST ana_halka_omuz_sag",
+   100
+  ],
+  "UST ana_halka_kemer_enine|2": [
+   0.0,
+   "UST ana_halka_dikme_sol",
+   100
+  ],
+  "UST gogus_enine|1": [
+   0.0,
+   "UST on_ayak_sag",
+   100
+  ],
+  "UST gogus_enine|2": [
+   0.0,
+   "UST on_ayak_sol",
+   100
+  ],
+  "UST on_cati_enine|1": [
+   0.685,
+   "UST tavan_yan_on_sol",
+   89
+  ],
+  "UST on_cati_enine|2": [
+   0.685,
+   "UST tavan_yan_on_sag",
+   88
+  ],
+  "UST tavan_X_tam|1": [
+   0.0,
+   "UST on_cati_enine",
+   100
+  ],
+  "UST tavan_X_tam|2": [
+   0.0,
+   "UST tavan_yan_arka_sag",
+   100
+  ],
+  "UST on_ray_gogus_sol|1": [
+   0.0,
+   "plk_on_capraz_ayak_sol",
+   100
+  ],
+  "UST on_ray_gogus_sol|2": [
+   0.737,
+   "UST on_cam_yan_sol",
+   89
+  ],
+  "UST on_ray_gogus_sag|1": [
+   0.0,
+   "plk_on_capraz_ayak_sag",
+   100
+  ],
+  "UST on_ray_gogus_sag|2": [
+   0.737,
+   "UST on_cam_yan_sag",
+   89
+  ],
+  "UST arka_capraz_sag|1": [
+   0.0,
+   "UST ana_halka_omuz_sag",
+   100
+  ],
+  "UST arka_capraz_sag|2": [
+   0.0,
+   "UST arka_ayak_sag",
+   100
+  ],
+  "UST arka_capraz_sol|1": [
+   0.0,
+   "UST ana_halka_omuz_sol",
+   100
+  ],
+  "UST arka_capraz_sol|2": [
+   0.0,
+   "UST arka_ayak_sol",
+   100
+  ],
+  "UST tavan_X_yarim_on|1": [
+   0.0,
+   "UST on_cati_enine",
+   100
+  ],
+  "UST tavan_X_yarim_on|2": [
+   0.0,
+   "UST tavan_X_tam",
+   100
+  ],
+  "UST tavan_X_yarim_arka|1": [
+   0.772,
+   "UST tavan_X_tam",
+   89
+  ],
+  "UST tavan_X_yarim_arka|2": [
+   0.0,
+   "UST tavan_yan_arka_sol",
+   100
+  ],
+  "UST gogus_kule_bagi_sag|1": [
+   0.0,
+   "UST on_ray_gogus_sag",
+   100
+  ],
+  "UST gogus_kule_bagi_sag|2": [
+   0.0,
+   "on_dikme_x760_sag",
+   100
+  ],
+  "UST gogus_kule_bagi_sol|1": [
+   0.0,
+   "plk_on_dikme_x760_kapak_sol",
+   100
+  ],
+  "UST gogus_kule_bagi_sol|2": [
+   0.0,
+   "UST on_ray_gogus_sol",
+   100
+  ],
+  "UST halka_kule_bagi_sol|1": [
+   0.0,
+   "arka_ust_ray_sol",
+   100
+  ],
+  "UST halka_kule_bagi_sol|2": [
+   0.0,
+   "UST ana_halka_dikme_sol",
+   100
+  ],
+  "UST halka_kule_bagi_sag|1": [
+   0.0,
+   "arka_dikme_x2150_sag",
+   100
+  ],
+  "UST halka_kule_bagi_sag|2": [
+   0.0,
+   "UST ana_halka_dikme_sag",
+   100
+  ],
+  "UST gogus_A_bagi_sag|1": [
+   0.377,
+   "UST on_ayak_sag",
+   91
+  ],
+  "UST gogus_A_bagi_sag|2": [
+   0.0,
+   "UST A_diregi_ust_sag",
+   100
+  ],
+  "UST gogus_A_bagi_sol|1": [
+   0.377,
+   "UST on_ayak_sol",
+   91
+  ],
+  "UST gogus_A_bagi_sol|2": [
+   0.0,
+   "UST A_diregi_alt_sol",
+   100
+  ]
+ }
+}

@@ -1,0 +1,2543 @@
+[
+{
+"parca": "cerceve_kabin_yan_sag",
+"aralik": 12.7,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+1817.0,
+-25.0,
+-505.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_kabin_yan_sol",
+"aralik": 12.8,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+1591.0,
+-25.0,
+505.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_on_gecis_sol",
+"aralik": 14.4,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+1145.0,
+-25.0,
+504.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_on_gecis_sag",
+"aralik": 16.4,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+1140.0,
+-25.0,
+-501.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_arka_basamak_sol",
+"aralik": 17.1,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+2165.0,
+-24.0,
+505.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_arka_basamak_sag",
+"aralik": 19.0,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+2165.0,
+-25.0,
+-501.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_ana_halka_ust",
+"aralik": 24.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2153.0,
+900.0,
+255.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_yan_arka_sag",
+"aralik": 24.8,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2150.0,
+900.0,
+-250.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_yan_arka_sol",
+"aralik": 25.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2146.0,
+900.0,
+252.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_A_diregi_ust_sag",
+"aralik": 25.3,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1147.0,
+545.0,
+-520.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_arka_egim_sag",
+"aralik": 25.5,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2159.0,
+898.0,
+-252.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_A_diregi_ust_sol",
+"aralik": 25.7,
+"panel": "kabuk_kapi_sol",
+"nokta": [
+1189.0,
+576.0,
+499.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_A_diregi_alt_sol",
+"aralik": 25.7,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1143.0,
+545.0,
+519.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_arka_egim_sol",
+"aralik": 25.8,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2160.0,
+898.0,
+249.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_ana_halka_omuz_sol",
+"aralik": 26.0,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2144.0,
+899.0,
+257.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_A_diregi_alt_sag",
+"aralik": 26.1,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1147.0,
+543.0,
+-520.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_ana_halka_omuz_sag",
+"aralik": 27.1,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2155.0,
+897.0,
+-256.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_yan_on_sag",
+"aralik": 29.0,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1651.0,
+881.0,
+-302.0
+],
+"kesisim": {}
+},
+{
+"parca": "kabin_X_tam",
+"aralik": 29.2,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+1182.0,
+-25.0,
+-473.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_yan_on_sol",
+"aralik": 29.7,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1651.0,
+881.0,
+304.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_gogus_A_bagi_sol",
+"aralik": 30.3,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1136.0,
+542.0,
+514.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_gogus_A_bagi_sag",
+"aralik": 31.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1139.0,
+538.0,
+-516.0
+],
+"kesisim": {}
+},
+{
+"parca": "kabin_X_yarim_arka",
+"aralik": 31.2,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+2112.0,
+-25.0,
+-474.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1150",
+"aralik": 31.3,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+1165.0,
+-25.0,
+473.0
+],
+"kesisim": {}
+},
+{
+"parca": "kabin_X_yarim_on",
+"aralik": 31.4,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+1173.0,
+-25.0,
+473.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_X_tam",
+"aralik": 34.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1795.0,
+906.0,
+-291.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_X_yarim_arka",
+"aralik": 34.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1794.0,
+906.0,
+291.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_tavan_X_yarim_on",
+"aralik": 35.0,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1655.0,
+882.0,
+-60.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1450_dis_sag",
+"aralik": 37.0,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+1451.0,
+-15.0,
+-475.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1850_dis_sag",
+"aralik": 37.5,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+1861.0,
+-14.0,
+-475.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1850_dis_sol",
+"aralik": 37.8,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+1844.0,
+-15.0,
+475.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1450_dis_sol",
+"aralik": 38.0,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+1453.0,
+-15.0,
+474.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_on",
+"aralik": 39.0,
+"panel": "kabuk_on_tampon",
+"nokta": [
+-15.0,
+7.0,
+86.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_ana_halka_dikme_sol",
+"aralik": 45.8,
+"panel": "kabuk_marspiyel_sol",
+"nokta": [
+2148.0,
+26.0,
+505.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_ana_halka_dikme_sag",
+"aralik": 46.6,
+"panel": "kabuk_marspiyel_sag",
+"nokta": [
+2146.0,
+27.0,
+-504.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_ray_gogus_sol",
+"aralik": 47.8,
+"panel": "kabuk_on_clamshell",
+"nokta": [
+748.0,
+424.0,
+380.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_ray_gogus_sag",
+"aralik": 48.1,
+"panel": "kabuk_on_clamshell",
+"nokta": [
+743.0,
+422.0,
+-379.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_arka_capraz_sol",
+"aralik": 67.9,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2154.0,
+549.0,
+516.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_arka_capraz_sag",
+"aralik": 68.8,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2159.0,
+550.0,
+-514.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x10_sag",
+"aralik": 75.6,
+"panel": "kabuk_on_tampon",
+"nokta": [
+-15.0,
+25.0,
+-236.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_on_yan_sag",
+"aralik": 76.0,
+"panel": "kabuk_on_tampon",
+"nokta": [
+-15.0,
+6.0,
+-265.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x10_sol",
+"aralik": 76.6,
+"panel": "kabuk_on_tampon",
+"nokta": [
+-14.0,
+25.0,
+237.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_halka_kule_bagi_sol",
+"aralik": 77.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2135.0,
+302.0,
+496.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_cam_yan_sol",
+"aralik": 77.2,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1526.0,
+844.0,
+312.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_halka_kule_bagi_sag",
+"aralik": 77.4,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+2135.0,
+300.0,
+-495.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_cam_yan_sag",
+"aralik": 78.5,
+"panel": "kabuk_kabin_ust",
+"nokta": [
+1529.0,
+845.0,
+-312.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_on_yan_sol",
+"aralik": 79.1,
+"panel": "kabuk_on_tampon",
+"nokta": [
+-14.0,
+3.0,
+264.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_X_tam",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+1889.0,
+-4.0,
+-189.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_X_yarim_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2198.0,
+3.0,
+-110.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_X_yarim_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2050.0,
+-12.0,
+15.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2150_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2135.0,
+235.0,
+-243.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2150_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2135.0,
+235.0,
+257.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2280_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2265.0,
+83.0,
+-252.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2280_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2265.0,
+83.0,
+248.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2410_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2395.0,
+83.0,
+-252.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2410_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2395.0,
+83.0,
+248.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2615_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2600.0,
+83.0,
+-252.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2615_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2600.0,
+83.0,
+248.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2800_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2785.0,
+213.0,
+-264.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_dikme_x2800_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2785.0,
+213.0,
+236.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_ust_enine_x2385",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2400.0,
+232.0,
+-140.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_ust_enine_x2565",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2580.0,
+232.0,
+-140.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_ust_ray_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2186.0,
+315.0,
+-251.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_ust_ray_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2186.0,
+315.0,
+249.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_yan_kiris_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2746.0,
+261.0,
+-265.0
+],
+"kesisim": {}
+},
+{
+"parca": "arka_yan_kiris_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2746.0,
+261.0,
+235.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2785.0,
+21.0,
+222.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_arka_yan_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2564.0,
+1.0,
+-235.0
+],
+"kesisim": {}
+},
+{
+"parca": "cerceve_arka_yan_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2356.0,
+1.0,
+235.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1450_orta",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+1465.0,
+-12.0,
+-8.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x175",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+190.0,
+-4.0,
+-140.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x1850_orta",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+1865.0,
+-12.0,
+-10.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x2385_pivot",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2400.0,
+-3.0,
+-134.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x2565_pivot",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2580.0,
+-3.0,
+-134.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x290_kremayer",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+305.0,
+-4.0,
+-140.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x395_pivot",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+410.0,
+-3.0,
+-134.0
+],
+"kesisim": {}
+},
+{
+"parca": "enine_x525_pivot",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+540.0,
+-3.0,
+-134.0
+],
+"kesisim": {}
+},
+{
+"parca": "kremayer_braketi_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+302.0,
+35.0,
+-133.0
+],
+"kesisim": {}
+},
+{
+"parca": "kremayer_braketi_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+302.0,
+35.0,
+103.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_V_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+1100.0,
+2.0,
+-28.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_V_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+1118.0,
+2.0,
+55.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x395_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+380.0,
+131.0,
+-263.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x395_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+380.0,
+131.0,
+237.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x550_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+535.0,
+131.0,
+-263.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x550_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+535.0,
+131.0,
+237.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x760_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+745.0,
+211.0,
+-258.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_dikme_x760_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+745.0,
+211.0,
+242.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_egim_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+612.0,
+286.0,
+-260.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_egim_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+612.0,
+286.0,
+240.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_ust_enine_x0",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+15.0,
+236.0,
+-140.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_ust_enine_x483_amortisor",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+498.0,
+236.0,
+-140.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_ust_ray_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+55.0,
+265.0,
+-244.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_ust_ray_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+55.0,
+265.0,
+256.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_yan_capraz_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+319.0,
+184.0,
+-238.0
+],
+"kesisim": {}
+},
+{
+"parca": "on_yan_capraz_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+319.0,
+184.0,
+262.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_aku_lamasi_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2617.0,
+25.0,
+-108.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_aku_lamasi_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2617.0,
+25.0,
+92.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sag_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+-31.0,
+-246.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2407.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2357.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2425.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2392.0,
+25.0,
+-245.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sol_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+-25.0,
+246.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2413.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2363.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2425.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LF_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2392.0,
+31.0,
+245.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sag_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+-31.0,
+-266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2587.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2537.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2605.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2534.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+25.0,
+-266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sol_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+-25.0,
+266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2593.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2543.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2605.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2534.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_LR_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+31.0,
+266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2407.0,
+227.0,
+-278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2357.0,
+227.0,
+-278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2425.0,
+237.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+237.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2413.0,
+261.0,
+-244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2413.0,
+227.0,
+278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2363.0,
+227.0,
+278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2425.0,
+237.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+237.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UF_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2413.0,
+267.0,
+244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sag_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+205.0,
+-266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2587.0,
+227.0,
+-278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2537.0,
+227.0,
+-278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2605.0,
+237.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2534.0,
+237.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+261.0,
+-266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sol_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+211.0,
+266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2593.0,
+227.0,
+278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2543.0,
+227.0,
+278.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2605.0,
+237.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2534.0,
+237.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_UR_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2566.0,
+267.0,
+266.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2354.0,
+199.0,
+-248.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2314.0,
+175.0,
+-245.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sag_ortak_alt",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2309.0,
+205.0,
+-229.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sag_yan_dis",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2316.0,
+238.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sag_yan_ic",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2308.0,
+239.0,
+-235.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sag_yan_ic_dikme",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2421.0,
+254.0,
+-235.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2360.0,
+181.0,
+259.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2311.0,
+185.0,
+241.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sol_ortak_alt",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2309.0,
+211.0,
+229.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sol_yan_dis",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2316.0,
+238.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sol_yan_ic",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2308.0,
+239.0,
+229.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_amortisor_sol_yan_ic_dikme",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2421.0,
+254.0,
+229.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_toe_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2623.0,
+89.0,
+-276.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_toe_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2601.0,
+89.0,
+-276.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_toe_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2629.0,
+89.0,
+276.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_arka_toe_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2607.0,
+89.0,
+276.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_motor_kulagi_x2385_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2394.0,
+222.0,
+-73.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_motor_kulagi_x2385_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2394.0,
+222.0,
+67.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_motor_kulagi_x2565_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2574.0,
+222.0,
+-73.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_motor_kulagi_x2565_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2574.0,
+222.0,
+67.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sag_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+423.0,
+-31.0,
+-244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+417.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+367.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+435.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+364.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+412.0,
+25.0,
+-251.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sol_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+423.0,
+-25.0,
+244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+423.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+373.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+435.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+364.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LF_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+412.0,
+31.0,
+251.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sag_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+494.0,
+-31.0,
+-246.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+547.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+497.0,
+3.0,
+-289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+565.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+494.0,
+1.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+532.0,
+25.0,
+-245.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sol_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+494.0,
+-25.0,
+246.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+553.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+503.0,
+3.0,
+289.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+565.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+494.0,
+1.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_LR_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+532.0,
+31.0,
+245.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sag_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+411.0,
+209.0,
+-240.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+417.0,
+242.0,
+-265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+367.0,
+242.0,
+-265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+435.0,
+241.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+364.0,
+241.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+423.0,
+265.0,
+-244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sol_alt_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+411.0,
+215.0,
+240.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+423.0,
+242.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+373.0,
+242.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+435.0,
+241.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+364.0,
+241.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UF_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+423.0,
+271.0,
+244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+547.0,
+242.0,
+-265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+497.0,
+242.0,
+-265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sag_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+565.0,
+241.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sag_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+494.0,
+241.0,
+-271.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sag_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+553.0,
+265.0,
+-244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+553.0,
+242.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+503.0,
+242.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sol_serit_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+565.0,
+241.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sol_serit_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+494.0,
+241.0,
+265.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_UR_sol_ust_kanat",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+553.0,
+271.0,
+244.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_amortisor_sag_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+505.0,
+189.0,
+-256.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_amortisor_sag_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+461.0,
+197.0,
+-240.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_amortisor_sag_ortak_alt",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+533.0,
+209.0,
+-236.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_amortisor_sol_kulak_arka",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+505.0,
+179.0,
+245.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_amortisor_sol_kulak_on",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+463.0,
+179.0,
+243.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_amortisor_sol_ortak_alt",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+533.0,
+215.0,
+236.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_capraz_ayak_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+98.0,
+265.0,
+-275.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_capraz_ayak_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+98.0,
+270.0,
+275.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_dikme_x760_kapak_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+760.0,
+365.0,
+-253.0
+],
+"kesisim": {}
+},
+{
+"parca": "plk_on_dikme_x760_kapak_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+760.0,
+368.0,
+253.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_46h_manson_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2695.0,
+718.0,
+-205.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_46h_manson_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2694.0,
+717.0,
+193.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_46h_sokulur_boru",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2695.0,
+720.0,
+-69.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_ana_halka_kemer_enine",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2165.0,
+536.0,
+277.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_arka_ayak_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2749.0,
+430.0,
+-238.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_arka_ayak_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+2749.0,
+430.0,
+247.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_gogus_enine",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+975.0,
+450.0,
+256.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_gogus_kule_bagi_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+831.0,
+394.0,
+-330.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_gogus_kule_bagi_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+807.0,
+380.0,
+310.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_ayak_sag",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+910.0,
+285.0,
+-386.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_ayak_sol",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+942.0,
+403.0,
+422.0
+],
+"kesisim": {}
+},
+{
+"parca": "ust_on_cati_enine",
+"aralik": 80.0,
+"panel": "kabuk_arka_tampon",
+"nokta": [
+1546.0,
+845.0,
+81.0
+],
+"kesisim": {}
+}
+]

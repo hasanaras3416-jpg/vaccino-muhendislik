@@ -1,7 +1,7 @@
-"""V13 alt şase, Rev B (27 Ara 2026): kesime hazır TEK EKSENLİ profiller + lazer kesim plakalar.
+"""V13 alt şase, Rev C (27 Ara 2026): kesime hazır TEK EKSENLİ profiller + lazer kesim plakalar.
 Kaynak düzen: kaptan + arkadaşın 26.12.26 f3d'si (DEVIR/21 §1, §5). Kural: dış çerçeve + kabin X'i + pivot enineleri 30x50x2, kalan 30x30x2.
 Her profil = eksen + kesim düzlemleri; kesimler profilin tek kenarına paralel (gönye testereyle kesilir). Parçalar iç içe girmez.
-Koordinat: x geri, y yukarı, z sol, mm. Çalıştır: cad run src/alt_sase_v13.py  → out/v13/alt_sase_v13_RevB{EK}.step"""
+Koordinat: x geri, y yukarı, z sol, mm. Çalıştır: cad run src/alt_sase_v13.py  → out/v13/alt_sase_v13_RevC{EK}.step"""
 import json, os
 from collections import OrderedDict
 import numpy as np
@@ -15,10 +15,11 @@ G, T, R, DEL = 44.0, 6.0, 16.0, 10.2        # çatal aralığı, plaka, kulak uc
 T_ASKI = 10.0; TASMA = 3.0 # kanat dış ucu z 268 (salıncak yuvasına ≥2 mm; yan şerit z 271)
 ZK = 265.0 + TASMA
 #                              # amortisör askı kulağı kalınlığı
-KZ = float(os.environ.get("VACCINO_KABIN_Z", "600"))   # kabin yan rayı ekseni: 600 = kaptanın çizimi (dış 1230), 490 = V12 kabuğuna sığan (dış 1010)
-EK = "" if KZ == 600 else f"_z{KZ:.0f}"
+KZ = float(os.environ.get("VACCINO_KABIN_Z", "490"))   # kabin yan rayı ekseni. 27 Ara Rev C: 490 (dış 1010, V12 kabuğu aynen). 600 = eski A (dış 1230)
+EK = "" if KZ == 490 else f"_z{KZ:.0f}"
 KIRIS_Y = 236.0                             # arka yan kiriş merkezi (211–261)
 X, Y, Z = np.eye(3)
+def gecis_z(x): return 250.0 + (x - 770.0) * (KZ - 250.0) / 380.0        # ön geçiş rayının ekseni
 
 # ---------------------------------------------------------------- profiller
 def kirp(poly, p, n):
@@ -140,13 +141,15 @@ def profiller():
     # --- ön kule
     for sg, ys in ((1, "sol"), (-1, "sag")):
         z = sg * 250.0; q = lambda x, y: np.array([x, y, z], float)
-        d, e, dt = q(760, 350), q(760, 25), q(760, 365); c = q(583, 250)
+        k, m, e, dt = q(10, 240), q(580, 240), q(760, 25), q(760, 365); f = q(745, 331)      # köşe / kırılma / dikme; ray + ön dikme + eğim 30x50, köşeler gönye (açık uç, kapak yok)
         def pr(ad, s, f, ks, h=30): u = biri(s, f); P.append(Profil(f"{ad}_{ys}", "on_kule", s, u, np.cross(Z, u), h, 30, ks))
         acr = lambda p, m, r: biri(p, m) + biri(m, r)
-        pr("on_ust_ray", q(-15, 240), q(580, 240), [(q(-15, 0), -X), (q(580, 0), X)], 50)
-        pr("on_egim", c, d, [(c, -X), (q(745, 0), X)])
-        pr("on_dikme_x760", e, dt, [(e, -Y), (dt, Y)])                # üstü kapaklı; eğim ön yüzüne oturur
-        for x in (0, 395, 550): pr(f"on_dikme_x{x}", q(x, 25), q(x, 215), [(q(x, 25), -Y), (q(x, 215), Y)])
+        o = q(10, 25)
+        pr("on_dikme_x10", o, k, [(o, -Y), (k, acr(o, k, m))], 50)
+        pr("on_ust_ray", k, m, [(k, -acr(o, k, m)), (m, acr(k, m, f))], 50)
+        pr("on_egim", m, f, [(m, -acr(k, m, f)), (q(745, 0), X)], 50)
+        pr("on_dikme_x760", e, dt, [(e, -Y), (dt, Y)])                # üstü kapaklı: üst şase borusu buna basar
+        for x in (395, 550): pr(f"on_dikme_x{x}", q(x, 25), q(x, 215), [(q(x, 25), -Y), (q(x, 215), Y)])
         pr("on_yan_capraz", q(150, 25), q(380, 215), [(q(150, 25), -Y), (q(380, 215), X), (q(380, 215), Y)])
     enine("on_ust_enine_x0", 0, 250, 30, "on_kule"); enine("on_ust_enine_x483_amortisor", 483, 250, 30, "on_kule")   # x 483: ön amortisör üst gözü hizası
     # --- arka kule
@@ -240,9 +243,9 @@ def plakalar():
         L += kelepce(f"arka_UR_{ys}", sg, 2565, AR["UR"], KIRIS_Y, 50, xb=2600)
         L += aski(f"on_amortisor_{ys}", sg, ON["SH_U"], ON["SH_L"], 215, 265, 445, 580, 550)
         L += aski(f"arka_amortisor_{ys}", sg, AR["SH_U"], AR["SH_L"], KIRIS_Y - 25, KIRIS_Y + 25, 2295, 2440, 2410)
-        for x0, nm in ((-18, "on"), (580, "arka")):                  # ön üst rayın açık uçlarına kapak
-            L.append(Plaka(f"on_ust_ray_kapak_{nm}_{ys}", f"on_kapak_{ys}", dik(235, 265, 215, 265), 3.0, bd.Plane(origin=(x0 + (3 if sg > 0 else 0), 0, 0), x_dir=(0, 0, sg), z_dir=(-sg, 0, 0))))
         L.append(Plaka(f"on_dikme_x760_kapak_{ys}", f"on_kapak_{ys}", dik(745, 775, 235, 265), 3.0, yatay(sg, 368 if sg > 0 else 365)))
+        # ön çapraz (üst şase) raya 12° ile yatar, izi 145x41 mm: 30 mm'lik ray yüzüne sığmaz → 5 mm oturma plakası
+        L.append(Plaka(f"on_capraz_ayak_{ys}", f"on_capraz_ayak_{ys}", dik(15, 175, 224, 276), 5.0, yatay(sg, 270 if sg > 0 else 265)))
         # arka toe kulağı: x 2615 dikmesinin dış yüzünde, çatal 16 (GE 8/rot başı ic bilezik 18 → eski kulak 2607–2623)
         py, pz = AR["TRi"][1], AR["TRi"][2]
         f = bd.Sketch() + bd.make_hull(bd.Polyline((265, py - 24), (265.5, py - 24), (265.5, py + 24), (265, py + 24), close=True).edges() + (bd.Sketch() + bd.Circle(12).moved(bd.Location((pz, py)))).edges())
@@ -279,4 +282,4 @@ if __name__ == "__main__":
             v = k[i][1] & k[j][1]; v = v.volume if v is not None and hasattr(v, "volume") else 0
             if v > 0.5: n += 1; print("İÇ İÇE", k[i][0], k[j][0], round(v, 1))
     print("iç içe giren", n)
-    bd.export_step(bd.Compound(children=[s for _, s, _ in S], label="alt_sase_v13_RevB"), f"{KOK}/out/v13/alt_sase_v13_RevB{EK}.step")
+    bd.export_step(bd.Compound(children=[s for _, s, _ in S], label="alt_sase_v13_RevC"), f"{KOK}/out/v13/alt_sase_v13_RevC{EK}.step")

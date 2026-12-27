@@ -20,10 +20,13 @@ BUYUK = ("cerceve", "kabin_X", "_pivot", "enine_x1150", "yan_kiris", "on_ust_ray
 ekle(SA, True)
 if SUR:                                                  # 4. argüman: ek klasör (ust.npz, surucu.npz)
     import os
-    for f, c in (("ust.npz", (235, 190, 60)), ("surucu.npz", (90, 110, 135))):
+    for f, c in (("ust.npz", (235, 190, 60)), ("surucu.npz", (90, 110, 135)), ("kabuk.npz", (58, 60, 66))):
         if not os.path.exists(f"{sys.argv[4]}/{f}"): continue
         z = np.load(f"{sys.argv[4]}/{f}")
         for k in z.files:
             if k.endswith("|v"):
-                m = trimesh.Trimesh(z[k].astype(float) / 1000, z[k[:-1] + "t"], process=False); m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(baseColorFactor=[*c, 255], metallicFactor=.1, roughnessFactor=.6)); sc.add_geometry(m, node_name=k[:-2], geom_name=k[:-2])
+                m = trimesh.Trimesh(z[k].astype(float) / 1000, z[k[:-1] + "t"], vertex_normals=z[k[:-1] + "n"] if k[:-1] + "n" in z.files else None, process=False); m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(baseColorFactor=[*c, 255], metallicFactor=.1, roughnessFactor=.6)); sc.add_geometry(m, node_name=k[:-2], geom_name=k[:-2])
+if os.environ.get("KABUK") if SUR else False:             # KABUK=<alfa 0–255>: kabuk saydamlığı
+    for a, m in sc.geometry.items():
+        if a.startswith("kabuk"): m.visual.material.baseColorFactor = [58, 60, 66, int(os.environ["KABUK"])]; m.visual.material.alphaMode = "BLEND" if int(os.environ["KABUK"]) < 255 else "OPAQUE"; m.visual.material.doubleSided = True; m.visual.material.roughnessFactor = .3
 [ekle(f, False) for f in sorted(glob.glob(KL + "/m_01*.npz"))]; sc.export(O); print(O, len(sc.geometry))

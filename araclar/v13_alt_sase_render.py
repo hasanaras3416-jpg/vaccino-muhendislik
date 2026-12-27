@@ -19,7 +19,7 @@ for o in list(sc.objects):
     if o.parent is None: o.parent = kok
 kok.matrix_world = YUK if '--gltf' in sys.argv else M
 sc.render.engine = "CYCLES"; sc.cycles.samples = int(os.environ.get('ORNEK', 40)); sc.cycles.use_denoising = True
-sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = 2000, 1150
+sc.view_settings.view_transform = "Standard"; sc.render.resolution_x, sc.render.resolution_y = (1600, 920) if os.environ.get('KUCUK') else (2000, 1150)
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes["Background"]; bg.inputs[0].default_value = (0.17, 0.19, 0.23, 1); bg.inputs[1].default_value = 1.0
 for rot, en in (((0.9, 0.2, 0.6), 3.0), ((0.4, -0.9, -1.0), 1.3)):

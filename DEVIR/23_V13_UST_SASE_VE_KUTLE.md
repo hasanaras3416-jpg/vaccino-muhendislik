@@ -1,5 +1,7 @@
 # 23 — V13 üst şase (Aşama 2) taslağı ve net kütle (27 Ara 2026)
 
+> ⛔ **27 Ara: genişlik, kabuk ve kafes kararı değişti. Geçerli olan `DEVIR/24` (Rev C, 1010 mm).**
+
 Kaptan: "üst şase eklendiğinde nasıl olacak; ağırlık çok artıyor, net sayıyı görelim; üst şaseyi de 30 mm çapta boru ile yapalım, yine aynı olsun." Kabuk işi (`DEVIR/22`) beklemede.
 
 > ✅ **27 Ara akşam, kaptan: "4 çaprazı çıkar" → uygulandı.** Güncel değerler §Rev B'de; aşağıdaki ilk bölüm 39 borulu taslağın kaydıdır.
