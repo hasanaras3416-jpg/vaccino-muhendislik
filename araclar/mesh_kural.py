@@ -104,10 +104,11 @@ def sablon(cx, cy, w, h, r=50):
     for qx, qy, a0 in ((cx + w/2 - r, cy + h/2 - r, 0), (cx - w/2 + r, cy + h/2 - r, 90), (cx - w/2 + r, cy - h/2 + r, 180), (cx + w/2 - r, cy - h/2 + r, 270)):
         for a in np.linspace(a0, a0 + 90, 10): pts.append((qx + r * math.cos(math.radians(a)), qy + r * math.sin(math.radians(a))))
     return pts
-sv = np.vstack([P[a].vertices for a in bas("sase")]); sv = sv[(sv[:, 2] > 400) & (sv[:, 0] > 1050) & (sv[:, 0] < 2250)][:, :2]
+sv = np.vstack([trimesh.sample.sample_surface(P[a], int(P[a].area / 20) + 50, seed=1)[0] for a in bas("sase")]); sv = sv[(sv[:, 2] > 400) & (sv[:, 0] > 1050) & (sv[:, 0] < 2250)][:, :2]
 st = cKDTree(sv)
 def sablon_ici(cx, cy, w, h, x):
-    return (abs(x[:, 0] - cx) < w / 2) & (abs(x[:, 1] - cy) < h / 2)
+    dx, dy = abs(x[:, 0] - cx), abs(x[:, 1] - cy); kx_, ky_ = dx - (w / 2 - 50), dy - (h / 2 - 50)      # Madde 46d: köşeler R50
+    return (dx < w / 2) & (dy < h / 2) & ~((kx_ > 0) & (ky_ > 0) & (np.hypot(kx_, ky_) > 50))
 en_iyi = None
 for w, h in ((800, 500), (500, 800)):
     for cx in np.arange(1250, 2050, 5):
@@ -136,7 +137,7 @@ def kesisen(m, haric=()):
             elif np.any(m.contains(P[a].vertices)): out.append((a, "kapalı değil, köşe içeride"))
         except Exception as e: out.append((a, "ölçülemedi"))
     return out
-SOKULU = ("sase_46h_sokulebilir_boru", "civata_M8_46h")
+SOKULU = ("sase_46h_sokulebilir_boru", "civata_M8_46h", "sase/ust_46h_sokulur_boru")
 R["46h_bagaj"] = dict(hacimde_parca=kesisen(bag, SOKULU), yukari_cikis_yolunda=kesisen(yol, ("bagaj_", "cam_arka") + SOKULU),
                       taban_ve_yan_duvar=bool(bas("bagaj_kabi_46h")),
                       not_="Yol = bagaj kutusunun 500 mm yukarısı; bagaj paneli (arka cam), mandalları ve sökülebilir boru (A1) sökülmüş sayılır")

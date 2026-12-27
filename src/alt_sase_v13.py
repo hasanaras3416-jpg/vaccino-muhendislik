@@ -182,38 +182,44 @@ def yatay(sg, y):      # yerel x = araç x, yerel y = dışa (sg*z); kalınlık 
 def kulak_duz(sg, x):  # yerel x = dışa (sg*z), yerel y = araç y; kalınlık x yönünde
     return bd.Plane(origin=(x, 0, 0), x_dir=(0, 0, sg), z_dir=(-sg, 0, 0))
 
-def yatay_plaka(ad, grup, sg, x0, x1, z0, z1, y_alt, t, dikme=None, z_dikme=265.0):
+YUVA = 0.15                                 # kulak yuvası boşluğu (her yanda): 6 mm kulak → 6,3 mm yuva
+def dikmede(a, b, dikme): return dikme is not None and a < dikme + 15 and b > dikme - 15     # kulak dikmenin önünde mi: orada yuva açılmaz, kanat ucu bütün kalır
+def yatay_plaka(ad, grup, sg, x0, x1, z0, z1, y_alt, t, dikme=None, z_dikme=265.0, yuva=()):
+    """yuva: kulak aralıkları [(xa, xb)] — kanat ucunda z 265'e kadar 3 mm derin açık yuva; kulak buraya oturur, çatal aralığı ölçmeden tutar."""
     f = dik(x0, x1, z0, z1)
+    for a, b in yuva:
+        if a > x0 and b < x1 and not dikmede(a, b, dikme): f = f - dik(a - YUVA, b + YUVA, 265.0, z1 + 1)
     if dikme is not None: f = f - dik(dikme - 15, dikme + 15, z0 - 1, z_dikme)
     y_o = y_alt + t if sg > 0 else y_alt                       # z_dir = −sg·Y: sol tarafta kalınlık aşağı doğru
     return Plaka(ad, grup, tekyuz(f), t, yatay(sg, y_o))
 
-def dis_kulak(ad, grup, sg, x_ic, yon, t, yb, yt, piv, r=R):
-    """Pivot kulağı: kök kanatlar arasında ray yüzüne (z 265), dışta kanat uçlarına oturur; uç piv (y, |z|)."""
-    py, pz = piv; zo = ZK
+def dis_kulak(ad, grup, sg, x_ic, yon, t, yb, yt, piv, r=R, cent=(False, False)):
+    """Pivot kulağı: düz kökü ray yüzüne (z 265) dayanır, üst/alt ucu kanatlardaki 6,3 mm yuvaya girer; uç piv (y, |z|)."""
+    py, pz = piv; zo = 265.0
     dis = bd.Sketch() + bd.make_hull((bd.Polyline((zo, yb - T), (zo + 0.5, yb - T), (zo + 0.5, yt + T), (zo, yt + T), close=True).edges()) + (bd.Sketch() + bd.Circle(r).moved(bd.Location((pz, py)))).edges())
-    dis = dis - dik(0, zo, -500, 900)                           # kök düzlemi z 271
-    f = dis + dik(265.0, zo, yb, yt)                            # kanatlar arasındaki dil
+    f = dis - dik(0, zo, -500, 900)
+    if cent[0]: f = f - dik(0, ZK, yb - T - 1, yb)            # cent (alt, üst): bütün kalan kanat ucu için 3 mm köşe boşluğu
+    if cent[1]: f = f - dik(0, ZK, yt, yt + T + 1)
     f = f - bd.Circle(DEL / 2).moved(bd.Location((pz, py)))
     xm = x_ic if yon * sg < 0 else x_ic + yon * t               # z_dir = −sg·X
     return Plaka(ad, grup, tekyuz(f), t, kulak_duz(sg, xm))
 
-def kelepce(ad, sg, x, piv, yc, h, dikme=None, dikme_ust=True, xa=None, xb=None, ortak_alt=False, alt_xa=None):
+def kelepce(ad, sg, x, piv, yc, h, dikme=None, dikme_ust=True, xa=None, xb=None, ortak_alt=False, alt_xa=None, ortak_dikme=None):
     """U kelepçe: üst + alt kanat, 2 yan şerit, 2 kulak. dikme: kanatta dikme yuvası (dikme_ust: üst kanatta)."""
     xa = x - G / 2 - T - 15 if xa is None else xa; xb = x + G / 2 + T + 15 if xb is None else xb
-    yb, yt = yc - h / 2, yc + h / 2; L = []
-    L.append(yatay_plaka(f"{ad}_ust_kanat", ad, sg, xa, xb, 235, ZK, yt, T, dikme if dikme_ust else None))
-    if not ortak_alt: L.append(yatay_plaka(f"{ad}_alt_kanat", ad, sg, xa if alt_xa is None else alt_xa, xb, 235, ZK, yb - T, T, None if dikme_ust or alt_xa is not None else dikme))
+    yb, yt = yc - h / 2, yc + h / 2; L = []; yv = [(x - G / 2 - T, x - G / 2), (x + G / 2, x + G / 2 + T)]
+    L.append(yatay_plaka(f"{ad}_ust_kanat", ad, sg, xa, xb, 235, ZK, yt, T, dikme if dikme_ust else None, yuva=yv))
+    if not ortak_alt: L.append(yatay_plaka(f"{ad}_alt_kanat", ad, sg, xa if alt_xa is None else alt_xa, xb, 235, ZK, yb - T, T, None if dikme_ust or alt_xa is not None else dikme, yuva=yv))
     for s in (-1, 1):
-        L.append(dis_kulak(f"{ad}_kulak_{'on' if s < 0 else 'arka'}", ad, sg, x + s * G / 2, s, T, yb, yt, (piv[1], piv[2])))
+        L.append(dis_kulak(f"{ad}_kulak_{'on' if s < 0 else 'arka'}", ad, sg, x + s * G / 2, s, T, yb, yt, (piv[1], piv[2]), cent=(dikmede(*yv[s > 0], ortak_dikme if ortak_alt else (None if dikme_ust else dikme)), dikmede(*yv[s > 0], dikme if dikme_ust else None))))
         a, b = sorted((x + s * (G / 2 + T), x + s * (G / 2 + T + 15)))
         f = dik(a, b, yb, yt); zf = sg * 265.0
         L.append(Plaka(f"{ad}_serit_{'on' if s < 0 else 'arka'}", ad, f, T, bd.Plane(origin=(0, 0, zf), x_dir=(1, 0, 0), z_dir=(0, 0, 1)) if sg > 0 else bd.Plane(origin=(0, 0, zf - T), x_dir=(1, 0, 0), z_dir=(0, 0, 1))))
     return L
 
-def aski(ad, sg, sh, sl, yb, yt, xa, xb, dikme):
+def aski(ad, sg, sh, sl, yb, yt, xa, xb, dikme, xp):
     """Amortisör üst askısı + UR/UF kelepçesiyle ortak alt plaka (x xa–xb) + iç yan plaka + 2 kulak (çatal 42)."""
-    L = [yatay_plaka(f"{ad}_ortak_alt", ad, sg, xa, xb, 229, ZK, yb - T, T, dikme)]
+    L = [yatay_plaka(f"{ad}_ortak_alt", ad, sg, xa, xb, 229, ZK, yb - T, T, dikme, yuva=[(xp - G / 2 - T, xp - G / 2), (xp + G / 2, xp + G / 2 + T)])]
     if sh[0] > 1500:                                        # arka: askı U'su — kirişin iç ve dış yan yüzüne plaka (moment kolu 28 → 50 mm)
         ic = bd.make_face(bd.Polyline((2266, 150), (2294, 150), (2294, yb), (2368, yb), (2368, yt), (2266, yt), close=True))   # x 2280 dikmesine de biner
         for nm, f, z0 in (("ic", ic, 229.0), ("dis", dik(2296, 2342, yb, yt), 265.0), ("ic_dikme", dik(2401, 2424, 150, yt), 229.0)):
@@ -238,14 +244,19 @@ def plakalar():
         L += kelepce(f"arka_LF_{ys}", sg, 2385, AR["LF"], 0, 50, 2410, xb=2440)
         L += kelepce(f"arka_LR_{ys}", sg, 2565, AR["LR"], 0, 50, 2615, xb=2600)
         L += kelepce(f"on_UF_{ys}", sg, 395, ON["UF"], 240, 50, None, dikme_ust=False, alt_xa=410)   # öne doğru yan çapraz var
-        L += kelepce(f"on_UR_{ys}", sg, 525, ON["UR"], 240, 50, ortak_alt=True)
-        L += kelepce(f"arka_UF_{ys}", sg, 2385, AR["UF"], KIRIS_Y, 50, ortak_alt=True)
+        L += kelepce(f"on_UR_{ys}", sg, 525, ON["UR"], 240, 50, ortak_alt=True, ortak_dikme=550)
+        L += kelepce(f"arka_UF_{ys}", sg, 2385, AR["UF"], KIRIS_Y, 50, ortak_alt=True, ortak_dikme=2410)
         L += kelepce(f"arka_UR_{ys}", sg, 2565, AR["UR"], KIRIS_Y, 50, xb=2600)
-        L += aski(f"on_amortisor_{ys}", sg, ON["SH_U"], ON["SH_L"], 215, 265, 445, 580, 550)
-        L += aski(f"arka_amortisor_{ys}", sg, AR["SH_U"], AR["SH_L"], KIRIS_Y - 25, KIRIS_Y + 25, 2295, 2440, 2410)
+        L += aski(f"on_amortisor_{ys}", sg, ON["SH_U"], ON["SH_L"], 215, 265, 445, 580, 550, 525)
+        L += aski(f"arka_amortisor_{ys}", sg, AR["SH_U"], AR["SH_L"], KIRIS_Y - 25, KIRIS_Y + 25, 2295, 2440, 2410, 2385)
         L.append(Plaka(f"on_dikme_x760_kapak_{ys}", f"on_kapak_{ys}", dik(745, 775, 235, 265), 3.0, yatay(sg, 368 if sg > 0 else 365)))
         # ön çapraz (üst şase) raya 12° ile yatar, izi 145x41 mm: 30 mm'lik ray yüzüne sığmaz → 5 mm oturma plakası
         L.append(Plaka(f"on_capraz_ayak_{ys}", f"on_capraz_ayak_{ys}", dik(15, 175, 224, 276), 5.0, yatay(sg, 270 if sg > 0 else 265)))
+        # üst şase ayak plakaları (5 mm): Ø30 boru 30 mm profilin kenarına tam gelir → köşe dikişine yer yok ve 2 mm yüz esner (katı FEA 217 MPa, 3 g). Plaka yanaklara kaynar.
+        for nm, f_, y_ in (("A_diregi", dik(1108, 1192, KZ - 23, KZ + 23), 25), ("ana_halka", dik(2105, 2173, KZ - 23, KZ + 23), 25), ("arka_ayak", dik(2738, 2822, 227, 273), 315)):
+            L.append(Plaka(f"ayak_{nm}_{ys}", "ust_ayak", f_, 5.0, yatay(sg, y_ + 5 if sg > 0 else y_)))
+        th = np.degrees(np.arctan2(KZ - 250, 380)); f_ = (bd.Sketch() + dik(-50, 50, -23, 23)).moved(bd.Location((838, gecis_z(838), 0), (0, 0, th)))
+        L.append(Plaka(f"ayak_on_ayak_{ys}", "ust_ayak", tekyuz(f_), 5.0, yatay(sg, 30 if sg > 0 else 25)))
         # arka toe kulağı: x 2615 dikmesinin dış yüzünde, çatal 16 (GE 8/rot başı ic bilezik 18 → eski kulak 2607–2623)
         py, pz = AR["TRi"][1], AR["TRi"][2]
         f = bd.Sketch() + bd.make_hull(bd.Polyline((265, py - 24), (265.5, py - 24), (265.5, py + 24), (265, py + 24), close=True).edges() + (bd.Sketch() + bd.Circle(12).moved(bd.Location((pz, py)))).edges())
@@ -258,6 +269,25 @@ def plakalar():
             L.append(Plaka(f"motor_kulagi_x{x}_{ys}", "motor", tekyuz(bd.Sketch() + f), T, bd.Plane(origin=(0, 0, 67 if sg > 0 else -73), x_dir=(1, 0, 0), z_dir=(0, 0, 1))))
     for z in (-120, 80):                                                        # akü tepsisi lamaları: x 2565 enine ↔ arka çerçeve (üst yüz y 25)
         L.append(Plaka(f"aku_lamasi_{'sag' if z < 0 else 'sol'}", "aku", dik(2552, 2812, 0, 40), 5.0, bd.Plane(origin=(0, 25, z + 40), x_dir=(1, 0, 0), z_dir=(0, 1, 0))))
+    # çeki kancası (Madde 46j): ön çerçevenin altına kaynaklı 6 mm levha, Ø32 göz (≥30), gövdenin altında/içinde; yük kaynağa kesme olarak gider
+    f = bd.Sketch() + bd.make_hull((bd.Polyline((-13, -45), (13, -45), (13, 45), (-13, 45), close=True).edges()) + (bd.Sketch() + bd.Circle(30).moved(bd.Location((-47, 0)))).edges())
+    L.append(Plaka("cekme_kancasi", "cekme", tekyuz(f - bd.Circle(16).moved(bd.Location((-47, 0)))), T, bd.Plane(origin=(0, -25, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))))
+    # kemer alt kulakları (Madde 29): x 1450 eninesinin üstünde 5 mm taban + 6 mm kulak, Ø11,5 (7/16"). Yer koltuk gelince kesinleşir → EN SON puntalanır
+    for ad, zc in (("bel_sol", 300.0), ("bel_sag", -300.0), ("bacak", 0.0)):
+        L.append(Plaka(f"kemer_{ad}_taban", "kemer", dik(1437, 1463, zc - 38, zc + 38), 5.0, bd.Plane(origin=(0, 20, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))))
+        k = bd.Sketch() + bd.make_hull(bd.Polyline((zc - 30, 20), (zc + 30, 20), (zc + 30, 21), (zc - 30, 21), close=True).edges() + (bd.Sketch() + bd.Circle(16).moved(bd.Location((zc, 44)))).edges())
+        L.append(Plaka(f"kemer_{ad}_kulak", "kemer", tekyuz(k - bd.Circle(5.75).moved(bd.Location((zc, 44)))), T, bd.Plane(origin=(1453, 0, 0), x_dir=(0, 0, 1), z_dir=(-1, 0, 0))))
+    return L
+
+def mastarlar():
+    """Pivot kaynak mastarı (şase parçası değil; 10 mm S235): çatalın ortasına girer, iki rayın dış yüzüne dayanır, alt/üst pivot deliğini birlikte tutar.
+    Ø10 mil + iki yanda 17 mm ara burç = 44 mm çatal."""
+    L = []
+    for ad, y_u, hu in (("on", 240.0, 50.0), ("arka", KIRIS_Y, 50.0)):
+        hp = ON if ad == "on" else AR; (_, y1, z1), (_, y2, z2) = hp["LF"], hp["UF"]; ub, ut = y_u - hu / 2, y_u + hu / 2
+        f = bd.make_face(bd.Polyline((265, -24), (300, -24), (300, ut - 1), (265, ut - 1), (265, ub), (269, ub), (269, ub - T - 1), (265, ub - T - 1), (265, 25 + T), (269, 25 + T), (269, 24.5), (265, 24.5), close=True))
+        for y, z in ((y1, z1), (y2, z2)): f = f - bd.Circle(5.05).moved(bd.Location((z, y)))
+        L.append((f"M_{ad}_pivot_mastari", tekyuz(bd.Sketch() + f), 10.0, 2))
     return L
 
 def talasli():

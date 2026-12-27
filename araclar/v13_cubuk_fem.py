@@ -98,6 +98,9 @@ def gerilme(U):
         f = k @ (T @ U[d])
         for n, h in ((i, f[:6]), (j, f[6:])): out.append((abs(h[0])/ar + np.hypot(h[4], h[5])*15/I0, adk, N[n].round(0).tolist()))
     return sorted(out, key=lambda x: -x[0])
+def ic_kuvvet(U):                                       # alt model (v13_alt_model.py) için: eleman uçları + küresel uç kuvvetleri
+    L = [(P[i].ad, n0, n1, T.T @ (k @ (T @ U[d]))) for i, n0, n1, k, T, d, _ in SAK] + [(a, i, j, T.T @ (k @ (T @ U[d]))) for i, j, k, T, d, _, _, a in KAF]
+    return [dict(ad=a, p0=N[i].round(3).tolist(), p1=N[j].round(3).tolist(), f=f.round(3).tolist()) for a, i, j, f in L]
 durum = {"3g_cukur": (3, 0, 0), "3g_cukur+0.8g_fren": (3, .8, 0), "1.2g_viraj": (1, 0, 1.2)}; son = {}
 for dn, (gy, gx, gz) in durum.items():
     F = np.zeros(6 * nn)
@@ -110,7 +113,7 @@ for dn, (gy, gx, gz) in durum.items():
     if KAFES:                                             # üst kabuk + camlar 42 kg + boru öz kütlesi 9 kg, üst düğümlere
         ud = [UN[n] for n in UN if n not in U.AYAK]
         for n in ud: F[6*n:6*n+3] += np.array([-gx, -gy, gz]) * 51 * g / len(ud)
-    Ft, Mt = denge(F); r = gerilme(coz(F)); gor = {}
+    Ft, Mt = denge(F); U_d = coz(F); r = gerilme(U_d); gor = {}; IC = globals().setdefault('IC', {}); IC[dn] = ic_kuvvet(U_d)
     for s, a, q in r: gor.setdefault(a, (round(float(s), 1), q))
     print("==", dn, "dengesiz kalan N", Ft.round(0), "Nm", (Mt / 1e3).round(0)); [print("  ", a, *v) for a, v in list(gor.items())[:9]]; son[dn] = {a: v for a, v in list(gor.items())}
 if KAFES:                                                # Madde 26d: 700 N, devrilme korumasının tepe düğümlerine her yönde; pivotlar mesnetli
@@ -122,7 +125,7 @@ if KAFES:                                                # Madde 26d: 700 N, dev
     for n in (31, 32, 21, 85, 20, 16):
         if n not in UN: continue
         for y in np.r_[np.eye(3), -np.eye(3)]:
-            F = np.zeros(6*nn); F[6*UN[n]:6*UN[n]+3] = 700 * y; U_ = KI @ F; r = gerilme(U_)[0]; en = max(en, (round(float(r[0]), 1), r[1], f"düğüm {n} yön {y.astype(int).tolist()}", f"sehim {np.abs(U_[6*UN[n]:6*UN[n]+3]).max():.2f} mm"), key=lambda x: x[0])
+            F = np.zeros(6*nn); F[6*UN[n]:6*UN[n]+3] = 700 * y; U_ = KI @ F; r = gerilme(U_)[0]; IC[f"700N_{n}_{'xyz'[int(np.abs(y).argmax())]}{'+' if y.sum() > 0 else '-'}"] = ic_kuvvet(U_); en = max(en, (round(float(r[0]), 1), r[1], f"düğüm {n} yön {y.astype(int).tolist()}", f"sehim {np.abs(U_[6*UN[n]:6*UN[n]+3]).max():.2f} mm"), key=lambda x: x[0])
     print("== 700 N (26d)", *en); son["700N"] = en
 # burulma rijitliği: arka LF/LR sabit benzeri → öne ±, dengeli çift
 F = np.zeros(6*nn); q = 1000.0
@@ -131,3 +134,4 @@ for ad, s0 in (("on", 1), ("arka", -1)):
 U = coz(F); al = lambda ad: np.mean([(U[6*bul(*YN[ad, k, "sol"][:2])+1] - U[6*bul(*YN[ad, k, "sag"][:2])+1]) / 500 for k in ("LF", "LR")])
 Tq = q * 564 / 1000; kt = Tq / abs(np.degrees(al("on") - al("arka"))); print("burulma rijitliği", round(kt), "N·m/°", "kafesli" if KAF else "kafessiz"); son["burulma_Nm_derece"] = round(float(kt))
 if not (os.environ.get("VACCINO_UST_CIKAR") or os.environ.get("VACCINO_CAM_T")): json.dump(son, open("out/v13/cubuk_fem"+A.EK+("_kafes" if KAF else "")+".json", "w"), indent=1, ensure_ascii=False)
+if KAF: json.dump(IC, open("out/v13/cubuk_ic_kuvvet.json", "w"))

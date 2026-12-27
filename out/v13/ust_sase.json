@@ -1,27 +1,27 @@
 {
- "ust_kg": 8.82,
+ "ust_kg": 8.8,
  "ust_AM": [
-  1646.7,
-  576.1,
+  1646.5,
+  577.1,
   0.0
  ],
- "alt_kg": 24.65,
+ "alt_kg": 25.28,
  "alt_profil_kg": 20.34,
  "alt_AM": [
-  1459.1,
-  83.3,
+  1457.1,
+  82.8,
   0.0
  ],
  "boru": [
   {
    "ad": "ana_halka_dikme_sol",
-   "mm": 515,
-   "kg": 0.245
+   "mm": 510,
+   "kg": 0.242
   },
   {
    "ad": "ana_halka_dikme_sag",
-   "mm": 515,
-   "kg": 0.245
+   "mm": 510,
+   "kg": 0.242
   },
   {
    "ad": "ana_halka_omuz_sol",
@@ -40,13 +40,13 @@
   },
   {
    "ad": "A_diregi_alt_sol",
-   "mm": 515,
-   "kg": 0.245
+   "mm": 510,
+   "kg": 0.242
   },
   {
    "ad": "A_diregi_alt_sag",
-   "mm": 515,
-   "kg": 0.245
+   "mm": 510,
+   "kg": 0.242
   },
   {
    "ad": "A_diregi_ust_sol",
@@ -80,13 +80,13 @@
   },
   {
    "ad": "on_ayak_sol",
-   "mm": 463,
-   "kg": 0.22
+   "mm": 459,
+   "kg": 0.218
   },
   {
    "ad": "on_ayak_sag",
-   "mm": 463,
-   "kg": 0.22
+   "mm": 459,
+   "kg": 0.218
   },
   {
    "ad": "on_cam_yan_sol",
@@ -110,13 +110,13 @@
   },
   {
    "ad": "arka_ayak_sol",
-   "mm": 424,
-   "kg": 0.202
+   "mm": 419,
+   "kg": 0.199
   },
   {
    "ad": "arka_ayak_sag",
-   "mm": 424,
-   "kg": 0.202
+   "mm": 419,
+   "kg": 0.199
   },
   {
    "ad": "ana_halka_kemer_enine",

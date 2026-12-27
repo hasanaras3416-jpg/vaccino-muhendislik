@@ -9,9 +9,9 @@ for n_, s_ in ((71, 1), (39, 1), (72, -1), (38, -1)): Q[n_, 2] = s_ * (A.KZ + (5
 # alt şaseye basan düğümler: v4 no → (yeni nokta = yüzeydeki ayak merkezi, taşıyan profil)
 AYAK = {}
 for sg, ys, a, b, c, d, e, f, h, k in ((1, "sol", 17, 18, 13, 12, 4, 40, 69, 0), (-1, "sag", 22, 36, 15, 11, 5, 34, 70, 0)):
-    AYAK[a] = ((1150, 25, sg * A.KZ), f"cerceve_kabin_yan_{ys}"); AYAK[b] = ((2150, 25, sg * A.KZ), f"cerceve_kabin_yan_{ys}")
-    AYAK[c] = ((838, 25, sg * GZ), f"cerceve_on_gecis_{ys}"); AYAK[d] = ((760, 347, sg * 250), f"on_dikme_x760_{ys}")
-    AYAK[e] = ((95, 270, sg * 250), f"on_ust_ray_{ys}"); AYAK[f] = ((2797, 315, sg * 250), f"arka_ust_ray_{ys}"); AYAK[h] = ((2150, 300, sg * 265), f"arka_dikme_x2150_{ys}")
+    AYAK[a] = ((1150, 30, sg * A.KZ), f"cerceve_kabin_yan_{ys}"); AYAK[b] = ((2150, 30, sg * A.KZ), f"cerceve_kabin_yan_{ys}")
+    AYAK[c] = ((838, 30, sg * GZ), f"cerceve_on_gecis_{ys}"); AYAK[d] = ((760, 347, sg * 250), f"on_dikme_x760_{ys}")
+    AYAK[e] = ((95, 270, sg * 250), f"on_ust_ray_{ys}"); AYAK[f] = ((2797, 320, sg * 250), f"arka_ust_ray_{ys}"); AYAK[h] = ((2150, 300, sg * 265), f"arka_dikme_x2150_{ys}")
 CIKAR = tuple(tuple(sorted(x)) for x in json.loads(os.environ.get("VACCINO_UST_CIKAR", "[]")))   # 27 Ara kaptan: çaprazlar geri, V12 kafesi aynen (DEVIR/24)
 ust = lambda i: Q[i][1] > 355 and i not in (11, 12, 34, 40) or i in (71, 72)
 AD = {(17, 20): "A_diregi_alt_sol", (19, 22): "A_diregi_alt_sag", (20, 21): "A_diregi_ust_sol", (19, 23): "A_diregi_ust_sag", (21, 23): "on_cati_enine", (29, 31): "ana_halka_ust",
@@ -29,7 +29,7 @@ def cubuklar():
         if all(s in P for s in seg):
             nok = [np.array(AYAK[n][0] if n in AYAK else Q[n], float) for n in zin]; L = [x for x in L if x[0] not in seg]; L.append(((zin[0], zin[-1]), nok[0], nok[-1]))
     return L
-DUZLEM = {17: 25, 22: 25, 18: 25, 36: 25, 13: 25, 15: 25, 4: 270, 5: 270, 40: 315, 34: 315}        # ayak düğümü → oturduğu yatay yüzün y'si (13/15 ve 17…: çerçeve üstü; 4/5: ayak plakası üstü)
+DUZLEM = {17: 30, 22: 30, 18: 30, 36: 30, 13: 30, 15: 30, 4: 270, 5: 270, 40: 320, 34: 320}        # ayak düğümü → oturduğu yatay yüzün y'si (13/15 ve 17…: çerçeve üstü; 4/5: ayak plakası üstü)
 UZ0 = 5.0                                                   # ağız kesiminde düğümden öteye uzatma: 5 mm'de bütün ağızlarda boşluk < 0,8 mm; 14 mm'de 5 mm'ye varan dudak kalıyordu (araclar/v13_oturma.py)
 # köşe düğümlerinde düz gönye (açıortay düzlemi) ile buluşan boru çiftleri; diğer borular bunlara ağız kesimiyle oturur
 GONYE = {32: ((18, 32), (31, 32)), 31: ((31, 32), (29, 31)), 29: ((29, 31), (29, 30)), 30: ((29, 30), (30, 36)), 20: ((17, 20), (20, 21)), 19: ((19, 22), (19, 23)),

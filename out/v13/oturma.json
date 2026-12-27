@@ -60,7 +60,7 @@
   [
    "UST gogus_A_bagi_sag",
    "1",
-   "0.377",
+   "0.391",
    "UST on_ayak_sag",
    "91",
    "[964.7, 444.1, -433.9]"
@@ -68,7 +68,7 @@
   [
    "UST gogus_A_bagi_sol",
    "1",
-   "0.377",
+   "0.391",
    "UST on_ayak_sol",
    "91",
    "[964.7, 444.1, 433.9]"
@@ -77,7 +77,7 @@
  "hepsi": {
   "UST ana_halka_dikme_sol|1": [
    0.0,
-   "cerceve_kabin_yan_sol",
+   "plk_ayak_ana_halka_sol",
    100
   ],
   "UST ana_halka_dikme_sol|2": [
@@ -92,7 +92,7 @@
   ],
   "UST ana_halka_dikme_sag|2": [
    0.0,
-   "cerceve_kabin_yan_sag",
+   "plk_ayak_ana_halka_sag",
    100
   ],
   "UST ana_halka_omuz_sol|1": [
@@ -127,7 +127,7 @@
   ],
   "UST A_diregi_alt_sol|1": [
    0.0,
-   "cerceve_kabin_yan_sol",
+   "plk_ayak_A_diregi_sol",
    100
   ],
   "UST A_diregi_alt_sol|2": [
@@ -142,7 +142,7 @@
   ],
   "UST A_diregi_alt_sag|2": [
    0.0,
-   "cerceve_kabin_yan_sag",
+   "plk_ayak_A_diregi_sag",
    100
   ],
   "UST A_diregi_ust_sol|1": [
@@ -206,8 +206,8 @@
    100
   ],
   "UST on_ayak_sol|1": [
-   0.078,
-   "cerceve_on_gecis_sol",
+   0.0,
+   "plk_ayak_on_ayak_sol",
    100
   ],
   "UST on_ayak_sol|2": [
@@ -221,8 +221,8 @@
    100
   ],
   "UST on_ayak_sag|2": [
-   0.07,
-   "cerceve_on_gecis_sag",
+   0.0,
+   "plk_ayak_on_ayak_sag",
    100
   ],
   "UST on_cam_yan_sol|1": [
@@ -271,8 +271,8 @@
    100
   ],
   "UST arka_ayak_sol|2": [
-   0.025,
-   "arka_ust_ray_sol",
+   0.0,
+   "plk_ayak_arka_ayak_sol",
    100
   ],
   "UST arka_ayak_sag|1": [
@@ -281,8 +281,8 @@
    100
   ],
   "UST arka_ayak_sag|2": [
-   0.025,
-   "arka_ust_ray_sag",
+   0.0,
+   "plk_ayak_arka_ayak_sag",
    100
   ],
   "UST ana_halka_kemer_enine|1": [
@@ -426,7 +426,7 @@
    100
   ],
   "UST gogus_A_bagi_sag|1": [
-   0.377,
+   0.391,
    "UST on_ayak_sag",
    91
   ],
@@ -436,13 +436,13 @@
    100
   ],
   "UST gogus_A_bagi_sol|1": [
-   0.377,
+   0.391,
    "UST on_ayak_sol",
    91
   ],
   "UST gogus_A_bagi_sol|2": [
    0.0,
-   "UST A_diregi_alt_sol",
+   "UST A_diregi_ust_sol",
    100
   ]
  }
