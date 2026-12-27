@@ -30,8 +30,8 @@ def plaka_sayfasi(taraf):
     return sh
 
 def mil_sayfasi(part, baslik, pn, malzeme, notlar, olculer, delikler):
-    sh = Sheet("A3", title=baslik, part_number=pn, material=malzeme, revision="C", general_tolerance=GENEL, notes=notlar,
-               revisions=[("C", "2026-12-19", "MAFSAL DIN 808 20/42/82 (ONCE 40x104); P6 +35 VE P8 UCU IZ 1080 ICIN (ARAC MODELIYLE ESLESTI)")])
+    sh = Sheet("A3", title=baslik, part_number=pn, material=malzeme, revision="D", general_tolerance=GENEL, notes=notlar,
+               revisions=[("D", "2026-12-27", "P7: KOR DELIK 80 + DOLU DIP 10 + HAVA DELIGI (ONCEKI MODELDE KOVAN ILE UC BIRLESMIYORDU)"), ("C", "2026-12-19", "MAFSAL DIN 808 20/42/82 (ONCE 40x104); P6 +35 VE P8 UCU IZ 1080 ICIN (ARAC MODELIYLE ESLESTI)")])
     v = sh.view(part, "front", at=(300, 140)); iso = sh.view(part, "iso", at=(110, 200), scale=0.6, label="ISO (1:1.7)")
     v.overall()
     for (a, b, kw) in olculer: v.dim(a, b, **kw)
@@ -55,9 +55,9 @@ def tahrik_cizim():
         [((0, 0, zp6), 6, dict(thru=True, fit="H8"))]))
     L7a = TP.KOV1 - TP.KOV0; zp7 = TP.PIM_DIS[0] - TP.P7_Z[0]
     s.append(mil_sayfasi(TP.p7(), "KAYAR KOVAN", "VAC-TAH-P7", "42CrMo4 +QT (ISLAH, 28-32 HRC)",
-        ["IC KAMA DIN ISO 14 - 6x16x20, BOY 90 mm (BROSLAMA YA DA EROZYON).", "MAFSAL UCU D20 h7, PIM DELIGI D6 H8 MAFSAL ILE BIRLIKTE.",
+        ["IC KAMA DIN ISO 14 - 6x16x20, KOR DELIK 80 mm (Z 0-80): DALMA EROZYON YA DA VARGEL; BROS GECMEZ. DIPTE D20.5 x 4 TAKIM BOSALTMA.", "Z 80-90 DOLU DIP (REV D, 27 ARA). Z 78: D3 HAVA DELIGI.", "MAFSAL UCU D20 h7, PIM DELIGI D6 H8 MAFSAL ILE BIRLIKTE.",
          "KAMA AGZINA 1x30 PAH; TOZ KECESI/KORUK ILE KORUNUR."],
-        [((-10, 0, L7a), (10, 0, L7a), dict(fit="h7")), ((16, 0, 0), (16, 0, L7a), {})],
+        [((-10, 0, L7a), (10, 0, L7a), dict(fit="h7")), ((16, 0, 0), (16, 0, L7a), {}), ((16, 0, 0), (16, 0, L7a - TP.P7_DIP), dict(text="DELIK <>"))],
         [((0, 0, zp7), 6, dict(thru=True, fit="H8"))]))
     z0 = TP.P8_Z[0]; zp8 = TP.PIM_DIS[1] - z0
     s.append(mil_sayfasi(TP.p8(), "DIS SAPLAMA (DIS KARDAN - GOBEK FLANSI)", "VAC-TAH-P8", "42CrMo4 +QT (ISLAH, 28-32 HRC)",

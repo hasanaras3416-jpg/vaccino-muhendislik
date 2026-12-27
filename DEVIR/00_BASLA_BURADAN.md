@@ -22,6 +22,7 @@
 | `04_DIS_KABUK_TASARIM.md` | Kabuk tasarımının bütün geçmişi, beğenilen/beğenilmeyen her şey, v7'nin tam tanımı |
 | `05_ROBOTAKSI_RAPORLARI.md` | 2027 TYF ve KTR raporları |
 | `06_WEB_SITESI.md` | vaccino-showcase deposu ve yapılanlar |
+| `25_V13_URETIM_KARARI.md` | **En güncel (27 Ara):** V13 Rev C ne kesilir, ne bekler; FEA, şartname, alt takım listesi |
 | `07_KOD_VE_IS_AKISI.md` | Klasör ve dosya haritası, betiklerin nasıl çalıştırıldığı, araç kurulumu, öğrenilen dersler |
 | `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |
 | `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |

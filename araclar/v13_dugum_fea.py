@@ -1,6 +1,7 @@
 """V13 Rev B düğüm FEA'sı: gerçek parçalar birleştirilir, gerçek pivot yükü (out/v13/pivot_yukleri.json). cad run araclar/v13_dugum_fea.py [N1 N2 N3]"""
 import sys, json, os; sys.path.insert(0, "src")
 import build123d as bd, numpy as np, alt_sase_v13 as A
+A.dikmede = lambda *a: True; _dk = A.dis_kulak; A.dis_kulak = lambda *a, cent=None, **k: _dk(*a, **k)     # FEA: yuva ve köşe boşluğu kaynakla dolu sayılır (kulak kanat ucuna 3 mm gömülü tek parça)
 Y = json.load(open("out/v13/pivot_yukleri.json")); O = "out/v13/dugum"; ZA = "arka|3g_cukur+0.8g_fren"; ZO = "on|3g_cukur+0.8g_fren"
 K = lambda x0, x1, y0, y1, z0, z1: bd.Box(x1-x0, y1-y0, z1-z0).moved(bd.Location(((x0+x1)/2, (y0+y1)/2, (z0+z1)/2)))
 DUG = {"N1_arka_LF": (K(2240, 2540, -60, 110, 120, 330), ["cerceve_arka_yan_sol", "enine_x2385_pivot", "arka_dikme_x2410_sol", "plk_arka_LF_sol"], [("LF", ZA, (2385,))]),

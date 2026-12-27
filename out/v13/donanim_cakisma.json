@@ -242,7 +242,7 @@
 {
 "parca": "bagaj_mandal_yuvasi_3",
 "sase": "ust_arka_egim_sol",
-"alan_mm2": 1676.0,
+"alan_mm2": 1667.0,
 "lo": [
 2586.4,
 729.8,
@@ -962,11 +962,11 @@
 {
 "parca": "bolme_saci_alt",
 "sase": "ust_ana_halka_dikme_sol",
-"alan_mm2": 1505.0,
+"alan_mm2": 1540.0,
 "lo": [
 2149.5,
 315.7,
-484.1
+483.8
 ],
 "hi": [
 2150.5,
@@ -2025,21 +2025,6 @@
 ]
 },
 {
-"parca": "kemer_kulagi_bel_sag",
-"sase": "plk_kemer_bel_sag_taban",
-"alan_mm2": 54.0,
-"lo": [
-1455.7,
-16.0,
--241.4
-],
-"hi": [
-1462.2,
-17.5,
--237.5
-]
-},
-{
 "parca": "kemer_kulagi_bel_sol",
 "sase": "kabin_X_yarim_on",
 "alan_mm2": 963.0,
@@ -2067,21 +2052,6 @@
 1464.5,
 14.7,
 248.8
-]
-},
-{
-"parca": "kemer_kulagi_bel_sol",
-"sase": "plk_kemer_bel_sol_taban",
-"alan_mm2": 63.0,
-"lo": [
-1452.8,
-15.5,
-238.9
-],
-"hi": [
-1460.5,
-17.6,
-243.3
 ]
 },
 {
@@ -2115,7 +2085,7 @@
 ]
 },
 {
-"parca": "koltuk_pfd/Document.1_0eaf62",
+"parca": "koltuk_pfd/Document.1_be9a4c",
 "sase": "plk_kemer_bacak_kulak",
 "alan_mm2": 240.0,
 "lo": [
@@ -2130,67 +2100,7 @@
 ]
 },
 {
-"parca": "koltuk_pfd/Document.2_5b1f3c",
-"sase": "plk_kemer_bel_sag_taban",
-"alan_mm2": 369.0,
-"lo": [
-1442.9,
-15.6,
--261.4
-],
-"hi": [
-1462.5,
-19.5,
--253.9
-]
-},
-{
-"parca": "koltuk_pfd/Document.2_5b1f3c",
-"sase": "plk_kemer_bel_sag_kulak",
-"alan_mm2": 261.0,
-"lo": [
-1447.5,
-20.7,
--258.5
-],
-"hi": [
-1452.6,
-33.4,
--249.6
-]
-},
-{
-"parca": "koltuk_pfd/Document.2_5b1f3c",
-"sase": "plk_kemer_bel_sol_taban",
-"alan_mm2": 243.0,
-"lo": [
-1445.7,
-15.3,
-254.4
-],
-"hi": [
-1462.7,
-19.7,
-262.1
-]
-},
-{
-"parca": "koltuk_pfd/Document.2_5b1f3c",
-"sase": "plk_kemer_bel_sol_kulak",
-"alan_mm2": 243.0,
-"lo": [
-1448.1,
-20.3,
-249.8
-],
-"hi": [
-1452.0,
-31.1,
-258.7
-]
-},
-{
-"parca": "koltuk_pfd/Document.2_5b1f3c",
+"parca": "koltuk_pfd/Document.2_271c3b",
 "sase": "enine_x1450_dis_sol",
 "alan_mm2": 45.0,
 "lo": [
@@ -2205,7 +2115,7 @@
 ]
 },
 {
-"parca": "koltuk_pfd/Document.2_5b1f3c",
+"parca": "koltuk_pfd/Document.2_271c3b",
 "sase": "enine_x1450_dis_sag",
 "alan_mm2": 45.0,
 "lo": [

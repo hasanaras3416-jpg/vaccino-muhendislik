@@ -1,0 +1,170 @@
+[
+ {
+  "parca": "PO-F_porya_on_sol",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 1,
+  "zarf": [
+   187.1,
+   300.8,
+   103.1
+  ],
+  "kg": 0.803,
+  "dosya": "PO-F_porya_on_sol_1ADET.step"
+ },
+ {
+  "parca": "PO-F_porya_on_SAG",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 1,
+  "zarf": [
+   187.1,
+   300.8,
+   103.1
+  ],
+  "kg": 0.803,
+  "dosya": "PO-F_porya_on_SAG_1ADET.step"
+ },
+ {
+  "parca": "PO-R_porya_arka_sol",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 1,
+  "zarf": [
+   225.4,
+   287.0,
+   85.0
+  ],
+  "kg": 0.809,
+  "dosya": "PO-R_porya_arka_sol_1ADET.step"
+ },
+ {
+  "parca": "PO-R_porya_arka_SAG",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 1,
+  "zarf": [
+   225.4,
+   287.0,
+   85.0
+  ],
+  "kg": 0.809,
+  "dosya": "PO-R_porya_arka_SAG_1ADET.step"
+ },
+ {
+  "parca": "FL-F_gobek_flansi_on",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   94.5,
+   94.5,
+   122.0
+  ],
+  "kg": 1.231,
+  "dosya": "FL-F_gobek_flansi_on_2ADET.step"
+ },
+ {
+  "parca": "FL-R_gobek_flansi_arka",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   94.5,
+   94.5,
+   108.0
+  ],
+  "kg": 0.974,
+  "dosya": "FL-R_gobek_flansi_arka_2ADET.step"
+ },
+ {
+  "parca": "KM_kollu_merkez",
+  "malzeme": "EN AW-7075-T651",
+  "adet": 4,
+  "zarf": [
+   356.2,
+   339.1,
+   57.0
+  ],
+  "kg": 1.176,
+  "dosya": "KM_kollu_merkez_4ADET.step"
+ },
+ {
+  "parca": "DT-F_disk_tasiyici_on",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   94.0,
+   94.0,
+   25.5
+  ],
+  "kg": 0.371,
+  "dosya": "DT-F_disk_tasiyici_on_2ADET.step"
+ },
+ {
+  "parca": "DT-R_disk_tasiyici_arka",
+  "malzeme": "EN AW-7075-T6511",
+  "adet": 2,
+  "zarf": [
+   94.0,
+   94.0,
+   25.5
+  ],
+  "kg": 0.133,
+  "dosya": "DT-R_disk_tasiyici_arka_2ADET.step"
+ },
+ {
+  "parca": "P4_ic_saplama",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   20.0,
+   20.0,
+   58.0
+  ],
+  "kg": 0.139,
+  "dosya": "P4_ic_saplama_2ADET.step"
+ },
+ {
+  "parca": "P6_kayar_ara_mil",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   20.0,
+   20.0,
+   232.0
+  ],
+  "kg": 0.568,
+  "dosya": "P6_kayar_ara_mil_2ADET.step"
+ },
+ {
+  "parca": "P7_kayar_kovan",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   32.0,
+   32.0,
+   117.0
+  ],
+  "kg": 0.433,
+  "dosya": "P7_kayar_kovan_2ADET.step"
+ },
+ {
+  "parca": "P8_dis_saplama",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   44.0,
+   43.8,
+   164.0
+  ],
+  "kg": 0.576,
+  "dosya": "P8_dis_saplama_2ADET.step"
+ },
+ {
+  "parca": "410_rot_ic_adaptor",
+  "malzeme": "42CrMo4 +QT 28–34 HRC",
+  "adet": 2,
+  "zarf": [
+   19.6,
+   17.0,
+   44.0
+  ],
+  "kg": 0.073,
+  "dosya": "410_rot_ic_adaptor_2ADET.step"
+ }
+]

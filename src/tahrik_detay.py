@@ -169,7 +169,7 @@ def mil_zinciri(taraf):
     z_kovan1 = Z_DIS - MAF_L / 2 - 2                     # kovan gövdesi dış mafsal göbeğinin 2 mm önünde biter
     z_kovan0 = z_kovan1 - 90
     ekle(cyl([XA, YA, z(z_mil0)], [XA, YA, z(z_kovan0 + 75)], 10), "P6_kayar_ara_mil", "#78716c")   # kovanda 75 mm (60 temas + dalma)
-    kov = cyl([XA, YA, z(z_kovan0)], [XA, YA, z(z_kovan1)], 16, 10) + cyl([XA, YA, z(z_kovan1)], [XA, YA, z(z_kovan1 + 27)], 10)
+    kov = cyl([XA, YA, z(z_kovan0)], [XA, YA, z(z_kovan1 - 10)], 16, 10) + cyl([XA, YA, z(z_kovan1 - 10)], [XA, YA, z(z_kovan1)], 16) + cyl([XA, YA, z(z_kovan1)], [XA, YA, z(z_kovan1 + 27)], 10)
     ekle(kov, "P7_kayar_kovan", "#a8a29e")               # Ø20 ucu dış mafsala 25 mm (Ø6 pim)
     dis = cyl([XA, YA, z(Z_DIS + MAF_L / 2 - 25)], [XA, YA, z(442)], 10) + cyl([XA, YA, z(442)], [XA, YA, z(450)], 22) \
         + cyl([XA, YA, z(450)], [XA, YA, z(475)], 14) + cyl([XA, YA, z(475)], [XA, YA, z(560)], 11) + cyl([XA, YA, z(560)], [XA, YA, z(584)], 10)   # v3: Ø44 yaka; v3b: 6×23×28 kama yalnız 450–475, sonra Ø22 gövde

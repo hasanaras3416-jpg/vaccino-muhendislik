@@ -7,3 +7,6 @@ out/fea_v11/*/
 out/fea_v11/*.log
 export/vaccino_v11/*.step
 export/Vaccino_Sunum/
+out/v13/dugum/**/*.vtu
+out/v13/dugum/**/*.glb
+out/v13/dugum/**/*.inp

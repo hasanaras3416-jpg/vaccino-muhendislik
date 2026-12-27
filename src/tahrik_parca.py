@@ -14,7 +14,7 @@ P6_Z0 = TD.Z_IC + MAF_YARI - 25
 KOV1 = TD.Z_DIS - MAF_YARI - 2; KOV0 = KOV1 - 90
 IZ_EK = 35.0                                     # 19 Ara: araç izi 1080 (arac_v8.IZ_EK): ara mil 35 mm uzun, dış saplama ucu taç somunla aynı hizada (araç z 611)
 P6_Z1 = KOV0 + 75 + IZ_EK
-P7_Z = (KOV0, KOV1 + 27)
+P7_Z = (KOV0, KOV1 + 27); P7_DIP = 10.0
 P8_Z = (TD.Z_DIS + MAF_YARI - 25, 611.0 - IZ_EK)
 PIM_IC = (TD.Z_IC - MAF_YARI + 10, TD.Z_IC + MAF_YARI - 10)     # iç mafsal pim konumları
 PIM_DIS = (TD.Z_DIS - MAF_YARI + 10, TD.Z_DIS + MAF_YARI - 10)
@@ -34,8 +34,10 @@ def p6():
     L = P6_Z1 - P6_Z0; s = sil(0, L, 10) - pim(PIM_IC[1] - P6_Z0); s.label = "P6_kayar_ara_mil"; return s
 
 def p7():
-    L0 = KOV1 - KOV0
-    s = sil(0, L0, 16, 10) + sil(L0, P7_Z[1] - P7_Z[0], 10) - pim(PIM_DIS[0] - P7_Z[0]); s.label = "P7_kayar_kovan"; return s
+    L0 = KOV1 - KOV0                                 # 27 Ara Rev D: delik kör, 80 mm; 10 mm dolu dip. (Önceki model deliği boydan boya açıyordu: kovan ile Ø20 uç yalnız bir çizgide değiyordu.)
+    s = sil(0, L0, 16) + sil(L0, P7_Z[1] - P7_Z[0], 10) - sil(0, L0 - P7_DIP, 10) - pim(PIM_DIS[0] - P7_Z[0])
+    s = s - bd.Cylinder(1.5, 20, rotation=(90, 0, 0)).moved(bd.Location((0, -13, L0 - P7_DIP - 2)))      # Ø3 hava deliği
+    s.label = "P7_kayar_kovan"; return s
 
 def p8():
     z0 = P8_Z[0]

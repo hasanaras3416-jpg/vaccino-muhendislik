@@ -1,0 +1,475 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/dugum/M4_cati_dugumu.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "339627 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 339,627 degrees of freedom at 3.6 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved SOLID of M4_cati_dugumu.step: peak 85.3542 MPa, safety factor 2.811",
+ "measurements": {
+  "max_von_mises_MPa": 85.3542,
+  "max_von_mises_gauss_MPa": 95.2587,
+  "max_von_mises_at_mm": [
+   2157.067,
+   888.864,
+   263.606
+  ],
+  "yield_MPa": 240.0,
+  "max_displacement_mm": 0.418688,
+  "max_displacement_at_mm": [
+   2293.0,
+   824.316,
+   219.285
+  ],
+  "applied_force_N": [
+   325.706,
+   -93.251,
+   16.414
+  ],
+  "reaction_force_N": [
+   -325.706,
+   93.251,
+   -16.414
+  ],
+  "deformation_scale": 46.0,
+  "safety_factor": 2.811,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 85.3542,
+    "limit": 240.0,
+    "unit": "MPa",
+    "ratio": 0.355745,
+    "close_at": 1.0,
+    "margin": 1.0,
+    "status": "passes",
+    "where": {
+     "ref": "SOLID/face 18",
+     "at": [
+      2157.067,
+      888.864,
+      263.606
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 67810,
+   "straightened": 0,
+   "nodes": 113209,
+   "dofs": 339627,
+   "size_mm": 3.6,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 11.307,
+   "solve_s": 68.052,
+   "stress_s": 0.176
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "SOLID/face 15",
+      "SOLID/face 13",
+      "SOLID/face 14",
+      "SOLID/face 12"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "SOLID/face 55"
+     ],
+     "type": "force",
+     "vector_N": [
+      1.758,
+      -5.7,
+      -43.2856
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 53"
+     ],
+     "type": "force",
+     "vector_N": [
+      17.5125,
+      -5.7,
+      -79.4245
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 54"
+     ],
+     "type": "force",
+     "vector_N": [
+      1.758,
+      10.0545,
+      93.4255
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 52"
+     ],
+     "type": "force",
+     "vector_N": [
+      17.5125,
+      10.0545,
+      57.2866
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 59"
+     ],
+     "type": "force",
+     "vector_N": [
+      -2.4641,
+      91.3957,
+      -3.1251
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 57"
+     ],
+     "type": "force",
+     "vector_N": [
+      -2.4641,
+      -94.572,
+      9.4841
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 58"
+     ],
+     "type": "force",
+     "vector_N": [
+      10.1451,
+      81.234,
+      -3.1251
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 56"
+     ],
+     "type": "force",
+     "vector_N": [
+      10.1451,
+      -104.7337,
+      9.4841
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 63"
+     ],
+     "type": "force",
+     "vector_N": [
+      181.1489,
+      -21.9857,
+      -9.2412
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 61"
+     ],
+     "type": "force",
+     "vector_N": [
+      -34.3024,
+      -21.9857,
+      -2.9118
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 62"
+     ],
+     "type": "force",
+     "vector_N": [
+      170.2039,
+      -15.6563,
+      -9.2412
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 60"
+     ],
+     "type": "force",
+     "vector_N": [
+      -45.2474,
+      -15.6563,
+      -2.9118
+     ]
+    }
+   ],
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 240,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "mesh": {
+    "size_mm": 3.6
+   },
+   "margin": 1
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 240.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "SOLID/face 15",
+     "SOLID/face 13",
+     "SOLID/face 14",
+     "SOLID/face 12"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -325.706,
+     93.251,
+     -16.414
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "SOLID/face 15": {
+    "ref": "SOLID/face 15",
+    "ordinal": 15,
+    "area": 113.09733552923258,
+    "center": [
+     2027.0,
+     864.8,
+     240.85714285714
+    ]
+   },
+   "SOLID/face 13": {
+    "ref": "SOLID/face 13",
+    "ordinal": 13,
+    "area": 113.09733552923258,
+    "center": [
+     2027.0,
+     908.8,
+     240.85714285714
+    ]
+   },
+   "SOLID/face 14": {
+    "ref": "SOLID/face 14",
+    "ordinal": 14,
+    "area": 113.09733552923258,
+    "center": [
+     2027.0,
+     864.8,
+     284.85714285714
+    ]
+   },
+   "SOLID/face 12": {
+    "ref": "SOLID/face 12",
+    "ordinal": 12,
+    "area": 113.09733552923258,
+    "center": [
+     2027.0,
+     908.8,
+     284.85714285714
+    ]
+   },
+   "SOLID/face 55": {
+    "ref": "SOLID/face 55",
+    "ordinal": 55,
+    "area": 113.09733552923258,
+    "center": [
+     2128.0,
+     907.0,
+     147.00000000000003
+    ]
+   },
+   "SOLID/face 53": {
+    "ref": "SOLID/face 53",
+    "ordinal": 53,
+    "area": 113.09733552923258,
+    "center": [
+     2128.0,
+     863.0,
+     147.00000000000003
+    ]
+   },
+   "SOLID/face 54": {
+    "ref": "SOLID/face 54",
+    "ordinal": 54,
+    "area": 113.09733552923258,
+    "center": [
+     2172.0,
+     907.0,
+     147.00000000000003
+    ]
+   },
+   "SOLID/face 52": {
+    "ref": "SOLID/face 52",
+    "ordinal": 52,
+    "area": 113.09733552923258,
+    "center": [
+     2172.0,
+     863.0,
+     147.00000000000003
+    ]
+   },
+   "SOLID/face 59": {
+    "ref": "SOLID/face 59",
+    "ordinal": 59,
+    "area": 113.09733552923258,
+    "center": [
+     2172.0,
+     747.0,
+     305.60869565217
+    ]
+   },
+   "SOLID/face 57": {
+    "ref": "SOLID/face 57",
+    "ordinal": 57,
+    "area": 113.09733552923258,
+    "center": [
+     2128.0,
+     747.0,
+     305.60869565217
+    ]
+   },
+   "SOLID/face 58": {
+    "ref": "SOLID/face 58",
+    "ordinal": 58,
+    "area": 113.09733552923258,
+    "center": [
+     2172.0,
+     747.0,
+     349.60869565217
+    ]
+   },
+   "SOLID/face 56": {
+    "ref": "SOLID/face 56",
+    "ordinal": 56,
+    "area": 113.09733552923258,
+    "center": [
+     2128.0,
+     747.0,
+     349.60869565217
+    ]
+   },
+   "SOLID/face 63": {
+    "ref": "SOLID/face 63",
+    "ordinal": 63,
+    "area": 113.09733552923258,
+    "center": [
+     2293.0,
+     829.16981132075,
+     266.81132075471
+    ]
+   },
+   "SOLID/face 61": {
+    "ref": "SOLID/face 61",
+    "ordinal": 61,
+    "area": 113.09733552923258,
+    "center": [
+     2293.0,
+     873.1698113207499,
+     266.81132075471
+    ]
+   },
+   "SOLID/face 62": {
+    "ref": "SOLID/face 62",
+    "ordinal": 62,
+    "area": 113.09733552923258,
+    "center": [
+     2293.0,
+     829.16981132075,
+     222.81132075471
+    ]
+   },
+   "SOLID/face 60": {
+    "ref": "SOLID/face 60",
+    "ordinal": 60,
+    "area": 113.09733552923258,
+    "center": [
+     2293.0,
+     873.1698113207499,
+     222.81132075471
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "SOLID",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/dugum/M4_cati_dugumu_700N_31_x-_s/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/dugum/M4_cati_dugumu_700N_31_x-_s/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/dugum/M4_cati_dugumu_700N_31_x-_s/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

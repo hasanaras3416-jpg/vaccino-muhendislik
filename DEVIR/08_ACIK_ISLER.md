@@ -1,6 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
+**(27 Ara akşam 3) V13 Rev C üretim kararı: `DEVIR/25`.** Alt şase kesilebilir (kremayer bloğu hariç); üst şase borusu kaynaktan sonra kesilir; **CNC parçaları işletilmez** (poryalar CNC'ye uygun değil). Sıradaki iş alt takım: poryalar, FL-F kama kanalı, donanımın +10/+15 mm uyarlanması, taban/bölme sacı, fren hattı, kabuk kapı çizgisi (46d).
 **(27 Ara, son) V13 Rev C tek geçerli sürüm: `DEVIR/24`, paket `export/v13_RevC/`.** Kabin 1010 mm, V12 kabuğu aynen. A 1230 paketi iptal. Açık: cıvata boyları, motor askı kelepçesi, kemer/koltuk/taban/pedal/çeki kancası, kaynak fikstürü.
 ~~(27 Ara) V13 kabuk eskizi (`DEVIR/22`): 1230 mm şase içi…~~ (İPTAL: `DEVIR/24`)
 ~~(27 Ara akşam) V13 kesim paketi hazır (`export/v13_alt_sas…~~ (İPTAL: `DEVIR/24`)

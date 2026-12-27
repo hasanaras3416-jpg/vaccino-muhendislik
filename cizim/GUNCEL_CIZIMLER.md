@@ -2,6 +2,14 @@
 
 Her satırda dosya, ne olduğu ve **v10/v11 için geçerli olup olmadığı** var. Tek gerçek kaynak bu depodur. Bir çizim ile STEP çelişirse STEP geçerlidir.
 
+## V13 Rev C şase (27 Ara 2026, en güncel)
+| Dosya | Açıklama | Durum |
+|---|---|---|
+| `export/v13_RevC/1_ALT_SASE/C_Olculu_Kesim_Paftasi.pdf`, `C_Markalama_Tablosu.pdf` | Alt şase kesim paftası, markalama | **Güncel, kesilebilir** |
+| `export/v13_RevC/2_UST_SASE/` | Üst şase listeleri ve 1:1 şablon | Güncel; alt şase kaynağından sonra |
+| `cizim/tahrik_parcalari.pdf` | **Rev D:** P7 kör delik. Rev C geçersiz | Güncel, işletme onayı yok |
+| `cizim/gobek_cnc_parcalari.pdf` | Göbek/porya | Poryalar ve FL-F revizyon bekliyor (`DEVIR/25`) |
+
 ## V12 (16 Ara 2026, en güncel)
 | Dosya | Açıklama | Durum |
 |---|---|---|

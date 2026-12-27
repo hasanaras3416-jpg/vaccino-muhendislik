@@ -5,7 +5,7 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "373083 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "message": "390315 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
    "location": null,
    "hint": null,
    "items": [],
@@ -20,7 +20,7 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "the part's 373,083 degrees of freedom at 3 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "message": "the part's 390,315 degrees of freedom at 3 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
    "location": null,
    "hint": null,
    "items": [],
@@ -48,17 +48,17 @@
    "refs": []
   }
  ],
- "summary": "solved SOLID of N3_on_ust.step: peak 111.8506 MPa, safety factor 2.145",
+ "summary": "solved SOLID of N3_on_ust.step: peak 116.1861 MPa, safety factor 2.065",
  "measurements": {
-  "max_von_mises_MPa": 111.8506,
-  "max_von_mises_gauss_MPa": 103.4159,
+  "max_von_mises_MPa": 116.1861,
+  "max_von_mises_gauss_MPa": 108.5027,
   "max_von_mises_at_mm": [
    445.0,
    215.0,
    235.0
   ],
   "yield_MPa": 240.0,
-  "max_displacement_mm": 0.161041,
+  "max_displacement_mm": 0.174066,
   "max_displacement_at_mm": [
    453.425,
    172.214,
@@ -70,20 +70,20 @@
    -2393.1
   ],
   "reaction_force_N": [
-   649.0,
+   648.9999,
    -4235.2,
    2393.1
   ],
-  "deformation_scale": 98.0,
-  "safety_factor": 2.145,
+  "deformation_scale": 91.0,
+  "safety_factor": 2.065,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 111.8506,
+    "value": 116.1861,
     "limit": 240.0,
     "unit": "MPa",
-    "ratio": 0.4662,
+    "ratio": 0.484262,
     "close_at": 1.0,
     "margin": 1.0,
     "status": "passes",
@@ -98,19 +98,19 @@
    }
   ],
   "mesh": {
-   "elements": 63679,
+   "elements": 67475,
    "straightened": 0,
-   "nodes": 124361,
-   "dofs": 373083,
+   "nodes": 130105,
+   "dofs": 390315,
    "size_mm": 3.0,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 7.175,
-   "solve_s": 29.89,
-   "stress_s": 0.095
+   "mesh_s": 10.051,
+   "solve_s": 36.264,
+   "stress_s": 0.134
   },
   "study": {
    "fixtures": [
@@ -120,7 +120,7 @@
       "SOLID/face 3",
       "SOLID/face 21",
       "SOLID/face 25",
-      "SOLID/face 32"
+      "SOLID/face 33"
      ],
      "type": "fixed"
     }
@@ -128,8 +128,8 @@
    "loads": [
     {
      "faces": [
-      "SOLID/face 99",
-      "SOLID/face 101"
+      "SOLID/face 108",
+      "SOLID/face 110"
      ],
      "type": "force",
      "vector_N": [
@@ -140,8 +140,8 @@
     },
     {
      "faces": [
-      "SOLID/face 81",
-      "SOLID/face 88"
+      "SOLID/face 92",
+      "SOLID/face 97"
      ],
      "type": "force",
      "vector_N": [
@@ -178,11 +178,11 @@
      "SOLID/face 3",
      "SOLID/face 21",
      "SOLID/face 25",
-     "SOLID/face 32"
+     "SOLID/face 33"
     ],
     "type": "fixed",
     "reaction_N": [
-     649.0,
+     648.9999,
      -4235.2,
      2393.1
     ]
@@ -225,16 +225,16 @@
    "SOLID/face 25": {
     "ref": "SOLID/face 25",
     "ordinal": 25,
-    "area": 538.0,
+    "area": 401.53540037307994,
     "center": [
      579.0,
-     227.82156133828997,
-     249.34758364312273
+     217.53664705895076,
+     249.1258554048438
     ]
    },
-   "SOLID/face 32": {
-    "ref": "SOLID/face 32",
-    "ordinal": 32,
+   "SOLID/face 33": {
+    "ref": "SOLID/face 33",
+    "ordinal": 33,
     "area": 224.00000000000023,
     "center": [
      483.00000000000006,
@@ -242,9 +242,9 @@
      120.00000000000001
     ]
    },
-   "SOLID/face 99": {
-    "ref": "SOLID/face 99",
-    "ordinal": 99,
+   "SOLID/face 108": {
+    "ref": "SOLID/face 108",
+    "ordinal": 108,
     "area": 320.4424506663281,
     "center": [
      509.0436128438949,
@@ -252,9 +252,9 @@
      247.51058871727182
     ]
    },
-   "SOLID/face 101": {
-    "ref": "SOLID/face 101",
-    "ordinal": 101,
+   "SOLID/face 110": {
+    "ref": "SOLID/face 110",
+    "ordinal": 110,
     "area": 320.4424506663282,
     "center": [
      457.3563871560951,
@@ -262,9 +262,9 @@
      250.68941128271823
     ]
    },
-   "SOLID/face 81": {
-    "ref": "SOLID/face 81",
-    "ordinal": 81,
+   "SOLID/face 92": {
+    "ref": "SOLID/face 92",
+    "ordinal": 92,
     "area": 192.26547039970802,
     "center": [
      550.0,
@@ -272,9 +272,9 @@
      282.00000000000034
     ]
    },
-   "SOLID/face 88": {
-    "ref": "SOLID/face 88",
-    "ordinal": 88,
+   "SOLID/face 97": {
+    "ref": "SOLID/face 97",
+    "ordinal": 97,
     "area": 192.26547039970802,
     "center": [
      500.0,
