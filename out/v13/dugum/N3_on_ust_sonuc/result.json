@@ -48,42 +48,42 @@
    "refs": []
   }
  ],
- "summary": "solved SOLID of N3_on_ust.step: peak 116.1861 MPa, safety factor 2.065",
+ "summary": "solved SOLID of N3_on_ust.step: peak 136.7668 MPa, safety factor 1.754",
  "measurements": {
-  "max_von_mises_MPa": 116.1861,
-  "max_von_mises_gauss_MPa": 108.5027,
+  "max_von_mises_MPa": 136.7668,
+  "max_von_mises_gauss_MPa": 127.7099,
   "max_von_mises_at_mm": [
    445.0,
    215.0,
    235.0
   ],
   "yield_MPa": 240.0,
-  "max_displacement_mm": 0.174066,
+  "max_displacement_mm": 0.204875,
   "max_displacement_at_mm": [
    453.425,
    172.214,
    247.707
   ],
   "applied_force_N": [
-   -649.0,
-   4235.2,
-   -2393.1
+   -752.0,
+   4974.5,
+   -2771.1
   ],
   "reaction_force_N": [
-   648.9999,
-   -4235.2,
-   2393.1
+   752.0,
+   -4974.5001,
+   2771.1
   ],
-  "deformation_scale": 91.0,
-  "safety_factor": 2.065,
+  "deformation_scale": 77.0,
+  "safety_factor": 1.754,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 116.1861,
+    "value": 136.7668,
     "limit": 240.0,
     "unit": "MPa",
-    "ratio": 0.484262,
+    "ratio": 0.570125,
     "close_at": 1.0,
     "margin": 1.0,
     "status": "passes",
@@ -108,9 +108,9 @@
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 10.051,
-   "solve_s": 36.264,
-   "stress_s": 0.134
+   "mesh_s": 13.764,
+   "solve_s": 47.952,
+   "stress_s": 0.152
   },
   "study": {
    "fixtures": [
@@ -133,9 +133,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -554.3,
-      4174.1,
-      -2808.2
+      -652.0,
+      4910.0,
+      -3303.3
      ]
     },
     {
@@ -145,9 +145,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -94.7,
-      61.1,
-      415.1
+      -100.0,
+      64.5,
+      532.2
      ]
     }
    ],
@@ -182,9 +182,9 @@
     ],
     "type": "fixed",
     "reaction_N": [
-     648.9999,
-     -4235.2,
-     2393.1
+     752.0,
+     -4974.5001,
+     2771.1
     ]
    }
   ],

@@ -3,7 +3,7 @@ pivotu ayrı ayrı moment dengesinden (26 Ara'daki 'iki pivota eşit' varsayım�
 Çıktı out/v13/pivot_yukleri.json (şaseye etkiyen kuvvetler, sol köşe)."""
 import sys, json, numpy as np
 sys.path.insert(0, "src"); import suspansiyon as S
-D = json.load(open("out/susp_kinematik.json")); K = json.load(open("out/kutle_v11.json"))
+D = json.load(open("out/susp_kinematik_v5.json")); K = json.load(open("out/kutle_v11.json"))
 sn = next(x for x in K["senaryolar"] if "monolitik" in x["senaryo"]); g = 9.81
 top = next(v for k, v in sn.items() if k.startswith("toplam")) if any(k.startswith("toplam") for k in sn) else None
 arka = sn["arka_aks_kg"]; on = sn.get("on_aks_kg", (top or 250.1) - arka); m = on + arka

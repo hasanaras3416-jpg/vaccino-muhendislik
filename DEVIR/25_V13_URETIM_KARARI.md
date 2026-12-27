@@ -1,8 +1,27 @@
-# 25 — V13 Rev C üretim kararı ve son denetim (27 Ara 2026, akşam)
+# 25 — V13 üretim kararı ve son denetim (27 Ara 2026)
+## GECE EKİ: Rev D (geçerli olan budur; aşağıdaki Rev C sayılarının yerine geçer)
+**Hata:** `v13_pivot_yuk.py` yükleri `susp_kinematik.json` ile (iz 1010, porya z 505) hesaplıyordu; doğrusu `susp_kinematik_v5.json` (iz 1080, z 540). Pivot kuvvetleri ~%17–20 eksikti. Ayrıca N1–N3 modelleri kesit uçlarını sabit tuttuğu için iyimserdi. `v13_alt_model.py` artık pivot düğümlerini de kirişten gelen gerçek kuvvetlerle çözüyor (M6–M10).
+
+| Düğüm [Hesap, 3 g + 0,8 g fren; kaynaktan ≥3 mm] | Rev C biçimi | Rev D |
+|---|---|---|
+| M8 ön üst (amortisör eninesi) | **277** | 87 |
+| M6 arka üst (amortisör eninesi) | **192** | 100 |
+| M9 ön alt LR + dikme x550 | **155** | 81 |
+| M7 arka alt LF + dikme x2410 | **141** | 92 |
+| M10 kabin X ortası | 65 | 65 |
+| M1 ana halka ayağı (3 g) | 104 | 104 |
+
+M2–M5 yeni yükle yeniden çözülmedi (eskisi 7–68 MPa, sınırdan uzak). Ağ 4–5 mm (M7/M9'da kulak ucu sade çokgen). Çubuk modelde arka yan kiriş 125 MPa görünür; model yan plakaları saymaz, katı modelde aynı yer ≤100.
+**Kök neden:** enine, rayın 2 mm duvarına basıyordu. Çözüm: 6 mm sürekli iç plaka + dikme takviyeleri (+0,6 kg). Rev D: 65 profil, 149 plaka; iç içe 0, hareket taraması 42 poz 0 çakışma, donanımla yeni çakışma yok.
+**Porya:** Rev H önerisi `rapor/porya_revH_eskiz.png` (`araclar/porya_eskiz.py`), kaptan onayı bekliyor.
+**Aynı hatayı taşıyabilecek yerler:** `porya_yukler.py`, `susp_yukler.py`, `aks_mili*.py` hâlâ eski json'u okuyor; alt takım turunda denetlenecek.
+
+---
+# Rev C kaydı (akşam)
 **Kaptan:** "son halinde miyiz, üretime hazır mıyız … testler tamamsa bütün zip dosyalarını at … cnc parçaları cnc için olmalı, kaynak kolaylığı, gerekirse oluklu yapı … 3D yazıcı."
 
 ## Karar
-- **Alt şase kesilebilir** (kremayer bloğu C-T01 hariç; kemer parçaları kaynatılmaz).
+- **Alt şase kesilebilir** (kremayer bloğu C-T01 (Rev D: D-T01) hariç; kemer parçaları kaynatılmaz).
 - **Üst şase borusu alınır**, kesim alt şase kaynaklanıp ölçülünce.
 - **CNC parçaları işletilmez**: ön/arka porya CNC'ye uygun değil, FL-F revizyon ister. Alt takım turunun ilk işi.
 - "Her şey tamam" **denmedi**; şase kesimi için tamam, araç için değil.

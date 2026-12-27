@@ -5,8 +5,8 @@
   {
    "severity": "error",
    "code": "yields",
-   "message": "The M1_halka_ayagi yields: peak stress 1009 MPa is above the 240 MPa yield strength of 6061-T6",
-   "location": "SOLID/face 17",
+   "message": "The M1_halka_ayagi yields: peak stress 1033 MPa is above the 240 MPa yield strength of 6061-T6",
+   "location": "SOLID/face 22",
    "hint": "safety factor 0.2",
    "items": [],
    "rule": null,
@@ -20,7 +20,7 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "404574 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "message": "342576 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
    "location": null,
    "hint": null,
    "items": [],
@@ -35,7 +35,7 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "the part's 404,574 degrees of freedom at 3.6 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "message": "the part's 342,576 degrees of freedom at 4 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
    "location": null,
    "hint": null,
    "items": [],
@@ -63,69 +63,69 @@
    "refs": []
   }
  ],
- "summary": "solved SOLID of M1_halka_ayagi.step: peak 1008.8788 MPa, safety factor 0.237",
+ "summary": "solved SOLID of M1_halka_ayagi.step: peak 1033.2144 MPa, safety factor 0.232",
  "measurements": {
-  "max_von_mises_MPa": 1008.8788,
-  "max_von_mises_gauss_MPa": 1108.8023,
+  "max_von_mises_MPa": 1033.2144,
+  "max_von_mises_gauss_MPa": 1146.2323,
   "max_von_mises_at_mm": [
-   2105.1,
+   2105.062,
    25.0,
-   467.0
+   466.963
   ],
   "yield_MPa": 240.0,
-  "max_displacement_mm": 1.344727,
+  "max_displacement_mm": 1.336635,
   "max_displacement_at_mm": [
-   2177.706,
+   2177.909,
    183.0,
-   517.414
+   516.602
   ],
   "applied_force_N": [
-   627.106,
-   447.254,
-   -2.517
+   653.504,
+   447.183,
+   -1.135
   ],
   "reaction_force_N": [
-   -627.106,
-   -447.254,
-   2.517
+   -653.504,
+   -447.183,
+   1.135
   ],
   "deformation_scale": 12.0,
-  "safety_factor": 0.237,
+  "safety_factor": 0.232,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 1008.8788,
+    "value": 1033.2144,
     "limit": 240.0,
     "unit": "MPa",
-    "ratio": 4.219409,
+    "ratio": 4.310345,
     "close_at": 1.0,
     "margin": 1.0,
     "status": "fails",
     "where": {
-     "ref": "SOLID/face 17",
+     "ref": "SOLID/face 22",
      "at": [
-      2105.1,
+      2105.062,
       25.0,
-      467.0
+      466.963
      ]
     }
    }
   ],
   "mesh": {
-   "elements": 78180,
+   "elements": 67127,
    "straightened": 0,
-   "nodes": 134858,
-   "dofs": 404574,
-   "size_mm": 3.6,
+   "nodes": 114192,
+   "dofs": 342576,
+   "size_mm": 4.0,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 9.536,
-   "solve_s": 77.985,
-   "stress_s": 0.173
+   "mesh_s": 9.939,
+   "solve_s": 61.664,
+   "stress_s": 0.168
   },
   "study": {
    "fixtures": [
@@ -146,9 +146,9 @@
      ],
      "type": "force",
      "vector_N": [
-      333.3252,
-      524.9687,
-      63.7692
+      330.7642,
+      528.2707,
+      24.849
      ]
     },
     {
@@ -157,9 +157,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -333.6487,
-      524.9687,
-      -294.1071
+      -335.2417,
+      528.2707,
+      -279.1465
      ]
     },
     {
@@ -168,9 +168,9 @@
      ],
      "type": "force",
      "vector_N": [
-      333.3252,
-      -142.0052,
-      119.0721
+      330.7642,
+      -137.7352,
+      87.7215
      ]
     },
     {
@@ -179,9 +179,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -333.6487,
-      -142.0052,
-      -238.8042
+      -335.2417,
+      -137.7352,
+      -216.274
      ]
     },
     {
@@ -190,9 +190,9 @@
      ],
      "type": "force",
      "vector_N": [
-      623.9986,
-      -437.1467,
-      396.4705
+      646.4876,
+      -434.8195,
+      403.3825
      ]
     },
     {
@@ -201,9 +201,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -191.28,
-      -437.1467,
-      -232.511
+      -162.2833,
+      -434.8195,
+      -221.5255
      ]
     },
     {
@@ -212,9 +212,9 @@
      ],
      "type": "force",
      "vector_N": [
-      359.081,
-      191.8347,
-      396.4705
+      348.8248,
+      190.0885,
+      403.3825
      ]
     },
     {
@@ -223,9 +223,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -456.1976,
-      191.8347,
-      -232.511
+      -459.9461,
+      190.0885,
+      -221.5255
      ]
     },
     {
@@ -234,9 +234,9 @@
      ],
      "type": "force",
      "vector_N": [
-      87.9951,
-      -472.3557,
-      -10.0488
+      87.5345,
+      -476.2743,
+      -10.6903
      ]
     },
     {
@@ -245,9 +245,9 @@
      ],
      "type": "force",
      "vector_N": [
-      87.9951,
-      519.127,
-      19.8658
+      87.5345,
+      514.0924,
+      19.6908
      ]
     },
     {
@@ -256,9 +256,9 @@
      ],
      "type": "force",
      "vector_N": [
-      58.0804,
-      -433.1515,
-      -10.0488
+      57.1535,
+      -436.3054,
+      -10.6903
      ]
     },
     {
@@ -267,9 +267,9 @@
      ],
      "type": "force",
      "vector_N": [
-      58.0804,
-      558.3312,
-      19.8658
+      57.1535,
+      554.0613,
+      19.6908
      ]
     }
    ],
@@ -281,7 +281,7 @@
     "density_t_per_mm3": 2.7e-09
    },
    "mesh": {
-    "size_mm": 3.6
+    "size_mm": 4.0
    },
    "margin": 1
   },
@@ -303,9 +303,9 @@
     ],
     "type": "fixed",
     "reaction_N": [
-     -627.106,
-     -447.254,
-     2.517
+     -653.504,
+     -447.183,
+     1.135
     ]
    }
   ],

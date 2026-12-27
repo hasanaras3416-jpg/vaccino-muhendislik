@@ -1,8 +1,9 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**(27 Ara akşam 3) V13 Rev C üretim kararı: `DEVIR/25`.** Alt şase kesilebilir (kremayer bloğu hariç); üst şase borusu kaynaktan sonra kesilir; **CNC parçaları işletilmez** (poryalar CNC'ye uygun değil). Sıradaki iş alt takım: poryalar, FL-F kama kanalı, donanımın +10/+15 mm uyarlanması, taban/bölme sacı, fren hattı, kabuk kapı çizgisi (46d).
-**(27 Ara, son) V13 Rev C tek geçerli sürüm: `DEVIR/24`, paket `export/v13_RevC/`.** Kabin 1010 mm, V12 kabuğu aynen. A 1230 paketi iptal. Açık: cıvata boyları, motor askı kelepçesi, kemer/koltuk/taban/pedal/çeki kancası, kaynak fikstürü.
+**(27 Ara gece) V13 Rev D geçerli, Rev C KESİLMEZ (`DEVIR/25` gece eki).** Paket `export/v13_RevD`. Porya Rev H eskizi kaptan onayında. Eski kinematik json'u okuyan porya/salıncak/aks hesapları yeniden denetlenecek.
+**(27 Ara akşam 3, Rev D ile değişti)** Alt şase kesilebilir (kremayer bloğu hariç); üst şase borusu kaynaktan sonra kesilir; **CNC parçaları işletilmez** (poryalar CNC'ye uygun değil). Sıradaki iş alt takım: poryalar, FL-F kama kanalı, donanımın +10/+15 mm uyarlanması, taban/bölme sacı, fren hattı, kabuk kapı çizgisi (46d).
+**(27 Ara, son) V13 Rev C tek geçerli sürüm: `DEVIR/24`, paket `export/v13_RevD/`.** Kabin 1010 mm, V12 kabuğu aynen. A 1230 paketi iptal. Açık: cıvata boyları, motor askı kelepçesi, kemer/koltuk/taban/pedal/çeki kancası, kaynak fikstürü.
 ~~(27 Ara) V13 kabuk eskizi (`DEVIR/22`): 1230 mm şase içi…~~ (İPTAL: `DEVIR/24`)
 ~~(27 Ara akşam) V13 kesim paketi hazır (`export/v13_alt_sas…~~ (İPTAL: `DEVIR/24`)
 **(27 Ara) V13 alt şase V5 modeli + tekerli montaj hazır (`DEVIR/21` §7; süspansiyonla çakışma 0, kulak SF ≥1,75). Açık: hareket taraması, motor/MC2/valf/akü braketleri yeni şaseye, ön üst kiriş kırılma noktası, kesim listesi.** **(26 Ara) V13 30×50 alt iskelet (`DEVIR/21`):** kaptan iskeleti STEP'e çevrildi; karar bekleyenler: enine boruların kulak eksenine taşınması (öneri), 30×30 çizilen enine borular, kuleler Aşama 1'de mi, porya malzemesi (7020 / çelik; 7075 kaynaklanmaz). (26 Ara gece) Kulak FEA → öneri V5 (U kelepçe 6 mm + pivot hizasında 30×50 enine, kaynak bölgeleri ≤41 MPa); kuleli f3d okundu, amortisör üst braketi eksik. Sonra: Yep Metal kesim listesi + parça STEP'leri, FEA, göbek/flanş/kama/somun denetimi.

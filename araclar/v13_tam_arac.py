@@ -1,4 +1,4 @@
-"""V12 tam araç GLB'sinden eski şaseyi çıkar, V13 Rev C şasesini koy → V13 GLB + şase ↔ bütün donanım çakışma listesi.
+"""V12 tam araç GLB'sinden eski şaseyi çıkar, V13 Rev D şasesini koy → V13 GLB + şase ↔ bütün donanım çakışma listesi.
 python3 araclar/v13_tam_arac.py v12.glb alt.npz ust.npz cikti.glb out/v13/donanim_cakisma.json"""
 import sys, json, numpy as np, trimesh
 ESKI = ("sase", "salincak_kulagi", "amortisor_ust_braketi", "P2_kulak", "kremayer_braketi", "toe_kulagi")     # V13'te karşılığı alt/üst şase dosyasında olanlar

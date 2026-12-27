@@ -5,9 +5,9 @@
   {
    "severity": "error",
    "code": "yields",
-   "message": "The N2_arka_ust yields: peak stress 273 MPa is above the 240 MPa yield strength of 6061-T6",
+   "message": "The N2_arka_ust yields: peak stress 321 MPa is above the 240 MPa yield strength of 6061-T6",
    "location": "SOLID/face 31",
-   "hint": "safety factor 0.8",
+   "hint": "safety factor 0.7",
    "items": [],
    "rule": null,
    "value": null,
@@ -63,42 +63,42 @@
    "refs": []
   }
  ],
- "summary": "solved SOLID of N2_arka_ust.step: peak 273.1113 MPa, safety factor 0.878",
+ "summary": "solved SOLID of N2_arka_ust.step: peak 321.1709 MPa, safety factor 0.747",
  "measurements": {
-  "max_von_mises_MPa": 273.1113,
-  "max_von_mises_gauss_MPa": 330.7968,
+  "max_von_mises_MPa": 321.1709,
+  "max_von_mises_gauss_MPa": 388.8593,
   "max_von_mises_at_mm": [
    2295.37,
    205.0,
    235.151
   ],
   "yield_MPa": 240.0,
-  "max_displacement_mm": 0.321777,
+  "max_displacement_mm": 0.378162,
   "max_displacement_at_mm": [
    2315.05,
    132.282,
    257.899
   ],
   "applied_force_N": [
-   -1841.0,
-   3224.7,
-   -4322.5
+   -2110.0,
+   3808.5,
+   -5079.2
   ],
   "reaction_force_N": [
-   1841.0,
-   -3224.7001,
-   4322.4999
+   2110.0,
+   -3808.5,
+   5079.2
   ],
-  "deformation_scale": 78.0,
-  "safety_factor": 0.878,
+  "deformation_scale": 66.0,
+  "safety_factor": 0.747,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 273.1113,
+    "value": 321.1709,
     "limit": 240.0,
     "unit": "MPa",
-    "ratio": 1.138952,
+    "ratio": 1.338688,
     "close_at": 1.0,
     "margin": 1.0,
     "status": "fails",
@@ -123,9 +123,9 @@
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 20.032,
-   "solve_s": 88.292,
-   "stress_s": 0.328
+   "mesh_s": 22.42,
+   "solve_s": 97.114,
+   "stress_s": 0.319
   },
   "study": {
    "fixtures": [
@@ -148,9 +148,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -1585.6,
-      3292.8,
-      -3860.0
+      -1865.3,
+      3873.7,
+      -4540.9
      ]
     },
     {
@@ -160,9 +160,9 @@
      ],
      "type": "force",
      "vector_N": [
-      -255.4,
-      -68.1,
-      -462.5
+      -244.7,
+      -65.2,
+      -538.3
      ]
     }
    ],
@@ -197,9 +197,9 @@
     ],
     "type": "fixed",
     "reaction_N": [
-     1841.0,
-     -3224.7001,
-     4322.4999
+     2110.0,
+     -3808.5,
+     5079.2
     ]
    }
   ],

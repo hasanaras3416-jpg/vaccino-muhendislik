@@ -1,4 +1,5 @@
 # 24 — V13 Rev C: 1010 mm kabin, V12 kabuğu ve V12 kafesi (27 Ara 2026)
+> **27 Ara gece:** Paket Rev D oldu (`export/v13_RevD`); ölçü ve dayanım için önce `DEVIR/25`.
 **Kaptan (27 Ara):** "eski çizim çok daha iyiydi … çaprazları eski haline döndür ve gerekirse B planına da geçebiliriz, kabuk giydirilince araba çok biçimsiz duruyor … net bir karar ver … iç içe geçme olmasın … kurt ağzı … hata payımız yok."
 
 ## Karar: B planı (kabin dışı 1010 mm). A (1230 mm) ve geniş kabuk eskizi iptal.

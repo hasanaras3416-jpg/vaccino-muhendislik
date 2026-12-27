@@ -3,7 +3,7 @@ import build123d as bd, sys, os, shutil, math; sys.path.insert(0, "src")
 import numpy as np, ust_sase_v13 as U, alt_sase_v13 as A
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.backends.backend_pdf import PdfPages
 from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector; from OCP.gp import gp_Lin, gp_Pnt, gp_Dir
-D = "export/v13_RevC/2_UST_SASE"; shutil.rmtree(D, ignore_errors=True); [os.makedirs(f"{D}/{x}") for x in ("1_borular_STEP", "2_flans_STEP_DXF", "3_montaj")]
+D = "export/v13_RevD/2_UST_SASE"; shutil.rmtree(D, ignore_errors=True); [os.makedirs(f"{D}/{x}") for x in ("1_borular_STEP", "2_flans_STEP_DXF", "3_montaj")]
 tr = lambda v, n=1: f"{v:.{n}f}".replace(".", ","); R = 15.0; NT = 360; TH = np.arange(NT) * 2 * np.pi / NT; CEV = 2 * np.pi * R
 C = {k: (p, q) for k, p, q in U.cubuklar()}; K = U.kati(); C["s", "s"] = None
 def eksen(ad, s, k):
@@ -44,7 +44,7 @@ for r in sorted(SAT, key=lambda r: -r["L"]):
     c[0] -= r["L"] + 5; c[1].append(f"{r['poz']} ({tr(r['L'])})")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8}); W = lambda ax, *a, **k: ax.text(*a, **k)
 with PdfPages(f"{D}/U_Kesim_Listesi_ve_Yerlesim.pdf") as pdf:
-    f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, "VACCINO V13 Rev C üst şase – yerleşim (Ø30×2, 6061-T6)", size=13, weight="bold"); f.text(.04, .93, "Kalın: üst şase boruları. Gri: alt şase. Sol ve sağ aynadır; yandan görünüşte sol pozlar yazılıdır.", size=9)
+    f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, "VACCINO V13 Rev D üst şase – yerleşim (Ø30×2, 6061-T6)", size=13, weight="bold"); f.text(.04, .93, "Kalın: üst şase boruları. Gri: alt şase. Sol ve sağ aynadır; yandan görünüşte sol pozlar yazılıdır.", size=9)
     def ciz(ax, i, j, sec, bas):
         for p in A.profiller():
             for e in p.kati().edges(): a, b = tuple(e.start_point()), tuple(e.end_point()); ax.plot([a[i], b[i]], [a[j], b[j]], c="#cfd4da", lw=.4)
@@ -85,7 +85,7 @@ for r in SAT: ws.append([r["poz"], r["ad"], "Ø30x2", "6061-T6", 1, round(r["L"]
 ws.append(["U-F1", "46h flanşı Ø64, 2×Ø8,5", "levha 6 mm", "6061-T6", 4, "", "", "", "", "", round(fl.volume * 2.7e-6, 3), "U-F1_46h_flans_t6_4ADET"])
 for c in ws[1]: c.font = Font(bold=True)
 for col in ws.columns: ws.column_dimensions[col[0].column_letter].width = min(48, max(len(str(c.value or "")) for c in col) + 2)
-wb.save(f"{D}/U_Kesim_Listesi.xlsx"); open(f"{D}/OKU_BENI.md", "w").write(f"""# VACCINO V13 Rev C üst şase kesim paketi (Ø30x2, 6061-T6)
+wb.save(f"{D}/U_Kesim_Listesi.xlsx"); open(f"{D}/OKU_BENI.md", "w").write(f"""# VACCINO V13 Rev D üst şase kesim paketi (Ø30x2, 6061-T6)
 - `1_borular_STEP/`: {len(SAT)} boru, her biri ayrı STEP (U01–U{len(SAT)}). `2_flans_STEP_DXF/`: 46h sökülür boru flanşı, 4 adet, 6 mm. `3_montaj/`: üst şase ve alt + üst şase.
 - `U_Kesim_Listesi.xlsx`, `U_Kesim_Listesi_ve_Yerlesim.pdf`: ölçüler, uç açıları, borunun yeri. `U_Sablon_1e1.pdf`: boruya sarılan gerçek boyutlu kesim şablonları.
 - 6 m boy: {len(cu)} adet + 1 yedek önerilir. **Et 2 mm; farklı et alınırsa şablon yine geçerlidir (dış yüzeye göre), kütle ve dayanım değişir.**

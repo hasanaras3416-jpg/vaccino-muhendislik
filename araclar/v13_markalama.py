@@ -3,7 +3,7 @@ cad run --with openpyxl araclar/v13_markalama.py   (v13_kesim.py'den SONRA; poz 
 import build123d as bd, numpy as np, sys, os, openpyxl; sys.path.insert(0, "src")
 import alt_sase_v13 as A, ust_sase_v13 as U
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.backends.backend_pdf import PdfPages
-D = "export/v13_RevC/1_ALT_SASE"; wb = openpyxl.load_workbook(f"{D}/C_Kesim_Listesi.xlsx"); no = {}
+D = "export/v13_RevD/1_ALT_SASE"; wb = openpyxl.load_workbook(f"{D}/D_Kesim_Listesi.xlsx"); no = {}
 for sh, k in (("Profiller", "Yerler"), ("Plakalar", "Yerler")):
     R = list(wb[sh].iter_rows(values_only=True)); j = R[0].index(k)
     for r in R[1:]:
@@ -27,16 +27,16 @@ for p in A.profiller():
             b, s = (en[1] - p.x0, en[2] - p.x0) if not ters else (p.x1 - en[2], p.x1 - en[1])
             yz = yon(en[3]); mz = (p.O + p.u * p.x0)[2] + (p.O + p.u * p.x1)[2]
             if yz in ("+z", "−z") and abs(mz) > 100: yz = "dış yan" if (yz == "+z") == (mz > 0) else "iç yan"
-            SAT.append((no[p.ad], p.ad, ref, no.get(a, "U" if a.startswith("ÜST") else "C-T01"), a, yz, round(float(b), 1), round(float(s), 1), round(p.boy, 1)))
+            SAT.append((no[p.ad], p.ad, ref, no.get(a, "U" if a.startswith("ÜST") else "D-T01"), a, yz, round(float(b), 1), round(float(s), 1), round(p.boy, 1)))
 SAT.sort(key=lambda r: (r[0], r[1], r[6]))
 BAS = ["Ana profil", "Yeri", "Ölçünün başladığı uç", "Kaynayan parça", "Parçanın adı", "Oturduğu yüz", "Başlangıç (mm)", "Bitiş (mm)", "Profil boyu"]
 if "Markalama" in wb.sheetnames: del wb["Markalama"]
 ws = wb.create_sheet("Markalama"); ws.append(BAS); [ws.append(r) for r in SAT]
 for c, w in zip("ABCDEFGHI", (10, 28, 20, 14, 34, 14, 14, 12, 12)): ws.column_dimensions[c].width = w
-ws.freeze_panes = "A2"; wb.save(f"{D}/C_Kesim_Listesi.xlsx")
-with PdfPages(f"{D}/C_Markalama_Tablosu.pdf") as pdf:
+ws.freeze_panes = "A2"; wb.save(f"{D}/D_Kesim_Listesi.xlsx")
+with PdfPages(f"{D}/D_Markalama_Tablosu.pdf") as pdf:
     for i in range(0, len(SAT), 42):
-        f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, "VACCINO V13 alt şase Rev C – markalama tablosu", size=13, weight="bold", family="DejaVu Sans")
+        f = plt.figure(figsize=(11.69, 8.27)); f.text(.04, .955, "VACCINO V13 alt şase Rev D – markalama tablosu", size=13, weight="bold", family="DejaVu Sans")
         f.text(.04, .93, "Ölçü, profilin yazılı ucunun EN UZUN noktasından başlar. Başlangıç–bitiş arası parçanın oturduğu yerdir. Çiz, sonra puntala. U = üst şase borusu (alt şase bitince).", size=8)
         ax = f.add_axes([.03, .03, .94, .88]); ax.axis("off"); t = ax.table([[str(v).replace(".", ",") if isinstance(v, float) else v for v in r] for r in SAT[i:i + 42]], colLabels=BAS, loc="upper center", cellLoc="center", colWidths=[.08, .19, .12, .1, .22, .09, .09, .08, .08]); t.auto_set_font_size(False); t.set_fontsize(6.8); t.scale(1, 1.02); pdf.savefig(f); plt.close(f)
 M = f"{D}/4_kaynak_mastari_S235"; os.makedirs(M, exist_ok=True)

@@ -3,7 +3,7 @@ cad run --with openpyxl araclar/v13_kesim.py"""
 import build123d as bd, sys, os, csv, json, shutil, math; sys.path.insert(0, "src")
 import numpy as np, alt_sase_v13 as A
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.backends.backend_pdf import PdfPages
-SET = "A" if A.KZ == 600 else "C"; GEN = int(2 * A.KZ + 30); D = "export/v13_RevC/1_ALT_SASE" if SET == "C" else f"export/v13_alt_sase/KESIM_{SET}_kabin{GEN}"
+SET = "A" if A.KZ == 600 else "D"; GEN = int(2 * A.KZ + 30); D = "export/v13_RevD/1_ALT_SASE" if SET == "D" else f"export/v13_alt_sase/KESIM_{SET}_kabin{GEN}"
 shutil.rmtree(D, ignore_errors=True); [os.makedirs(f"{D}/{x}") for x in ("1_profiller_STEP", "2_plakalar_STEP_DXF", "3_montaj")]
 RHO = 2.7e-6; tr = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")
 P = A.profiller(); G = {}

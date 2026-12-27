@@ -22,7 +22,7 @@
 | `04_DIS_KABUK_TASARIM.md` | Kabuk tasarımının bütün geçmişi, beğenilen/beğenilmeyen her şey, v7'nin tam tanımı |
 | `05_ROBOTAKSI_RAPORLARI.md` | 2027 TYF ve KTR raporları |
 | `06_WEB_SITESI.md` | vaccino-showcase deposu ve yapılanlar |
-| `25_V13_URETIM_KARARI.md` | **En güncel (27 Ara):** V13 Rev C ne kesilir, ne bekler; FEA, şartname, alt takım listesi |
+| `25_V13_URETIM_KARARI.md` | **En güncel (27 Ara gece):** V13 **Rev D** ne kesilir, ne bekler; FEA, şartname, alt takım listesi |
 | `07_KOD_VE_IS_AKISI.md` | Klasör ve dosya haritası, betiklerin nasıl çalıştırıldığı, araç kurulumu, öğrenilen dersler |
 | `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |
 | `09_CALISMA_TERCIHLERI.md` | Kaptanın çalışma tercihleri ve iletişim kuralları |
@@ -41,7 +41,7 @@
 | Konu | Durum | Son sürüm |
 |---|---|---|
 | Şase | Bitti; 46h için B066 sökülebilir boru (12 Ara, A1), FEM yeniden koşuldu (sökülü 3 g SF 1,32) | **v4** (`out/v4_graph.json`) |
-| **V13 şase Rev C (27 Ara)** | Alt şase 30×50 / 30×30, üst kafes Ø30×2 (V12 düğümleri, bütün çaprazlar). Kabin dışı **1010 mm**, V12 kabuğu değişmeden. Paket `export/v13_RevC/`; üst borular alt şase kaynağından sonra kesilir | `DEVIR/24`, `src/alt_sase_v13.py`, `src/ust_sase_v13.py` |
+| **V13 şase Rev C (27 Ara)** | Alt şase 30×50 / 30×30, üst kafes Ø30×2 (V12 düğümleri, bütün çaprazlar). Kabin dışı **1010 mm**, V12 kabuğu değişmeden. Paket `export/v13_RevD/`; üst borular alt şase kaynağından sonra kesilir | `DEVIR/24`, `src/alt_sase_v13.py`, `src/ust_sase_v13.py` |
 | Süspansiyon / direksiyon | Kinematik v5. **v11 ön köşe** (GE 10 E kingpin cıvatalı) tam araçta. 12 Ara akşam B1/B2/B3 uygulandı: bump steer ≈0, ön alt salıncak Ø25×3,5 (FEA boru SF 2,29), paftalar VCN-v11-210/220 **Rev B**. Kremayer Kaz; **V12 (16 Ara): TRi (290; 86,81; ±213,68)** (7" disk–rot çakışması giderildi), R 5,88 m, bump steer ≤0,23°, rot 271,8 (VCN-v11-420 Rev C), adaptör VCN-v11-410, iç rot başı QA1 GMR4T; rot başı SIKAC 10 M, coilover DNM RCP2S 190×51 (350/475), fren PS-1 1,12" ×4 + **7" disk Ø177,8×4,76** + 260-14957 ×2 (MC2 x 3,6–250) + arka oransal valf 260-8419 (14 Ara, sipariş yok; SIKAC 13° teyidi açık) | **v5** kinematik + `src/on_kose_v11.py` |
 | Göbek / teker / fren / tahrik | Bitti (CNC paketi hazır) | v2 |
 | Dış kabuk | **v10** (9 Ara): v9 + yumuşak kaput–ön cam profili, kapı içe kalınlık düzeltmesi, ön/arka teker kanatçıkları, iç çamurluk R324; tam araç kontrolleri ölçüldü | **v10** (`export/vaccino_v10/`), not `DEVIR/12`, üretim değerlendirmesi `DEVIR/13` |

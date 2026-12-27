@@ -1,7 +1,7 @@
 """CNC / torna paketi: her parça ayrı STEP (yerel koordinat), tek katı + hacim geri okuma denetimi.
-cad run araclar/v13_cnc_paket.py  → export/v13_RevC/3_CNC"""
+cad run araclar/v13_cnc_paket.py  → export/v13_RevD/3_CNC"""
 import build123d as bd, sys, os, json, shutil; sys.path.insert(0, "src")
-D = "export/v13_RevC/3_CNC"; [os.makedirs(f"{D}/{x}", exist_ok=True) for x in ("STEP", "CIZIM")]
+D = "export/v13_RevD/3_CNC"; [os.makedirs(f"{D}/{x}", exist_ok=True) for x in ("STEP", "CIZIM")]
 import gobek_cnc as C, tahrik_parca as T, rot_adaptor as RA
 def sag(s): return s.mirror(bd.Plane.XY)
 AL, CE = "EN AW-7075-T651", "42CrMo4 +QT 28–34 HRC"
