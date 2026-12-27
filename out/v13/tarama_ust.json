@@ -1,0 +1,21 @@
+{
+ "statik": [
+  [
+   "direksiyon_kolon_yatagi",
+   "ust_gogus_enine",
+   2.3
+  ]
+ ],
+ "kose": {
+  "on": {
+   "poz": 35,
+   "cakisma": [],
+   "en_dar": []
+  },
+  "arka": {
+   "poz": 7,
+   "cakisma": [],
+   "en_dar": []
+  }
+ }
+}

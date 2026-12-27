@@ -130,4 +130,4 @@ for ad, s0 in (("on", 1), ("arka", -1)):
     for ys, sg in (("sol", 1), ("sag", -1)): kuvvet(F, YN[ad, "LF", ys], [0, s0*sg*q/2, 0]); kuvvet(F, YN[ad, "LR", ys], [0, s0*sg*q/2, 0])
 U = coz(F); al = lambda ad: np.mean([(U[6*bul(*YN[ad, k, "sol"][:2])+1] - U[6*bul(*YN[ad, k, "sag"][:2])+1]) / 500 for k in ("LF", "LR")])
 Tq = q * 564 / 1000; kt = Tq / abs(np.degrees(al("on") - al("arka"))); print("burulma rijitliği", round(kt), "N·m/°", "kafesli" if KAF else "kafessiz"); son["burulma_Nm_derece"] = round(float(kt))
-if not os.environ.get("VACCINO_UST_CIKAR"): json.dump(son, open("out/v13/cubuk_fem"+A.EK+("_kafes" if KAF else "")+".json", "w"), indent=1, ensure_ascii=False)
+if not (os.environ.get("VACCINO_UST_CIKAR") or os.environ.get("VACCINO_CAM_T")): json.dump(son, open("out/v13/cubuk_fem"+A.EK+("_kafes" if KAF else "")+".json", "w"), indent=1, ensure_ascii=False)

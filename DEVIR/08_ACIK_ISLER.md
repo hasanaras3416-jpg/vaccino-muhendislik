@@ -1,7 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**(27 Ara) V13 üst şase taslağı + net kütle (`DEVIR/23`):** sürücüsüz 188,1 kg (monolitik) / 176,9 (sandviç). Karar: 4 çaprazın çıkarılması (−1,5 kg), sonra üst boru kesim listesi.
+**(27 Ara akşam) V13 üst şase kesim paketi hazır (`export/v13_ust_sase/`, `DEVIR/23` Rev B).** Alt şase kaynaklanıp ayak noktaları ölçülmeden kesilmez. Sürücüsüz 186,5 kg (monolitik) / 175,3 (sandviç). Açık: kemer/koltuk bağlantısı yeni tabana.
 **(27 Ara) V13 kabuk eskizi (`DEVIR/22`):** 1230 mm şase için alt gövde genişletme, öneri seçenek 2; **kaptan onayı bekliyor**, sonra CAD.
 **(27 Ara akşam) V13 kesim paketi hazır (`export/v13_alt_sase/`, `DEVIR/21` §8). ✅ KARAR: A, kabin dışı 1230 mm; kesime A takımı gider.** ⚠️ V12 kabuğu bu şaseye uymaz (her yanda ≈95 mm), genişletilecek; V12 kabuk kalıbına başlanmaz. Açık: çeki kancası, pedal taban plakası, fikstür/kaynak sırası, yorulma, üst şase.
 **(27 Ara) V13 alt şase V5 modeli + tekerli montaj hazır (`DEVIR/21` §7; süspansiyonla çakışma 0, kulak SF ≥1,75). Açık: hareket taraması, motor/MC2/valf/akü braketleri yeni şaseye, ön üst kiriş kırılma noktası, kesim listesi.** **(26 Ara) V13 30×50 alt iskelet (`DEVIR/21`):** kaptan iskeleti STEP'e çevrildi; karar bekleyenler: enine boruların kulak eksenine taşınması (öneri), 30×30 çizilen enine borular, kuleler Aşama 1'de mi, porya malzemesi (7020 / çelik; 7075 kaynaklanmaz). (26 Ara gece) Kulak FEA → öneri V5 (U kelepçe 6 mm + pivot hizasında 30×50 enine, kaynak bölgeleri ≤41 MPa); kuleli f3d okundu, amortisör üst braketi eksik. Sonra: Yep Metal kesim listesi + parça STEP'leri, FEA, göbek/flanş/kama/somun denetimi.

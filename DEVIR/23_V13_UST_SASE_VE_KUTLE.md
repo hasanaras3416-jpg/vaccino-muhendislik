@@ -2,7 +2,9 @@
 
 Kaptan: "üst şase eklendiğinde nasıl olacak; ağırlık çok artıyor, net sayıyı görelim; üst şaseyi de 30 mm çapta boru ile yapalım, yine aynı olsun." Kabuk işi (`DEVIR/22`) beklemede.
 
-## Üst şase — `src/ust_sase_v13.py`, `out/v13/tam_sase_v13_taslak.step`, `rapor/v13_tam_sase/`
+> ✅ **27 Ara akşam, kaptan: "4 çaprazı çıkar" → uygulandı.** Güncel değerler §Rev B'de; aşağıdaki ilk bölüm 39 borulu taslağın kaydıdır.
+
+## Üst şase — `src/ust_sase_v13.py`, `out/v13/tam_sase_v13.step`, `rapor/v13_tam_sase/`
 - 39 boru, Ø30×2 6061-T6, 18,8 m, **8,7 kg** [Hesap, CAD hacmi]. V12 kafesinin üst düğümleri aynen (z ±505), yalnız ayaklar yeni: x 1150 eninesi, x 2150 basamağı, ön geçiş, ön dikme x 760, ön üst ray, arka üst ray.
 - Alt şaseyle iç içe girme 0. Süspansiyon, teker, direksiyon ve tahrikle çakışma 0 (±40 mm yaylanma dahil) [Ölçüm, mesh]. Direksiyon kolon yatağı göğüs borusuna oturuyor (V12'deki kaynak yeri).
 - **Alt şasenin kesim listesi değişmiyor.**
@@ -33,3 +35,13 @@ Kaptan: "üst şase eklendiğinde nasıl olacak; ağırlık çok artıyor, net s
 
 ## Açık
 - Üst boru kesim listesi / ağız şablonları, 46h sökülür boru (B066) flanşı, kemer kulakları, kabuk ve sürücü/kask açıklığı yeni ayaklarla; taslak onayından sonra.
+
+## Rev B: 4 çapraz çıkarıldı, kesim paketi hazır (27 Ara akşam)
+- **Paket:** `export/v13_ust_sase/` (zip): 36 boru ayrı STEP, liste, yerleşim, **1:1 sarma şablonu**, 46h flanş DXF, montaj. Betik `araclar/v13_ust_kesim.py`. 6 m boru: 3 boy + 1 yedek.
+- 36 boru, 15,0 m, **7,1 kg** (flanşlar dahil). Borular arasında ve alt şaseyle iç içe girme 0; süspansiyon/direksiyonla çakışma 0 (kolon yatağının göğüs borusuna kaynak teması hariç) [Ölçüm, `out/v13/tarama_ust.json`].
+- Birleşimler sadeleşti: 72 ucun 38'i düz testere kesimi, 34'ü ağız. Köşeler gönye; tavan X'inin bir kolu tam boru.
+- **V12'den farklar:** (1) ön cam kenar borusu A direğinin üst parçasına %35 noktasında oturur (V12'de tavan köşesine 12° ile gelip 135 mm ağız istiyordu; şimdi 69 mm). (2) 46h manşonu 15 → 45 mm (flanş arkasına kaynak girebilsin), sökülür boru 336 mm.
+- Dayanım [Hesap]: üst borularda en çok 78 MPa (3 g + fren), 700 N'de 61 MPa / 3,8 mm, alt şasede 110 (askı kirişi, katı FEA'da 64), burulma 535 N·m/° (V12: 706).
+- **Net kütle:** şase toplamı 34,8 kg (V12: 28,4). Araç sürücüsüz **186,5 kg** (monolitik) / **175,3 kg** (sandviç); sınır 225.
+- **Üst borular alt şase kaynaklandıktan ve ayak noktaları ölçüldükten sonra kesilecek.**
+- Açık: kemer kulakları ve koltuk bağlantısı yeni tabana, kask/kabuk açıklığı kontrolü (düğümler V12 ile aynı), kaynak yorulması.

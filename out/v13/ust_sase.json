@@ -1,9 +1,9 @@
 {
- "ust_kg": 8.7,
+ "ust_kg": 7.13,
  "ust_AM": [
-  1644.1,
-  575.1,
-  0.1
+  1732.2,
+  589.9,
+  -0.0
  ],
  "alt_kg": 25.36,
  "alt_profil_kg": 21.23,
@@ -14,69 +14,109 @@
  ],
  "boru": [
   {
-   "ad": "boru_18_32",
+   "ad": "ana_halka_dikme_sol",
    "mm": 515,
-   "kg": 0.251
+   "kg": 0.245
   },
   {
-   "ad": "boru_36_30",
+   "ad": "ana_halka_dikme_sag",
    "mm": 515,
-   "kg": 0.251
+   "kg": 0.245
   },
   {
-   "ad": "A_diregi_alt_sol",
-   "mm": 515,
-   "kg": 0.251
+   "ad": "ana_halka_omuz_sol",
+   "mm": 429,
+   "kg": 0.204
   },
   {
-   "ad": "A_diregi_alt_sag",
-   "mm": 515,
-   "kg": 0.251
+   "ad": "ana_halka_omuz_sag",
+   "mm": 429,
+   "kg": 0.204
   },
   {
    "ad": "ana_halka_ust",
    "mm": 500,
-   "kg": 0.251
+   "kg": 0.238
   },
   {
-   "ad": "A_diregi_ust_sag",
-   "mm": 553,
-   "kg": 0.266
+   "ad": "A_diregi_alt_sol",
+   "mm": 515,
+   "kg": 0.245
+  },
+  {
+   "ad": "A_diregi_alt_sag",
+   "mm": 515,
+   "kg": 0.245
   },
   {
    "ad": "A_diregi_ust_sol",
    "mm": 553,
-   "kg": 0.266
+   "kg": 0.263
   },
   {
-   "ad": "boru_29_30",
-   "mm": 429,
-   "kg": 0.196
+   "ad": "A_diregi_ust_sag",
+   "mm": 553,
+   "kg": 0.263
   },
   {
-   "ad": "boru_31_32",
-   "mm": 429,
-   "kg": 0.196
-  },
-  {
-   "ad": "gogus_enine",
-   "mm": 844,
-   "kg": 0.414
-  },
-  {
-   "ad": "on_cati_enine",
-   "mm": 600,
-   "kg": 0.277
-  },
-  {
-   "ad": "boru_21_85",
+   "ad": "tavan_yan_on_sol",
    "mm": 244,
-   "kg": 0.117
+   "kg": 0.116
   },
   {
-   "ad": "boru_23_84",
+   "ad": "tavan_yan_on_sag",
    "mm": 244,
-   "kg": 0.117
+   "kg": 0.116
+  },
+  {
+   "ad": "tavan_yan_arka_sol",
+   "mm": 354,
+   "kg": 0.163
+  },
+  {
+   "ad": "tavan_yan_arka_sag",
+   "mm": 354,
+   "kg": 0.163
+  },
+  {
+   "ad": "on_ayak_sol",
+   "mm": 458,
+   "kg": 0.218
+  },
+  {
+   "ad": "on_ayak_sag",
+   "mm": 458,
+   "kg": 0.218
+  },
+  {
+   "ad": "on_cam_yan_sol",
+   "mm": 387,
+   "kg": 0.171
+  },
+  {
+   "ad": "on_cam_yan_sag",
+   "mm": 387,
+   "kg": 0.172
+  },
+  {
+   "ad": "arka_egim_sol",
+   "mm": 555,
+   "kg": 0.257
+  },
+  {
+   "ad": "arka_egim_sag",
+   "mm": 555,
+   "kg": 0.257
+  },
+  {
+   "ad": "arka_ayak_sol",
+   "mm": 425,
+   "kg": 0.204
+  },
+  {
+   "ad": "arka_ayak_sag",
+   "mm": 425,
+   "kg": 0.204
   },
   {
    "ad": "ana_halka_kemer_enine",
@@ -84,129 +124,74 @@
    "kg": 0.465
   },
   {
-   "ad": "on_ray_gogus_sol",
-   "mm": 902,
-   "kg": 0.436
+   "ad": "gogus_enine",
+   "mm": 844,
+   "kg": 0.39
   },
   {
-   "ad": "on_ray_gogus_sag",
-   "mm": 902,
-   "kg": 0.436
+   "ad": "on_cati_enine",
+   "mm": 600,
+   "kg": 0.276
   },
   {
-   "ad": "boru_6_23",
-   "mm": 730,
-   "kg": 0.317
+   "ad": "tavan_X_tam",
+   "mm": 648,
+   "kg": 0.286
   },
   {
-   "ad": "boru_16_21",
-   "mm": 730,
-   "kg": 0.317
+   "ad": "46h_manson_sol",
+   "mm": 45,
+   "kg": 0.016
   },
   {
-   "ad": "boru_30_33",
-   "mm": 626,
-   "kg": 0.297
+   "ad": "46h_manson_sag",
+   "mm": 45,
+   "kg": 0.016
   },
   {
-   "ad": "boru_32_35",
-   "mm": 626,
-   "kg": 0.297
+   "ad": "46h_sokulur_boru",
+   "mm": 336,
+   "kg": 0.16
   },
   {
-   "ad": "boru_29_33",
-   "mm": 555,
-   "kg": 0.25
-  },
-  {
-   "ad": "boru_31_35",
-   "mm": 555,
-   "kg": 0.25
-  },
-  {
-   "ad": "boru_13_16",
-   "mm": 458,
-   "kg": 0.21
-  },
-  {
-   "ad": "boru_6_15",
-   "mm": 458,
-   "kg": 0.21
-  },
-  {
-   "ad": "arka_ust_enine_46h_sokulur",
-   "mm": 450,
-   "kg": 0.203
-  },
-  {
-   "ad": "boru_33_34",
-   "mm": 425,
-   "kg": 0.198
-  },
-  {
-   "ad": "boru_35_40",
-   "mm": 425,
-   "kg": 0.202
-  },
-  {
-   "ad": "boru_29_84",
-   "mm": 354,
-   "kg": 0.157
-  },
-  {
-   "ad": "boru_31_85",
-   "mm": 354,
-   "kg": 0.157
-  },
-  {
-   "ad": "boru_21_83",
-   "mm": 324,
-   "kg": 0.145
-  },
-  {
-   "ad": "boru_83_84",
-   "mm": 324,
-   "kg": 0.141
-  },
-  {
-   "ad": "boru_23_83",
+   "ad": "tavan_X_yarim_on",
    "mm": 324,
    "kg": 0.131
   },
   {
-   "ad": "boru_83_85",
+   "ad": "tavan_X_yarim_arka",
    "mm": 324,
    "kg": 0.139
   },
   {
-   "ad": "boru_6_11",
+   "ad": "gogus_kule_bagi_sag",
    "mm": 277,
-   "kg": 0.121
+   "kg": 0.127
   },
   {
-   "ad": "boru_12_16",
+   "ad": "gogus_kule_bagi_sol",
    "mm": 277,
-   "kg": 0.121
+   "kg": 0.127
   },
   {
-   "ad": "boru_69_71",
+   "ad": "halka_kule_bagi_sol",
    "mm": 240,
    "kg": 0.109
   },
   {
-   "ad": "boru_70_72",
+   "ad": "halka_kule_bagi_sag",
    "mm": 240,
    "kg": 0.109
   },
   {
-   "ad": "boru_6_19",
+   "ad": "gogus_A_bagi_sag",
    "mm": 225,
-   "kg": 0.09
+   "kg": 0.086
   },
   {
-   "ad": "boru_16_20",
+   "ad": "gogus_A_bagi_sol",
    "mm": 225,
-   "kg": 0.09
+   "kg": 0.086
   }
  ]
 }
