@@ -246,3 +246,4 @@
 - (28 Ara 9, Hesap A) Kaptan: salıncaklara geç. Rev F: dört kol yeniden kuruldu, küresel mafsallı FEA (eski alt kollar 1,4 çıktı → 2,6 ön / 2,0 arka), tarama 0 çakışma, 6 sayfa pafta + 1:1 boru şablonu + DXF (`export/v13_RevD/5_SALINCAK`, `DEVIR/29`).
 - (28 Ara 10, Hesap A) Kaptan salıncak Rev F'yi onayladı. Paftalar imalat onaylı; kovan–pivot kaynak ayrıntısı eklendi.
 - (28 Ara 11, Hesap A) Kaptan satın alma ölçülerini, Başkent kutusunu ve Kanuni frenini sordu. Denetim `DEVIR/30`: çizim Wilwood'a göre, Kanuni ölçüsüz; disk sınırı Ø178; kutu 110 cm; K1–K2 ve D-L41 beklemeye alındı.
+- (28 Ara 12, Hesap A) Kaptan: 90–120 kutu soldan milli, mini boy olur mu; fren kesinleşsin. Mini boy uygun bulundu (gövde fotoğraftan ölçüldü), fren adayı LX200 ATV ön seti; satın alma listesi linkli. Sipariş verilmedi.

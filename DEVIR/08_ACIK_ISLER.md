@@ -1,7 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**(28 Ara) Satın alma ölçüleri (`DEVIR/30`):** Başkent Freze kutusu, Kanuni disk/kaliper, DNM göz burcu ölçülecek. Bekleyen: salıncak K1–K2, D-L41, porya, DT-F/R, KM.
+**(28 Ara) Satın alma ölçüleri (`DEVIR/30`):** adaylar: Başkent mini boy (ortadan milli) kremayer, LX200 ATV ön disk + kaliper; ölçü gelince D-L41, DT-F/R, porya kaliper kulağı çizilecek. DNM göz burcu ölçülecek. Bekleyen: salıncak K1–K2, D-L41, porya, DT-F/R, KM.
 
 **(28 Ara) Göbek Rev E (`DEVIR/28`):** beş pafta hazır; kalan: jant ölçümü, rulman/segman/somun ürün teyidi, son onay; porya Rev H1 hafifletildi (−1,08 kg); salıncaklar Rev F **kaptan onaylı** (`DEVIR/29`): E355 sertifikası, kaynakçıyla mastar kaldı.
 **(28 Ara) V13 Rev D üretime verildi (kaptan; `DEVIR/26` başı, `export/v13_RevD/OKU_BENI_ONCE.md`).** Şaseden sonra: motor flanşı ölçümü (P1), koltuk → bel ve kasık kemeri bağlantıları (Madde 29a, zorunlu), direksiyon kolonu alt ucu (Kaz pinyonu altta, ~27,6°), braketler. CNC (porya vb.) hâlâ beklemede.
