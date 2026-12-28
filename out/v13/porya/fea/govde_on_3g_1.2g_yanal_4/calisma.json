@@ -2,7 +2,7 @@
  "fixtures": [
   {
    "faces": [
-    "porya_govde_on/face 57"
+    "porya_govde_on/face 69"
    ],
    "type": "fixed"
   }
@@ -10,7 +10,7 @@
  "loads": [
   {
    "faces": [
-    "porya_govde_on/face 18"
+    "porya_govde_on/face 63"
    ],
    "type": "force",
    "vector_N": [
@@ -21,7 +21,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 19"
+    "porya_govde_on/face 64"
    ],
    "type": "force",
    "vector_N": [
@@ -32,7 +32,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 17"
+    "porya_govde_on/face 62"
    ],
    "type": "force",
    "vector_N": [
@@ -43,7 +43,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 48"
+    "porya_govde_on/face 16"
    ],
    "type": "force",
    "vector_N": [
@@ -54,7 +54,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 50"
+    "porya_govde_on/face 18"
    ],
    "type": "force",
    "vector_N": [
@@ -65,7 +65,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 47"
+    "porya_govde_on/face 15"
    ],
    "type": "force",
    "vector_N": [
@@ -76,7 +76,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 49"
+    "porya_govde_on/face 17"
    ],
    "type": "force",
    "vector_N": [
@@ -87,8 +87,8 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 54",
-    "porya_govde_on/face 55"
+    "porya_govde_on/face 25",
+    "porya_govde_on/face 29"
    ],
    "type": "force",
    "vector_N": [

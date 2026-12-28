@@ -1,0 +1,377 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/govde_arka.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved porya_govde_arka of govde_arka.step: peak 37.1808 MPa, safety factor 13.528",
+ "measurements": {
+  "max_von_mises_MPa": 37.1808,
+  "max_von_mises_gauss_MPa": 41.253,
+  "max_von_mises_at_mm": [
+   -38.76,
+   45.399,
+   -14.0
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.072516,
+  "max_displacement_at_mm": [
+   -29.909,
+   -130.349,
+   8.0
+  ],
+  "applied_force_N": [
+   -710.69,
+   -4068.1,
+   0.01
+  ],
+  "reaction_force_N": [
+   710.69,
+   4068.0999,
+   -0.01
+  ],
+  "deformation_scale": 240.0,
+  "safety_factor": 13.528,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 37.1808,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.073921,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "porya_govde_arka/face 12",
+     "at": [
+      -38.76,
+      45.399,
+      -14.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 24474,
+   "straightened": 3,
+   "nodes": 46570,
+   "dofs": 139710,
+   "size_mm": 4.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 5.111,
+   "solve_s": 10.216,
+   "stress_s": 0.038
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "porya_govde_arka/face 78"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "porya_govde_arka/face 44"
+     ],
+     "type": "force",
+     "vector_N": [
+      362.68,
+      498.82,
+      -339.1
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 43"
+     ],
+     "type": "force",
+     "vector_N": [
+      362.68,
+      -493.42,
+      562.73
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 42"
+     ],
+     "type": "force",
+     "vector_N": [
+      -239.75,
+      2.7,
+      -157.12
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 72"
+     ],
+     "type": "force",
+     "vector_N": [
+      -256.33,
+      -147.01,
+      148.57
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 74"
+     ],
+     "type": "force",
+     "vector_N": [
+      -256.33,
+      -212.99,
+      -476.77
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 71"
+     ],
+     "type": "force",
+     "vector_N": [
+      -341.82,
+      -147.01,
+      427.97
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 73"
+     ],
+     "type": "force",
+     "vector_N": [
+      -341.82,
+      -212.99,
+      -197.37
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 50",
+      "porya_govde_arka/face 55"
+     ],
+     "type": "force",
+     "vector_N": [
+      -0.0,
+      1.2,
+      31.1
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 40"
+     ],
+     "type": "force",
+     "vector_N": [
+      0.0,
+      -1678.7,
+      -1453.99
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_arka/face 41"
+     ],
+     "type": "force",
+     "vector_N": [
+      0.0,
+      -1678.7,
+      1453.99
+     ]
+    }
+   ],
+   "material": {
+    "name": "7075-T6",
+    "E_MPa": 71700,
+    "nu": 0.33,
+    "yield_MPa": 503
+   },
+   "mesh": {
+    "size_mm": 4.0
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "7075-T6",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "porya_govde_arka/face 78"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     710.69,
+     4068.0999,
+     -0.01
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "porya_govde_arka/face 78": {
+    "ref": "porya_govde_arka/face 78",
+    "ordinal": 78,
+    "area": 7464.424144929842,
+    "center": [
+     2.3803181647963356e-12,
+     1.035772389687261e-15,
+     2.0418375732850855e-16
+    ]
+   },
+   "porya_govde_arka/face 44": {
+    "ref": "porya_govde_arka/face 44",
+    "ordinal": 44,
+    "area": 501.39818751296406,
+    "center": [
+     -13.999999999999723,
+     118.0,
+     -11.5
+    ]
+   },
+   "porya_govde_arka/face 43": {
+    "ref": "porya_govde_arka/face 43",
+    "ordinal": 43,
+    "area": 501.39818751296406,
+    "center": [
+     14.000000000000277,
+     118.0,
+     -11.5
+    ]
+   },
+   "porya_govde_arka/face 42": {
+    "ref": "porya_govde_arka/face 42",
+    "ordinal": 42,
+    "area": 501.39818751296406,
+    "center": [
+     2.7622348852673895e-13,
+     101.0,
+     -11.5
+    ]
+   },
+   "porya_govde_arka/face 72": {
+    "ref": "porya_govde_arka/face 72",
+    "ordinal": 72,
+    "area": 369.45129606218404,
+    "center": [
+     -21.999999999999723,
+     -65.0,
+     15.0
+    ]
+   },
+   "porya_govde_arka/face 74": {
+    "ref": "porya_govde_arka/face 74",
+    "ordinal": 74,
+    "area": 369.45129606218404,
+    "center": [
+     22.000000000000277,
+     -65.0,
+     15.0
+    ]
+   },
+   "porya_govde_arka/face 71": {
+    "ref": "porya_govde_arka/face 71",
+    "ordinal": 71,
+    "area": 369.45129606218404,
+    "center": [
+     -21.999999999999723,
+     -122.0,
+     15.0
+    ]
+   },
+   "porya_govde_arka/face 73": {
+    "ref": "porya_govde_arka/face 73",
+    "ordinal": 73,
+    "area": 369.45129606218404,
+    "center": [
+     22.000000000000277,
+     -122.0,
+     15.0
+    ]
+   },
+   "porya_govde_arka/face 50": {
+    "ref": "porya_govde_arka/face 50",
+    "ordinal": 50,
+    "area": 256.35396053294403,
+    "center": [
+     140.0,
+     3.0,
+     -25.699999999999662
+    ]
+   },
+   "porya_govde_arka/face 55": {
+    "ref": "porya_govde_arka/face 55",
+    "ordinal": 55,
+    "area": 256.35396053294403,
+    "center": [
+     140.0,
+     -33.0,
+     -25.699999999999662
+    ]
+   },
+   "porya_govde_arka/face 40": {
+    "ref": "porya_govde_arka/face 40",
+    "ordinal": 40,
+    "area": 316.67253948187204,
+    "center": [
+     -57.99999999999972,
+     -31.75,
+     -8.0
+    ]
+   },
+   "porya_govde_arka/face 41": {
+    "ref": "porya_govde_arka/face 41",
+    "ordinal": 41,
+    "area": 316.67253948187204,
+    "center": [
+     -57.99999999999972,
+     31.75,
+     -8.0
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "porya_govde_arka",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/govde_arka_1g_fren_4/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/govde_arka_1g_fren_4/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/govde_arka_1g_fren_4/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

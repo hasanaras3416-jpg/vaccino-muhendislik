@@ -5,21 +5,6 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "153156 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
-   "location": null,
-   "hint": null,
-   "items": [],
-   "rule": null,
-   "value": null,
-   "limit": null,
-   "unit": null,
-   "op": null,
-   "source": null,
-   "refs": []
-  },
-  {
-   "severity": "warning",
-   "code": "solver_note",
    "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
    "location": null,
    "hint": null,
@@ -33,75 +18,75 @@
    "refs": []
   }
  ],
- "summary": "solved porya_govde_on of govde_on.step: peak 87.7426 MPa, safety factor 5.732",
+ "summary": "solved porya_govde_on of govde_on.step: peak 90.6099 MPa, safety factor 5.551",
  "measurements": {
-  "max_von_mises_MPa": 87.7426,
-  "max_von_mises_gauss_MPa": 96.3815,
+  "max_von_mises_MPa": 90.6099,
+  "max_von_mises_gauss_MPa": 105.7663,
   "max_von_mises_at_mm": [
-   -20.309,
-   -63.553,
+   -2.304,
+   -45.63,
    8.0
   ],
   "yield_MPa": 503.0,
-  "max_displacement_mm": 0.348557,
+  "max_displacement_mm": 0.397651,
   "max_displacement_at_mm": [
    14.62,
    -134.951,
    22.0
   ],
   "applied_force_N": [
-   0.0,
+   -0.0,
    -1546.6,
    1051.6
   ],
   "reaction_force_N": [
-   -0.0,
-   1546.6001,
-   -1051.6
+   0.0,
+   1546.6002,
+   -1051.6002
   ],
-  "deformation_scale": 48.0,
-  "safety_factor": 5.732,
+  "deformation_scale": 42.0,
+  "safety_factor": 5.551,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 87.7426,
+    "value": 90.6099,
     "limit": 503.0,
     "unit": "MPa",
-    "ratio": 0.174459,
+    "ratio": 0.180148,
     "close_at": 0.5,
     "margin": 2.0,
     "status": "passes",
     "where": {
-     "ref": "porya_govde_on/face 27",
+     "ref": "porya_govde_on/face 20",
      "at": [
-      -20.309,
-      -63.553,
+      -2.304,
+      -45.63,
       8.0
      ]
     }
    }
   ],
   "mesh": {
-   "elements": 29239,
+   "elements": 26589,
    "straightened": 0,
-   "nodes": 51052,
-   "dofs": 153156,
+   "nodes": 48070,
+   "dofs": 144210,
    "size_mm": 4.0,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 3.708,
-   "solve_s": 14.689,
-   "stress_s": 0.04
+   "mesh_s": 5.247,
+   "solve_s": 10.74,
+   "stress_s": 0.041
   },
   "study": {
    "fixtures": [
     {
      "faces": [
-      "porya_govde_on/face 57"
+      "porya_govde_on/face 69"
      ],
      "type": "fixed"
     }
@@ -109,7 +94,7 @@
    "loads": [
     {
      "faces": [
-      "porya_govde_on/face 18"
+      "porya_govde_on/face 63"
      ],
      "type": "force",
      "vector_N": [
@@ -120,7 +105,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 19"
+      "porya_govde_on/face 64"
      ],
      "type": "force",
      "vector_N": [
@@ -131,7 +116,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 17"
+      "porya_govde_on/face 62"
      ],
      "type": "force",
      "vector_N": [
@@ -142,7 +127,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 48"
+      "porya_govde_on/face 16"
      ],
      "type": "force",
      "vector_N": [
@@ -153,7 +138,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 50"
+      "porya_govde_on/face 18"
      ],
      "type": "force",
      "vector_N": [
@@ -164,7 +149,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 47"
+      "porya_govde_on/face 15"
      ],
      "type": "force",
      "vector_N": [
@@ -175,7 +160,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 49"
+      "porya_govde_on/face 17"
      ],
      "type": "force",
      "vector_N": [
@@ -186,8 +171,8 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 54",
-      "porya_govde_on/face 55"
+      "porya_govde_on/face 25",
+      "porya_govde_on/face 29"
      ],
      "type": "force",
      "vector_N": [
@@ -219,13 +204,13 @@
   "fixtures": [
    {
     "faces": [
-     "porya_govde_on/face 57"
+     "porya_govde_on/face 69"
     ],
     "type": "fixed",
     "reaction_N": [
-     -0.0,
-     1546.6001,
-     -1051.6
+     0.0,
+     1546.6002,
+     -1051.6002
     ]
    }
   ],
@@ -233,19 +218,19 @@
   "overlaps": [],
   "refined": null,
   "named_faces": {
-   "porya_govde_on/face 57": {
-    "ref": "porya_govde_on/face 57",
-    "ordinal": 57,
-    "area": 7803.716151517563,
+   "porya_govde_on/face 69": {
+    "ref": "porya_govde_on/face 69",
+    "ordinal": 69,
+    "area": 7464.424144929842,
     "center": [
      2.3803181647963356e-12,
      1.035772389687261e-15,
-     -0.24999999999999933
+     2.0418375732850855e-16
     ]
    },
-   "porya_govde_on/face 18": {
-    "ref": "porya_govde_on/face 18",
-    "ordinal": 18,
+   "porya_govde_on/face 63": {
+    "ref": "porya_govde_on/face 63",
+    "ordinal": 63,
     "area": 501.39818751296406,
     "center": [
      -3.742491704128724,
@@ -253,9 +238,9 @@
      -11.5
     ]
    },
-   "porya_govde_on/face 19": {
-    "ref": "porya_govde_on/face 19",
-    "ordinal": 19,
+   "porya_govde_on/face 64": {
+    "ref": "porya_govde_on/face 64",
+    "ordinal": 64,
     "area": 501.39818751296406,
     "center": [
      24.18954035553128,
@@ -263,9 +248,9 @@
      -11.5
     ]
    },
-   "porya_govde_on/face 17": {
-    "ref": "porya_govde_on/face 17",
-    "ordinal": 17,
+   "porya_govde_on/face 62": {
+    "ref": "porya_govde_on/face 62",
+    "ordinal": 62,
     "area": 501.39818751296406,
     "center": [
      9.039738205078276,
@@ -273,9 +258,9 @@
      -11.5
     ]
    },
-   "porya_govde_on/face 48": {
-    "ref": "porya_govde_on/face 48",
-    "ordinal": 48,
+   "porya_govde_on/face 16": {
+    "ref": "porya_govde_on/face 16",
+    "ordinal": 16,
     "area": 369.45129606218404,
     "center": [
      -24.509389899369722,
@@ -283,9 +268,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 50": {
-    "ref": "porya_govde_on/face 50",
-    "ordinal": 50,
+   "porya_govde_on/face 18": {
+    "ref": "porya_govde_on/face 18",
+    "ordinal": 18,
     "area": 369.45129606218404,
     "center": [
      19.383803337236277,
@@ -293,9 +278,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 47": {
-    "ref": "porya_govde_on/face 47",
-    "ordinal": 47,
+   "porya_govde_on/face 15": {
+    "ref": "porya_govde_on/face 15",
+    "ordinal": 15,
     "area": 369.45129606218404,
     "center": [
      -28.478555127339725,
@@ -303,9 +288,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 49": {
-    "ref": "porya_govde_on/face 49",
-    "ordinal": 49,
+   "porya_govde_on/face 17": {
+    "ref": "porya_govde_on/face 17",
+    "ordinal": 17,
     "area": 369.45129606218404,
     "center": [
      15.414638109262278,
@@ -313,23 +298,23 @@
      15.0
     ]
    },
-   "porya_govde_on/face 54": {
-    "ref": "porya_govde_on/face 54",
-    "ordinal": 54,
-    "area": 256.35396053294403,
-    "center": [
-     -101.19,
-     3.0,
-     24.750000000000334
-    ]
-   },
-   "porya_govde_on/face 55": {
-    "ref": "porya_govde_on/face 55",
-    "ordinal": 55,
+   "porya_govde_on/face 25": {
+    "ref": "porya_govde_on/face 25",
+    "ordinal": 25,
     "area": 256.35396053294403,
     "center": [
      -101.19,
      -33.0,
+     24.750000000000334
+    ]
+   },
+   "porya_govde_on/face 29": {
+    "ref": "porya_govde_on/face 29",
+    "ordinal": 29,
+    "area": 256.35396053294403,
+    "center": [
+     -101.19,
+     3.0,
      24.750000000000334
     ]
    }

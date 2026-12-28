@@ -1,0 +1,133 @@
+{
+ "fixtures": [
+  {
+   "faces": [
+    "porya_govde_on/face 68"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "porya_govde_on/face 28"
+   ],
+   "type": "force",
+   "vector_N": [
+    356.4,
+    438.59,
+    -63.74
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 29"
+   ],
+   "type": "force",
+   "vector_N": [
+    294.48,
+    -448.39,
+    744.38
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 27"
+   ],
+   "type": "force",
+   "vector_N": [
+    -213.08,
+    32.69,
+    -492.05
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 52"
+   ],
+   "type": "force",
+   "vector_N": [
+    -223.46,
+    -425.22,
+    -177.09
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 54"
+   ],
+   "type": "force",
+   "vector_N": [
+    -226.93,
+    -474.87,
+    -648.68
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 51"
+   ],
+   "type": "force",
+   "vector_N": [
+    -287.77,
+    -420.73,
+    550.43
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 53"
+   ],
+   "type": "force",
+   "vector_N": [
+    -291.24,
+    -470.38,
+    78.84
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 65",
+    "porya_govde_on/face 66"
+   ],
+   "type": "force",
+   "vector_N": [
+    2.0,
+    0.3,
+    8.1
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 25"
+   ],
+   "type": "force",
+   "vector_N": [
+    0.0,
+    1392.7,
+    1206.28
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_on/face 26"
+   ],
+   "type": "force",
+   "vector_N": [
+    0.0,
+    1392.7,
+    -1206.28
+   ]
+  }
+ ],
+ "material": {
+  "name": "7075-T6",
+  "E_MPa": 71700,
+  "nu": 0.33,
+  "yield_MPa": 503
+ },
+ "mesh": {
+  "size_mm": 4.0
+ },
+ "margin": 2
+}

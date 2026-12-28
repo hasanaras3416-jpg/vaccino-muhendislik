@@ -1,4 +1,4 @@
-"""Porya Rev H (kaptan onayı 27 Ara): 7075-T6 düz gövde (z yönünden 2 bağlama) + cıvatalı üst/alt çatal (dört köşede ve sağ/solda AYNI parça).
+"""Porya Rev H1 (28 Ara hafifletme; Rev H kaptan onayı 27 Ara): 7075-T6 düz gövde (z yönünden 2 bağlama) + cıvatalı üst/alt çatal (dört köşede ve sağ/solda AYNI parça).
 Yerel eksen: orijin teker merkezi x,y ve rulman ortası (araç z = 527); x geri, y yukarı, z tekere doğru. Noktalar out/susp_kinematik_v5.json.
 KPI 7,15° çatalın yan profilinde; kaster çatalın gövde yüzünde z etrafında dönüşü (ön 3,99°, arka 0). Çalıştır: cad run src/porya_revh.py"""
 import json, sys
@@ -24,6 +24,20 @@ def zarf(dl, z0, z1):                          # daireler zarfı → z'de levha
     e = []
     for x, y, r in dl: e += list(bd.Circle(r).moved(bd.Location((x, y, 0), (0, 0, float(np.degrees(np.arctan2(-y, -x)))))).edges())   # dikiş içe baksın
     return bd.extrude(bd.make_hull(e), z1 - z0).moved(bd.Location((0, 0, z0))).solid()
+import os
+HAFIF = json.loads(os.environ.get("PORYA_HAFIF", '{"ring": 44, "ut": 5, "uw": 6, "tt": 5, "tw": 6}'))   # Rev H1 (28 Ara): göbek dış yarıçapı; üst kol (u) ve arka toe gövdesi (t) cep tabanı ve duvarı, mm. Alt kol dolu: cep 30 g'a karşı esnemeyi iki katına çıkarıyordu. {} = Rev H
+def cep(s, dl, w, koru, z0, z1, r=5.0, ustu=None):
+    """Kol içine z+ yönünden cep: dl dairelerinin zarfı w kadar içeri, koru daireleri dışarıda; köşeler R≥5 (Ø10 freze)."""
+    f = bd.make_hull([e for x, y, q in dl for e in bd.Circle(q - w).moved(bd.Location((x, y, 0), (0, 0, float(np.degrees(np.arctan2(-y, -x)))))).edges()])
+    for x, y, q in koru: f = f - bd.Circle(q).moved(bd.Location((x, y)))
+    if ustu: f = f - bd.make_hull([e for x, y, q in ustu for e in bd.Circle(q + 1).moved(bd.Location((x, y, 0), (0, 0, float(np.degrees(np.arctan2(-y, -x)))))).edges()])      # üstünde başka kat olan yere cep girmez
+    n = 0
+    for k in f.faces():
+        try: g = bd.offset(k, -r, kind=bd.Kind.ARC); g = bd.offset(g, r, kind=bd.Kind.ARC)
+        except Exception: continue
+        for m in g.faces():
+            if m.area > 150: s = s - bd.extrude(m, z1 - z0 + 1).moved(bd.Location((0, 0, z0))); n += 1
+    q = sorted(s.solids(), key=lambda v: -v.volume); assert sum(v.volume for v in q[1:]) < 300; print("   cep", n, "taban z", z0); return q[0]
 def icbukey_kenar(s, sec=lambda e: True):       # z'ye paralel içbükey kenarlar
     L = []
     for e in s.edges().filter_by(bd.GeomType.LINE):
@@ -81,14 +95,21 @@ def govde_nokta(ad, J, u, t): c = np.radians(kaster(ad)); p = nokta(ad)[J]; retu
 KOL = dict(on=(13.0, 36.5), arka=(-36.5, -13.5))   # rot/toe çatalı z aralığı
 def govde(ad):
     n = nokta(ad); T = n["TRo"]; on = ad == "on"; s1 = 1 if on else -1; d = np.sign(T[0]); g = lambda J, L, r: [(*govde_nokta(ad, J, u, t), r) for u, t in L]
-    s = Cz(0, 0, 48, -21, 22)
-    s = s + zarf([(0, 0, 47)] + g("UBJ", [(-13, -31), (13, -31), (-13, -52), (13, -52)], 11.5), ZU, -2)
-    s = s + zarf([(0, 0, 40)] + g("LBJ", CIV_L, 11.5), ZL, 22)
+    RD = HAFIF.get("ring", 48); s = Cz(0, 0, RD, -21, 22)
+    UK = [(0, 0, min(47, RD - 1))] + g("UBJ", [(-13, -31), (13, -31), (-13, -52), (13, -52)], 11.5); LK = [(0, 0, 40)] + g("LBJ", CIV_L, 11.5)
+    s = s + zarf(UK, ZU, -2)
+    s = s + zarf(LK, ZL, 22)
     s = s + zarf([(0, 0, 40), (s1 * 58, 31.75, 13), (s1 * 58, -31.75, 13)], -14, -2)
     kok = T[0] - d * 34; yl, yh = T[1] - 22, T[1] + 22            # çatal: yarık 28, plaka 8
     z0, z1 = KOL[ad]
     s = s + Bx(*sorted((kok - d * 13, T[0] + d * 12)), yl, yh, z0, z1)
-    s = s + zarf([(0, 0, 44), (kok - d * 4, yh - 4, 4), (kok - d * 4, yl + 4, 4)], *((z0, 22) if on else (ZU, -2)))
+    TK = [(0, 0, min(44, RD - 1)), (kok - d * 4, yh - 4, 4), (kok - d * 4, yl + 4, 4)]
+    s = s + zarf(TK, *((z0, 22) if on else (ZU, -2)))
+    if HAFIF:                                   # üst kat (z ≤ −2) ile alt kat (z ≥ 8/13) üst üste geldiği yerde ara dolu: alttan kesilen yarık (özel çakı) kalmasın
+        EK = [(0, 0, 40), (s1 * 58, 31.75, 13), (s1 * 58, -31.75, 13)]; ust = zarf(UK, -2, 13) + zarf(EK, -2, 13)
+        if on: dol = [(ust & zarf(LK, -2, ZL)), (ust & zarf(TK, -2, z0))]
+        else: dol = [((ust + zarf(TK, -2, 13)) & zarf(LK, -2, ZL))]
+        for q in dol: s = s + q
     s = s + Bx(*sorted((kok - d * 4, kok)), yl, yh, *((z0, 22) if on else (z0, -2)))
     a_, b_ = sorted((kok, T[0] + d * 40)); yar = bd.extrude(bd.Pos((a_ + b_) / 2, T[1]) * bd.RectangleRounded(b_ - a_, 2 * G2, 6.0), 120).moved(bd.Location((0, 0, -60)))
     s = tek(tek(s - yar.solids()[0]).clean())     # yarık, dip köşesi R6
@@ -104,12 +125,17 @@ def govde(ad):
                 q = s.fillet(r, [e]); assert q.is_valid and len(q.solids()) == 1; s = q.solids()[0]; break
             except Exception: pass
         else: atla.add(tuple(round(c, 1) for c in tuple(e.center()))); print(ad, "R4 sığmayan içbükey kenar", [round(c, 1) for c in tuple(e.center())], round(e.length, 1))
+    if HAFIF:
+        UB, LB, KB = g("UBJ", CIV_U, 11.5), g("LBJ", CIV_L, 11.5), [(s1 * 58, y, 12) for y in (31.75, -31.75)]; hb = [(0, 0, RD)]
+        s = cep(s, UK, HAFIF["uw"], hb + UB + KB, ZU + HAFIF["ut"], -2)
+        if "at" in HAFIF: s = cep(s, LK, HAFIF["aw"], hb + LB, ZL + HAFIF["at"], 22)
+        if not on: tk = [(TK[0][0], TK[0][1], TK[0][2]), (kok - d * 4, yh - 8, 8), (kok - d * 4, yl + 8, 8)]; s = cep(s, tk, HAFIF["tw"], hb, ZU + HAFIF["tt"], -2, ustu=LK)
     s = s - Cz(0, 0, 36, -16.5, 23) - Cz(0, 0, 33, -22, -16) - Cz(0, 0, 37.75, 16.5, 19.15)     # Ø72 M7, omuz Ø66, DIN 472 kanalı
     for y in (31.75, -31.75): s = s - Cz(s1 * 58, y, 4.2, -20, 5)
     for J, L in (("UBJ", CIV_U), ("LBJ", CIV_L)):
         for u, t in L: s = s - Cz(*govde_nokta(ad, J, u, t), M8 / 2, -30, 30)
     s = s - bd.Solid.make_cylinder(5.1, 60, bd.Plane(origin=(T[0], T[1] - 30, T[2]), z_dir=(0, 1, 0)))
-    s = tek(s); s.label = f"porya_govde_{ad}"; return s
+    q = sorted(s.solids(), key=lambda v: -v.volume); assert sum(v.volume for v in q[1:]) < 300, [v.volume for v in q]; s = q[0]; s.label = f"porya_govde_{ad}"; return s
 
 if __name__ == "__main__":
     O = KOK / "out/v13/porya"; a, u = alt_catal(), ust_catal(); print("kaster ön", round(kaster("on"), 3), "alfa", round(np.degrees(ALFA), 3))
