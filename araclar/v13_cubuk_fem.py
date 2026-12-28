@@ -15,8 +15,8 @@ KAT = [p.kati() for p in P]; BB = [k.bounding_box() for k in KAT]
 par = [[0.0, 1.0] for _ in P]; bag = []
 for i in range(len(P)):
     for j in range(i + 1, len(P)):
-        if any(getattr(BB[i].min, c) > getattr(BB[j].max, c) + .1 or getattr(BB[j].min, c) > getattr(BB[i].max, c) + .1 for c in "XYZ"): continue
-        if KAT[i].distance_to(KAT[j]) > 0.05: continue
+        if any(getattr(BB[i].min, c) > getattr(BB[j].max, c) + 6.2 or getattr(BB[j].min, c) > getattr(BB[i].max, c) + 6.2 for c in "XYZ"): continue
+        if KAT[i].distance_to(KAT[j]) > (6.1 if {"x483", "x2385"} & {q for p in (P[i], P[j]) for q in p.ad.split("_") if "ust_enine" in p.ad} else 0.05): continue      # enine 6 mm iç plakaya basar
         s, t, d = yakin(seg[i][1], seg[i][2], seg[j][1], seg[j][2]); bag.append((i, s, j, t, d)); par[i].append(s); par[j].append(t)
 YP = []                                                 # yük noktaları: (nokta, profil öneki)
 def ekle(ad, q):
@@ -26,10 +26,10 @@ for ys, sg in (("sol", 1), ("sag", -1)):
     m = np.array([1, 1, sg]); q = lambda ad, k: np.array(HP[ad][k]) * m
     for k in ("LF", "LR"): YN["on", k, ys] = ekle(f"cerceve_on_yan_{ys}", q("on", k)); YN["arka", k, ys] = ekle(f"cerceve_arka_yan_{ys}", q("arka", k))
     for k in ("UF", "UR", "SH_U"): YN["on", k, ys] = ekle(f"on_ust_ray_{ys}", q("on", k)); YN["arka", k, ys] = ekle(f"arka_yan_kiris_{ys}", q("arka", k))
-    YN["on", "TRi", ys] = ekle("enine_x290_kremayer", (290, 87, sg * 118)); YN["arka", "TRi", ys] = ekle(f"arka_dikme_x2615_{ys}", q("arka", "TRi"))
+    YN["on", "TRi", ys] = ekle("enine_x244_kremayer", (290, 87, sg * 118)); YN["arka", "TRi", ys] = ekle(f"arka_dikme_x2615_{ys}", q("arka", "TRi"))
 KUT = [("surucu+koltuk", 78, [("enine_x1450_orta", (1450, 150, 120)), ("enine_x1450_orta", (1450, 150, -120)), ("enine_x1850_orta", (1850, 200, 120)), ("enine_x1850_orta", (1850, 200, -120))]),
        ("aku", 10.5, [("enine_x2565_pivot", (2565, 60, 100)), ("enine_x2565_pivot", (2565, 60, -100)), ("cerceve_arka", (2800, 60, 100)), ("cerceve_arka", (2800, 60, -100))]),
-       ("motor+dif", 10, [("arka_ust_enine_x2385", (2385, 120, 67)), ("arka_ust_enine_x2385", (2385, 120, -67)), ("arka_ust_enine_x2565", (2565, 120, 67)), ("arka_ust_enine_x2565", (2565, 120, -67))]),
+       ("motor+dif", 10, [("motor_kizagi_sol", (2385, 120, 67)), ("motor_kizagi_sag", (2385, 120, -67)), ("motor_kizagi_sol", (2565, 120, 67)), ("motor_kizagi_sag", (2565, 120, -67))]),
        ("pedal+fren", 8, [("enine_x395_pivot", (395, 60, -60)), ("enine_x525_pivot", (525, 60, -60)), ("cerceve_on", (0, 40, 0)), ("enine_x175", (175, 40, 0))]),
        ("kabuk+ust kafes", 75, [(f"cerceve_{a}", q) for ys, sg in (("sol", 1), ("sag", -1)) for a, q in ((f"on_yan_{ys}", (60, 300, sg*250)), (f"kabin_yan_{ys}", (1200, 300, sg*A.KZ)), (f"kabin_yan_{ys}", (2100, 300, sg*A.KZ)), (f"arka_yan_{ys}", (2700, 300, sg*250)))])]
 KAFES = "kafes" in sys.argv; AYK = {}; UC = []
@@ -47,7 +47,7 @@ for i, (p, a, b) in enumerate(seg):
     ids = [dug(a + s * (b - a)) for s in ss]; def_[i] = (np.array(ss), ids); EL += [(i, ids[k], ids[k + 1]) for k in range(len(ids) - 1)]
 bul = lambda i, s: def_[i][1][int(np.abs(def_[i][0] - s).argmin())]
 def kes(p):
-    a, b, t = p.a, p.b, 2.0; ar = a * b - (a - 2*t) * (b - 2*t); Iw = (b * a**3 - (b-2*t) * (a-2*t)**3) / 12; Iv = (a * b**3 - (a-2*t) * (b-2*t)**3) / 12
+    a, b, t = p.a, p.b, p.et; ar = a * b - (a - 2*t) * (b - 2*t); Iw = (b * a**3 - (b-2*t) * (a-2*t)**3) / 12; Iv = (a * b**3 - (a-2*t) * (b-2*t)**3) / 12
     Am = (a - t) * (b - t); J = 4 * Am**2 * t / (2 * (a - t + b - t)); return ar, Iv, Iw, J, Am    # Iw: v yönünde eğilme, Iv: w yönünde eğilme
 def rijit(M, i, j, k=1e9):                              # ceza: j, i'ye rijit bağlı
     r = N[j] - N[i]; S = np.array([[0, r[2], -r[1]], [-r[2], 0, r[0]], [r[1], -r[0], 0]]); C = np.zeros((6, 12)); C[:3, :3] = np.eye(3); C[:3, 3:6] = S; C[3:, 3:6] = np.eye(3) * 100; C[:3, 6:9] = -np.eye(3); C[3:, 9:] = -np.eye(3) * 100
@@ -92,7 +92,7 @@ def gerilme(U):
     for i, n0, n1, k, T, d, (ar, Iv, Iw, J, Am) in SAK:
         f = k @ (T @ U[d]); p = P[i]
         for n, h in ((n0, f[:6]), (n1, f[6:])):
-            sg = abs(h[0]) / ar + abs(h[5]) * p.a / 2 / Iw + abs(h[4]) * p.b / 2 / Iv; ta = abs(h[3]) / (2 * Am * 2) + np.hypot(h[1], h[2]) / (ar / 2)
+            sg = abs(h[0]) / ar + abs(h[5]) * p.a / 2 / Iw + abs(h[4]) * p.b / 2 / Iv; ta = abs(h[3]) / (2 * Am * p.et) + np.hypot(h[1], h[2]) / (ar / 2)
             out.append((np.sqrt(sg**2 + 3 * ta**2), p.ad, N[n].round(0).tolist()))
     for i, j, k, T, d, ar, I0, adk in KAF:
         f = k @ (T @ U[d])
@@ -121,7 +121,10 @@ if KAFES:                                                # Madde 26d: 700 N, dev
     for ad in ("on", "arka"):
         for ys in ("sol", "sag"):
             for k in ("LF", "LR"): n = bul(*YN[ad, k, ys][:2]); KS[range(6*n, 6*n+3), range(6*n, 6*n+3)] += 1e7
-    KI = np.linalg.inv(KS); en = (0,)
+    
+    import scipy.sparse.csgraph as cg
+    kom = cg.connected_components(np.abs(KM[::6, ::6]) + np.abs(KM[1::6, 1::6]) > 0)[1]; print('bileşen', np.bincount(kom), [N[i].round().tolist() for i in range(nn) if kom[i] != np.bincount(kom).argmax()][:6]); print('sıfır köşegen', [(i//6, N[i//6].round().tolist()) for i in np.where(np.diag(KS) == 0)[0]][:5])
+    KS[np.diag_indices(6*nn)] += 1e-3; KI = np.linalg.inv(KS); en = (0,)
     for n in (31, 32, 21, 85, 20, 16):
         if n not in UN: continue
         for y in np.r_[np.eye(3), -np.eye(3)]:

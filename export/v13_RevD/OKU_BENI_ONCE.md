@@ -1,3 +1,5 @@
+> **DURDURUN (28 Ara 2026): Rev D'nin şase klasörlerini kesmeyin, kaynatmayın.** Kaptan kararıyla Rev E geliyor: kulaklar tek parça, bazı profiller 4 mm etli, kremayer ve motor bağlantısı değişti (`DEVIR/26`).
+
 # VACCINO V13 Rev D – üretim paketi (27 Aralık 2026, gece)
 **Rev C dahil önceki bütün zip'ler geçersiz.** Rev C'nin tekerlek yükleri eksik hesaplanmıştı ve dört düğüm (sağda ve solda) sınırın üstündeydi. Parça kodları artık `D-` ile başlar; `C-` yazan parçayı kesmeyin, kaynatmayın.
 **Rev C'den fark:** amortisörün arkasındaki iç plaka tek parça (`D-L08` arka, `D-L09` ön); `D-L19`, `D-L20`, `D-L22`, `D-L28` dikme takviyeleri yeni; ön/arka amortisör eninesi 470 → **458 mm** (`D-P18`) ve iç plakaya basar; ortak plakaların köşesi oyuldu (`D-L11`, `D-L12`).
