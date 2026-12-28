@@ -11,6 +11,7 @@ M = {"M1_halka_ayagi": ((2050, 2235, -30, 150, 390, 530), "3g_cukur"), "M2_on_ca
      "M11_toe": ((2590, 2640, 45, 150, 200, 320), "3g_cukur+0.8g_fren")}
 # kutunun içinde etkiyen pivot yükleri (nokta); M6/M7: yuvalar kaynakla dolu sayılır (v13_dugum_fea.py ile aynı)
 PIV = {"M6_arka_ust": ("SH_U", "UF"), "M7_arka_LF": ("LF",), "M8_on_ust": ("SH_U", "UR"), "M9_on_LR": ("LR",), "M11_toe": ("TRi",)}.get(sys.argv[1], ())
+if PIV: A.dikmede = lambda *a: True; _dk = A.dis_kulak; A.dis_kulak = lambda *a, cent=None, **k: _dk(*a, **k)
 kut, dur = M[sys.argv[1]]; n = sys.argv[1]; IC = json.load(open("out/v13/cubuk_ic_kuvvet.json")); B = K(*kut); lo, hi = np.array(kut[::2], float), np.array(kut[1::2], float)
 PR = {p.ad: p for p in A.profiller()}; UK = {k: a for a, s, l, k in U.kati(True)} if False else {}
 kat = [(a, s) for a, s, t in A.sase()] + [("ust_" + a, s) for a, s, _, _ in U.kati()]
@@ -20,6 +21,17 @@ for a, s in kat:
     if any(getattr(b.max, c) < l or getattr(b.min, c) > h for c, l, h in zip("XYZ", lo, hi)): continue
     q = s & B; q = [x for x in (q.solids() if q is not None else []) if x.volume > 50]
     for i, x in enumerate(q): par[a + (f"~{i}" if i else "")] = x
+if PIV:                                                   # eğik amortisör kulağı ↔ plaka kaynak dolgusu
+    for a, x in list(par.items()):
+        if "amortisor" in a and "kulak" in a:
+            yk = 209.0 if n.startswith(("M8", "M9")) else 205.0; al = (x & K(0, 4000, 0, yk - 4, -400, 400)).solids()[0]; f = max((q for q in al.faces() if abs(q.center().Y - (yk - 4)) < .01), key=lambda q: q.area); par[a] = (al + bd.extrude(f, amount=5, dir=(0, 1, 0))).solids()[0]
+if n in ("M7_arka_LF", "M9_on_LR"):                       # ağ örücü zarf kulağın yay/teğet kırıntılarında takılıyor: aynı kök + delik, uç sade çokgen
+    pv = np.array((A.ON if n[1] == "9" else A.AR)[PIV[0]], float); yp, zp = pv[1], pv[2]
+    for a, x in list(par.items()):
+        if "_kulak_" in a and ("arka_LF" in a or "on_LR" in a):
+            b = x.bounding_box(); w = bd.Polyline((b.min.X, -31, 265), (b.min.X, -31, 268), (b.min.X, yp - 12, zp + 14), (b.min.X, yp + 12, zp + 14), (b.min.X, 31, 268), (b.min.X, 31, 265), close=True)
+            q = bd.extrude(bd.make_face(w), amount=b.max.X - b.min.X, dir=(1, 0, 0)).solids()[0]
+            par[a] = (q - bd.Cylinder(5.1, 40, rotation=(0, 90, 0)).moved(bd.Location((x.center().X, yp, zp)))).solids()[0]
 def cik(p0, p1):                                          # eleman kutudan çıkıyorsa: (çıkış noktası, içteki uç 0/1)
     i0, i1 = [bool(np.all(p > lo) and np.all(p < hi)) for p in (p0, p1)]
     if i0 == i1: return None
@@ -60,12 +72,12 @@ for a in ad:
                 if par[b].distance_to(bd.Vertex(p)) < 0.05: W.append([p.X, p.Y, p.Z])
 json.dump(dict(kaynak=np.round(W, 2).tolist(), lo=lo.tolist(), hi=hi.tolist()), open(f"{O}/{n}.json", "w"))
 YP = []
-for k in PIV:                                             # pivot delik silindirleri: SH_U 10, toe 8, diğerleri 6 mm
+for k in PIV:                                             # pivot delik silindirleri: SH_U 10 mm kulak, diğerleri 6 mm
     p = np.array((A.ON if n.startswith(("M8", "M9")) else A.AR)[k], float); tol = 9 if k == "SH_U" else .4; al = np.pi * 10.2 * (10 if k == "SH_U" else 8 if k == "TRi" else 6)
     r = [m[0] for m in re.findall(r"(\S*(?:/)?face \d+)\s+([\d.e+]+) mm\^2\s+at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\)\s+cylinder", t) if abs(float(m[1]) - al) < 5 and abs(float(m[2]) - p[0]) < 35 and abs(float(m[3]) - p[1]) < tol and abs(float(m[4]) - p[2]) < tol]
     assert len(r) == 2, (k, r); YP.append((k, r))
 def coz(d):
-    L = [dict(faces=r, type="force", vector_N=[0, 0, 2000] if k == "TRi" else json.load(open("out/v13/pivot_yukleri.json"))[("on|" if n[1] in "89" else "arka|") + d][k]) for k, r in YP]
+    L = [dict(faces=r, type="force", vector_N=[0, 0, 2000] if k == "TRi" else json.load(open("out/v13/pivot_yukleri.json"))[("on|" if n.startswith(("M8", "M9")) else "arka|") + d][k]) for k, r in YP]
     for i, (j, ad_, c, ic, u) in enumerate(KOL):
         if i == sab: continue
         F, Mo = kol_kuvvet(d, j, c, ic); E = np.zeros((6, 12))

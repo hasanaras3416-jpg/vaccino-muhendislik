@@ -1,4 +1,4 @@
-# Şartname uygunluğu – V13 Rev D (27 Aralık 2026)
+# Şartname uygunluğu – V13 Rev D (28 Aralık 2026)
 ✅ modelde ölçüldü ya da hesaplandı · 🟡 tasarımda var ama ürün, imalat ya da deneme bekliyor · ❌ düzeltilmeli.
 **Araç henüz yok; bu tablo modelin uygunluğudur.** Son sözü teknik muayene söyler. Kaynak: `out/mesh_kural_v13.json` ve FEM çıktıları.
 
@@ -11,7 +11,7 @@
 | 27 | Rijit, sızdırmaz, yanmaz bölme | x 2150'de. Sac, halka dikmesi ve üst raylardan geçiyor → arka yüze alınıp çentiklenecek | 🟡 |
 | 28a | ±90° görüş | A direkleri 35–49° arasını kapatıyor; baş hareketiyle görülür | 🟡 |
 | 28c, 50, 52 | Ayna, lamba, silecek | Lamba yükseklikleri modelde uygun; ürün yok | 🟡 |
-| 29 | 5 noktalı kemer, ana yapıya | Kulaklar ve omuz borusu var; yer koltuğa bağlı, her yönde yük denemesi yapılmadı | 🟡 |
+| 29 | 5 noktalı kemer, ana yapıya | **Eksik:** omuz borusu var; iki bel ve bir kasık bağlantısı henüz yok, koltukla birlikte konacak. Yarıştan önce zorunlu | 🟡 |
 | 30a | <10 s çıkış | Ancak denemeyle | 🟡 |
 | 37 | Acil durdurma, ölü adam | Şemada var | 🟡 |
 | 45a/b/c | 1000–1300 / 1200–1300 / 2200–3500 | 1210 / 1222 / 3239,6 mm | ✅ |

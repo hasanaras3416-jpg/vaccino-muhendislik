@@ -1,7 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**(28 Ara) V13 Rev E şase modeli hazır, kaptan onayı bekliyor (`DEVIR/26`). Onaydan sonra kesim paketi E- kodlarıyla üretilecek; Rev D paketi durduruldu.** Açık: motor flanşı ölçümü (P1), koltuk → kemer noktaları, direksiyon kolonu alt ucu, 4 mm etli profil bulunabilirliği.
+**(28 Ara) V13 Rev D üretime verildi (kaptan; `DEVIR/26` başı, `export/v13_RevD/OKU_BENI_ONCE.md`).** Şaseden sonra: motor flanşı ölçümü (P1), koltuk → bel ve kasık kemeri bağlantıları (Madde 29a, zorunlu), direksiyon kolonu alt ucu (Kaz pinyonu altta, ~27,6°), braketler. CNC (porya vb.) hâlâ beklemede.
 
 **(27 Ara gece) V13 Rev D geçerli, Rev C KESİLMEZ (`DEVIR/25` gece eki).** Paket `export/v13_RevD`. Porya Rev H CAD + FEA + DFM tamam; sırada hafifletme (+2,6 kg), FL-F kama kanalı, P7/P8/410 DFM, aks mili yükleri (v5), sonra bütün parçaların araca eklenmesi (yeni porya ve arka salıncaklar dahil).
 **(27 Ara akşam 3, Rev D ile değişti)** Alt şase kesilebilir (kremayer bloğu hariç); üst şase borusu kaynaktan sonra kesilir; **CNC parçaları işletilmez** (poryalar CNC'ye uygun değil). Sıradaki iş alt takım: poryalar, FL-F kama kanalı, donanımın +10/+15 mm uyarlanması, taban/bölme sacı, fren hattı, kabuk kapı çizgisi (46d).

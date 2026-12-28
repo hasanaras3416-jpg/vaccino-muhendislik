@@ -1,3 +1,7 @@
+> **KAPTAN KARARI (28 Ara, akşam): Rev E rafa kalktı, Rev D üretilir** ("revD daha iyiydi, çok daha sağlam olacak gibi; eksiği yoksa üretime geçelim"). Rev E kaynakları `src/arsiv_revE/`. Düğüm gerilmeleri iki sürümde aynı düzeyde: Rev D ≤104, Rev E ≤103 MPa.
+> **Rev D'ye eklenenler:** `D-L41` kremayer levhası (blok D-T01 çıktı; enine D-P17 x 290 → 243,6), `D-P29` + `D-B01` motor kızağı (D-L30 çıktı), `D-L42/43` toe tabanı + 8 mm kulak (D-L32 çıktı; 2 kN'da 42 MPa), kemer kulakları D-L07/21 çıktı. 104 ortak parçanın STEP'i eski paketle hacim/ölçü olarak birebir (kodlar `araclar/v13_poz_kodlari.json` ile kilitli). Alt şase 213 parça, 25,83 kg; şase 34,63 kg. İç içe 0, tarama 42 poz çakışma 0, 700 N 57 MPa, burulma 860 N·m/°. M1–M10 düğümleri Rev D'den değişmedi, yeniden çözülmedi.
+> Aşağıdaki kremayer bilgisi ve "Açık" listesindeki motor/koltuk/kolon maddeleri Rev D için de geçerli.
+
 # 26 — V13 Rev E şase (28 Ara 2026)
 **Kaptan:** kulaklar tek parça değil, kötü duruyor; alt–üst şase arasındaki lama zorunlu mu; kemer noktalarından emin misin, eski çizimde yoktu; kremayer kutusu yuvaya nasıl girecek (kremayerin kendi delikleri var, üretimden sonra biz sabitleriz); motor kulakları bitsin, taşıyan profillere destek; toe güçlensin.
 **Durum:** model, STEP ve hesap tamam; **kesim paketi henüz üretilmedi, kaptan onayı bekliyor.** `export/v13_RevD` geçersiz.

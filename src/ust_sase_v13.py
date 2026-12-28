@@ -4,14 +4,14 @@ import build123d as bd, numpy as np, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alt_sase_v13 as A
 G4 = json.load(open(f"{A.KOK}/out/v4_graph.json")); Q = np.array(G4["nodes"], float); D, ET = 30.0, 2.0
-GZ = A.gecis_z(838.0); Y1, Y2 = 25.0, 540.0; PD = 5.0 if A.PAD else 0.0; HD = max(PD, A.HALKA); HALKA_ET = float(os.environ.get('VACCINO_HALKA_ET', '2'))
+GZ = A.gecis_z(838.0); Y1, Y2 = 25.0, 540.0
 for n_, s_ in ((71, 1), (39, 1), (72, -1), (38, -1)): Q[n_, 2] = s_ * (A.KZ + (505.0 - A.KZ) * (Q[n_, 1] - Y1) / (Y2 - Y1))   # ana halka dikmesi tek düz boru: ayak ray ekseninde, tepe V12 düğümünde (≤8 mm)
 # alt şaseye basan düğümler: v4 no → (yeni nokta = yüzeydeki ayak merkezi, taşıyan profil)
 AYAK = {}
 for sg, ys, a, b, c, d, e, f, h, k in ((1, "sol", 17, 18, 13, 12, 4, 40, 69, 0), (-1, "sag", 22, 36, 15, 11, 5, 34, 70, 0)):
-    AYAK[a] = ((1150, 25 + PD, sg * A.KZ), f"cerceve_kabin_yan_{ys}"); AYAK[b] = ((2150, 25 + HD, sg * A.KZ), f"cerceve_kabin_yan_{ys}")
-    AYAK[c] = ((838, 25 + PD, sg * GZ), f"cerceve_on_gecis_{ys}"); AYAK[d] = ((760, 347, sg * 250), f"on_dikme_x760_{ys}")
-    AYAK[e] = ((95, 265 + PD, sg * 250), f"on_ust_ray_{ys}"); AYAK[f] = ((2797, 315 + PD, sg * 250), f"arka_ust_ray_{ys}"); AYAK[h] = ((2150, 300, sg * 265), f"arka_dikme_x2150_{ys}")
+    AYAK[a] = ((1150, 30, sg * A.KZ), f"cerceve_kabin_yan_{ys}"); AYAK[b] = ((2150, 30, sg * A.KZ), f"cerceve_kabin_yan_{ys}")
+    AYAK[c] = ((838, 30, sg * GZ), f"cerceve_on_gecis_{ys}"); AYAK[d] = ((760, 347, sg * 250), f"on_dikme_x760_{ys}")
+    AYAK[e] = ((95, 270, sg * 250), f"on_ust_ray_{ys}"); AYAK[f] = ((2797, 320, sg * 250), f"arka_ust_ray_{ys}"); AYAK[h] = ((2150, 300, sg * 265), f"arka_dikme_x2150_{ys}")
 CIKAR = tuple(tuple(sorted(x)) for x in json.loads(os.environ.get("VACCINO_UST_CIKAR", "[]")))   # 27 Ara kaptan: çaprazlar geri, V12 kafesi aynen (DEVIR/24)
 ust = lambda i: Q[i][1] > 355 and i not in (11, 12, 34, 40) or i in (71, 72)
 AD = {(17, 20): "A_diregi_alt_sol", (19, 22): "A_diregi_alt_sag", (20, 21): "A_diregi_ust_sol", (19, 23): "A_diregi_ust_sag", (21, 23): "on_cati_enine", (29, 31): "ana_halka_ust",
@@ -29,7 +29,7 @@ def cubuklar():
         if all(s in P for s in seg):
             nok = [np.array(AYAK[n][0] if n in AYAK else Q[n], float) for n in zin]; L = [x for x in L if x[0] not in seg]; L.append(((zin[0], zin[-1]), nok[0], nok[-1]))
     return L
-DUZLEM = {n: y + PD for n, y in {17: 25, 22: 25, 18: 25, 36: 25, 13: 25, 15: 25, 4: 265, 5: 265, 40: 315, 34: 315}.items()}; DUZLEM.update({18: 25 + HD, 36: 25 + HD})        # ayak düğümü → oturduğu yatay yüzün y'si (13/15 ve 17…: çerçeve üstü; 4/5: ayak plakası üstü)
+DUZLEM = {17: 30, 22: 30, 18: 30, 36: 30, 13: 30, 15: 30, 4: 270, 5: 270, 40: 320, 34: 320}        # ayak düğümü → oturduğu yatay yüzün y'si (13/15 ve 17…: çerçeve üstü; 4/5: ayak plakası üstü)
 UZ0 = 5.0                                                   # ağız kesiminde düğümden öteye uzatma: 5 mm'de bütün ağızlarda boşluk < 0,8 mm; 14 mm'de 5 mm'ye varan dudak kalıyordu (araclar/v13_oturma.py)
 # köşe düğümlerinde düz gönye (açıortay düzlemi) ile buluşan boru çiftleri; diğer borular bunlara ağız kesimiyle oturur
 GONYE = {32: ((18, 32), (31, 32)), 31: ((31, 32), (29, 31)), 29: ((29, 31), (29, 30)), 30: ((29, 30), (30, 36)), 20: ((17, 20), (20, 21)), 19: ((19, 22), (19, 23)),
@@ -41,7 +41,6 @@ AD.update({(18, 32): "ana_halka_dikme_sol", (30, 36): "ana_halka_dikme_sag", (31
            (31, 85): "tavan_yan_arka_sol", (29, 84): "tavan_yan_arka_sag", (13, 16): "on_ayak_sol", (6, 15): "on_ayak_sag", (16, 21): "on_cam_yan_sol", (6, 23): "on_cam_yan_sag", (31, 35): "arka_egim_sol",
            (29, 33): "arka_egim_sag", (35, 40): "arka_ayak_sol", (33, 34): "arka_ayak_sag", (21, 84): "tavan_X_tam", (23, 83): "tavan_X_yarim_on", (83, 85): "tavan_X_yarim_arka", (12, 16): "gogus_kule_bagi_sol",
            (6, 11): "gogus_kule_bagi_sag", (16, 20): "gogus_A_bagi_sol", (6, 19): "gogus_A_bagi_sag", (30, 33): "arka_capraz_sag", (32, 35): "arka_capraz_sol", (69, 71): "halka_kule_bagi_sol", (70, 72): "halka_kule_bagi_sag"})
-if os.environ.get('VACCINO_BORU_D'): D = float(os.environ['VACCINO_BORU_D'])       # yalnız FEA ağı: 30'luk profile tam teğet boru ağı bozuyor
 MANSON = 45.0; FL_T, FL_R = 6.0, 32.0                      # 46h sökülür arka enine: manşon ucu düğümden 45 mm (V12'de 15 idi, kaynak yeri yoktu)
 def sil(p, q, r, uz0=0.0, uz1=0.0):
     u = (q - p) / np.linalg.norm(q - p); a = p - u * uz0; h = np.linalg.norm(q - p) + uz0 + uz1
@@ -52,7 +51,7 @@ def kati(bilgi=False):
     dolu = []
     for p in A.profiller():
         sk = bd.make_face(bd.Polyline(*[(x[0], x[1]) for x in p.dis], close=True)); dolu.append(bd.Plane(origin=tuple(p.O), x_dir=tuple(p.u), z_dir=tuple(p.w)).location * bd.extrude(sk, amount=p.b / 2, both=True))
-    kes = dolu + [pl.kati() for pl in A.plakalar()] + [k for _, k in A.talasli()]; out = []; once = {}
+    kes = dolu + [pl.kati() for pl in A.plakalar()]; out = []; once = {}
     C = {k: (p, q) for k, p, q in cubuklar()}; assert all(k in C for k in SIRA), [k for k in SIRA if k not in C]
     yon = lambda k, n: (lambda p, q: (p - q if k[0] == n else q - p) / np.linalg.norm(q - p))(*C[k])        # düğüme doğru birim
     kes_ = lambda bb, b: all(getattr(bb.min, c) < getattr(b.max, c) and getattr(b.min, c) < getattr(bb.max, c) for c in "XYZ")
@@ -68,7 +67,7 @@ def kati(bilgi=False):
             for y in ek: d = d - y
             d = max(d.solids(), key=lambda v: v.volume)
             if not r_ic: return d
-            s = d - sil(p, q, D / 2 - (HALKA_ET if k in ((18, 32), (30, 36)) else ET) + kay, uz[0] + 1, uz[1] + 1); bb = d.bounding_box()
+            s = d - sil(p, q, D / 2 - ET + kay, uz[0] + 1, uz[1] + 1); bb = d.bounding_box()
             for t in kes + [v for o, v in once.items() if o not in atla]:
                 if s.solids() and kes_(bb, t.bounding_box()): s = s - (t if not kay else t.moved(bd.Location((kay, kay / 2, kay / 3))))
             return max(s.solids(), key=lambda v: v.volume)

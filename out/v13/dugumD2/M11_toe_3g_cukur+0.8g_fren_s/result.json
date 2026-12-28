@@ -1,0 +1,329 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/dugumD2/M11_toe.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the automatic finer check used 243948 degrees of freedom, so this study took longer",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved SOLID of M11_toe.step: peak 149.8432 MPa, safety factor 1.601",
+ "measurements": {
+  "max_von_mises_MPa": 149.8432,
+  "max_von_mises_gauss_MPa": 149.8407,
+  "max_von_mises_at_mm": [
+   2600.0,
+   46.683,
+   265.0
+  ],
+  "yield_MPa": 240.0,
+  "max_displacement_mm": 0.280889,
+  "max_displacement_at_mm": [
+   2588.757,
+   183.0,
+   276.243
+  ],
+  "applied_force_N": [
+   -614.436,
+   -121.895,
+   2099.85
+  ],
+  "reaction_force_N": [
+   614.4359,
+   121.8951,
+   -2099.8501
+  ],
+  "deformation_scale": 35.0,
+  "safety_factor": 1.601,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 149.8432,
+    "limit": 240.0,
+    "unit": "MPa",
+    "ratio": 0.62461,
+    "close_at": 1.0,
+    "margin": 1.0,
+    "status": "passes",
+    "where": {
+     "ref": "SOLID/face 11",
+     "at": [
+      2600.0,
+      46.683,
+      265.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 50793,
+   "straightened": 0,
+   "nodes": 81316,
+   "dofs": 243948,
+   "size_mm": 3.2677,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 4.501,
+   "solve_s": 54.178,
+   "stress_s": 0.083
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "SOLID/face 60",
+      "SOLID/face 58",
+      "SOLID/face 59",
+      "SOLID/face 57"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "SOLID/face 50",
+      "SOLID/face 56"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      2000
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 18"
+     ],
+     "type": "force",
+     "vector_N": [
+      -160.5581,
+      -507.0805,
+      31.9116
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 16"
+     ],
+     "type": "force",
+     "vector_N": [
+      -160.5581,
+      369.5594,
+      18.0134
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 17"
+     ],
+     "type": "force",
+     "vector_N": [
+      -146.6599,
+      -430.5069,
+      31.9116
+     ]
+    },
+    {
+     "faces": [
+      "SOLID/face 15"
+     ],
+     "type": "force",
+     "vector_N": [
+      -146.6599,
+      446.133,
+      18.0134
+     ]
+    }
+   ],
+   "material": {
+    "name": "6061-T6",
+    "E_MPa": 68900,
+    "nu": 0.33,
+    "yield_MPa": 240,
+    "density_t_per_mm3": 2.7e-09
+   },
+   "mesh": {
+    "size_mm": 4.0
+   },
+   "margin": 1
+  },
+  "material": {
+   "name": "6061-T6",
+   "E_MPa": 68900.0,
+   "nu": 0.33,
+   "yield_MPa": 240.0,
+   "density_t_per_mm3": 2.7e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "SOLID/face 60",
+     "SOLID/face 58",
+     "SOLID/face 59",
+     "SOLID/face 57"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     614.4359,
+     121.8951,
+     -2099.8501
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": {
+   "from_size_mm": 4.0,
+   "from_max_von_mises_MPa": 149.412,
+   "size_mm": 3.2677,
+   "max_von_mises_MPa": 149.8432
+  },
+  "named_faces": {
+   "SOLID/face 60": {
+    "ref": "SOLID/face 60",
+    "ordinal": 60,
+    "area": 113.09733552923258,
+    "center": [
+     2637.0,
+     12.0,
+     228.0
+    ]
+   },
+   "SOLID/face 58": {
+    "ref": "SOLID/face 58",
+    "ordinal": 58,
+    "area": 113.09733552923258,
+    "center": [
+     2593.0,
+     12.0,
+     228.0
+    ]
+   },
+   "SOLID/face 59": {
+    "ref": "SOLID/face 59",
+    "ordinal": 59,
+    "area": 113.09733552923258,
+    "center": [
+     2637.0,
+     12.0,
+     272.0
+    ]
+   },
+   "SOLID/face 57": {
+    "ref": "SOLID/face 57",
+    "ordinal": 57,
+    "area": 113.09733552923258,
+    "center": [
+     2593.0,
+     12.0,
+     272.0
+    ]
+   },
+   "SOLID/face 50": {
+    "ref": "SOLID/face 50",
+    "ordinal": 50,
+    "area": 256.35396053294403,
+    "center": [
+     2603.0,
+     91.1,
+     283.9000000000003
+    ]
+   },
+   "SOLID/face 56": {
+    "ref": "SOLID/face 56",
+    "ordinal": 56,
+    "area": 256.35396053294403,
+    "center": [
+     2627.0,
+     91.1,
+     283.9000000000003
+    ]
+   },
+   "SOLID/face 18": {
+    "ref": "SOLID/face 18",
+    "ordinal": 18,
+    "area": 113.09733552923258,
+    "center": [
+     2637.0,
+     183.0,
+     272.0
+    ]
+   },
+   "SOLID/face 16": {
+    "ref": "SOLID/face 16",
+    "ordinal": 16,
+    "area": 113.09733552923258,
+    "center": [
+     2593.0,
+     183.0,
+     272.0
+    ]
+   },
+   "SOLID/face 17": {
+    "ref": "SOLID/face 17",
+    "ordinal": 17,
+    "area": 113.09733552923258,
+    "center": [
+     2637.0,
+     183.0,
+     228.0
+    ]
+   },
+   "SOLID/face 15": {
+    "ref": "SOLID/face 15",
+    "ordinal": 15,
+    "area": 113.09733552923258,
+    "center": [
+     2593.0,
+     183.0,
+     228.0
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "SOLID",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/dugumD2/M11_toe_3g_cukur+0.8g_fren_s/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/dugumD2/M11_toe_3g_cukur+0.8g_fren_s/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/dugumD2/M11_toe_3g_cukur+0.8g_fren_s/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

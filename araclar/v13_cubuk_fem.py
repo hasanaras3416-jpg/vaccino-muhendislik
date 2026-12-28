@@ -47,7 +47,7 @@ for i, (p, a, b) in enumerate(seg):
     ids = [dug(a + s * (b - a)) for s in ss]; def_[i] = (np.array(ss), ids); EL += [(i, ids[k], ids[k + 1]) for k in range(len(ids) - 1)]
 bul = lambda i, s: def_[i][1][int(np.abs(def_[i][0] - s).argmin())]
 def kes(p):
-    a, b, t = p.a, p.b, p.et; ar = a * b - (a - 2*t) * (b - 2*t); Iw = (b * a**3 - (b-2*t) * (a-2*t)**3) / 12; Iv = (a * b**3 - (a-2*t) * (b-2*t)**3) / 12
+    a, b, t = p.a, p.b, getattr(p, "et", 2.0); ar = a * b - (a - 2*t) * (b - 2*t); Iw = (b * a**3 - (b-2*t) * (a-2*t)**3) / 12; Iv = (a * b**3 - (a-2*t) * (b-2*t)**3) / 12
     Am = (a - t) * (b - t); J = 4 * Am**2 * t / (2 * (a - t + b - t)); return ar, Iv, Iw, J, Am    # Iw: v yönünde eğilme, Iv: w yönünde eğilme
 def rijit(M, i, j, k=1e9):                              # ceza: j, i'ye rijit bağlı
     r = N[j] - N[i]; S = np.array([[0, r[2], -r[1]], [-r[2], 0, r[0]], [r[1], -r[0], 0]]); C = np.zeros((6, 12)); C[:3, :3] = np.eye(3); C[:3, 3:6] = S; C[3:, 3:6] = np.eye(3) * 100; C[:3, 6:9] = -np.eye(3); C[3:, 9:] = -np.eye(3) * 100
@@ -92,7 +92,7 @@ def gerilme(U):
     for i, n0, n1, k, T, d, (ar, Iv, Iw, J, Am) in SAK:
         f = k @ (T @ U[d]); p = P[i]
         for n, h in ((n0, f[:6]), (n1, f[6:])):
-            sg = abs(h[0]) / ar + abs(h[5]) * p.a / 2 / Iw + abs(h[4]) * p.b / 2 / Iv; ta = abs(h[3]) / (2 * Am * p.et) + np.hypot(h[1], h[2]) / (ar / 2)
+            sg = abs(h[0]) / ar + abs(h[5]) * p.a / 2 / Iw + abs(h[4]) * p.b / 2 / Iv; ta = abs(h[3]) / (2 * Am * getattr(p, "et", 2.0)) + np.hypot(h[1], h[2]) / (ar / 2)
             out.append((np.sqrt(sg**2 + 3 * ta**2), p.ad, N[n].round(0).tolist()))
     for i, j, k, T, d, ar, I0, adk in KAF:
         f = k @ (T @ U[d])

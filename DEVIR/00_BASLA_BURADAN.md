@@ -22,7 +22,7 @@
 | `04_DIS_KABUK_TASARIM.md` | Kabuk tasarımının bütün geçmişi, beğenilen/beğenilmeyen her şey, v7'nin tam tanımı |
 | `05_ROBOTAKSI_RAPORLARI.md` | 2027 TYF ve KTR raporları |
 | `06_WEB_SITESI.md` | vaccino-showcase deposu ve yapılanlar |
-| `26_V13_REVE_SASE.md` | **En güncel şase (28 Ara): Rev E**, onay bekliyor; Rev D kesim paketi durduruldu |
+| `26_V13_REVE_SASE.md` | **En güncel şase (28 Ara): Rev D üretimde** (kremayer, motor, toe ekleriyle); Rev E rafta |
 | `25_V13_URETIM_KARARI.md` | (27 Ara gece) V13 **Rev D** ne kesilir, ne bekler; FEA, şartname, alt takım listesi |
 | `07_KOD_VE_IS_AKISI.md` | Klasör ve dosya haritası, betiklerin nasıl çalıştırıldığı, araç kurulumu, öğrenilen dersler |
 | `08_ACIK_ISLER.md` | Yapılacaklar ve bilinen eksikler (öncelik sırasıyla) |

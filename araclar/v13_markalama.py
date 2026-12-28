@@ -27,7 +27,7 @@ for p in A.profiller():
             b, s = (en[1] - p.x0, en[2] - p.x0) if not ters else (p.x1 - en[2], p.x1 - en[1])
             yz = yon(en[3]); mz = (p.O + p.u * p.x0)[2] + (p.O + p.u * p.x1)[2]
             if yz in ("+z", "−z") and abs(mz) > 100: yz = "dış yan" if (yz == "+z") == (mz > 0) else "iç yan"
-            SAT.append((no[p.ad], p.ad, ref, no.get(a, "U" if a.startswith("ÜST") else "D-T01"), a, yz, round(float(b), 1), round(float(s), 1), round(p.boy, 1)))
+            SAT.append((no[p.ad], p.ad, ref, no.get(a, "U" if a.startswith("ÜST") else "D-B01"), a, yz, round(float(b), 1), round(float(s), 1), round(p.boy, 1)))
 SAT.sort(key=lambda r: (r[0], r[1], r[6]))
 BAS = ["Ana profil", "Yeri", "Ölçünün başladığı uç", "Kaynayan parça", "Parçanın adı", "Oturduğu yüz", "Başlangıç (mm)", "Bitiş (mm)", "Profil boyu"]
 if "Markalama" in wb.sheetnames: del wb["Markalama"]

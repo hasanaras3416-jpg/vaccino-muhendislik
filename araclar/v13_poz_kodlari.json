@@ -1,0 +1,980 @@
+{
+"D-P01": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 1,
+"boy": 1357.7,
+"uc": [
+"45,6° + 44,4°",
+"44,4° + 45,6°"
+],
+"kg": 1.096,
+"yerler": [
+"kabin_X_tam"
+]
+},
+"D-P02": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 1019.3,
+"uc": [
+"16,1°",
+"45,0°"
+],
+"kg": 0.821,
+"yerler": [
+"cerceve_kabin_yan_sol",
+"cerceve_kabin_yan_sag"
+]
+},
+"D-P03": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 1,
+"boy": 950,
+"uc": [
+"0,0° + 32,3°",
+"0,0° + 32,3°"
+],
+"kg": 0.771,
+"yerler": [
+"enine_x1150"
+]
+},
+"D-P04": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 789.3,
+"uc": [
+"45,0°",
+"16,1°"
+],
+"kg": 0.632,
+"yerler": [
+"cerceve_on_yan_sol",
+"cerceve_on_yan_sag"
+]
+},
+"D-P05": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 680,
+"uc": [
+"45,0°",
+"45,0°"
+],
+"kg": 0.534,
+"yerler": [
+"cerceve_arka_yan_sol",
+"cerceve_arka_yan_sag"
+]
+},
+"D-P06": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 664.2,
+"uc": [
+"44,4° + 45,6°",
+"1,2°"
+],
+"kg": 0.536,
+"yerler": [
+"kabin_X_yarim_on",
+"kabin_X_yarim_arka"
+]
+},
+"D-P07": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 620,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.509,
+"yerler": [
+"arka_yan_kiris_sol",
+"arka_yan_kiris_sag"
+]
+},
+"D-P08": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 601.4,
+"uc": [
+"45,0°",
+"14,4°"
+],
+"kg": 0.468,
+"yerler": [
+"on_ust_ray_sol",
+"on_ust_ray_sag"
+]
+},
+"D-P09": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 530,
+"uc": [
+"45,0°",
+"45,0°"
+],
+"kg": 0.41,
+"yerler": [
+"cerceve_on",
+"cerceve_arka"
+]
+},
+"D-P10": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 4,
+"boy": 470,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.386,
+"yerler": [
+"enine_x395_pivot",
+"enine_x525_pivot",
+"enine_x2385_pivot",
+"enine_x2565_pivot"
+]
+},
+"D-P11": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 458.1,
+"uc": [
+"16,1°",
+"16,1°"
+],
+"kg": 0.369,
+"yerler": [
+"cerceve_on_gecis_sol",
+"cerceve_on_gecis_sag"
+]
+},
+"D-P12": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 270,
+"uc": [
+"45,0°",
+"45,0°"
+],
+"kg": 0.197,
+"yerler": [
+"cerceve_arka_basamak_sol",
+"cerceve_arka_basamak_sag"
+]
+},
+"D-P13": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 240,
+"uc": [
+"0,0°",
+"45,0°"
+],
+"kg": 0.176,
+"yerler": [
+"on_dikme_x10_sol",
+"on_dikme_x10_sag"
+]
+},
+"D-P14": {
+"tip": "profil",
+"kesit": "30x50x2",
+"adet": 2,
+"boy": 208.7,
+"uc": [
+"14,4°",
+"28,9°"
+],
+"kg": 0.155,
+"yerler": [
+"on_egim_sol",
+"on_egim_sag"
+]
+},
+"D-P15": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 2,
+"boy": 680,
+"uc": [
+"45,0°",
+"45,0°"
+],
+"kg": 0.393,
+"yerler": [
+"arka_ust_ray_sol",
+"arka_ust_ray_sag"
+]
+},
+"D-P16": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 1,
+"boy": 659.8,
+"uc": [
+"5,5° + 40,1°",
+"40,1° + 49,9°"
+],
+"kg": 0.39,
+"yerler": [
+"arka_X_tam"
+]
+},
+"D-P17": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 4,
+"boy": 470,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.284,
+"yerler": [
+"enine_x175",
+"enine_x290_kremayer",
+"on_ust_enine_x0",
+"arka_ust_enine_x2565"
+]
+},
+"D-P18": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 2,
+"boy": 458,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.277,
+"yerler": [
+"on_ust_enine_x483_amortisor",
+"arka_ust_enine_x2385"
+]
+},
+"D-P19": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 2,
+"boy": 391.3,
+"uc": [
+"57,7° + 32,3°",
+"0,0°"
+],
+"kg": 0.23,
+"yerler": [
+"on_V_sol",
+"on_V_sag"
+]
+},
+"D-P20": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 2,
+"boy": 379.4,
+"uc": [
+"44,4°",
+"44,4°"
+],
+"kg": 0.212,
+"yerler": [
+"enine_x1450_orta",
+"enine_x1850_orta"
+]
+},
+"D-P21": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 1,
+"boy": 352.5,
+"uc": [
+"9,9°",
+"49,9° + 40,1°"
+],
+"kg": 0.205,
+"yerler": [
+"arka_X_yarim_arka"
+]
+},
+"D-P22": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 2,
+"boy": 340,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.206,
+"yerler": [
+"on_dikme_x760_sol",
+"on_dikme_x760_sag"
+]
+},
+"D-P23": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 2,
+"boy": 316.5,
+"uc": [
+"50,4°",
+"50,4° + 39,6°"
+],
+"kg": 0.174,
+"yerler": [
+"on_yan_capraz_sol",
+"on_yan_capraz_sag"
+]
+},
+"D-P24": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 4,
+"boy": 290,
+"uc": [
+"0,0°",
+"45,0°"
+],
+"kg": 0.166,
+"yerler": [
+"arka_dikme_x2150_sol",
+"arka_dikme_x2800_sol",
+"arka_dikme_x2150_sag",
+"arka_dikme_x2800_sag"
+]
+},
+"D-P25": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 1,
+"boy": 282.1,
+"uc": [
+"40,1° + 5,5°",
+"9,9°"
+],
+"kg": 0.166,
+"yerler": [
+"arka_X_yarim_on"
+]
+},
+"D-P26": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 4,
+"boy": 272.7,
+"uc": [
+"44,4°",
+"0,0°"
+],
+"kg": 0.156,
+"yerler": [
+"enine_x1450_dis_sol",
+"enine_x1450_dis_sag",
+"enine_x1850_dis_sol",
+"enine_x1850_dis_sag"
+]
+},
+"D-P27": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 4,
+"boy": 190,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.115,
+"yerler": [
+"on_dikme_x395_sol",
+"on_dikme_x550_sol",
+"on_dikme_x395_sag",
+"on_dikme_x550_sag"
+]
+},
+"D-P28": {
+"tip": "profil",
+"kesit": "30x30x2",
+"adet": 6,
+"boy": 186,
+"uc": [
+"0,0°",
+"0,0°"
+],
+"kg": 0.112,
+"yerler": [
+"arka_dikme_x2280_sol",
+"arka_dikme_x2410_sol",
+"arka_dikme_x2615_sol",
+"arka_dikme_x2280_sag",
+"arka_dikme_x2410_sag",
+"arka_dikme_x2615_sag"
+]
+},
+"D-L01": {
+"tip": "plaka",
+"t": 3,
+"adet": 2,
+"en": 30,
+"boy": 30,
+"kg": 0.007,
+"yerler": [
+"on_dikme_x760_kapak_sol",
+"on_dikme_x760_kapak_sag"
+]
+},
+"D-L02": {
+"tip": "plaka",
+"t": 5,
+"adet": 2,
+"en": 260,
+"boy": 40,
+"kg": 0.14,
+"yerler": [
+"aku_lamasi_sag",
+"aku_lamasi_sol"
+]
+},
+"D-L03": {
+"tip": "plaka",
+"t": 5,
+"adet": 2,
+"en": 160,
+"boy": 52,
+"kg": 0.112,
+"yerler": [
+"on_capraz_ayak_sol",
+"on_capraz_ayak_sag"
+]
+},
+"D-L04": {
+"tip": "plaka",
+"t": 5,
+"adet": 2,
+"en": 109.1,
+"boy": 92.3,
+"kg": 0.062,
+"yerler": [
+"ayak_on_ayak_sol",
+"ayak_on_ayak_sag"
+]
+},
+"D-L05": {
+"tip": "plaka",
+"t": 5,
+"adet": 4,
+"en": 84,
+"boy": 46,
+"kg": 0.052,
+"yerler": [
+"ayak_A_diregi_sol",
+"ayak_arka_ayak_sol",
+"ayak_A_diregi_sag",
+"ayak_arka_ayak_sag"
+]
+},
+"D-L06": {
+"tip": "plaka",
+"t": 5,
+"adet": 2,
+"en": 68,
+"boy": 46,
+"kg": 0.042,
+"yerler": [
+"ayak_ana_halka_sol",
+"ayak_ana_halka_sag"
+]
+},
+"D-L07": {
+"tip": "plaka",
+"t": 5,
+"adet": 3,
+"en": 26,
+"boy": 76,
+"kg": 0.027,
+"yerler": [
+"kemer_bel_sol_taban",
+"kemer_bel_sag_taban",
+"kemer_bacak_taban"
+]
+},
+"D-L08": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 158,
+"boy": 111,
+"kg": 0.179,
+"yerler": [
+"arka_amortisor_sol_yan_ic",
+"arka_amortisor_sag_yan_ic"
+]
+},
+"D-L09": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 137,
+"boy": 115,
+"kg": 0.137,
+"yerler": [
+"on_amortisor_sol_yan_ic",
+"on_amortisor_sag_yan_ic"
+]
+},
+"D-L10": {
+"tip": "plaka",
+"t": 6,
+"adet": 1,
+"en": 90,
+"boy": 90,
+"kg": 0.09,
+"yerler": [
+"cekme_kancasi"
+]
+},
+"D-L11": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 145,
+"boy": 39,
+"kg": 0.072,
+"yerler": [
+"arka_amortisor_sol_ortak_alt",
+"arka_amortisor_sag_ortak_alt"
+]
+},
+"D-L12": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 135,
+"boy": 39,
+"kg": 0.067,
+"yerler": [
+"on_amortisor_sol_ortak_alt",
+"on_amortisor_sag_ortak_alt"
+]
+},
+"D-L13": {
+"tip": "plaka",
+"t": 6,
+"adet": 4,
+"en": 98,
+"boy": 33,
+"kg": 0.052,
+"yerler": [
+"on_LR_sol_alt_kanat",
+"arka_LF_sol_alt_kanat",
+"on_LR_sag_alt_kanat",
+"arka_LF_sag_alt_kanat"
+]
+},
+"D-L14": {
+"tip": "plaka",
+"t": 6,
+"adet": 8,
+"en": 86,
+"boy": 33,
+"kg": 0.045,
+"yerler": [
+"on_LF_sol_alt_kanat",
+"on_UF_sol_ust_kanat",
+"on_UR_sol_ust_kanat",
+"arka_UF_sol_ust_kanat",
+"on_LF_sag_alt_kanat",
+"on_UF_sag_ust_kanat",
+"on_UR_sag_ust_kanat",
+"arka_UF_sag_ust_kanat"
+]
+},
+"D-L15": {
+"tip": "plaka",
+"t": 6,
+"adet": 8,
+"en": 78,
+"boy": 33,
+"kg": 0.041,
+"yerler": [
+"arka_LR_sol_ust_kanat",
+"arka_LR_sol_alt_kanat",
+"arka_UR_sol_ust_kanat",
+"arka_UR_sol_alt_kanat",
+"arka_LR_sag_ust_kanat",
+"arka_LR_sag_alt_kanat",
+"arka_UR_sag_ust_kanat",
+"arka_UR_sag_alt_kanat"
+]
+},
+"D-L16": {
+"tip": "plaka",
+"t": 6,
+"adet": 4,
+"en": 98,
+"boy": 33,
+"kg": 0.038,
+"yerler": [
+"on_LR_sol_ust_kanat",
+"arka_LF_sol_ust_kanat",
+"on_LR_sag_ust_kanat",
+"arka_LF_sag_ust_kanat"
+]
+},
+"D-L17": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 46,
+"boy": 50,
+"kg": 0.037,
+"yerler": [
+"arka_amortisor_sol_yan_dis",
+"arka_amortisor_sag_yan_dis"
+]
+},
+"D-L18": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 86,
+"boy": 33,
+"kg": 0.031,
+"yerler": [
+"on_LF_sol_ust_kanat",
+"on_LF_sag_ust_kanat"
+]
+},
+"D-L19": {
+"tip": "plaka",
+"t": 6,
+"adet": 4,
+"en": 19,
+"boy": 100,
+"kg": 0.031,
+"yerler": [
+"dikme_dibi_on_x550_ic_sol",
+"dikme_dibi_arka_x2410_ic_sol",
+"dikme_dibi_on_x550_ic_sag",
+"dikme_dibi_arka_x2410_ic_sag"
+]
+},
+"D-L20": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 22,
+"boy": 69,
+"kg": 0.025,
+"yerler": [
+"dikme_dibi_on_x550_dis_sol",
+"dikme_dibi_on_x550_dis_sag"
+]
+},
+"D-L21": {
+"tip": "plaka",
+"t": 6,
+"adet": 3,
+"en": 60,
+"boy": 40,
+"kg": 0.024,
+"yerler": [
+"kemer_bel_sol_kulak",
+"kemer_bel_sag_kulak",
+"kemer_bacak_kulak"
+]
+},
+"D-L22": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 22,
+"boy": 69,
+"kg": 0.022,
+"yerler": [
+"dikme_dibi_arka_x2410_dis_sol",
+"dikme_dibi_arka_x2410_dis_sag"
+]
+},
+"D-L23": {
+"tip": "plaka",
+"t": 6,
+"adet": 12,
+"en": 33,
+"boy": 62,
+"kg": 0.02,
+"yerler": [
+"on_LF_sol_kulak_on",
+"on_LF_sol_kulak_arka",
+"on_LR_sol_kulak_on",
+"arka_LF_sol_kulak_on",
+"arka_LR_sol_kulak_on",
+"arka_LR_sol_kulak_arka",
+"on_LF_sag_kulak_on",
+"on_LF_sag_kulak_arka",
+"on_LR_sag_kulak_on",
+"arka_LF_sag_kulak_on",
+"arka_LR_sag_kulak_on",
+"arka_LR_sag_kulak_arka"
+]
+},
+"D-L24": {
+"tip": "plaka",
+"t": 6,
+"adet": 4,
+"en": 33,
+"boy": 62,
+"kg": 0.02,
+"yerler": [
+"on_LR_sol_kulak_arka",
+"arka_LF_sol_kulak_arka",
+"on_LR_sag_kulak_arka",
+"arka_LF_sag_kulak_arka"
+]
+},
+"D-L25": {
+"tip": "plaka",
+"t": 6,
+"adet": 6,
+"en": 33,
+"boy": 62,
+"kg": 0.02,
+"yerler": [
+"arka_UF_sol_kulak_on",
+"arka_UR_sol_kulak_on",
+"arka_UR_sol_kulak_arka",
+"arka_UF_sag_kulak_on",
+"arka_UR_sag_kulak_on",
+"arka_UR_sag_kulak_arka"
+]
+},
+"D-L26": {
+"tip": "plaka",
+"t": 6,
+"adet": 6,
+"en": 33,
+"boy": 62,
+"kg": 0.02,
+"yerler": [
+"on_UF_sol_kulak_on",
+"on_UF_sol_kulak_arka",
+"on_UR_sol_kulak_on",
+"on_UF_sag_kulak_on",
+"on_UF_sag_kulak_arka",
+"on_UR_sag_kulak_on"
+]
+},
+"D-L27": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 33,
+"boy": 59.3,
+"kg": 0.02,
+"yerler": [
+"arka_UF_sol_kulak_arka",
+"arka_UF_sag_kulak_arka"
+]
+},
+"D-L28": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 22,
+"boy": 55,
+"kg": 0.02,
+"yerler": [
+"arka_amortisor_sol_yan_dis_dikme",
+"arka_amortisor_sag_yan_dis_dikme"
+]
+},
+"D-L29": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 33,
+"boy": 59.7,
+"kg": 0.019,
+"yerler": [
+"on_UR_sol_kulak_arka",
+"on_UR_sag_kulak_arka"
+]
+},
+"D-L30": {
+"tip": "plaka",
+"t": 6,
+"adet": 4,
+"en": 36,
+"boy": 29,
+"kg": 0.016,
+"yerler": [
+"motor_kulagi_x2385_sol",
+"motor_kulagi_x2565_sol",
+"motor_kulagi_x2385_sag",
+"motor_kulagi_x2565_sag"
+]
+},
+"D-L31": {
+"tip": "plaka",
+"t": 6,
+"adet": 2,
+"en": 28,
+"boy": 33,
+"kg": 0.015,
+"yerler": [
+"on_UF_sol_alt_kanat",
+"on_UF_sag_alt_kanat"
+]
+},
+"D-L32": {
+"tip": "plaka",
+"t": 6,
+"adet": 4,
+"en": 30.9,
+"boy": 48,
+"kg": 0.014,
+"yerler": [
+"arka_toe_sol_kulak_on",
+"arka_toe_sol_kulak_arka",
+"arka_toe_sag_kulak_on",
+"arka_toe_sag_kulak_arka"
+]
+},
+"D-L33": {
+"tip": "plaka",
+"t": 6,
+"adet": 32,
+"en": 15,
+"boy": 50,
+"kg": 0.012,
+"yerler": [
+"on_LF_sol_serit_on",
+"on_LF_sol_serit_arka",
+"on_LR_sol_serit_on",
+"on_LR_sol_serit_arka",
+"arka_LF_sol_serit_on",
+"arka_LF_sol_serit_arka",
+"arka_LR_sol_serit_on",
+"arka_LR_sol_serit_arka",
+"on_UF_sol_serit_on",
+"on_UF_sol_serit_arka",
+"on_UR_sol_serit_on",
+"on_UR_sol_serit_arka",
+"arka_UF_sol_serit_on",
+"arka_UF_sol_serit_arka",
+"arka_UR_sol_serit_on",
+"arka_UR_sol_serit_arka",
+"on_LF_sag_serit_on",
+"on_LF_sag_serit_arka",
+"on_LR_sag_serit_on",
+"on_LR_sag_serit_arka",
+"arka_LF_sag_serit_on",
+"arka_LF_sag_serit_arka",
+"arka_LR_sag_serit_on",
+"arka_LR_sag_serit_arka",
+"on_UF_sag_serit_on",
+"on_UF_sag_serit_arka",
+"on_UR_sag_serit_on",
+"on_UR_sag_serit_arka",
+"arka_UF_sag_serit_on",
+"arka_UF_sag_serit_arka",
+"arka_UR_sag_serit_on",
+"arka_UR_sag_serit_arka"
+]
+},
+"D-L34": {
+"tip": "plaka",
+"t": 10,
+"adet": 1,
+"en": 42,
+"boy": 72.3,
+"kg": 0.057,
+"yerler": [
+"arka_amortisor_sol_kulak_on"
+]
+},
+"D-L35": {
+"tip": "plaka",
+"t": 10,
+"adet": 1,
+"en": 42,
+"boy": 72.3,
+"kg": 0.057,
+"yerler": [
+"arka_amortisor_sag_kulak_on"
+]
+},
+"D-L36": {
+"tip": "plaka",
+"t": 10,
+"adet": 1,
+"en": 36,
+"boy": 62,
+"kg": 0.048,
+"yerler": [
+"arka_amortisor_sol_kulak_arka"
+]
+},
+"D-L37": {
+"tip": "plaka",
+"t": 10,
+"adet": 1,
+"en": 36,
+"boy": 62,
+"kg": 0.048,
+"yerler": [
+"arka_amortisor_sag_kulak_arka"
+]
+},
+"D-L38": {
+"tip": "plaka",
+"t": 10,
+"adet": 1,
+"en": 36,
+"boy": 36.4,
+"kg": 0.026,
+"yerler": [
+"on_amortisor_sol_kulak_on"
+]
+},
+"D-L39": {
+"tip": "plaka",
+"t": 10,
+"adet": 1,
+"en": 36,
+"boy": 36.4,
+"kg": 0.026,
+"yerler": [
+"on_amortisor_sag_kulak_on"
+]
+},
+"D-L40": {
+"tip": "plaka",
+"t": 10,
+"adet": 2,
+"en": 36,
+"boy": 31.7,
+"kg": 0.022,
+"yerler": [
+"on_amortisor_sol_kulak_arka",
+"on_amortisor_sag_kulak_arka"
+]
+}
+}
