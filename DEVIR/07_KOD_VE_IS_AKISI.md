@@ -73,3 +73,4 @@
 15. **(12 Ara) Mafsal içi kontrolü:** "direksiyon aralığında çakışma yok" demek mafsalın açısının yettiği anlamına gelmez. `araclar/mafsal_aci.py` her yatakta gereken eğimi ürün sınırıyla karşılaştırır, zincirin 0. adımıdır.
 16. **(12 Ara) GLB eksenleri:** `cad model export` GLB'yi Z-yukarı yazar. CAD noktası (X, Y, Z) GLB'de (X, Z, −Y) olur. Kinematikle birleştirirken dönüştür (`araclar/kose_tarama_v11.py` GLB_CAD).
 17. **(12 Ara) FEA ağı:** küçük kesişim yüzleri (<0,1 mm²) olan kaynaklı salıncakta netgen 2,5 mm ağda başarısız, 4 mm ağda (otomatik inceltme 3,6 mm) çalışıyor. Malzeme anahtarı `density_t_per_mm3`.
+- **`cad step snapshot` aynı yoldaki dosyayı önbellekten çizebiliyor (28 Ara):** STEP yeniden yazıldıysa görüntüyü yeni dosya adıyla al, eski parçayı gösterebilir.
