@@ -1,4 +1,6 @@
-# Salıncaklar Rev F (28 Aralık 2026) – TASLAK, imalat için kaptan onayı bekliyor
+# Salıncaklar Rev F (28 Aralık 2026) – İMALAT ONAYLI (kaptan, 28 Aralık 2026)
+**BEKLEYEN PARÇA: `K1`, `K2` (amortisör kulakları).** Satıcılar amortisör burcunu 24 × 8 mm yazıyor, çizimde aralık 23 ve cıvata M10. Amortisör elde ölçülmeden bu iki parça kesilmez, kaynatılmaz. Kalan her şey yapılabilir.
+
 Eski ön (VCN-v11-210/220) ve arka (VCN-v12-230/240) salıncak paftaları **geçersizdir**. Bağlantı noktaları değişmedi.
 
 | Dosya | Ne için |
@@ -24,6 +26,8 @@ Eski ön (VCN-v11-210/220) ve arka (VCN-v12-230/240) salıncak paftaları **geç
 2. Ø19 yuvalar kaynaktan sonra H7'ye raybalanır. Yuva kaynakta çeker.
 3. Amortisör alt cıvatasının başı imbus olmalı; altıgen baş taban plakasına değer.
 4. Kaynak mastarı şart: pivot eşeksenliliği Ø0,1.
+5. Kovan bacağa kaynaktan önce geçer ve pivot ucu şablondan 3 mm kısa kesilir; yoksa bacağın pivot kaynağı kovanın altında kalır. Boruların birbirine geçtiğini satın alırken dene.
+6. Boru akma değeri 3.1 sertifikada ≥355 MPa olmalı. **Önce bir arka alt kol yapın**, ölçün, penetrantla bakın; sonra diğerlerine geçin.
 
 ## Hesap (3 g çukur + 0,8 g fren; 3 g + 1,2 g yanal; 1 g fren) [Hesap]
 Ön alt 136 MPa (2,6), arka alt 176 MPa (2,0), ön üst 29 MPa (12), arka üst 15 MPa (23); akma 355 MPa [malzeme sertifikasıyla teyit]. İç yataklar serbest döner alındı. Yorulma, kaynak kalitesi ve kaldırıma çarpma hesaplanmadı.

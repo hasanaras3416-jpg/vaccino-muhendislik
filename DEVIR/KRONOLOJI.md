@@ -244,3 +244,5 @@
 - (28 Ara 7, Hesap A) Kaptan: poryayı hafiflet. Rev H1: araçta −1,08 kg, SF ≥4,1, DFM 0 hata; pafta, CNC paketi, tam araç yenilendi. Ayrıntı `DEVIR/28`.
 - (28 Ara 8, Hesap A) Kaptan: göbek çizimlerini yap. FL-F, FL-R, DT-F, DT-R, P8 için kesitli Rev E paftaları; eski sayfalar CNC paketinden çıktı.
 - (28 Ara 9, Hesap A) Kaptan: salıncaklara geç. Rev F: dört kol yeniden kuruldu, küresel mafsallı FEA (eski alt kollar 1,4 çıktı → 2,6 ön / 2,0 arka), tarama 0 çakışma, 6 sayfa pafta + 1:1 boru şablonu + DXF (`export/v13_RevD/5_SALINCAK`, `DEVIR/29`).
+- (28 Ara 10, Hesap A) Kaptan salıncak Rev F'yi onayladı. Paftalar imalat onaylı; kovan–pivot kaynak ayrıntısı eklendi.
+- (28 Ara 11, Hesap A) Kaptan satın alma ölçülerini, Başkent kutusunu ve Kanuni frenini sordu. Denetim `DEVIR/30`: çizim Wilwood'a göre, Kanuni ölçüsüz; disk sınırı Ø178; kutu 110 cm; K1–K2 ve D-L41 beklemeye alındı.

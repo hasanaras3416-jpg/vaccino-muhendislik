@@ -18,7 +18,7 @@ Ana bacakta boydan kovan Ø30×2,5; arkada bağ borusu Ø25×3,5 ve kulak altın
 Ön alt kol–çatal boşluğu ±40 mm'de 0,1 → 1,6 mm. Tarama (`araclar/porya_tarama.py`, `salincak_ag.py`) 0 çakışma. Tam araç B grubu yeniden kuruldu, denetimde salıncaklı girişim yok (694 parça).
 
 ## Açık
-- Kaptan onayı; E355 sertifikası; kaynakçıyla kulak dikişi ve mastar.
+- ✅ Kaptan onayı 28 Aralık ("Salıncakları onayla"). Onaydan sonra eklenen kaynak ayrıntısı: kovanın pivot ucu 3 mm kısa, tek a5 dikiş. Kalan: E355 sertifikası; kaynakçıyla kulak dikişi ve mastar.
 - Arka alt tam 2,0'da: pay yok. Yorulma ve kaldırım çarpması hesaplanmadı.
 - Alt kol–fren diski ±25'te 1,3 (ön) / 1,8 (arka); −40'ta 0,13 / 0,43, ama amortisör 190 mm'de tam açılınca teker yaklaşık −38 (ön), −33 (arka) mm'de durur. Montajda ölçülecek.
 - `rapor/v13` tam araç ve göbek görselleri eski salıncakla çizilmiştir.

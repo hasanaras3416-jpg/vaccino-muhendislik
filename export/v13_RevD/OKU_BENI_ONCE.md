@@ -8,7 +8,7 @@
 | `2_UST_SASE` | Boru **alınabilir**; kesim alt şase kaynaklanıp ölçüldükten sonra |
 | `3_CNC` | **HENÜZ İŞLETMEYİN.** Fiyat teklifi ve 3B baskı için. Parça parça durum: `3_CNC/OKU_BENI.md` |
 | `4_BASKI_3B` | Basılabilir. Ölçekler: `4_BASKI_3B/OKU_BENI.md` |
-| `5_SALINCAK` | **Onay bekliyor.** Dört salıncak: pafta, 1:1 boru şablonu, DXF. Önce `5_SALINCAK/OKU_BENI.md` |
+| `5_SALINCAK` | **Onaylı (28 Aralık).** Dört salıncak: pafta, 1:1 boru şablonu, DXF. Önce `5_SALINCAK/OKU_BENI.md` |
 | `SARTNAME_UYGUNLUK.md` | SEM 2027 ve Robotaksi 2026 madde madde |
 
 ## 27 Aralık paketinden fark (o paketten kesilenler geçerli)
@@ -20,6 +20,7 @@
 | ~~`D-L07`, `D-L21`~~ kemer kulakları | **Yapmayın.** Yeri koltuk gelince belli olacak |
 | ~~`D-L30`~~ motor kulağı, ~~`D-L32`~~ eski toe kulağı | **Yapmayın.** Yerlerine yenisi geldi |
 | **`D-L41`** kremayer levhası, 6 mm, 1 adet | Yeni. `enine_x244`'ün **arka** yüzüne kaynar, alt kenarı enineninkiyle aynı hizada |
+| ⚠️ **`D-L41` BEKLER** | Delikleri Kaz kremayerine göre. Başkent Freze kutusu alınırsa değişir; kutu elde ölçülmeden kesilmez. `enine_x244` (D-P17) kesilebilir ama yerine kaynatılmaz | 
 | **`D-P17`** kremayer eninesi | Parça aynı, **yeri değişti:** ekseni x 290 → **243,6** (46,4 mm öne) |
 | **`D-P29`** motor kızağı, 2 adet; **`D-B01`** burç, 4 adet | Yeni. İki üst eninenin **altına** kaynar, eksenleri ortadan ±82 mm. Uçtan 19 mm'de 2 × Ø13 delik; burç içine kaynar |
 | **`D-L42`** toe tabanı 2, **`D-L43`** toe kulağı 8 mm, 4 adet | Yeni. Taban dikmeye, kulaklar tabana kaynar; çatal arası 16 mm |
