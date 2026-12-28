@@ -6,9 +6,9 @@ CNC uygunluğu `cad step dfm --process cnc` ile denetlendi [Hesap]. **Hiçbiri h
 |---|---|---|---|
 | **PO-HF / PO-HR porya gövdesi, Rev H1 (hafif)** (ön / arka; sol + SAĞ) | 1+1 / 1+1 | **Evet**, 3 eksen freze, 3 bağlama, 0 hata | Kaptan son onayı, rulman ve segman ölçüsü |
 | **PO-HU üst çatal, PO-HA alt çatal** | 4, 4 | **Evet**, 0 hata. Dört köşede aynı parça | Gövdeyle birlikte |
-| **FL-F ön göbek flanşı, Rev E** | 2 | **Evet**, 0 hata (kama kanalı ucu artık R5) | Pafta yenilenecek |
-| **DT-F ön disk taşıyıcı, Rev E** | 2 | Evet, kama kanalı broş/erozyon ile | Pafta yenilenecek |
-| **FL-R, DT-R, Rev E; KM** | 2, 2, 4 | Evet (KM: jant iç çapı ölçülmeden işlenmez) | Pafta; jant ölçüsü |
+| **FL-F ön göbek flanşı, Rev E** | 2 | **Evet**, 0 hata (kama kanalı ucu artık R5) | Rulman ürün teyidi (Ø35 k5) |
+| **DT-F ön disk taşıyıcı, Rev E** | 2 | Evet, kama kanalı broş/erozyon ile | FL-F ile birlikte |
+| **FL-R, DT-R, Rev E; KM** | 2, 2, 4 | Evet (KM: jant iç çapı ölçülmeden işlenmez) | Jant ölçüsü; FL-R kaması P8 ile birlikte |
 | P4 iç saplama | 2 | Evet | Motor/diferansiyel ölçümü |
 | P6, **P8 (Rev E)** | 2, 2 | Evet; kama **STEP'te yok**, ölçüsü çizimde | P4 ile birlikte |
 | **P7 kayar kovan, Rev D** | 2 | Evet; kama kör delikte, broş geçmez (dalma erozyon/vargel) | **Rev C'yi yaptırmayın:** delik boydan boya açıktı, kovan ile mil ucu birleşmiyordu |
@@ -21,5 +21,8 @@ Pakette yok: motor asma plakası P1 (4×M8 delik çemberi PCD 62 [VARSAYIM], öl
 - En yüksek gerilme 123 MPa, 7075-T651 akma 503 → emniyet ≥4 [Hesap: 3 g çukur, 0,8–1 g fren, 1,2 g viraj ve 3 g + 1,2 g yanal birlikte]. Yorulma ve kaldırıma çarpma hesaplanmadı.
 - **Arka salıncakların uçları değişti** (öndeki gibi GE 10 E yuvası; boyun Ø15, fren diskine yer için). STEP: depoda `out/v13/porya/`. Eski arka salıncak yapılmaz.
 
-## Göbek Rev E (28 Aralık) – STEP güncel, `gobek_cnc_parcalari.pdf` ve `tahrik_parcalari.pdf` içindeki FL-F, FL-R, DT-F, DT-R, P8 sayfaları ESKİ
-FL-F kanal uçları R5 + MB 6 tırnak oluğu; FL-F/FL-R mili taşıyıcı yüzünden 2 mm geride; arka fren pimleri 4 × Ø5, PCD 43 (eski 3 × Ø6, PCD 46); P8 yaka Ø54, Ø22 gövde flanş yüzünden 2 mm içeride, boy +3; aks somunu altına Ø37×3 pul. Paftalar yenilenmeden işletmeyin.
+## Göbek Rev E (28 Aralık)
+- Paftalar: `CIZIM/GOBEK_RevE_paftalari.pdf` (FL-F, FL-R, DT-F, DT-R, P8). Eski sayfalar paketten çıkarıldı. KM ayrı: `KM_kollu_merkez.pdf`.
+- **Çift işlenecekler:** FL-R iç kaması ile P8 dış kaması; DT-R ile P8'in 4 × Ø5 pim delikleri (aynı şablon). Aynı atölyeye verin.
+- Kama dişleri ve vida dişleri STEP'te yoktur, ölçüsü paftadadır.
+- Eski sürümden fark: kanal uçları R5 + MB 6 oluğu; mil taşıyıcı yüzünden 2 mm geride; pimler 4 × Ø5 PCD 43; P8 yaka Ø54, Ø22 gövde flanştan 2 mm kısa, aks somunu altına Ø37×3 pul.

@@ -15,7 +15,7 @@ FL-F boyun kökü R6 104 MPa (293 N·m) · FL-R 146 MPa (405 N·m) → akmaya 6,
 Kollu merkez + jant bağlantısı (ayak başına tek M6) ve pimlerin yorulması yeniden çözülmedi. Çarpma çözülmedi.
 
 ## Göbek için kalan
-1. FL-F, FL-R, DT-F, DT-R, P8 paftaları Rev E'ye. 2. Jant iç çapı ölçümü (KM). 3. Rulman C/C0 ve segman, KM6 ürün teyidi. 4. ~~Porya hafifletme~~ (yapıldı, aşağıda). 5. Pres payları (Ø72 M7, Ø35 k5) seçilen rulmanla teyit.
+1. ~~Beş pafta~~ ✅ `export/v13_RevD/3_CNC/CIZIM/GOBEK_RevE_paftalari.pdf` (`araclar/gobek_cizim_revE.py`; çap ve boylar betikte modelle karşılaştırılır. Taşıyıcı bölgesi Ø35 h6 [öneri], salgı/yüzey değerleri [öneri]). 2. Jant iç çapı ölçümü (KM). 3. Rulman C/C0 ve segman, KM6 ürün teyidi. 4. ~~Porya hafifletme~~ (yapıldı, aşağıda). 5. Pres payları (Ø72 M7, Ø35 k5) seçilen rulmanla teyit.
 ## Alt takımın geri kalanı
 Salıncaklar: arka uçlar yeni, pafta yok; alt salıncak amortisör kulağı köşesi SF 1,5 (hedef 2); ön alt salıncak–çatal +40 mm'de 0,1 mm. Tahrik: motor flanşı ve diferansiyel kaması ölçümü (P1, P4). Fren: MC2 aktüatörü. Direksiyon: yeni kolonla hareket taraması.
 

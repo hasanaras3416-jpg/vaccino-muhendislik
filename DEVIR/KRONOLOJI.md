@@ -242,3 +242,4 @@
 - (28 Ara 5, Hesap A) İdare sunumu için şase görselleri: `rapor/v13/idare/` (sade, etiketli, yan).
 - (28 Ara 6, Hesap A) Göbek kesitle denetlendi, 5 montaj hatası bulunup Rev E'de düzeltildi (arka somun sıkmıyordu, fren pimleri boştaydı vb.); patlatılmış görünüm ve montaj adımları. Ayrıntı `DEVIR/28`.
 - (28 Ara 7, Hesap A) Kaptan: poryayı hafiflet. Rev H1: araçta −1,08 kg, SF ≥4,1, DFM 0 hata; pafta, CNC paketi, tam araç yenilendi. Ayrıntı `DEVIR/28`.
+- (28 Ara 8, Hesap A) Kaptan: göbek çizimlerini yap. FL-F, FL-R, DT-F, DT-R, P8 için kesitli Rev E paftaları; eski sayfalar CNC paketinden çıktı.
