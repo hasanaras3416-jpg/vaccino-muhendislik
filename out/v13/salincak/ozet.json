@@ -1,0 +1,82 @@
+{
+ "boru": [
+  [
+   "SA-ON-ALT",
+   "L1",
+   "Bacak Ø25×3,5",
+   185.6
+  ],
+  [
+   "SA-ON-ALT",
+   "L2",
+   "Bacak Ø25×3,5",
+   180.2
+  ],
+  [
+   "SA-ON-ALT",
+   "H",
+   "Kovan Ø30×2,5 × 168 (bacağa geçer)",
+   168.5
+  ],
+  [
+   "SA-ON-ALT",
+   "C",
+   "Bağ borusu Ø20×2",
+   73.8
+  ],
+  [
+   "SA-ON-UST",
+   "L1",
+   "Bacak Ø20×2",
+   172.9
+  ],
+  [
+   "SA-ON-UST",
+   "L2",
+   "Bacak Ø20×2",
+   155.8
+  ],
+  [
+   "SA-AR-ALT",
+   "L1",
+   "Bacak Ø25×3,5",
+   198.7
+  ],
+  [
+   "SA-AR-ALT",
+   "L2",
+   "Bacak Ø25×3,5",
+   198.7
+  ],
+  [
+   "SA-AR-ALT",
+   "H",
+   "Kovan Ø30×2,5 × 187 (bacağa geçer)",
+   187.0
+  ],
+  [
+   "SA-AR-ALT",
+   "C",
+   "Bağ borusu Ø25×3,5",
+   95.2
+  ],
+  [
+   "SA-AR-ALT",
+   "S",
+   "Payanda borusu Ø20×2 (kulak altı)",
+   38.5
+  ],
+  [
+   "SA-AR-UST",
+   "L1",
+   "Bacak Ø20×2",
+   173.7
+  ],
+  [
+   "SA-AR-UST",
+   "L2",
+   "Bacak Ø20×2",
+   173.7
+  ]
+ ]
+}

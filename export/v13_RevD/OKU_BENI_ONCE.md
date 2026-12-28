@@ -8,6 +8,7 @@
 | `2_UST_SASE` | Boru **alınabilir**; kesim alt şase kaynaklanıp ölçüldükten sonra |
 | `3_CNC` | **HENÜZ İŞLETMEYİN.** Fiyat teklifi ve 3B baskı için. Parça parça durum: `3_CNC/OKU_BENI.md` |
 | `4_BASKI_3B` | Basılabilir. Ölçekler: `4_BASKI_3B/OKU_BENI.md` |
+| `5_SALINCAK` | **Onay bekliyor.** Dört salıncak: pafta, 1:1 boru şablonu, DXF. Önce `5_SALINCAK/OKU_BENI.md` |
 | `SARTNAME_UYGUNLUK.md` | SEM 2027 ve Robotaksi 2026 madde madde |
 
 ## 27 Aralık paketinden fark (o paketten kesilenler geçerli)

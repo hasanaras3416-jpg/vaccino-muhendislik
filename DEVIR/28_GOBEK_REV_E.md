@@ -17,7 +17,7 @@ Kollu merkez + jant bağlantısı (ayak başına tek M6) ve pimlerin yorulması 
 ## Göbek için kalan
 1. ~~Beş pafta~~ ✅ `export/v13_RevD/3_CNC/CIZIM/GOBEK_RevE_paftalari.pdf` (`araclar/gobek_cizim_revE.py`; çap ve boylar betikte modelle karşılaştırılır. Taşıyıcı bölgesi Ø35 h6 [öneri], salgı/yüzey değerleri [öneri]). 2. Jant iç çapı ölçümü (KM). 3. Rulman C/C0 ve segman, KM6 ürün teyidi. 4. ~~Porya hafifletme~~ (yapıldı, aşağıda). 5. Pres payları (Ø72 M7, Ø35 k5) seçilen rulmanla teyit.
 ## Alt takımın geri kalanı
-Salıncaklar: arka uçlar yeni, pafta yok; alt salıncak amortisör kulağı köşesi SF 1,5 (hedef 2); ön alt salıncak–çatal +40 mm'de 0,1 mm. Tahrik: motor flanşı ve diferansiyel kaması ölçümü (P1, P4). Fren: MC2 aktüatörü. Direksiyon: yeni kolonla hareket taraması.
+Salıncaklar: ✅ Rev F, `DEVIR/29`. Tahrik: motor flanşı ve diferansiyel kaması ölçümü (P1, P4). Fren: MC2 aktüatörü. Direksiyon: yeni kolonla hareket taraması.
 
 ## Porya Rev H1: hafifletme (28 Ara akşam, kaptan: "Poryayı hafiflet")
 Göbek dışı Ø96 → Ø88; üst kola ve arka toe gövdesine z+ yönünden cep (taban 5, duvar 6, R5). Çatallar, oturma yüzleri ve delikler aynı. `src/porya_revh.py` (`HAFIF`, `cep`).

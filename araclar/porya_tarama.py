@@ -6,7 +6,7 @@ def oku(f): z = np.load(f); return {k[:-2]: (z[k], z[k[:-1] + "t"]) for k in z.f
 def man(v, t): m = m3.Mesh(np.asarray(v, np.float32), np.asarray(t, np.uint32)); m.merge(); x = m3.Manifold(m); return x if x.status() == m3.Error.NoError and abs(x.volume()) > 0 else None
 D = {}
 for f in ("m_01b_suspansiyon_direksiyon_teker", "m_01c_tahrik_fren_enerji"): D.update(oku(f"{KL}/{f}.npz"))
-Y = oku(YE); D = {a: v for a, v in D.items() if not a.startswith(("porya", "alt_salincak_arka", "ust_salincak_arka", "salincak_kulagi", "amortisor_ust_braketi", "fren_hatlari", "toe_kulagi", "kremayer_braketi"))} | Y
+Y = oku(YE); D = {a: v for a, v in D.items() if not a.startswith(("porya", "alt_salincak", "ust_salincak", "civata_M10x50_amortisor_alt", "salincak_kulagi", "amortisor_ust_braketi", "fren_hatlari", "toe_kulagi", "kremayer_braketi"))} | Y
 M = {a: man(*v) for a, v in D.items() if (v[0][:, 2].max() > 100)}; print("ağ kapanmayan", [a for a in M if M[a] is None]); M = {a: m for a, m in M.items() if m is not None}
 SS = {a: man(*v) for a, v in oku(SA).items()}; SS = {a: m for a, m in SS.items() if m is not None}; bb = lambda m: np.array(m.bounding_box()); SB = {a: bb(m) for a, m in SS.items()}
 def grup(a):

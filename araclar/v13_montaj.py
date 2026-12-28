@@ -64,7 +64,7 @@ if G == "A":
 if G == "B":
     from OCP.IGESControl import IGESControl_Reader
     import porya_revh as P, ic_donanim as ID, direksiyon as DR
-    AT = ("gobek_flansi", "disk_tasiyici", "KM6", "rulman", "salincak_kulagi", "amortisor_ust_braketi", "porya", "kremayer", "direksiyon_k", "alt_salincak_arka", "ust_salincak_arka", "civata_M10x70", "civata_M10x50_amortisor_ust", "civata_M10x45_toe", "civata_M8_46h", "toe_kulagi", "gaz_ped", "park_f", "panel_b", "direksiyon_s", "direksiyon_c")
+    AT = ("gobek_flansi", "disk_tasiyici", "KM6", "rulman", "salincak_kulagi", "amortisor_ust_braketi", "porya", "kremayer", "direksiyon_k", "alt_salincak", "ust_salincak", "civata_M10x50_amortisor_alt", "civata_M10x70", "civata_M10x50_amortisor_ust", "civata_M10x45_toe", "civata_M8_46h", "toe_kulagi", "gaz_ped", "park_f", "panel_b", "direksiyon_s", "direksiyon_c")
     for q in list(oku("01b")) + list(oku("01f")):
         if not q.label.startswith(AT): ek(q, q.label)
     import gobek_montaj as GM                               # göbek Rev E + bağlantı elemanları (segman, kama, saplama, bijon, disk ve kaliper cıvataları)
@@ -80,9 +80,15 @@ if G == "B":
             for i, (u, t) in enumerate(C):
                 x, yy = P.govde_nokta(ad, J, u, t); m = P.Cz(x, yy, 6.5, z, z + 9.6).moved(o)
                 for sg, y in YAN: ek((m if sg > 0 else sag(m)).solids()[0], f"porya_civata_M8_{ad}_{J}_{i + 1}_{y}", CE)
+    import salincak_v13 as SV                               # 28 Ara: salıncaklar Rev F (src/salincak_v13.py), amortisör alt cıvatası M10×55 imbus
+    for n in ("alt", "ust"):
+        for sg, y in YAN: ek((SV.kol("on", n) if sg > 0 else sag(SV.kol("on", n))).solids()[0], f"{n}_salincak_on_{y}", KOYU)
+    for ad in ("on", "arka"):
+        q = H[ad]; ee = SV.SC.goz_ekseni(q["SH_U"], q["SH_L"]); b = q["SH_L"]; g_ = 11.5 + SV.T_K; m = (cyl(b - ee * (g_ + 10), b - ee * g_, 8.0) + cyl(b - ee * (g_ + 1), b + ee * (g_ + 14), 5.0) + SV.SC.altigen(b + ee * g_, ee, 17.0, 10.0)).solids()[0]
+        for sg, y in YAN: ek(m if sg > 0 else sag(m).solids()[0], f"civata_M10x55_imbus_amortisor_alt_{ad}_{y}", CE)
     h = H["arka"]; Kq = P.eksen("arka")
     for n, J in (("alt", h["LBJ"]), ("ust", h["UBJ"])):      # arka salıncaklar ve GE 10 E (öndeki düzen)
-        m = bd.import_step(f"out/v13/porya/arka_{n}_salincak_revH.step").solids()[0]; kr = bd.Solid.make_sphere(8.0).moved(bd.Location(tuple(J)))
+        m = SV.kol("arka", n); kr = bd.Solid.make_sphere(8.0).moved(bd.Location(tuple(J)))
         P_ = [(f"{n}_salincak_arka", m, KOYU), (f"rotil_GE10E_dis_bilezik_{n}_arka", cyl(J - Kq * 3, J + Kq * 3, 9.5) - kr, CE), (f"rotil_GE10E_ic_bilezik_{n}_arka", (kr & cyl(J - Kq * 4.5, J + Kq * 4.5, 20)) - cyl(J - Kq * 6, J + Kq * 6, 5.0), CE),
               (f"rotil_civata_M10_{n}_arka", civata(J, Kq, 20.0), CE)] + [(f"rotil_ara_burc_{n}_arka_{'ust' if i > 0 else 'alt'}", cyl(J + Kq * i * 4.5, J + Kq * i * 14, 7, 5.1), CE) for i in (1, -1)]
         for a, s, c in P_:

@@ -19,7 +19,7 @@ Pakette yok: motor asma plakası P1 (4×M8 delik çemberi PCD 62 [VARSAYIM], öl
 ## Porya Rev H1 (28 Aralık, hafifletildi; 27 Aralık STEP'leri ve PO-F, PO-R geçersiz)
 - Pafta: `CIZIM/PO-H_porya_paftalari.pdf`. Köşe başına: 1 gövde, 1 üst çatal (3 × M8×30 8.8 + pul), 1 alt çatal (4 × M8×25 8.8 + pul), M8 Helicoil 1D. Sıkma yaklaşık 20 N·m [VARSAYIM, cıvata sertifikasıyla teyit], orta kuvvet diş kilidi.
 - En yüksek gerilme 123 MPa, 7075-T651 akma 503 → emniyet ≥4 [Hesap: 3 g çukur, 0,8–1 g fren, 1,2 g viraj ve 3 g + 1,2 g yanal birlikte]. Yorulma ve kaldırıma çarpma hesaplanmadı.
-- **Arka salıncakların uçları değişti** (öndeki gibi GE 10 E yuvası; boyun Ø15, fren diskine yer için). STEP: depoda `out/v13/porya/`. Eski arka salıncak yapılmaz.
+- **Salıncaklar Rev F:** `5_SALINCAK` klasörü. Eski ön ve arka salıncaklar yapılmaz.
 
 ## Göbek Rev E (28 Aralık)
 - Paftalar: `CIZIM/GOBEK_RevE_paftalari.pdf` (FL-F, FL-R, DT-F, DT-R, P8). Eski sayfalar paketten çıkarıldı. KM ayrı: `KM_kollu_merkez.pdf`.

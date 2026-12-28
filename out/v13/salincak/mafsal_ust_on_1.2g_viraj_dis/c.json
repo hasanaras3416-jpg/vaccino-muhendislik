@@ -1,0 +1,1 @@
+{"material": {"name": "E355", "E_MPa": 210000, "nu": 0.3, "yield_MPa": 355}, "margin": 1.0, "fixtures": [{"faces": ["ust_salincak_on/face 14", "ust_salincak_on/face 30"], "type": "fixed"}], "loads": [{"faces": ["ust_salincak_on/face 42"], "type": "force", "vector_N": [0, 0, 1.0]}], "mesh": {"size_mm": 4.0}}
