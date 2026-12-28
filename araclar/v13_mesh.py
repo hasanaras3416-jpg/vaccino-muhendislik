@@ -3,7 +3,9 @@ import build123d as bd, numpy as np, sys, os; sys.path.insert(0, "src")
 import alt_sase_v13 as A
 O = {}
 def ekle(ad, s):
-    v, t = s.tessellate(0.15, 0.25); k = ad; i = 1
+    try: v, t = s.tessellate(0.15, 0.25)
+    except AttributeError: print('çizilemeyen yüz', ad); return
+    k = ad; i = 1
     while k + "|v" in O: i += 1; k = f"{ad}#{i}"
     O[k + "|v"] = np.array([[q.X, q.Y, q.Z] for q in v], np.float32); O[k + "|t"] = np.array(t, np.uint32)
 if sys.argv[2:] == ['ust']:
