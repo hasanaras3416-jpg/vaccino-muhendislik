@@ -8,7 +8,7 @@ Parçalar (imalat):
   P5 kardan mafsal ×4 — DIN 808 tekli iğne yataklı, delik 20, Ø42×82 (norelem 23406-20082, 19 Ara)
   P6 kayar kamalı ara mil ×2 — 42CrMo4 QT, DIN ISO 14 6×16×20 dış kama
   P7 kayar kovan ×2 — 42CrMo4 QT, Ø32, iç kama 6×16×20, temas 60 mm
-  P8 dış saplama ×2 — 42CrMo4 QT, Ø20 mafsal ucu / Ø44 yaka / 6×23×28 kama (25 mm) / Ø22 gövde / M20×1,5
+  P8 dış saplama ×2 — 42CrMo4 QT, Ø20 mafsal ucu / Ø54 yaka / 6×23×28 kama (25 mm) / Ø22 gövde / M20×1,5
   P9 taçlı somun M20×1,5 + kopilya ×2; P10 kardan körüğü ×4; P11 mil muhafazası (1 mm Al U kanal) ×2
   P12 faz ve akü kabloları (4 mm²) — güzergâh"""
 import sys
@@ -171,18 +171,19 @@ def mil_zinciri(taraf):
     ekle(cyl([XA, YA, z(z_mil0)], [XA, YA, z(z_kovan0 + 75)], 10), "P6_kayar_ara_mil", "#78716c")   # kovanda 75 mm (60 temas + dalma)
     kov = cyl([XA, YA, z(z_kovan0)], [XA, YA, z(z_kovan1 - 10)], 16, 10) + cyl([XA, YA, z(z_kovan1 - 10)], [XA, YA, z(z_kovan1)], 16) + cyl([XA, YA, z(z_kovan1)], [XA, YA, z(z_kovan1 + 27)], 10)
     ekle(kov, "P7_kayar_kovan", "#a8a29e")               # Ø20 ucu dış mafsala 25 mm (Ø6 pim)
-    dis = cyl([XA, YA, z(Z_DIS + MAF_L / 2 - 25)], [XA, YA, z(442)], 10) + cyl([XA, YA, z(442)], [XA, YA, z(450)], 22) \
-        + cyl([XA, YA, z(450)], [XA, YA, z(475)], 14) + cyl([XA, YA, z(475)], [XA, YA, z(560)], 11) + cyl([XA, YA, z(560)], [XA, YA, z(584)], 10)   # v3: Ø44 yaka; v3b: 6×23×28 kama yalnız 450–475, sonra Ø22 gövde
-    for k in range(3):                                   # yakada 3×Ø6 pim deliği (taşıyıcıya)
-        a = np.radians(90 + 120 * k); px, py = XA + 23 * np.cos(a), YA + 23 * np.sin(a)
-        dis = dis - cyl([px, py, z(441)], [px, py, z(451)], 3.0)
+    dis = cyl([XA, YA, z(Z_DIS + MAF_L / 2 - 25)], [XA, YA, z(442)], 10) + cyl([XA, YA, z(442)], [XA, YA, z(450)], 27) \
+        + cyl([XA, YA, z(450)], [XA, YA, z(475)], 14) + cyl([XA, YA, z(475)], [XA, YA, z(556)], 11) + cyl([XA, YA, z(556)], [XA, YA, z(579)], 10)   # v3: Ø44 yaka; v3b: 6×23×28 kama yalnız 450–475, sonra Ø22 gövde
+    for k in range(4):                                   # yakada 4×Ø5 pim deliği (taşıyıcıya), PCD 43 (Rev E, 28 Ara)
+        a = np.radians(90 + 90 * k); px, py = XA + 21.5 * np.cos(a), YA + 21.5 * np.sin(a)
+        dis = dis - cyl([px, py, z(441)], [px, py, z(451)], 2.5)
     ekle(dis, "P8_dis_saplama", "#57534e")
-    ekle(cyl([XA, YA, z(560)], [XA, YA, z(576)], 15, 10.1), "P9_tacli_somun_M20x1.5", "#1f2937")
+    ekle(cyl([XA, YA, z(561)], [XA, YA, z(577)], 15, 10.1), "P9_tacli_somun_M20x1.5", "#1f2937")
+    ekle(cyl([XA, YA, z(558)], [XA, YA, z(561)], 18.5, 10.5), "P9b_pul_M20", "#9ca3af")          # Rev E: Ø22 gövde flanştan 2 mm uzundu, somun omuza dayanıp flanşı sıkmıyordu
     pim = None
-    for k in range(3):                                   # P13 pim ISO 8734 Ø6×14 (yaka 8 + taşıyıcı 6)
-        a = np.radians(90 + 120 * k); px, py = XA + 23 * np.cos(a), YA + 23 * np.sin(a)
-        pp = cyl([px, py, z(442)], [px, py, z(456)], 2.98); pim = pp if pim is None else pim + pp
-    ekle(pim, "P13_pim_D6x14_x3", "#9ca3af")
+    for k in range(4):                                   # P13 pim ISO 8734 Ø5×16 (yaka 8 + taşıyıcı 8)
+        a = np.radians(90 + 90 * k); px, py = XA + 21.5 * np.cos(a), YA + 21.5 * np.sin(a)
+        pp = cyl([px, py, z(442)], [px, py, z(458)], 2.48); pim = pp if pim is None else pim + pp
+    ekle(pim, "P13_pim_D5x16_x4", "#9ca3af")
     for i, zc in enumerate((Z_IC, Z_DIS)):
         kor = cyl([XA, YA, z(zc - 30)], [XA, YA, z(zc + 30)], 36, 33) + cyl([XA, YA, z(zc - 36)], [XA, YA, z(zc - 30)], 36, MAF_D / 2) \
             + cyl([XA, YA, z(zc + 30)], [XA, YA, z(zc + 36)], 36, MAF_D / 2)          # 19 Ara: kelepçe iç çapı mafsal göbeğine (Ø42)          # Rev C: uçlar mafsal göbeğine (Ø40) kelepçeli

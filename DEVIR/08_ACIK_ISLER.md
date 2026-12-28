@@ -1,6 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
+**(28 Ara) Göbek Rev E (`DEVIR/28`):** kalan: beş pafta, jant ölçümü, hafifletme kararı; ardından salıncak paftaları ve kulak köşesi.
 **(28 Ara) V13 Rev D üretime verildi (kaptan; `DEVIR/26` başı, `export/v13_RevD/OKU_BENI_ONCE.md`).** Şaseden sonra: motor flanşı ölçümü (P1), koltuk → bel ve kasık kemeri bağlantıları (Madde 29a, zorunlu), direksiyon kolonu alt ucu (Kaz pinyonu altta, ~27,6°), braketler. CNC (porya vb.) hâlâ beklemede.
 
 **(27 Ara gece) V13 Rev D geçerli, Rev C KESİLMEZ (`DEVIR/25` gece eki).** Paket `export/v13_RevD`. Porya Rev H CAD + FEA + DFM tamam; sırada hafifletme (+2,6 kg), FL-F kama kanalı, P7/P8/410 DFM, aks mili yükleri (v5), sonra bütün parçaların araca eklenmesi (yeni porya ve arka salıncaklar dahil).

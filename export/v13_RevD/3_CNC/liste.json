@@ -80,7 +80,7 @@
    94.5,
    122.0
   ],
-  "kg": 1.231,
+  "kg": 1.226,
   "dosya": "FL-F_gobek_flansi_on_2ADET.step"
  },
  {
@@ -90,9 +90,9 @@
   "zarf": [
    94.5,
    94.5,
-   108.0
+   106.0
   ],
-  "kg": 0.974,
+  "kg": 0.969,
   "dosya": "FL-R_gobek_flansi_arka_2ADET.step"
  },
  {
@@ -128,7 +128,7 @@
    94.0,
    25.5
   ],
-  "kg": 0.133,
+  "kg": 0.134,
   "dosya": "DT-R_disk_tasiyici_arka_2ADET.step"
  },
  {
@@ -172,11 +172,11 @@
   "malzeme": "42CrMo4 +QT 28–34 HRC",
   "adet": 2,
   "zarf": [
-   44.0,
-   43.8,
-   164.0
+   54.0,
+   54.0,
+   167.0
   ],
-  "kg": 0.576,
+  "kg": 0.626,
   "dosya": "P8_dis_saplama_2ADET.step"
  },
  {

@@ -15,7 +15,7 @@ KOV1 = TD.Z_DIS - MAF_YARI - 2; KOV0 = KOV1 - 90
 IZ_EK = 35.0                                     # 19 Ara: araç izi 1080 (arac_v8.IZ_EK): ara mil 35 mm uzun, dış saplama ucu taç somunla aynı hizada (araç z 611)
 P6_Z1 = KOV0 + 75 + IZ_EK
 P7_Z = (KOV0, KOV1 + 27); P7_DIP = 10.0
-P8_Z = (TD.Z_DIS + MAF_YARI - 25, 611.0 - IZ_EK)
+P8_Z = (TD.Z_DIS + MAF_YARI - 25, 614.0 - IZ_EK)
 PIM_IC = (TD.Z_IC - MAF_YARI + 10, TD.Z_IC + MAF_YARI - 10)     # iç mafsal pim konumları
 PIM_DIS = (TD.Z_DIS - MAF_YARI + 10, TD.Z_DIS + MAF_YARI - 10)
 
@@ -41,11 +41,11 @@ def p7():
 
 def p8():
     z0 = P8_Z[0]
-    s = sil(0, 442 - z0, 10) + sil(442 - z0, 450 - z0, 22) + sil(450 - z0, 475 - z0, 14) + sil(475 - z0, 560 - z0, 11) + sil(560 - z0, P8_Z[1] - z0, 10)   # v3b: kama 25 mm, Ø22 gövde
+    s = sil(0, 442 - z0, 10) + sil(442 - z0, 450 - z0, 27) + sil(450 - z0, 475 - z0, 14) + sil(475 - z0, 556 - z0, 11) + sil(556 - z0, P8_Z[1] - z0, 10)   # v3b: kama 25 mm, Ø22 gövde
     import numpy as np
-    for k in range(3):
-        a = np.radians(90 + 120 * k)
-        s = s - bd.Cylinder(3.0, 10, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((23 * np.cos(a), 23 * np.sin(a), 441 - z0)))
+    for k in range(4):
+        a = np.radians(90 + 90 * k)
+        s = s - bd.Cylinder(2.5, 10, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)).moved(bd.Location((21.5 * np.cos(a), 21.5 * np.sin(a), 441 - z0)))
     s = s - pim(PIM_DIS[1] - z0) - pim(P8_Z[1] - z0 - 5, d=4.0)      # mafsal pimi Ø6, kopilya Ø4
     s.label = "P8_dis_saplama"; return s
 

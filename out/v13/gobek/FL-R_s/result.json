@@ -1,0 +1,301 @@
+{
+ "ok": false,
+ "path": "/home/user/vaccino-muhendislik/out/v13/gobek/FL-R.step",
+ "findings": [
+  {
+   "severity": "error",
+   "code": "yields",
+   "message": "The FL-R yields: peak stress 653 MPa is above the 650 MPa yield strength of 42CrMo4 +QT (the peak sits at the fixed face)",
+   "location": "FL-R/face 4",
+   "hint": "safety factor 0.9",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "peak_at_fixture",
+   "message": "Check the stress a little away from the fixed face before redesigning: the model exaggerates peaks where a part is held",
+   "location": "FL-R/face 4",
+   "hint": "nodal peak 653 MPa, Gauss-point peak 693 MPa",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "209628 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 209,628 degrees of freedom at 2.5 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved SOLID of FL-R.step: peak 653.2675 MPa, safety factor 0.994",
+ "measurements": {
+  "max_von_mises_MPa": 653.2675,
+  "max_von_mises_gauss_MPa": 693.4214,
+  "max_von_mises_at_mm": [
+   -2.183,
+   -17.361,
+   15.7
+  ],
+  "yield_MPa": 650.0,
+  "max_displacement_mm": 0.071395,
+  "max_displacement_at_mm": [
+   -32.59,
+   -37.92,
+   60.0
+  ],
+  "applied_force_N": [
+   0.0,
+   1208.1,
+   -1449.9
+  ],
+  "reaction_force_N": [
+   0.0,
+   -1208.1,
+   1449.9
+  ],
+  "deformation_scale": 120.0,
+  "safety_factor": 0.994,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 653.2675,
+    "limit": 650.0,
+    "unit": "MPa",
+    "ratio": 1.006036,
+    "close_at": 1.0,
+    "margin": 1.0,
+    "status": "fails",
+    "where": {
+     "ref": "FL-R/face 4",
+     "at": [
+      -2.183,
+      -17.361,
+      15.7
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 40931,
+   "straightened": 1,
+   "nodes": 69876,
+   "dofs": 209628,
+   "size_mm": 2.5,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 10.446,
+   "solve_s": 24.097,
+   "stress_s": 0.078
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "FL-R/face 4"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "FL-R/face 17"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      302.025,
+      -3938.5190240452607
+     ]
+    },
+    {
+     "faces": [
+      "FL-R/face 18"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      302.025,
+      -3938.5190240452607
+     ]
+    },
+    {
+     "faces": [
+      "FL-R/face 19"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      302.025,
+      3213.569024045261
+     ]
+    },
+    {
+     "faces": [
+      "FL-R/face 20"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      302.025,
+      3213.569024045261
+     ]
+    }
+   ],
+   "material": {
+    "name": "42CrMo4 +QT",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 650,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "mesh": {
+    "size_mm": 2.5
+   },
+   "margin": 1
+  },
+  "material": {
+   "name": "42CrMo4 +QT",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 650.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "FL-R/face 4"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     0.0,
+     -1208.1,
+     1449.9
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "FL-R/face 4": {
+    "ref": "FL-R/face 4",
+    "ordinal": 4,
+    "area": 6124.534878172896,
+    "center": [
+     -9.094947017729282e-13,
+     0.0,
+     -12.149999999999977
+    ]
+   },
+   "FL-R/face 17": {
+    "ref": "FL-R/face 17",
+    "ordinal": 17,
+    "area": 282.74333882310003,
+    "center": [
+     -28.28427124699965,
+     -28.284271247462,
+     55.5
+    ]
+   },
+   "FL-R/face 18": {
+    "ref": "FL-R/face 18",
+    "ordinal": 18,
+    "area": 282.74333882310003,
+    "center": [
+     28.28427124700056,
+     -28.284271247462,
+     55.5
+    ]
+   },
+   "FL-R/face 19": {
+    "ref": "FL-R/face 19",
+    "ordinal": 19,
+    "area": 282.74333882310003,
+    "center": [
+     -28.28427124699965,
+     28.284271247459998,
+     55.5
+    ]
+   },
+   "FL-R/face 20": {
+    "ref": "FL-R/face 20",
+    "ordinal": 20,
+    "area": 282.74333882310003,
+    "center": [
+     28.28427124700056,
+     28.284271247459998,
+     55.5
+    ]
+   }
+  }
+ },
+ "status": "failed",
+ "reason": null,
+ "occurrence": "SOLID",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/gobek/FL-R_s/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/gobek/FL-R_s/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/gobek/FL-R_s/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

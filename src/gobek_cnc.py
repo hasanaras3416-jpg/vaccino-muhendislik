@@ -62,16 +62,16 @@ PARCALAR = [
     ("VAC-GBK-PO-R", "Porya arka (sol; sağ ayna)", lambda: porya("arka"), "7075", "1 sol + 1 sağ",
      ["Ön porya ile aynı yuva/segman/göz toleransları", "Kaliper kulağı ön ile aynı ölçü, kaliper önde (−x); PS-1 1,12\" dişli kulak (M8×1,25), ön ile aynı cıvata", "Toe kolu çatalı (B1): aralık 28 +0,1/0, plaka 8, Ø10,2 H9 delik"]),
     ("VAC-GBK-FL-F", "Göbek flanşı ön (dönen)", lambda: flans("on"), "42CrMo4", "2",
-     ["Rulman mili Ø35 k5, Ra 0,4 (taşlama)", "Kilit somunu dişi M30×1,5-6g, boy 14 (SKF KM 6 + MB 6)", "Kama kanalı 10 P9 × t1 5,0 +0,2, boy 22, düz uçlu (DIN 6885 B 10×8×22; 19 Ara)",
+     ["Rulman mili Ø35 k5, Ra 0,4 (taşlama)", "Kilit somunu dişi M30×1,5-6g, boy 16, tırnak oluğu 6 × dip r 12,5 (SKF KM 6 + MB 6)", "Kama kanalı 10 P9 × t1 5,0 +0,2, uçları R5; kama DIN 6885 AB 10×8×22 (Rev E, 28 Ara)",
       "Merkezleme çıkıntısı Ø40 g6 (kollu merkez Ø40 H7)", "4× Ø10 H8 PCD 80 ±0,05 (M10×1,25 tırtıllı teker saplaması pres)", "Flanş 9 mm (Rev B), boyun–flanş R6, rulman omzu R0,8 (zorunlu; FEA)"]),
     ("VAC-GBK-FL-R", "Göbek flanşı arka (dönen, aks geçişli)", lambda: flans("arka"), "42CrMo4", "2",
      ["Rulman mili Ø35 k5, Ra 0,4", "İç kama DIN ISO 14 6×23×28 H7, yalnız iç uçta 25 mm (vargel/kama açma) — aks dış saplaması (VAC-TAH-P8); devamı Ø22,5 H11", "Ø40 g6 merkezleme, 4× Ø10 H8 PCD 80", "Flanş 9 mm, R6 / R0,8 zorunlu (Rev B)"]),
     ("VAC-GBK-KM", "Kollu merkez (spider), 4 köşe aynı", kollu, "7075", "4",
      ["Göbek deliği Ø40 H7", "4× Ø10,5 PCD 80 ±0,05 (saplama geçişi)", "Ayak dış yarıçapı R184 −0,2 (jant iç yüzü R185)", "Her ayakta radyal M6 × 12 (janta vida)"]),
     ("VAC-GBK-DT-F", "Disk taşıyıcı ön", lambda: tasiyici("on"), "42CrMo4", "2",
-     ["Delik Ø35 H7", "Kama kanalı 10 JS9 × t2 3,3 +0,2, boy 22 (DIN 6885 B 10×8×22 düz uçlu kama; 19 Ara Rev D: ön fren torku 175 N·m, yüzey basıncı 152 MPa)", "Disk pilotu Ø50,7 g6 (disk merkez deliği 2\" = Ø50,8)", "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk, 4 × 5/16\"; 5/16-24 UNF 12.9 cıvata + kilitli somun) [16 Ara, Rev B]"]),
+     ["Delik Ø35 H7", "Kama kanalı 10 JS9 × t2 3,3 +0,2, boydan boya (DIN 6885 AB 10×8×22 kama; 19 Ara Rev D: ön fren torku 175 N·m, yüzey basıncı 197 MPa)", "Disk pilotu Ø50,7 g6 (disk merkez deliği 2\" = Ø50,8)", "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk, 4 × 5/16\"; 5/16-24 UNF 12.9 cıvata + kilitli somun) [16 Ara, Rev B]"]),
     ("VAC-GBK-DT-R", "Disk taşıyıcı arka", lambda: tasiyici("arka"), "7075", "2",
-     ["Delik Ø35 H7", "3× Ø6 H7 × 8 PCD 46 (fren torku pimleri, VAC-TAH-P8 yakası)", "Disk pilotu Ø50,7 g6", "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk; 5/16-24 UNF cıvata + somun) [16 Ara, Rev B]"]),
+     ["Delik Ø35 H7", "4× Ø5 H7 × 8 PCD 43 (Rev E) (fren torku pimleri, VAC-TAH-P8 yakası)", "Disk pilotu Ø50,7 g6", "Flanş Ø94 × 4,5; 4× Ø8,1 PCD 76,2 ±0,1 (7\" disk; 5/16-24 UNF cıvata + somun) [16 Ara, Rev B]"]),
 ]
 
 STOK = {   # parça başına ham parça (işleme payı dahil) ve o yarı mamulün standart en küçük dayanımı

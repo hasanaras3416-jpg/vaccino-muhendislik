@@ -22,6 +22,7 @@
 | `04_DIS_KABUK_TASARIM.md` | Kabuk tasarımının bütün geçmişi, beğenilen/beğenilmeyen her şey, v7'nin tam tanımı |
 | `05_ROBOTAKSI_RAPORLARI.md` | 2027 TYF ve KTR raporları |
 | `06_WEB_SITESI.md` | vaccino-showcase deposu ve yapılanlar |
+| `28_GOBEK_REV_E.md` | Göbek Rev E: montaj hataları düzeltildi, patlatılmış görünüm, kalan işler |
 | `27_V13_TAM_ARAC.md` | V13 tam araç montajı (28 Ara): uyarlamalar, denetim, kütle |
 | `26_V13_REVE_SASE.md` | **En güncel şase (28 Ara): Rev D üretimde** (kremayer, motor, toe ekleriyle); Rev E rafta |
 | `25_V13_URETIM_KARARI.md` | (27 Ara gece) V13 **Rev D** ne kesilir, ne bekler; FEA, şartname, alt takım listesi |

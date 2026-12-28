@@ -1,5 +1,5 @@
 {
-"parca": 666,
+"parca": 694,
 "girisim": [
 [
 4096.1,
@@ -20,6 +20,26 @@
 690.0,
 "kemer_omuz_sag",
 "koltuk_pfd"
+],
+[
+224.3,
+"kaliper_PS1_on_sag",
+"civata_M8x20_kaliper_x2_on_sag"
+],
+[
+224.3,
+"kaliper_PS1_on",
+"civata_M8x20_kaliper_x2_on_sol"
+],
+[
+224.3,
+"kaliper_PS1_arka_sag",
+"civata_M8x20_kaliper_x2_arka_sag"
+],
+[
+224.3,
+"kaliper_PS1_arka",
+"civata_M8x20_kaliper_x2_arka_sol"
 ],
 [
 192.9,
@@ -127,6 +147,16 @@
 "dzus_kabin_ust_arka_sag"
 ],
 [
+26.4,
+"gobek_flansi_on_sol",
+"rulman_DAC35720033_on_sol"
+],
+[
+26.4,
+"gobek_flansi_on_sag",
+"rulman_DAC35720033_on_sag"
+],
+[
 25.4,
 "toe_kolu_arka_sol",
 "civata_M10x55_toe_arka_sol"
@@ -167,6 +197,16 @@
 "fren_hatlari_arka_sag"
 ],
 [
+17.2,
+"gobek_flansi_on_sol",
+"disk_tasiyici_on_sol"
+],
+[
+17.2,
+"gobek_flansi_on_sag",
+"disk_tasiyici_on_sag"
+],
+[
 17.0,
 "SASE UST arka_egim_sag",
 "bagaj_mandal_yuvasi_4"
@@ -202,16 +242,6 @@
 "gosterge_kelepcesi_sol"
 ],
 [
-10.2,
-"gobek_flansi_on_sag",
-"disk_tasiyici_on_sag"
-],
-[
-10.2,
-"gobek_flansi_on",
-"disk_tasiyici_on"
-],
-[
 8.0,
 "SASE UST tavan_yan_on_sol",
 "baglanti_ayagi_kabin_ust_orta_sol"
@@ -242,29 +272,19 @@
 "alt_salincak_arka_sag"
 ],
 [
-7.3,
-"fren_diski_arka_sag",
-"P13_pim_D6x14_x3_sag"
+7.1,
+"gobek_flansi_on_sol",
+"KM6_MB6_kilit_somunu_on_sol"
 ],
 [
-7.3,
-"fren_diski_arka",
-"P13_pim_D6x14_x3_sol"
+7.1,
+"gobek_flansi_on_sag",
+"KM6_MB6_kilit_somunu_on_sag"
 ],
 [
 6.9,
 "SASE UST arka_egim_sag",
 "baglanti_ayagi_arka_clamshell_arka_sag"
-],
-[
-4.9,
-"rulman_DAC35720033_on_sag",
-"gobek_flansi_on_sag"
-],
-[
-4.9,
-"rulman_DAC35720033_on",
-"gobek_flansi_on"
 ],
 [
 4.4,

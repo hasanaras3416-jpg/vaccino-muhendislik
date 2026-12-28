@@ -64,9 +64,13 @@ if G == "A":
 if G == "B":
     from OCP.IGESControl import IGESControl_Reader
     import porya_revh as P, ic_donanim as ID, direksiyon as DR
-    AT = ("salincak_kulagi", "amortisor_ust_braketi", "porya", "kremayer", "direksiyon_k", "alt_salincak_arka", "ust_salincak_arka", "civata_M10x70", "civata_M10x50_amortisor_ust", "civata_M10x45_toe", "civata_M8_46h", "toe_kulagi", "gaz_ped", "park_f", "panel_b", "direksiyon_s", "direksiyon_c")
+    AT = ("gobek_flansi", "disk_tasiyici", "KM6", "rulman", "salincak_kulagi", "amortisor_ust_braketi", "porya", "kremayer", "direksiyon_k", "alt_salincak_arka", "ust_salincak_arka", "civata_M10x70", "civata_M10x50_amortisor_ust", "civata_M10x45_toe", "civata_M8_46h", "toe_kulagi", "gaz_ped", "park_f", "panel_b", "direksiyon_s", "direksiyon_c")
     for q in list(oku("01b")) + list(oku("01f")):
         if not q.label.startswith(AT): ek(q, q.label)
+    import gobek_montaj as GM                               # göbek Rev E + bağlantı elemanları (segman, kama, saplama, bijon, disk ve kaliper cıvataları)
+    for ad in ("on", "arka"):
+        for a, m, g in GM.parcalar(ad):
+            for sg, y in YAN: ek(m if sg > 0 else sag(m), f"{a}_{y}", AL if a.startswith("disk_tas") else CE)
     for ad in ("on", "arka"):                               # porya Rev H
         o = bd.Location(tuple(P.nokta(ad)["o"]))
         for a, s in (("govde", P.govde(ad)), ("ust_catal", P.yerlestir(P.ust_catal(), ad, "UBJ")), ("alt_catal", P.yerlestir(P.alt_catal(), ad, "LBJ"))):
@@ -104,7 +108,7 @@ if G == "B":
         if q.label.startswith(("direksiyon_simidi", "direksiyon_cabuk")): ek(q.rotate(bd.Axis(tuple(SI), (0, 0, 1)), float(ac)), q.label)
 if G == "C":
     import tahrik as TH, v13_tam_sase_step as X, fren as F, surucu_karti as SK, tahrik_detay as TD
-    AT = ("P1_", "P2_", "P3_", "P12_", "fren_hatlari", "kablolar", "montaj_braketi_kablolar", "montaj_braketi_ADC"); D = dolu()
+    AT = ("P8_", "P9_", "P13_", "P1_", "P2_", "P3_", "P12_", "fren_hatlari", "kablolar", "montaj_braketi_kablolar", "montaj_braketi_ADC"); D = dolu()
     for q in list(oku("01c")) + [q for q in oku("01f") if q.label.startswith(("gaz_ped", "park_f"))]:
         a = q.label
         if a.startswith(AT): continue
@@ -113,6 +117,9 @@ if G == "C":
         elif a.startswith(("semg4", "montaj_braketi_semg4")): q = ay(q, 16)
         if a.startswith("montaj_braketi") or a.endswith("braketi"): q = kes(q, D)
         ek(q, a)
+    for sg, y in YAN:                                       # P8/P9/P13 göbek Rev E ile (iz +35)
+        for m in TD.mil_zinciri(y):
+            if m.label.startswith(("P8", "P9", "P13")): ek(ay(m, 0, 0, 35 * sg), m.label, CE)
     for a, s in X.motor_asma(): L.append(X.ek(s, a, "plaka"))
     ek(kutu(2340, 2370, 245, 249, 90, 150), "montaj_braketi_ADC_bilgisayar", AL)
     YK = float(os.environ.get('YK', '74'))                    # ön enine hat yüksekliği: direksiyon kolonunun altından

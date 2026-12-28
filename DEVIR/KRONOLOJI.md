@@ -240,3 +240,4 @@
 - (28 Ara 3, Hesap A) Kaptan Rev D'yi seçti, eksik yoksa üretim dedi. Rev D'ye kremayer levhası, motor kızağı, güçlü toe eklendi; kemer kulakları çıktı; eski 104 parça ve kodları aynı kaldı. Paket ve zip'ler yenilendi, şase üretime verildi.
 - (28 Ara 4, Hesap A) Kaptan V13'ü bütün parçalarla görmek istedi. Tam montaj kuruldu (666 parça + kabuk + sürücü), V12 donanımı Rev D'ye uyarlandı, görüntüler ve STEP üretildi. Ayrıntı `DEVIR/27`.
 - (28 Ara 5, Hesap A) İdare sunumu için şase görselleri: `rapor/v13/idare/` (sade, etiketli, yan).
+- (28 Ara 6, Hesap A) Göbek kesitle denetlendi, 5 montaj hatası bulunup Rev E'de düzeltildi (arka somun sıkmıyordu, fren pimleri boştaydı vb.); patlatılmış görünüm ve montaj adımları. Ayrıntı `DEVIR/28`.

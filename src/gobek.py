@@ -35,6 +35,9 @@ P = dict(
 PS1 = dict(aralik=63.5, D1_fark=30.9, ofset=21.1, kulak_t=10.4, boss=20.3, boy=96.3, dis_fark=24.5, gen_kulak=34.3, gen_govde=27.7,
            balata_h=25.4, balata_L=67.6)
 
+# Arka fren torku pimleri (Rev E, 28 Ara): eski 3×Ø6, r 23 pimler Ø44 yakanın dışına taşıyordu (yarıdan fazlası boşta) ve taşıyıcı kovanını yarıyordu
+PIM = dict(n=4, d=5.0, r=21.5, yaka=27.0)
+
 # B1 rot başı çatalı [VARSAYIM: SIKAC 10 M iç bilezik genişliği 14, ara burç 7 mm/yan; ürün seçilince teyit]
 ROT_CATAL = dict(aralik=28.0, plaka=8.0, kok=34.0, bilezik=14.0)
 
@@ -121,9 +124,9 @@ def porya(ad):
 def gobek_flansi(ad):
     h, wc = kose(ad); x0, y0 = wc[0], wc[1]
     if ad == "on":   # v3: ön mil ucu M30×1,5 (KM6 kilitleme somunu + MB6 pul), taşıyıcı ve rulman Ø35
-        s = cyl([x0, y0, 436], [x0, y0, 450], 15.0) + cyl([x0, y0, 450], [x0, y0, P["zb"] + P["rul_gen"] / 2], P["rul_ic"] / 2)
+        s = cyl([x0, y0, 436], [x0, y0, 452], 15.0) + cyl([x0, y0, 452], [x0, y0, P["zb"] + P["rul_gen"] / 2], P["rul_ic"] / 2)
     else:            # v3: arka mil taşıyıcı iç yüzünde (450) başlar; paket aks somunu + dış saplama yakası ile sıkılır
-        s = cyl([x0, y0, P["tasiyici_z0"]], [x0, y0, P["zb"] + P["rul_gen"] / 2], P["rul_ic"] / 2)
+        s = cyl([x0, y0, P["tasiyici_z0"] + 2.0], [x0, y0, P["zb"] + P["rul_gen"] / 2], P["rul_ic"] / 2)   # Rev E (28 Ara): mil taşıyıcı yüzünden 2 mm geride biter; sıkma kuvveti milden değil rulman iç bileziğinden geçer
     s = s + cyl([x0, y0, P["zb"] + P["rul_gen"] / 2], [x0, y0, P["fl_z0"]], P["boyun"] / 2)
     s = s + cyl([x0, y0, P["fl_z0"]], [x0, y0, P["fl_z1"]], P["fl_cap"] / 2)
     s = s + cyl([x0, y0, P["fl_z1"]], [x0, y0, P["spigot_z1"]], P["spigot"] / 2)
@@ -139,7 +142,10 @@ def gobek_flansi(ad):
     else:              # ön: Ø16 hafifletme (v3, kama + diş için et)
         s = s - cyl([x0, y0, 430], [x0, y0, 570], 8.0)
     if ad == "on":                                   # DIN 6885 A 10×8 kama kanalı (t1 = 5), taşıyıcı bölgesinde
-        s = s - bd.Box(10, 5.2, 22, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x0, y0 + 17.5 - 5.0, 452))).solid()
+        # Rev E (28 Ara): kanal Ø10 parmak frezeyle açılır, iki ucu R5 (eskisi keskin köşeydi, işlenemezdi); kama DIN 6885 AB 10×8×22 (dış ucu yuvarlak)
+        dt_ = y0 + 12.5; s = s - bd.Box(10, 8, 17, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x0, dt_, 452))).solid()
+        for zz in (452, 469): s = s - cyl([x0, dt_, zz], [x0, dt_ + 8, zz], 5.0)
+        s = s - bd.Box(6, 8, 20, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x0, dt_, 430))).solid()      # MB 6 pulunun iç tırnağı için diş boyunca 6 mm oluk
     for i in range(4):                               # v2: saplamalar arası oyuklar (flanş kenarından R22 yay)
         a = np.radians(90 * i); c = np.array([x0 + 62 * np.cos(a), y0 + 62 * np.sin(a)])
         s = s - cyl([c[0], c[1], P["fl_z0"] - 1], [c[0], c[1], P["fl_z1"] + 1], 22.0)
@@ -151,11 +157,11 @@ def disk_tasiyici(ad):
     s = cyl([x0, y0, P["tasiyici_z0"]], [x0, y0, P["zb"] - P["rul_gen"] / 2], P["tasiyici_pilot"], P["rul_ic"] / 2)   # 16 Ara: dış Ø50,7 = disk pilotu
     s = s + cyl([x0, y0, P["tasiyici_z0"]], [x0, y0, P["tasiyici_z0"] + 4.5], P["tasiyici_cap"] / 2, P["rul_ic"] / 2)
     if ad == "on":   # göbek tarafı kama kanalı (t2 = 3,3)
-        s = s - bd.Box(10, 3.5, 27, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x0, y0 + 17.4, P["tasiyici_z0"] - 1))).solid()
-    else:            # 3×Ø6 pim deliği (dış saplama yakasından fren torku), derinlik 8
-        for k in range(3):
-            a = np.radians(90 + 120 * k)
-            s = s - cyl([x0 + 23 * np.cos(a), y0 + 23 * np.sin(a), P["tasiyici_z0"] - 1], [x0 + 23 * np.cos(a), y0 + 23 * np.sin(a), P["tasiyici_z0"] + 8], 3.0)
+        s = s - bd.Box(10, 5.8, 27, align=(bd.Align.CENTER, bd.Align.MIN, bd.Align.MIN)).moved(bd.Location((x0, y0 + 15.0, P["tasiyici_z0"] - 1))).solid()
+    else:            # 4×Ø5 pim deliği (dış saplama yakasından fren torku), derinlik 8
+        for k in range(PIM["n"]):
+            a = np.radians(90 + 360 / PIM["n"] * k)
+            s = s - cyl([x0 + PIM["r"] * np.cos(a), y0 + PIM["r"] * np.sin(a), P["tasiyici_z0"] - 1], [x0 + PIM["r"] * np.cos(a), y0 + PIM["r"] * np.sin(a), P["tasiyici_z0"] + 8], PIM["d"] / 2)
     rp = P["disk_pcd"] / 2
     for k in range(4):   # 16 Ara: disk bağlantısı 4 × Ø8,1 geçiş, PCD 76,2; 5/16-24 UNF 12.9 cıvata + iç yüzde kilitli somun (flanş yalnız 4,5 mm, diş açılmaz)
         a = np.radians(45 + 90 * k)

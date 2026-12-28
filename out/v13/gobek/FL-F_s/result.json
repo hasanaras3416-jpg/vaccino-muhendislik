@@ -1,0 +1,268 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/gobek/FL-F.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "311766 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved SOLID of FL-F.step: peak 104.426 MPa, safety factor 6.224",
+ "measurements": {
+  "max_von_mises_MPa": 104.426,
+  "max_von_mises_gauss_MPa": 109.1425,
+  "max_von_mises_at_mm": [
+   15.941,
+   -19.793,
+   50.787
+  ],
+  "yield_MPa": 650.0,
+  "max_displacement_mm": 0.033249,
+  "max_displacement_at_mm": [
+   -35.355,
+   -35.355,
+   60.0
+  ],
+  "applied_force_N": [
+   0.0,
+   876.4,
+   -1051.6
+  ],
+  "reaction_force_N": [
+   -0.0,
+   -876.3999,
+   1051.6
+  ],
+  "deformation_scale": 270.0,
+  "safety_factor": 6.224,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 104.426,
+    "limit": 650.0,
+    "unit": "MPa",
+    "ratio": 0.160668,
+    "close_at": 1.0,
+    "margin": 1.0,
+    "status": "passes",
+    "where": {
+     "ref": "FL-F/face 5",
+     "at": [
+      15.941,
+      -19.793,
+      50.787
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 66742,
+   "straightened": 0,
+   "nodes": 103922,
+   "dofs": 311766,
+   "size_mm": 2.5,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 10.834,
+   "solve_s": 60.874,
+   "stress_s": 0.145
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "FL-F/face 4",
+      "FL-F/face 31"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "FL-F/face 23"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      219.10000000000005,
+      -2856.5739745403102
+     ]
+    },
+    {
+     "faces": [
+      "FL-F/face 24"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      219.10000000000005,
+      -2856.5739745403102
+     ]
+    },
+    {
+     "faces": [
+      "FL-F/face 25"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      219.10000000000005,
+      2330.77397454031
+     ]
+    },
+    {
+     "faces": [
+      "FL-F/face 26"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      219.10000000000005,
+      2330.77397454031
+     ]
+    }
+   ],
+   "material": {
+    "name": "42CrMo4 +QT",
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "yield_MPa": 650,
+    "density_t_per_mm3": 7.85e-09
+   },
+   "mesh": {
+    "size_mm": 2.5
+   },
+   "margin": 1
+  },
+  "material": {
+   "name": "42CrMo4 +QT",
+   "E_MPa": 210000.0,
+   "nu": 0.3,
+   "yield_MPa": 650.0,
+   "density_t_per_mm3": 7.85e-09,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "FL-F/face 4",
+     "FL-F/face 31"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -0.0,
+     -876.3999,
+     1051.6
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "FL-F/face 4": {
+    "ref": "FL-F/face 4",
+    "ordinal": 4,
+    "area": 5912.449327593825,
+    "center": [
+     -1.1368683772161603e-12,
+     -0.6194084033311924,
+     -11.527159000873382
+    ]
+   },
+   "FL-F/face 31": {
+    "ref": "FL-F/face 31",
+    "ordinal": 31,
+    "area": 6132.38885980768,
+    "center": [
+     5.684341886080801e-13,
+     -1.4210854715202004e-14,
+     5.0
+    ]
+   },
+   "FL-F/face 23": {
+    "ref": "FL-F/face 23",
+    "ordinal": 23,
+    "area": 282.74333882310003,
+    "center": [
+     -28.284271247469633,
+     -28.284271247462,
+     55.5
+    ]
+   },
+   "FL-F/face 24": {
+    "ref": "FL-F/face 24",
+    "ordinal": 24,
+    "area": 282.74333882310003,
+    "center": [
+     28.284271247460424,
+     -28.284271247462,
+     55.5
+    ]
+   },
+   "FL-F/face 25": {
+    "ref": "FL-F/face 25",
+    "ordinal": 25,
+    "area": 282.74333882310003,
+    "center": [
+     -28.284271247469633,
+     28.284271247459998,
+     55.5
+    ]
+   },
+   "FL-F/face 26": {
+    "ref": "FL-F/face 26",
+    "ordinal": 26,
+    "area": 282.74333882310003,
+    "center": [
+     28.284271247460424,
+     28.284271247459998,
+     55.5
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "SOLID",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/gobek/FL-F_s/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/gobek/FL-F_s/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/gobek/FL-F_s/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}
