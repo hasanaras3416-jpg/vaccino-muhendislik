@@ -18,6 +18,7 @@ E_ = dict(on=("Ön göbek: patlatılmış görünüm", [
 for ad, (b, L) in E_.items():
     o = Image.open(f"{K}/patlat_{ad}.png").convert("RGB"); d = ImageDraw.Draw(o, "RGBA"); J = json.load(open(f"{K}/patlat_{ad}.json")); d.text((40, 28), b, font=F(42, True), fill=SY); d.text((42, 82), "Sol: aracın içi · Sağ: tekerlek · Numaralar takma sırası · Bilgisayar modeli", font=F(22), fill=GR)
     J["porya"]["ust"] = [J["porya"]["ust"][0] - 32, J["porya"]["ust"][1] + 22]
+    if "P13" in J: J["P13"]["ust"] = [470, 512]                # pimin üstü (kutunun üstü disk somununa denk geliyor)
     for g, x, y, no, a, t, yon in L: kutu(d, x, y, no, a, t, J[g][yon])
     o.save(f"{C}/Vaccino_V13_gobek_{ad}_patlatilmis.png")
 A = [("Rulmanı poryaya presle", "Segmanı kanalına tak."), ("Flanşı rulmana geçir", "Pres yaparken iç bileziği destekle."), ("Diskli taşıyıcıyı mile tak", "Kamayı yerine koymayı unutma."), ("Kilit somununu sık", "Pulun tırnağını kıvır."), ("Kaliperi bağla", "2 × M8; diske sürtme kontrolü."), ("Tekeri tak", "4 bijon somununu çapraz sık.")]
