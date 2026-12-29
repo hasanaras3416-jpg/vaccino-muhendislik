@@ -1,6 +1,8 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
+**(29 Ara) KARAR: alt takım hazır alınacak (`DEVIR/31`).** Kendi porya/göbek/salıncak üretimi durdu. Sırada: Başkent Freze'den ölçü ve ağırlık, sonra şase ön/arka ucunun yeniden çizimi. Kabin profilleri kesilebilir.
+
 **(28 Ara) Satın alma ölçüleri (`DEVIR/30`):** adaylar: Başkent mini boy (ortadan milli) kremayer, LX200 ATV ön disk + kaliper; ölçü gelince D-L41, DT-F/R, porya kaliper kulağı çizilecek. DNM göz burcu ölçülecek. Bekleyen: salıncak K1–K2, D-L41, porya, DT-F/R, KM.
 
 **(28 Ara) Göbek Rev E (`DEVIR/28`):** beş pafta hazır; kalan: jant ölçümü, rulman/segman/somun ürün teyidi, son onay; porya Rev H1 hafifletildi (−1,08 kg); salıncaklar Rev F **kaptan onaylı** (`DEVIR/29`): E355 sertifikası, kaynakçıyla mastar kaldı.

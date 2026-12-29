@@ -247,3 +247,4 @@
 - (28 Ara 10, Hesap A) Kaptan salıncak Rev F'yi onayladı. Paftalar imalat onaylı; kovan–pivot kaynak ayrıntısı eklendi.
 - (28 Ara 11, Hesap A) Kaptan satın alma ölçülerini, Başkent kutusunu ve Kanuni frenini sordu. Denetim `DEVIR/30`: çizim Wilwood'a göre, Kanuni ölçüsüz; disk sınırı Ø178; kutu 110 cm; K1–K2 ve D-L41 beklemeye alındı.
 - (28 Ara 12, Hesap A) Kaptan: 90–120 kutu soldan milli, mini boy olur mu; fren kesinleşsin. Mini boy uygun bulundu (gövde fotoğraftan ölçüldü), fren adayı LX200 ATV ön seti; satın alma listesi linkli. Sipariş verilmedi.
+- (29 Ara 1, Hesap A) Kaptan + hoca: alt takım hazır alınacak. Go-kart/ATV/UTV/otomobil tarandı; ön için Başkent tam bağımsız takım, arka için üç seçenek; profil listesi (4+4+5 boy). Kendi alt takım üretimi durdu (`DEVIR/31`).
