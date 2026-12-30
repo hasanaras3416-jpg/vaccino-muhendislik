@@ -1,6 +1,8 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
+**(30 Ara) Eski araba (`DEVIR/32`):** önce onun ön takımı ölçülecek; tutarsa kullanılır, tutmazsa özel üretim maili gider. Profil siparişi: 4+4+5 boy 6061-T6 (kaptan alıyor). Şase uç tasarımı nokta ölçülerini bekliyor.
+
 **(29 Ara) KARAR: alt takım hazır alınacak (`DEVIR/31`).** Kendi porya/göbek/salıncak üretimi durdu. Standart ön takım yetersiz (6004 rulman); özel üretim maili hazır, kaptan gönderecek. Sırada: firmanın cevabı, sonra şase ön/arka ucunun yeniden çizimi. Kabin profilleri kesilebilir.
 
 **(28 Ara) Satın alma ölçüleri (`DEVIR/30`):** adaylar: Başkent mini boy (ortadan milli) kremayer, LX200 ATV ön disk + kaliper; ölçü gelince D-L41, DT-F/R, porya kaliper kulağı çizilecek. DNM göz burcu ölçülecek. Bekleyen: salıncak K1–K2, D-L41, porya, DT-F/R, KM.
