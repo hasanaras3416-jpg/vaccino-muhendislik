@@ -27,6 +27,7 @@
 | `30_SATIN_ALMA_OLCULERI.md` | Satın alınacakların ölçü denetimi, hangi parça neyi bekliyor |
 | `31_HAZIR_ALT_TAKIM.md` | **GÜNCEL KARAR:** alt takım hazır alınacak; profil listesi, adaylar, bütçe |
 | `32_ESKI_ARABA_SOKUM.md` | **EN GÜNCEL:** eski arabanın alt takımı, söküm/ölçüm formu, profil siparişi |
+| `33_LIDAR_MID360.md` | LiDAR karşılaştırması: Mid-360 ve JT128, montaj açısı |
 | `27_V13_TAM_ARAC.md` | V13 tam araç montajı (28 Ara): uyarlamalar, denetim, kütle |
 | `26_V13_REVE_SASE.md` | **En güncel şase (28 Ara): Rev D üretimde** (kremayer, motor, toe ekleriyle); Rev E rafta |
 | `25_V13_URETIM_KARARI.md` | (27 Ara gece) V13 **Rev D** ne kesilir, ne bekler; FEA, şartname, alt takım listesi |

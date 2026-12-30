@@ -250,3 +250,4 @@
 - (29 Ara 1, Hesap A) Kaptan + hoca: alt takım hazır alınacak. Go-kart/ATV/UTV/otomobil tarandı; ön için Başkent tam bağımsız takım, arka için üç seçenek; profil listesi (4+4+5 boy). Kendi alt takım üretimi durdu (`DEVIR/31`).
 - (29 Ara 2, Hesap A) Kaptan Başkent Freze maili istedi, go-kart sınıfından endişeli. Hesap: 6004'lü porya yetersiz. Özel üretim maili ve 2 sayfalık teknik istek hazır; gönderilmedi.
 - (30 Ara 1, Hesap A) Atölyeye eski araba geldi (ön çift salıncak, 4 disk). Profil sipariş listesi ve söküm/ölçüm formu hazır; şase, nokta ölçüleri gelince düzenlenecek.
+- (30 Ara 2, Hesap A) Livox Mid-360 araştırıldı: uygun, 20° öne eğik montaj şartıyla; seçim bekliyor (`DEVIR/33`).
