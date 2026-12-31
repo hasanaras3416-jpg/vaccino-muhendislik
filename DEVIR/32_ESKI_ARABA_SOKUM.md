@@ -36,3 +36,11 @@ Karar ölçüsü P (sağ–sol alt salıncak şase cıvataları arası). Arka iz
 - [Gözlem] Üst kol bağ borusu kaynağında gözenek/çukur; kremayer milinde körük yok, mil açıkta. Jantta "6x112" gibi okunan etiket (rakam net değil).
 - Fotoğraflar: `on_salincak_*.jpg`; ölçü yerleri: `rapor/v13/Vaccino_sokum_olcu_yerleri.jpg`.
 - Kaptanın planı: ön altına sünger, alt takım şaseden komple ayrılacak. Uyarı: yük takoz/sehpada olmalı; kulaklar şasede kalacağı için kesilmez, P şaseden ölçülür.
+
+## Kaptanın parça kararı (31 Ara 9) ve bizim köşeye uyum
+Kaptan [Beyan]: rotil ve burç alınabilir, fren sistemi alınabilir, jant (5 bijon + ortadan sıkmalı kapak) uymayabilir, gerisi kullanılamaz. Okul: hızlı ve eldekilerle.
+- **Disk Ø220 V13 köşesine girmez** [Ölçüm, mesh, duruşta]: disk düzleminde alt kol yarıçap 92,5'te, disk yarıçapı 110 → 17,5 mm iç içe; sınır Ø178.
+- Kaliper ve ana merkez geometrik olarak uyarlanabilir (ölçü yok); 51c belgesi yok → yarış için değil.
+- Eski rotil konik pimli/dişli saplı, bizim uç GE 10 E: doğrudan takılmaz. Burç Ø35 yuva / 50 aralık, bizim kulak 44 aralık. GE 10 E zaten hazır ürün (24 adet) → yenisi alınır.
+- Jant: etiket ve fotoğraf 5×112'yi düşündürüyor [Gözlem, ölçülmedi]. Bizim flanş 4×M10 PCD 80; jant kullanılırsa FL-F/FL-R yeni çizilir, KM (kendi yapımız kollu merkez, 48c belgesi) kalkar. Gerekli ölçü: delik çemberi, orta delik, dayanma yüzü–jant ortası, ağırlık.
+- Üretimi açan üç şey: amortisör (K1–K2), kaliper + disk (porya, DT), jant ölçüsü (FL, KM).
