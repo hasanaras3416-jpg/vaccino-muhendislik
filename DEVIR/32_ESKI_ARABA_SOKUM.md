@@ -23,3 +23,8 @@ Fotoğraflar: `girdiler/eski_araba_30Ara/`. Form: `rapor/v13/Vaccino_siparis_ve_
 
 46b üstten tekerin tam örtülmesini ister; kabuk 1230, en çok 1300. İki durumda da olduğu gibi sığmaz. Öneri: salıncak kesilmez, şasedeki pivotlar içeri alınır (pivotlar arası mesafeye bağlı). Kutunun iç mafsal arası da buna bağlı → kutu, pivot arası ölçülmeden alınmaz.
 Ø220 disk hazır taşıyıcıyla kalırsa eski Ø178 sınırı (kendi salıncağımız) geçersizdir; yeni düzende çakışma yeniden bakılacak.
+
+**Netleşti (31 Ara, kaptan):** 1280 lastik ortasından ortasına → dıştan dışa ≈1370 [Hesap, 90 mm lastik], 45b'yi aşar. V13 izine inmek için bir yanda 100, toplam 200 mm.
+Pivotlar içeri alınırsa: yeni pivot arası = eski aracın pivot arası (P) − 200. V13 ön alt pivot arası 564 (z ±282), ray dış yüzü z 265 [Ölçüm, CAD].
+- P ≈ 764: V13 ön rayı yerinde kalır. P 600–760: ön burun daraltılır. P < 600: iki ray arası < ≈300 mm kalır, ayak/pedal sığmaz [VARSAYIM 300; ray 30] → bu kollar kullanılmaz, yeni kol gerekir.
+Karar ölçüsü P (sağ–sol alt salıncak şase cıvataları arası). Arka iz ayrıca ölçülecek (45d arka ≥800).

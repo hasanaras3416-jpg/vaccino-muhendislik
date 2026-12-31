@@ -254,3 +254,4 @@
 - (31 Ara 1, Hesap A) RoboSense Airy 96 incelendi: olur ama JT128 ve Mid-360 varken önerilmez (`DEVIR/33` ek).
 - (31 Ara 2, Hesap A) Hesai JT128 Almanya satıcıları bulundu: Handelshaus Kraus stokta gösteriyor, 1.309 € KDV dahil (`DEVIR/33` ek 2). Teyit ve sipariş kaptanda.
 - (31 Ara 3, Hesap A) Eski arabadan ilk ölçüler geldi: disk 220×4, boru 22, yuva 35, kulak arası 50, iz ≈1280. İz olduğu gibi 1230 kabuğa sığmıyor; öneri pivotları içeri almak. Kaliper ölçüsü internette bulunamadı, ölçülecek (`DEVIR/32`).
+- (31 Ara 4, Hesap A) İz 1280 merkezden merkeze: dıştan dışa ≈1370, kural dışı. Karar ölçüsü eski arabanın sağ–sol alt pivot arası (764 / 600 mm eşikleri, `DEVIR/32`).
