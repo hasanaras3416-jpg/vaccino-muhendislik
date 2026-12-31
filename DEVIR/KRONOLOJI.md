@@ -251,3 +251,4 @@
 - (29 Ara 2, Hesap A) Kaptan Başkent Freze maili istedi, go-kart sınıfından endişeli. Hesap: 6004'lü porya yetersiz. Özel üretim maili ve 2 sayfalık teknik istek hazır; gönderilmedi.
 - (30 Ara 1, Hesap A) Atölyeye eski araba geldi (ön çift salıncak, 4 disk). Profil sipariş listesi ve söküm/ölçüm formu hazır; şase, nokta ölçüleri gelince düzenlenecek.
 - (30 Ara 2, Hesap A) Livox Mid-360 araştırıldı: uygun, 20° öne eğik montaj şartıyla; seçim bekliyor (`DEVIR/33`).
+- (31 Ara 1, Hesap A) RoboSense Airy 96 incelendi: olur ama JT128 ve Mid-360 varken önerilmez (`DEVIR/33` ek).

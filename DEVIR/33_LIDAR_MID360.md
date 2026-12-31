@@ -13,3 +13,9 @@ Danışman hoca sordu; kaptan araştırma istedi. **Sonuç: olur, düz montaj ya
 Kare başına nokta (10 Hz, eşit dağılım varsayımı): koni 0,3×0,5 10 m'de 2,6 (JT128 12,8); yaya 20 m'de 7,4 (36). Koni için 3–5 kare biriktirme + ZED gerekir. Durma: 20 km/s 5,9 m, 45 km/s 22,2 m (0,5 s + 0,5 g).
 Kural: Robotaksi 2026 sensör sınırı koymuyor; KTR'de yazmayan sensör simülasyonda yasak → değişirse KTR düzeltilecek. SEM Bölüm IV: sensör için azami boyut aşılabilir.
 Açık: Kraus Türkiye'ye gönderim ve gümrük; bağlantı kablosu ayrı (69 € net); braket (20° öne eğik) ve ikinci (arka) sensör yeri.
+
+## Ek (31 Ara): RoboSense Airy 96
+Kaptan sordu. **Teknik olarak olur, bu fiyata önerilmez.** [Ürün, quadruped.de md. 1172; robosense wiki] Yatay 360°, dikey **0…90°** (yatayın altını görmez), %10'da 30 m (en çok 60), 856.320 nokta/s, 9–32 V, 8 W, 210 g, IP67, IMU dahil. 1.259,66 € net; stok yok, 15.01.2027 bekleniyor, teslim 42–46 iş günü; kablo ve adaptör dahil. RoboSense mağazası 999 $ (vergi dahil diyor, varyant ve Türkiye belirsiz).
+[Hesap] Düz montajda yer hiç görünmez; 20° eğik 3,3 m'den, 30° eğik 2,1 m'den. Koni 10 m'de kare başına 10,3 nokta (Mid-360 2,6; JT128 12,8).
+JT128 aynı sınıfta daha ucuz, menzili daha uzun, noktası daha çok. Yazılım: rslidar_sdk zaman damgası ve IMU birimi FAST-LIO2 için düzeltme istiyor [topluluk raporları, GitHub].
+Sıra: Mid-360 (bütçe) → JT128 (yoğun nokta) → Airy.
