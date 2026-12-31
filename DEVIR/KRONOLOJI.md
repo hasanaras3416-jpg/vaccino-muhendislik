@@ -257,3 +257,4 @@
 - (31 Ara 4, Hesap A) İz 1280 merkezden merkeze: dıştan dışa ≈1370, kural dışı. Karar ölçüsü eski arabanın sağ–sol alt pivot arası (764 / 600 mm eşikleri, `DEVIR/32`).
 - (31 Ara 5, Hesap A) Kraus adresi ve satış şartları bulundu: yalnız işletmeye satış, Türkiye gönderimi var (`DEVIR/33`).
 - (31 Ara 6, Hesap A) Lastik 90/90-16; arka dingil (diskler arası 1175) kullanılmıyor; ön salıncak fotoğrafları ve ölçü yerleri görseli eklendi. Kaptan ön alt takımı söküyor, A/B/P ölçüleri bekleniyor (`DEVIR/32`).
+- (31 Ara 7, Hesap A) Kaptan alt takımın son hâlini istedi: `rapor/v13/alt_takim/` (9 yeni görüntü, Rev F salıncakla; PDF), alt takım STEP'i ayrı. Hata bulundu ve düzeltildi: tam araç STEP'inde sağ göbek cıvataları soldaydı (`v13_montaj.py` `sag()` çocuklu Compound'u aynalamıyordu). Not: bu düzen hazır alt takım kararıyla yedekte.

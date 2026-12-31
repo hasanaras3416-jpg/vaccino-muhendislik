@@ -13,7 +13,9 @@ def cyl(a, b, r, ri=0.0):
     return (s - bd.Solid.make_cylinder(ri, h, pl)).solids()[0] if ri else s
 def kutu(x0, x1, y0, y1, z0, z1): return bd.Solid.make_box(x1 - x0, y1 - y0, z1 - z0).moved(bd.Location((x0, y0, z0)))
 def ay(s, dx=0, dy=0, dz=0): return s.moved(bd.Location((dx, dy, dz)))
-def sag(s): return s.mirror(bd.Plane.XY)
+def sag(s):                                                 # çocuklu Compound'da mirror() çocukları aynalamaz (31 Ara: sağ göbek cıvataları solda kalmıştı) → tek tek aynala
+    if not s.children: return s.mirror(bd.Plane.XY)
+    return bd.Compound(label=s.label, children=[sag(q) for q in s.children])
 def oku(k): return bd.import_step(glob.glob(f"{V12}/*_{k}_*.step")[0]).children
 def dolu():                                                 # şasenin iç boşlukları dolu hâli (kesme/çentik için)
     D = []
