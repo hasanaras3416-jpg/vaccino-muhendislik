@@ -27,3 +27,5 @@ Kaptan "Almanya'da bulamadık" dedi; satıcı sayfaları okundu [Beyan: stok sat
 - **Sachtleben (Mucheln):** Alman stoku diyor, fiyat teklifle, ticari müşteri.
 - quadruped.de: normal JT128 sayfası 404, UAV sürümü tükenmiş (kaptanın bulamamasını açıklayabilir).
 Muadil: Livox Mid-360S (Kraus Mid-360 605 €; quadruped.de Mid360S "sofort verfügbar", fiyat sorulur). RoboSense E1R 999 € net, hemen var, ama 120°×90° (360° değil), 260 bin nokta/s, %10'da ≈30 m.
+
+**Kraus düzeltme (31 Ara 5)** [Beyan: sitenin künyesi ve satış şartları, Aralık 2026]: Gebrüder Kraus GbR, Mozartweg 2, 82538 Geretsried; +49 8171 31550. **Yalnız işletmelere satar, bireysel satış yok** (şartlar § 1). **Türkiye'ye gönderir:** 55 € net; mal değeri 1.000 € net ve üstünde +99 € net gümrük işlemi; peşin ödeme; vergi ve gümrük alıcıda (DAP). JT128: 1.100 + 55 + 99 = 1.254 € net + Türkiye vergileri [Hesap]. Elden teslim ve depo adresi yazmıyor.
