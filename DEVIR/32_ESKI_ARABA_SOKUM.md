@@ -28,3 +28,11 @@ Fotoğraflar: `girdiler/eski_araba_30Ara/`. Form: `rapor/v13/Vaccino_siparis_ve_
 Pivotlar içeri alınırsa: yeni pivot arası = eski aracın pivot arası (P) − 200. V13 ön alt pivot arası 564 (z ±282), ray dış yüzü z 265 [Ölçüm, CAD].
 - P ≈ 764: V13 ön rayı yerinde kalır. P 600–760: ön burun daraltılır. P < 600: iki ray arası < ≈300 mm kalır, ayak/pedal sığmaz [VARSAYIM 300; ray 30] → bu kollar kullanılmaz, yeni kol gerekir.
 Karar ölçüsü P (sağ–sol alt salıncak şase cıvataları arası). Arka iz ayrıca ölçülecek (45d arka ≥800).
+
+## Lastik, arka ve salıncak fotoğrafları (31 Ara 6)
+- Lastik **90/90-16** [Ölçüm, kaptan]: anma çapı 568 mm, yarıçap 284 (V13'teki 95/80 R16: 558, 279 → araç ≈5 mm yükselir) [Hesap]. 48a ✓ (16"); 49c ≥80 anma ile ✓, takılıyken yanaktan yanağa ölçülecek.
+- Arka: iki fren diski arası **1175 mm** [Ölçüm, kaptan]; kaptan "kullanılamaz duruyor" dedi. Teker diskin dışındaysa dıştan dışa 1300'ü aşar → arka dingil kullanılmıyor, arka çözüm ayrıca.
+- Ön üst kol, fotoğraftan (kulak arası 50 ile ölçekli, ±%15; ÇİZİME ALINMAZ): cıvata ekseni–rotil ≈200–230 mm (V13 üst kol 198), burçlar arası ≈165–175 mm. Buradan P ≈500–680 mm: 600 eşiğinin iki yanında, ölçüm şart.
+- [Gözlem] Üst kol bağ borusu kaynağında gözenek/çukur; kremayer milinde körük yok, mil açıkta. Jantta "6x112" gibi okunan etiket (rakam net değil).
+- Fotoğraflar: `on_salincak_*.jpg`; ölçü yerleri: `rapor/v13/Vaccino_sokum_olcu_yerleri.jpg`.
+- Kaptanın planı: ön altına sünger, alt takım şaseden komple ayrılacak. Uyarı: yük takoz/sehpada olmalı; kulaklar şasede kalacağı için kesilmez, P şaseden ölçülür.
