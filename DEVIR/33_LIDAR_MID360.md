@@ -19,3 +19,11 @@ Kaptan sordu. **Teknik olarak olur, bu fiyata önerilmez.** [Ürün, quadruped.d
 [Hesap] Düz montajda yer hiç görünmez; 20° eğik 3,3 m'den, 30° eğik 2,1 m'den. Koni 10 m'de kare başına 10,3 nokta (Mid-360 2,6; JT128 12,8).
 JT128 aynı sınıfta daha ucuz, menzili daha uzun, noktası daha çok. Yazılım: rslidar_sdk zaman damgası ve IMU birimi FAST-LIO2 için düzeltme istiyor [topluluk raporları, GitHub].
 Sıra: Mid-360 (bütçe) → JT128 (yoğun nokta) → Airy.
+
+## Ek (31 Ara 2): JT128 Almanya'da nereden alınır
+Kaptan "Almanya'da bulamadık" dedi; satıcı sayfaları okundu [Beyan: stok satıcının sayfasından, telefonla teyit edilmedi].
+- **Handelshaus Kraus (Geretsried):** 1.100 € net / 1.309 € KDV dahil, "Auf Lager", 48 saatte kargo, Almanya içi 2–3 iş günü, kargo 25 €'dan. Kablo çıkışı alttan veya yandan iki sürüm. Kutu içeriği, bireysel satış ve Türkiye yazmıyor. livoxtech.de buraya yönleniyor.
+- **OpenELAB (Garching):** adaptör + kablo dahil, yalnız Almanya'ya gönderir; stok belirsiz, 6 Ocak'a kadar kargo yok. Fiyat arama özetinde 1.199–1.239 €.
+- **Sachtleben (Mucheln):** Alman stoku diyor, fiyat teklifle, ticari müşteri.
+- quadruped.de: normal JT128 sayfası 404, UAV sürümü tükenmiş (kaptanın bulamamasını açıklayabilir).
+Muadil: Livox Mid-360S (Kraus Mid-360 605 €; quadruped.de Mid360S "sofort verfügbar", fiyat sorulur). RoboSense E1R 999 € net, hemen var, ama 120°×90° (360° değil), 260 bin nokta/s, %10'da ≈30 m.

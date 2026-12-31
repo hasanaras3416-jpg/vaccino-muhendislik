@@ -252,3 +252,4 @@
 - (30 Ara 1, Hesap A) Atölyeye eski araba geldi (ön çift salıncak, 4 disk). Profil sipariş listesi ve söküm/ölçüm formu hazır; şase, nokta ölçüleri gelince düzenlenecek.
 - (30 Ara 2, Hesap A) Livox Mid-360 araştırıldı: uygun, 20° öne eğik montaj şartıyla; seçim bekliyor (`DEVIR/33`).
 - (31 Ara 1, Hesap A) RoboSense Airy 96 incelendi: olur ama JT128 ve Mid-360 varken önerilmez (`DEVIR/33` ek).
+- (31 Ara 2, Hesap A) Hesai JT128 Almanya satıcıları bulundu: Handelshaus Kraus stokta gösteriyor, 1.309 € KDV dahil (`DEVIR/33` ek 2). Teyit ve sipariş kaptanda.
