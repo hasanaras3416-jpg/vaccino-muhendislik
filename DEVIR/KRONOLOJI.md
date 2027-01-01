@@ -267,3 +267,4 @@
 - (1 Oca 5, Hesap A) 1:3 parçalı alt takım maketi (ön köşe, LX200 disk/kaliper temsili) hazır. Porya alt çatalı–disk arası 0,37 mm bulundu, disk taşıyıcıda düzeltilecek. Amortisör için yerli imalatçı sorulacak (`DEVIR/35`).
 - (1 Oca 6, Hesap A) Nam Oto Amortisöre 4 coilover fiyat maili **gönderildi** (kaptan isteği); Başkent kremayer maili Gmail taslağında. Alım listesi ve linkler `DEVIR/36`. Amortisör stroku 51 → 28 düzeltildi.
 - (1 Oca 7, Hesap A) Başkent kremayer maili **gönderildi** (kaptan istedi). Profil paketindeki eski "yalnız kabin" uyarısı kaldırıldı; kesimciye ayrı zip (67 parça, STEP–liste farkı 0). Pazartesi profil alımı, cuma kesilmiş teslim [Beyan]. Ürün ölçüleri CAD ile karşılaştırıldı; porya 72 segman kanalı 75,5 → 75 düzeltilecek (`DEVIR/36`).
+- (1 Oca 8, Hesap A) Kaptan: okulda lazer var; poryadan emin misin? Cevap: şekil doğru, işletmeye hazır değil; 6 açık madde `DEVIR/08` başında.
