@@ -1,6 +1,8 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
+**(1 Oca 2027 gece) Profil kesimi:** 67 profilin hepsi kesilir (`ZIP/Vaccino_V13_PROFIL_KESIM.zip`), Ø30 borular kesilmez. 29 Aralık'taki "hazır alt takım, yalnız kabin profilleri" kısıtı KALKTI. Nam Oto ve Başkent mailleri gönderildi, cevap bekleniyor. Porya segman kanalı Ø75,5 → Ø75 düzeltilecek (`DEVIR/36`).
+
 **(30 Ara) Eski araba (`DEVIR/32`):** önce onun ön takımı ölçülecek; tutarsa kullanılır, tutmazsa özel üretim maili gider. Profil siparişi: 4+4+5 boy 6061-T6 (kaptan alıyor). Şase uç tasarımı nokta ölçülerini bekliyor.
 
 **(29 Ara) KARAR: alt takım hazır alınacak (`DEVIR/31`).** Kendi porya/göbek/salıncak üretimi durdu. Standart ön takım yetersiz (6004 rulman); özel üretim maili hazır, kaptan gönderecek. Sırada: firmanın cevabı, sonra şase ön/arka ucunun yeniden çizimi. Kabin profilleri kesilebilir.

@@ -1,6 +1,8 @@
 # VACCINO V13 Rev D – üretim paketi (28 Aralık 2026, üretime verilen sürüm)
 
-> ⚠️ **29 Aralık: alt takım hazır alınacak.** `3_CNC` ve `5_SALINCAK` üretilmez (yedek). Şasede yalnız kabin profilleri kesilir: D-P01, P02, P03, P06, P11, P12, P19, P20, P22, P25, P26 ve D-P24'ün 2'si. Ön/arka uç, D-L plakaları ve üst şase bekler.
+> ✅ **1 Ocak 2027 (29 Aralık'taki "yalnız kabin profilleri" uyarısı kalktı):** kaptan kendi alt takımımızla devam kararı verdi. **`1_ALT_SASE` içindeki 67 profilin hepsi kesilir.**
+> **Kesilmez:** Ø30 üst şase boruları (alt şase kaynaklanıp ölçüldükten sonra) ve `D-L41` kremayer levhası (direksiyon kutusu ölçüsü bekleniyor). `D-P17` enine_x244 ve `D-P29` motor kızakları kesilir ama yeri kutu ve motor ölçülünce puntalanır.
+> `3_CNC` bekler (fren kaliperi, disk ve jant ölçüsü). `5_SALINCAK`: `K1`, `K2` bekler.
 **Rev C dahil önceki bütün zip'ler geçersiz.** Rev C'nin tekerlek yükleri eksik hesaplanmıştı ve dört düğüm (sağda ve solda) sınırın üstündeydi. Parça kodları artık `D-` ile başlar; `C-` yazan parçayı kesmeyin, kaynatmayın.
 **Rev C'den fark:** amortisörün arkasındaki iç plaka tek parça (`D-L08` arka, `D-L09` ön); `D-L19`, `D-L20`, `D-L22`, `D-L28` dikme takviyeleri yeni; ön/arka amortisör eninesi 470 → **458 mm** (`D-P18`) ve iç plakaya basar; ortak plakaların köşesi oyuldu (`D-L11`, `D-L12`).
 

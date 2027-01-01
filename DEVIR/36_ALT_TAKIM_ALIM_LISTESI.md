@@ -1,6 +1,6 @@
 # 36 – Alt takım alım listesi ve teklif mailleri (1 Ocak 2027 akşam)
 **Gönderildi:** Nam Oto Amortisör (Ostim), info@namamortisor.com.tr [Ostim rehberi]: 4 özel coilover fiyat + destek talebi; ekler amortisör resmi + iş dosyası. Cevap bekleniyor.
-**Taslak (gönderilmedi):** Başkent Freze, mini boy kremayer ölçü ve uzun rot kolu. Resimler `rapor/v13/teklif/`, betik `araclar/teklif_resimleri.py`.
+**Gönderildi (1 Ocak gece, kaptan onayıyla):** Başkent Freze, info@baskentfreze.com.tr: mini boy kremayer ölçü ve uzun rot kolu; ek ölçü isteği resmi. Cevap bekleniyor. Resimler `rapor/v13/teklif/`, betik `araclar/teklif_resimleri.py`.
 
 **Amortisör [Hesap, kinematik v5]:** ±40 mm tekerde boy 190,7–166,9 (ön) / 192,2–164,9 (arka); durağan 179. İstek: 190 açık, 162 en kısa (strok **28**; eski 51 hazır DNM'nin değeri), takoz 168'de, 96 N/mm, ön yük 0–15, göz 22 / Ø10, yay ≤Ø55, 6,3 kN. Gerçek MR ön 0,297, arka 0,341.
 
@@ -20,3 +20,16 @@
 Rulmanal toplamı ≈3.220 TL (2.500 üstü kargo bedava).
 **Fren hidroliği (kaptan):** eski arabanın 2 ana merkezi, haznesi ve hortumları kullanılacak. Koşul: 51c belge yok → yarış için açık; iki devre bağımsızlığı (51d), piston çapı ve hortum durumu ölçülecek. Sıvı **DOT fren hidroliği**, hidrolik yağ değil.
 Jant: eski jant V13'e uymuyor (`DEVIR/34`); lastik SEM özel.
+
+## Sepet ve çizim durumu (1 Ocak, 2. tur)
+Kaptan sepeti hazırladı; sipariş bildirilmedi. Ürün sayfasından teyit: KM6 M30×1,5 ✓, MB6 delik 30 ✓, GE 10 ES 10×19×9/6, eğim 12° ✓, segmanlar DIN 472 ✓. POS 10 A'nın eğim açısı sayfada yok (gereken 8–11°): toplu alınmaz, 1 adet alınıp ölçülür.
+| Parça | V13 CAD'de |
+|---|---|
+| Rulman, 72 ve 19 segman, GE 10, KM6/MB6 | Var, ölçü aynı |
+| Amortisör | Eski DNM gövdesi; 190 mm ve M10 aynı, strok/gövde Nam cevabından sonra |
+| Rot başı | SIKAC 10 M; POS 10 A ölçülünce |
+| Direksiyon kutusu | Hâlâ Kaz; Başkent cevabından sonra (D-L41, kolon, rot boyu) |
+| Kaliper, disk | Hâlâ Wilwood; LX200 yalnız 1:3 makette, temsili |
+**Düzeltilecek:** porya paftasında 72'lik segman kanalı Ø75,5; ürün sayfası d2 = 75, genişlik 2,65 [Ürün]. CNC'den önce Ø75'e alınacak (PO-HF, PO-HR).
+**Profil kesimi:** pazartesi alım, cuma kesilmiş olacak [Beyan]. Kesimciye `export/v13_RevD/ZIP/Vaccino_V13_PROFIL_KESIM.zip` (67 parça; STEP'ler listeyle boy, kesit, kütle olarak karşılaştırıldı, fark 0). Ø30 borular kesilmez.
+**Alım listesinde eksik olanlar:** 6061-T6 levha (3/5/6/8/10 mm, `1_ALT_SASE` D-L: 142 plaka), salıncak boruları E355 (Ø25×3,5 1,9 m; Ø30×2,5 0,8 m; Ø20×2 1,8 m, fire hariç) ve S355 çubuk/sac, M10 10.9 cıvatalar, jant + lastik, fren hidroliği, kemer/koltuk.
