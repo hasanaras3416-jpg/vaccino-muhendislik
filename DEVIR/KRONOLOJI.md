@@ -263,3 +263,4 @@
 - (1 Oca 2027, Hesap A) Ø220 disk için düzen: disk poryayla teker arasına alınırsa salıncak ve şase değişmeden sığıyor; kaliper için ≈1 cm aranıyor. Eskiz onay bekliyor (`DEVIR/34`).
 - (1 Oca 2, Hesap A) Kaptan kaliper, jant, göbek fotoğraflarını attı; değerler okundu (jant 5×112, delik 14,8, kaliper 92,2 × 78,3). Disk–jant yüzü aralığı ve jant ofseti dahil 7 ölçü kaldı (`DEVIR/34`).
 - (1 Oca 3, Hesap A) Eski jant ve kaliperin V13e uymadığı hesaplandı (iz ≥1284 olurdu). Öneri: V13 göbeği aynen, belgeli ince kaliper, ≤178 disk. Kaptan kararı bekleniyor (`DEVIR/34`).
+- (1 Oca 4, Hesap A) **Kaptan kararı: A, V13 göbeğiyle devam.** Yurt içi fren ve jant arandı (`DEVIR/35`): LX200 kaliper + 170 disk bulundu, belgesi yok; Wilwood için AC Motorsporta sorulacak. Sipariş yok.
