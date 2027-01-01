@@ -22,3 +22,11 @@ Değişen: FL-F/FL-R (Ø100 → ≈150), porya kaliper kulağı, DT kalkar, jant
 - Kaliper dışa ≈30 → flanşta 17 mm aralık yetmez, ≈15 mm daha gerekir (önceki tahmin 6–13). Eski göbekte disk–jant yüzü aralığında kaliper jant kollarına değmeden çalışıyor: o aralık korunursa sığar. Etkisi jant ofsetine bağlı.
 - Ön kaliperde **LXMZ**, 30 Aralık fotoğrafındaki arka kaliperde **SH** damgası: iki ayrı marka. Aynı dingilde iki yan aynı marka/piston olmalı (51d denge). LXMZ için belge/ölçü bulunamadı (arama).
 - Kalan 7 ölçü: `rapor/v13/gobek/Vaccino_kalan_olculer_semasi.png`; ayrıca disk bağlantı cıvataları (sayı, çap, karşılıklı ara) ve piston çapı.
+
+## Jant ve kaliper sonucu (1 Ocak, 2. ölçü turu) – eski jant ve kaliper V13 köşesine UYMUYOR
+[Beyan, kaptan] 1) <65 mm; 2) 143 mm (alüminyum parça, yani tabla; çıkıntı çapı değil); 3) 430; 4) 137; 5) verilmedi; 6) 670; 7) ≈540, kesin değil. Ondalık düşmüş diye okundu, TEYİT EDİLMEDİ: 4 = 13,7; 6 = 67,0; 7 = 54,0; 3 = jant dış çapı 430 ya da genişlik 43,0.
+- Jantın oturma yüzü jant ortasından **içeride** (≈8 mm, genişlik 70–76 ise ≈21–24) [Hesap]. Bizde yüz ortadan 47 mm **dışarıda** olmalı.
+- Eski aralık (disk–yüz ≈64) korunursa iz 1284–1317, dıştan dışa 1374–1407 > 1300 (45b ✗). Ölçülen 1280 izle tutarlı: okuma doğru görünüyor.
+- En kısa dış disk (yüz z 587): iz 1190–1223, dıştan dışa 1280–1313; kabuk 1230'a sığmaz. İz 1080 için yüz z 516–532 olmalı: orada rulman (510–544) var.
+- **Karar önerisi:** (A) V13 düzeni aynen: iç disk ≤178, belgeli ince kaliper (modelde Wilwood PS-1), kendi jant merkezimiz. Ek çizim yok, en hızlısı. (B) Dış disk ≤220: kendi jant merkezi + ince kaliper; PS-1 disk yüzünden 18,7 mm taşar, yer 15 → KM iç yüzünde ≈6 mm çukur; FL, porya, KM yeniden çizilir ve çözülür.
+- Jant kararı açık: 16×2,15 jant + KM (48c belgesi) ya da yüzü ortasından ≈+47 mm dışarıda hazır jant.

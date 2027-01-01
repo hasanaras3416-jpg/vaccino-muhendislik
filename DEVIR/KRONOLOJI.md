@@ -262,3 +262,4 @@
 - (31 Ara 9, Hesap A) Eski arabadan rotil/burç, fren, jant kullanımı değerlendirildi: 220 disk V13 köşesine girmiyor, jant ölçülürse kullanılabilir (`DEVIR/32`). V13 alt takımına dönüş kararı kaptandan bekleniyor.
 - (1 Oca 2027, Hesap A) Ø220 disk için düzen: disk poryayla teker arasına alınırsa salıncak ve şase değişmeden sığıyor; kaliper için ≈1 cm aranıyor. Eskiz onay bekliyor (`DEVIR/34`).
 - (1 Oca 2, Hesap A) Kaptan kaliper, jant, göbek fotoğraflarını attı; değerler okundu (jant 5×112, delik 14,8, kaliper 92,2 × 78,3). Disk–jant yüzü aralığı ve jant ofseti dahil 7 ölçü kaldı (`DEVIR/34`).
+- (1 Oca 3, Hesap A) Eski jant ve kaliperin V13e uymadığı hesaplandı (iz ≥1284 olurdu). Öneri: V13 göbeği aynen, belgeli ince kaliper, ≤178 disk. Kaptan kararı bekleniyor (`DEVIR/34`).
