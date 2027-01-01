@@ -265,3 +265,4 @@
 - (1 Oca 3, Hesap A) Eski jant ve kaliperin V13e uymadığı hesaplandı (iz ≥1284 olurdu). Öneri: V13 göbeği aynen, belgeli ince kaliper, ≤178 disk. Kaptan kararı bekleniyor (`DEVIR/34`).
 - (1 Oca 4, Hesap A) **Kaptan kararı: A, V13 göbeğiyle devam.** Yurt içi fren ve jant arandı (`DEVIR/35`): LX200 kaliper + 170 disk bulundu, belgesi yok; Wilwood için AC Motorsporta sorulacak. Sipariş yok.
 - (1 Oca 5, Hesap A) 1:3 parçalı alt takım maketi (ön köşe, LX200 disk/kaliper temsili) hazır. Porya alt çatalı–disk arası 0,37 mm bulundu, disk taşıyıcıda düzeltilecek. Amortisör için yerli imalatçı sorulacak (`DEVIR/35`).
+- (1 Oca 6, Hesap A) Nam Oto Amortisöre 4 coilover fiyat maili **gönderildi** (kaptan isteği); Başkent kremayer maili Gmail taslağında. Alım listesi ve linkler `DEVIR/36`. Amortisör stroku 51 → 28 düzeltildi.
