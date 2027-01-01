@@ -59,6 +59,42 @@
   "ayrilma_SF": 17.9,
   "kayma_SF": 5.69
  },
+ "on|kaldirim|UBJ": {
+  "civata_eksenel_max_N": 1018,
+  "civata_kesme_max_N": 666,
+  "ayrilma_SF": 14.7,
+  "kayma_SF": 3.15
+ },
+ "on|kaldirim|LBJ": {
+  "civata_eksenel_max_N": 588,
+  "civata_kesme_max_N": 483,
+  "ayrilma_SF": 25.5,
+  "kayma_SF": 4.47
+ },
+ "on|cekis|UBJ": {
+  "civata_eksenel_max_N": 172,
+  "civata_kesme_max_N": 229,
+  "ayrilma_SF": 87.3,
+  "kayma_SF": 9.72
+ },
+ "on|cekis|LBJ": {
+  "civata_eksenel_max_N": 211,
+  "civata_kesme_max_N": 157,
+  "ayrilma_SF": 71.2,
+  "kayma_SF": 14.13
+ },
+ "on|rot_darbe|UBJ": {
+  "civata_eksenel_max_N": 1546,
+  "civata_kesme_max_N": 144,
+  "ayrilma_SF": 9.7,
+  "kayma_SF": 14.04
+ },
+ "on|rot_darbe|LBJ": {
+  "civata_eksenel_max_N": 639,
+  "civata_kesme_max_N": 183,
+  "ayrilma_SF": 23.5,
+  "kayma_SF": 11.75
+ },
  "arka|3g_cukur|UBJ": {
   "civata_eksenel_max_N": 545,
   "civata_kesme_max_N": 9,
@@ -118,5 +154,41 @@
   "civata_kesme_max_N": 510,
   "ayrilma_SF": 13.8,
   "kayma_SF": 4.09
+ },
+ "arka|kaldirim|UBJ": {
+  "civata_eksenel_max_N": 811,
+  "civata_kesme_max_N": 1042,
+  "ayrilma_SF": 18.5,
+  "kayma_SF": 2.04
+ },
+ "arka|kaldirim|LBJ": {
+  "civata_eksenel_max_N": 902,
+  "civata_kesme_max_N": 687,
+  "ayrilma_SF": 16.6,
+  "kayma_SF": 3.08
+ },
+ "arka|cekis|UBJ": {
+  "civata_eksenel_max_N": 375,
+  "civata_kesme_max_N": 236,
+  "ayrilma_SF": 40.0,
+  "kayma_SF": 9.31
+ },
+ "arka|cekis|LBJ": {
+  "civata_eksenel_max_N": 226,
+  "civata_kesme_max_N": 206,
+  "ayrilma_SF": 66.4,
+  "kayma_SF": 10.78
+ },
+ "arka|rot_darbe|UBJ": {
+  "civata_eksenel_max_N": 1817,
+  "civata_kesme_max_N": 149,
+  "ayrilma_SF": 8.3,
+  "kayma_SF": 13.27
+ },
+ "arka|rot_darbe|LBJ": {
+  "civata_eksenel_max_N": 579,
+  "civata_kesme_max_N": 185,
+  "ayrilma_SF": 25.9,
+  "kayma_SF": 11.71
  }
 }

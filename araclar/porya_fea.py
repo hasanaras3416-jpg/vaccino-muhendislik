@@ -34,8 +34,8 @@ if pr == "govde":
         for x, v in zip(X, fk): ekle(bul([np.array([x[0], x[1], sum(zz) / 2])], 2 * PI * 4.2 * h), v)
     ekle(bul([N["TRo"] + np.array([0, s * 18.0, 0]) for s in (1, -1)], 2 * PI * 5.1 * 8), F["TRo"]); k = np.array(F["kaliper"], float)
     if abs(k[1]) > 1:
-        X = 58.0 if ad == "on" else -58.0; cz = k[1] * 27.5 / 63.5                 # disk düzlemi z −35,5; kulak ortası −8 → cıvatalarda ±z çifti
-        for y, s in ((-31.75, 1), (31.75, -1)): ekle(bul([np.array([X, y, -8.0])], 2 * PI * 4.2 * 12), [0, k[1] / 2, s * cz])
+        X = 56.0 if ad == "on" else -56.0; cz = k[1] * 27.5 / 72.0                 # disk düzlemi z −35,5; kulak ortası −8 → cıvatalarda ±z çifti
+        for y, s in ((-36.0, 1), (36.0, -1)): ekle(bul([np.array([X, y, -8.0])], 2 * PI * 4.2 * 12), [0, k[1] / 2, s * cz])
 else:
     J = "UBJ" if pr == "ust" else "LBJ"; N = nok(ad); k = N["UBJ"] - N["LBJ"]; k /= np.linalg.norm(k); c = np.arctan2(-k[0], k[1]); u = np.array([np.cos(c), np.sin(c), 0]); w = np.cross(u, k); v = np.array(F[J]) * -1 * -1
     sab = [q["ref"] for q in sl if 200 < q["area_mm2"] < 330 and q["center_mm"][2] > 5]; assert len(sab) == len(ns["CIV_U" if pr == "ust" else "CIV_L"]), [(q["center_mm"], q["area_mm2"]) for q in sl]

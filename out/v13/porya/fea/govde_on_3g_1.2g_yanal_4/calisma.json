@@ -2,7 +2,7 @@
  "fixtures": [
   {
    "faces": [
-    "porya_govde_on/face 69"
+    "porya_govde_on/face 75"
    ],
    "type": "fixed"
   }
@@ -10,7 +10,7 @@
  "loads": [
   {
    "faces": [
-    "porya_govde_on/face 63"
+    "porya_govde_on/face 69"
    ],
    "type": "force",
    "vector_N": [
@@ -21,7 +21,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 64"
+    "porya_govde_on/face 70"
    ],
    "type": "force",
    "vector_N": [
@@ -32,7 +32,7 @@
   },
   {
    "faces": [
-    "porya_govde_on/face 62"
+    "porya_govde_on/face 68"
    ],
    "type": "force",
    "vector_N": [

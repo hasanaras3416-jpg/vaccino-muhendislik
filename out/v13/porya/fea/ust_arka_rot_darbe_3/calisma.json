@@ -1,0 +1,36 @@
+{
+ "fixtures": [
+  {
+   "faces": [
+    "ust_catal/face 12",
+    "ust_catal/face 13",
+    "ust_catal/face 14"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "ust_catal/face 22",
+    "ust_catal/face 23"
+   ],
+   "type": "force",
+   "vector_N": [
+    97.0,
+    -3.31,
+    774.92
+   ]
+  }
+ ],
+ "material": {
+  "name": "7075-T6",
+  "E_MPa": 71700,
+  "nu": 0.33,
+  "yield_MPa": 503
+ },
+ "mesh": {
+  "size_mm": 3.0
+ },
+ "margin": 2
+}

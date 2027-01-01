@@ -25,7 +25,7 @@ def zarf(dl, z0, z1):                          # daireler zarfı → z'de levha
     for x, y, r in dl: e += list(bd.Circle(r).moved(bd.Location((x, y, 0), (0, 0, float(np.degrees(np.arctan2(-y, -x)))))).edges())   # dikiş içe baksın
     return bd.extrude(bd.make_hull(e), z1 - z0).moved(bd.Location((0, 0, z0))).solid()
 import os
-HAFIF = json.loads(os.environ.get("PORYA_HAFIF", '{"ring": 44, "ut": 5, "uw": 6, "tt": 5, "tw": 6}'))   # Rev H1 (28 Ara): göbek dış yarıçapı; üst kol (u) ve arka toe gövdesi (t) cep tabanı ve duvarı, mm. Alt kol dolu: cep 30 g'a karşı esnemeyi iki katına çıkarıyordu. {} = Rev H
+HAFIF = json.loads(os.environ.get("PORYA_HAFIF", '{"ring": 44, "ut": 5, "uw": 6}'))   # Rev H1 (28 Ara): göbek dış yarıçapı; üst kol (u) ve arka toe gövdesi (t) cep tabanı ve duvarı, mm. Alt kol dolu: cep 30 g'a karşı esnemeyi iki katına çıkarıyordu. {} = Rev H
 def cep(s, dl, w, koru, z0, z1, r=5.0, ustu=None):
     """Kol içine z+ yönünden cep: dl dairelerinin zarfı w kadar içeri, koru daireleri dışarıda; köşeler R≥5 (Ø10 freze)."""
     f = bd.make_hull([e for x, y, q in dl for e in bd.Circle(q - w).moved(bd.Location((x, y, 0), (0, 0, float(np.degrees(np.arctan2(-y, -x)))))).edges()])
@@ -92,6 +92,8 @@ def yerlestir(s, ad, J):
 def govde_nokta(ad, J, u, t): c = np.radians(kaster(ad)); p = nokta(ad)[J]; return p[0] + u * np.cos(c) - t * np.sin(c), p[1] + u * np.sin(c) + t * np.cos(c)
 
 # ---------- gövde
+# Rev H2 (1 Oca 2027): arka toe kolunda cep YOK (2,1 kN toe darbesinde cepli 309 MPa). Kaliper doğrudan gövdeye değil, araya giren çelik brakete bağlanır. Gövdede sabit arayüz: 2 × M8 geçiş (±56; ±36), pistona R27 pencere. Kaliper değişirse yalnız braket değişir.
+KX, KY, KR, PX, PRR = 56.0, 36.0, 12.0, 72.0, 27.0
 KOL = dict(on=(13.0, 36.5), arka=(-36.5, -13.5))   # rot/toe çatalı z aralığı
 def govde(ad):
     n = nokta(ad); T = n["TRo"]; on = ad == "on"; s1 = 1 if on else -1; d = np.sign(T[0]); g = lambda J, L, r: [(*govde_nokta(ad, J, u, t), r) for u, t in L]
@@ -99,14 +101,14 @@ def govde(ad):
     UK = [(0, 0, min(47, RD - 1))] + g("UBJ", [(-13, -31), (13, -31), (-13, -52), (13, -52)], 11.5); LK = [(0, 0, 40)] + g("LBJ", CIV_L, 11.5)
     s = s + zarf(UK, ZU, -2)
     s = s + zarf(LK, ZL, 22)
-    s = s + zarf([(0, 0, 40), (s1 * 58, 31.75, 13), (s1 * 58, -31.75, 13)], -14, -2)
+    s = s + zarf([(0, 0, 40), (s1 * KX, KY, KR), (s1 * KX, -KY, KR)], -14, -2)
     kok = T[0] - d * 34; yl, yh = T[1] - 22, T[1] + 22            # çatal: yarık 28, plaka 8
     z0, z1 = KOL[ad]
     s = s + Bx(*sorted((kok - d * 13, T[0] + d * 12)), yl, yh, z0, z1)
     TK = [(0, 0, min(44, RD - 1)), (kok - d * 4, yh - 4, 4), (kok - d * 4, yl + 4, 4)]
     s = s + zarf(TK, *((z0, 22) if on else (ZU, -2)))
     if HAFIF:                                   # üst kat (z ≤ −2) ile alt kat (z ≥ 8/13) üst üste geldiği yerde ara dolu: alttan kesilen yarık (özel çakı) kalmasın
-        EK = [(0, 0, 40), (s1 * 58, 31.75, 13), (s1 * 58, -31.75, 13)]; ust = zarf(UK, -2, 13) + zarf(EK, -2, 13)
+        EK = [(0, 0, 40), (s1 * KX, KY, KR), (s1 * KX, -KY, KR)]; ust = zarf(UK, -2, 13) + zarf(EK, -2, 13)
         if on: dol = [(ust & zarf(LK, -2, ZL)), (ust & zarf(TK, -2, z0))]
         else: dol = [((ust + zarf(TK, -2, 13)) & zarf(LK, -2, ZL))]
         for q in dol: s = s + q
@@ -126,12 +128,13 @@ def govde(ad):
             except Exception: pass
         else: atla.add(tuple(round(c, 1) for c in tuple(e.center()))); print(ad, "R4 sığmayan içbükey kenar", [round(c, 1) for c in tuple(e.center())], round(e.length, 1))
     if HAFIF:
-        UB, LB, KB = g("UBJ", CIV_U, 11.5), g("LBJ", CIV_L, 11.5), [(s1 * 58, y, 12) for y in (31.75, -31.75)]; hb = [(0, 0, RD)]
+        UB, LB, KB = g("UBJ", CIV_U, 11.5), g("LBJ", CIV_L, 11.5), [(s1 * KX, y, 11) for y in (KY, -KY)]; hb = [(0, 0, RD)]
         s = cep(s, UK, HAFIF["uw"], hb + UB + KB, ZU + HAFIF["ut"], -2)
         if "at" in HAFIF: s = cep(s, LK, HAFIF["aw"], hb + LB, ZL + HAFIF["at"], 22)
-        if not on: tk = [(TK[0][0], TK[0][1], TK[0][2]), (kok - d * 4, yh - 8, 8), (kok - d * 4, yl + 8, 8)]; s = cep(s, tk, HAFIF["tw"], hb, ZU + HAFIF["tt"], -2, ustu=LK)
-    s = s - Cz(0, 0, 36, -16.5, 23) - Cz(0, 0, 33, -22, -16) - Cz(0, 0, 37.75, 16.5, 19.15)     # Ø72 M7, omuz Ø66, DIN 472 kanalı
-    for y in (31.75, -31.75): s = s - Cz(s1 * 58, y, 4.2, -20, 5)
+        if not on and "tt" in HAFIF: tk = [(TK[0][0], TK[0][1], TK[0][2]), (kok - d * 4, yh - 8, 8), (kok - d * 4, yl + 8, 8)]; s = cep(s, tk, HAFIF["tw"], hb, ZU + HAFIF["tt"], -2, ustu=LK)
+    s = s - Cz(0, 0, 36, -16.5, 23) - Cz(0, 0, 33, -22, -16) - Cz(0, 0, 37.5, 16.5, 19.15)     # Ø72 M7, omuz Ø66, DIN 472 kanalı
+    s = s - zarf([(s1 * PX, 0, PRR), (s1 * 130, 0, 45)], -40, 40)
+    for y in (KY, -KY): s = s - Cz(s1 * KX, y, 4.2, -20, 5)
     for J, L in (("UBJ", CIV_U), ("LBJ", CIV_L)):
         for u, t in L: s = s - Cz(*govde_nokta(ad, J, u, t), M8 / 2, -30, 30)
     s = s - bd.Solid.make_cylinder(5.1, 60, bd.Plane(origin=(T[0], T[1] - 30, T[2]), z_dir=(0, 1, 0)))

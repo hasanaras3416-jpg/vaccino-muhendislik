@@ -1,0 +1,111 @@
+{
+ "fixtures": [
+  {
+   "faces": [
+    "porya_govde_arka/face 86"
+   ],
+   "type": "fixed"
+  }
+ ],
+ "loads": [
+  {
+   "faces": [
+    "porya_govde_arka/face 54"
+   ],
+   "type": "force",
+   "vector_N": [
+    -614.37,
+    -839.29,
+    810.6
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 53"
+   ],
+   "type": "force",
+   "vector_N": [
+    -614.37,
+    841.55,
+    -717.09
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 52"
+   ],
+   "type": "force",
+   "vector_N": [
+    406.14,
+    1.13,
+    -65.71
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 82"
+   ],
+   "type": "force",
+   "vector_N": [
+    -280.59,
+    -503.88,
+    -217.49
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 81"
+   ],
+   "type": "force",
+   "vector_N": [
+    -280.59,
+    -576.12,
+    -902.0
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 80"
+   ],
+   "type": "force",
+   "vector_N": [
+    -374.16,
+    -503.88,
+    580.85
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 79"
+   ],
+   "type": "force",
+   "vector_N": [
+    -374.16,
+    -576.12,
+    -103.66
+   ]
+  },
+  {
+   "faces": [
+    "porya_govde_arka/face 60",
+    "porya_govde_arka/face 66"
+   ],
+   "type": "force",
+   "vector_N": [
+    -0.0,
+    24.5,
+    614.5
+   ]
+  }
+ ],
+ "material": {
+  "name": "7075-T6",
+  "E_MPa": 71700,
+  "nu": 0.33,
+  "yield_MPa": 503
+ },
+ "mesh": {
+  "size_mm": 4.0
+ },
+ "margin": 2
+}

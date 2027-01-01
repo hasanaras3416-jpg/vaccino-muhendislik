@@ -18,17 +18,17 @@
    "refs": []
   }
  ],
- "summary": "solved porya_govde_on of govde_on.step: peak 41.6975 MPa, safety factor 12.063",
+ "summary": "solved porya_govde_on of govde_on.step: peak 51.4662 MPa, safety factor 9.773",
  "measurements": {
-  "max_von_mises_MPa": 41.6975,
-  "max_von_mises_gauss_MPa": 43.7331,
+  "max_von_mises_MPa": 51.4662,
+  "max_von_mises_gauss_MPa": 56.7115,
   "max_von_mises_at_mm": [
-   42.515,
-   45.943,
+   42.494,
+   48.825,
    -14.0
   ],
   "yield_MPa": 503.0,
-  "max_displacement_mm": 0.089295,
+  "max_displacement_mm": 0.088543,
   "max_displacement_at_mm": [
    -36.887,
    -128.26,
@@ -36,57 +36,57 @@
   ],
   "applied_force_N": [
    -792.2,
-   2950.59,
+   3084.29,
    0.01
   ],
   "reaction_force_N": [
    792.2,
-   -2950.59,
+   -3084.29,
    -0.01
   ],
   "deformation_scale": 190.0,
-  "safety_factor": 12.063,
+  "safety_factor": 9.773,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 41.6975,
+    "value": 51.4662,
     "limit": 503.0,
     "unit": "MPa",
-    "ratio": 0.082898,
+    "ratio": 0.102323,
     "close_at": 0.5,
     "margin": 2.0,
     "status": "passes",
     "where": {
-     "ref": "porya_govde_on/face 3",
+     "ref": "porya_govde_on/face 37",
      "at": [
-      42.515,
-      45.943,
+      42.494,
+      48.825,
       -14.0
      ]
     }
    }
   ],
   "mesh": {
-   "elements": 26719,
+   "elements": 26883,
    "straightened": 0,
-   "nodes": 48294,
-   "dofs": 144882,
+   "nodes": 48636,
+   "dofs": 145908,
    "size_mm": 4.0,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 4.552,
-   "solve_s": 10.125,
-   "stress_s": 0.043
+   "mesh_s": 4.608,
+   "solve_s": 13.681,
+   "stress_s": 0.053
   },
   "study": {
    "fixtures": [
     {
      "faces": [
-      "porya_govde_on/face 68"
+      "porya_govde_on/face 75"
      ],
      "type": "fixed"
     }
@@ -94,7 +94,7 @@
    "loads": [
     {
      "faces": [
-      "porya_govde_on/face 28"
+      "porya_govde_on/face 69"
      ],
      "type": "force",
      "vector_N": [
@@ -105,7 +105,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 29"
+      "porya_govde_on/face 70"
      ],
      "type": "force",
      "vector_N": [
@@ -116,7 +116,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 27"
+      "porya_govde_on/face 68"
      ],
      "type": "force",
      "vector_N": [
@@ -127,7 +127,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 52"
+      "porya_govde_on/face 16"
      ],
      "type": "force",
      "vector_N": [
@@ -138,7 +138,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 54"
+      "porya_govde_on/face 18"
      ],
      "type": "force",
      "vector_N": [
@@ -149,7 +149,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 51"
+      "porya_govde_on/face 15"
      ],
      "type": "force",
      "vector_N": [
@@ -160,7 +160,7 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 53"
+      "porya_govde_on/face 17"
      ],
      "type": "force",
      "vector_N": [
@@ -171,8 +171,8 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 65",
-      "porya_govde_on/face 66"
+      "porya_govde_on/face 25",
+      "porya_govde_on/face 29"
      ],
      "type": "force",
      "vector_N": [
@@ -183,24 +183,24 @@
     },
     {
      "faces": [
-      "porya_govde_on/face 25"
+      "porya_govde_on/face 66"
      ],
      "type": "force",
      "vector_N": [
       0.0,
-      1871.45,
-      1620.94
+      1938.3,
+      1480.65
      ]
     },
     {
      "faces": [
-      "porya_govde_on/face 26"
+      "porya_govde_on/face 67"
      ],
      "type": "force",
      "vector_N": [
       0.0,
-      1871.45,
-      -1620.94
+      1938.3,
+      -1480.65
      ]
     }
    ],
@@ -226,12 +226,12 @@
   "fixtures": [
    {
     "faces": [
-     "porya_govde_on/face 68"
+     "porya_govde_on/face 75"
     ],
     "type": "fixed",
     "reaction_N": [
      792.2,
-     -2950.59,
+     -3084.29,
      -0.01
     ]
    }
@@ -240,9 +240,9 @@
   "overlaps": [],
   "refined": null,
   "named_faces": {
-   "porya_govde_on/face 68": {
-    "ref": "porya_govde_on/face 68",
-    "ordinal": 68,
+   "porya_govde_on/face 75": {
+    "ref": "porya_govde_on/face 75",
+    "ordinal": 75,
     "area": 7464.424144929842,
     "center": [
      2.3803181647963356e-12,
@@ -250,9 +250,9 @@
      2.0418375732850855e-16
     ]
    },
-   "porya_govde_on/face 28": {
-    "ref": "porya_govde_on/face 28",
-    "ordinal": 28,
+   "porya_govde_on/face 69": {
+    "ref": "porya_govde_on/face 69",
+    "ordinal": 69,
     "area": 501.39818751296406,
     "center": [
      -3.742491704128724,
@@ -260,9 +260,9 @@
      -11.5
     ]
    },
-   "porya_govde_on/face 29": {
-    "ref": "porya_govde_on/face 29",
-    "ordinal": 29,
+   "porya_govde_on/face 70": {
+    "ref": "porya_govde_on/face 70",
+    "ordinal": 70,
     "area": 501.39818751296406,
     "center": [
      24.18954035553128,
@@ -270,9 +270,9 @@
      -11.5
     ]
    },
-   "porya_govde_on/face 27": {
-    "ref": "porya_govde_on/face 27",
-    "ordinal": 27,
+   "porya_govde_on/face 68": {
+    "ref": "porya_govde_on/face 68",
+    "ordinal": 68,
     "area": 501.39818751296406,
     "center": [
      9.039738205078276,
@@ -280,9 +280,9 @@
      -11.5
     ]
    },
-   "porya_govde_on/face 52": {
-    "ref": "porya_govde_on/face 52",
-    "ordinal": 52,
+   "porya_govde_on/face 16": {
+    "ref": "porya_govde_on/face 16",
+    "ordinal": 16,
     "area": 369.45129606218404,
     "center": [
      -24.509389899369722,
@@ -290,9 +290,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 54": {
-    "ref": "porya_govde_on/face 54",
-    "ordinal": 54,
+   "porya_govde_on/face 18": {
+    "ref": "porya_govde_on/face 18",
+    "ordinal": 18,
     "area": 369.45129606218404,
     "center": [
      19.383803337236277,
@@ -300,9 +300,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 51": {
-    "ref": "porya_govde_on/face 51",
-    "ordinal": 51,
+   "porya_govde_on/face 15": {
+    "ref": "porya_govde_on/face 15",
+    "ordinal": 15,
     "area": 369.45129606218404,
     "center": [
      -28.478555127339725,
@@ -310,9 +310,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 53": {
-    "ref": "porya_govde_on/face 53",
-    "ordinal": 53,
+   "porya_govde_on/face 17": {
+    "ref": "porya_govde_on/face 17",
+    "ordinal": 17,
     "area": 369.45129606218404,
     "center": [
      15.414638109262278,
@@ -320,9 +320,9 @@
      15.0
     ]
    },
-   "porya_govde_on/face 65": {
-    "ref": "porya_govde_on/face 65",
-    "ordinal": 65,
+   "porya_govde_on/face 25": {
+    "ref": "porya_govde_on/face 25",
+    "ordinal": 25,
     "area": 256.35396053294403,
     "center": [
      -101.19,
@@ -330,9 +330,9 @@
      24.750000000000334
     ]
    },
-   "porya_govde_on/face 66": {
-    "ref": "porya_govde_on/face 66",
-    "ordinal": 66,
+   "porya_govde_on/face 29": {
+    "ref": "porya_govde_on/face 29",
+    "ordinal": 29,
     "area": 256.35396053294403,
     "center": [
      -101.19,
@@ -340,23 +340,23 @@
      24.750000000000334
     ]
    },
-   "porya_govde_on/face 25": {
-    "ref": "porya_govde_on/face 25",
-    "ordinal": 25,
+   "porya_govde_on/face 66": {
+    "ref": "porya_govde_on/face 66",
+    "ordinal": 66,
     "area": 316.67253948187204,
     "center": [
-     58.00000000000028,
-     -31.75,
+     56.000000000000284,
+     -36.0,
      -8.0
     ]
    },
-   "porya_govde_on/face 26": {
-    "ref": "porya_govde_on/face 26",
-    "ordinal": 26,
+   "porya_govde_on/face 67": {
+    "ref": "porya_govde_on/face 67",
+    "ordinal": 67,
     "area": 316.67253948187204,
     "center": [
-     58.00000000000028,
-     31.75,
+     56.000000000000284,
+     36.0,
      -8.0
     ]
    }

@@ -1,0 +1,350 @@
+{
+ "ok": true,
+ "path": "/home/user/vaccino-muhendislik/out/v13/porya/govde_on.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "234786 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "no pictures were drawn (no X display for OpenGL: OCP's Linux build draws through GLX on an X server, and neither the request (DISPLAY) nor the engine has one: install Xvfb and Mesa's OpenGL (Debian, Ubuntu: sudo apt-get install xvfb libgl1 libgl1-mesa-dri; Fedora: sudo dnf install xorg-x11-server-Xvfb mesa-libGL mesa-dri-drivers), and the engine starts Xvfb itself (run cad stop, then try again); or set DISPLAY); result.glb and the numbers are written",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved porya_govde_on of govde_on.step: peak 91.9951 MPa, safety factor 5.467",
+ "measurements": {
+  "max_von_mises_MPa": 91.9951,
+  "max_von_mises_gauss_MPa": 105.3393,
+  "max_von_mises_at_mm": [
+   -4.569,
+   -45.07,
+   8.0
+  ],
+  "yield_MPa": 503.0,
+  "max_displacement_mm": 0.351108,
+  "max_displacement_at_mm": [
+   14.62,
+   -134.951,
+   22.0
+  ],
+  "applied_force_N": [
+   -0.1,
+   -876.41,
+   1051.7
+  ],
+  "reaction_force_N": [
+   0.1,
+   876.4102,
+   -1051.7
+  ],
+  "deformation_scale": 47.0,
+  "safety_factor": 5.467,
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 91.9951,
+    "limit": 503.0,
+    "unit": "MPa",
+    "ratio": 0.182916,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "passes",
+    "where": {
+     "ref": "porya_govde_on/face 20",
+     "at": [
+      -4.569,
+      -45.07,
+      8.0
+     ]
+    }
+   }
+  ],
+  "mesh": {
+   "elements": 43443,
+   "straightened": 3,
+   "nodes": 78262,
+   "dofs": 234786,
+   "size_mm": 3.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 7.71,
+   "solve_s": 22.632,
+   "stress_s": 0.083
+  },
+  "study": {
+   "fixtures": [
+    {
+     "faces": [
+      "porya_govde_on/face 75"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "porya_govde_on/face 69"
+     ],
+     "type": "force",
+     "vector_N": [
+      23.37,
+      7.3,
+      -981.26
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 70"
+     ],
+     "type": "force",
+     "vector_N": [
+      19.02,
+      -54.93,
+      -924.56
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 68"
+     ],
+     "type": "force",
+     "vector_N": [
+      -16.59,
+      -21.18,
+      1338.02
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 16"
+     ],
+     "type": "force",
+     "vector_N": [
+      -0.38,
+      -202.15,
+      160.94
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 18"
+     ],
+     "type": "force",
+     "vector_N": [
+      -0.13,
+      -198.63,
+      194.36
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 15"
+     ],
+     "type": "force",
+     "vector_N": [
+      4.18,
+      -202.47,
+      683.94
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 17"
+     ],
+     "type": "force",
+     "vector_N": [
+      4.43,
+      -198.95,
+      717.36
+     ]
+    },
+    {
+     "faces": [
+      "porya_govde_on/face 25",
+      "porya_govde_on/face 29"
+     ],
+     "type": "force",
+     "vector_N": [
+      -34.0,
+      -5.4,
+      -137.1
+     ]
+    }
+   ],
+   "material": {
+    "name": "7075-T6",
+    "E_MPa": 71700,
+    "nu": 0.33,
+    "yield_MPa": 503
+   },
+   "mesh": {
+    "size_mm": 3.0
+   },
+   "margin": 2
+  },
+  "material": {
+   "name": "7075-T6",
+   "E_MPa": 71700.0,
+   "nu": 0.33,
+   "yield_MPa": 503.0,
+   "density_t_per_mm3": 0.0,
+   "source": "study"
+  },
+  "fixtures": [
+   {
+    "faces": [
+     "porya_govde_on/face 75"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     0.1,
+     876.4102,
+     -1051.7
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "porya_govde_on/face 75": {
+    "ref": "porya_govde_on/face 75",
+    "ordinal": 75,
+    "area": 7464.424144929842,
+    "center": [
+     2.3803181647963356e-12,
+     1.035772389687261e-15,
+     2.0418375732850855e-16
+    ]
+   },
+   "porya_govde_on/face 69": {
+    "ref": "porya_govde_on/face 69",
+    "ordinal": 69,
+    "area": 501.39818751296406,
+    "center": [
+     -3.742491704128724,
+     119.06469746587,
+     -11.5
+    ]
+   },
+   "porya_govde_on/face 70": {
+    "ref": "porya_govde_on/face 70",
+    "ordinal": 70,
+    "area": 501.39818751296406,
+    "center": [
+     24.18954035553128,
+     117.11493209073,
+     -11.5
+    ]
+   },
+   "porya_govde_on/face 68": {
+    "ref": "porya_govde_on/face 68",
+    "ordinal": 68,
+    "area": 501.39818751296406,
+    "center": [
+     9.039738205078276,
+     101.13108102779,
+     -11.5
+    ]
+   },
+   "porya_govde_on/face 16": {
+    "ref": "porya_govde_on/face 16",
+    "ordinal": 16,
+    "area": 369.45129606218404,
+    "center": [
+     -24.509389899369722,
+     -63.55300141637999,
+     15.0
+    ]
+   },
+   "porya_govde_on/face 18": {
+    "ref": "porya_govde_on/face 18",
+    "ordinal": 18,
+    "area": 369.45129606218404,
+    "center": [
+     19.383803337236277,
+     -66.61691843446,
+     15.0
+    ]
+   },
+   "porya_govde_on/face 15": {
+    "ref": "porya_govde_on/face 15",
+    "ordinal": 15,
+    "area": 369.45129606218404,
+    "center": [
+     -28.478555127339725,
+     -120.4146381092,
+     15.0
+    ]
+   },
+   "porya_govde_on/face 17": {
+    "ref": "porya_govde_on/face 17",
+    "ordinal": 17,
+    "area": 369.45129606218404,
+    "center": [
+     15.414638109262278,
+     -123.47855512729998,
+     15.0
+    ]
+   },
+   "porya_govde_on/face 25": {
+    "ref": "porya_govde_on/face 25",
+    "ordinal": 25,
+    "area": 256.35396053294403,
+    "center": [
+     -101.19,
+     -33.0,
+     24.750000000000334
+    ]
+   },
+   "porya_govde_on/face 29": {
+    "ref": "porya_govde_on/face 29",
+    "ordinal": 29,
+    "area": 256.35396053294403,
+    "center": [
+     -101.19,
+     3.0,
+     24.750000000000334
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "porya_govde_on",
+ "written": [
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/govde_on_1.2g_viraj_dis_3/result.json",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/govde_on_1.2g_viraj_dis_3/result.glb",
+  "/home/user/vaccino-muhendislik/out/v13/porya/fea/govde_on_1.2g_viraj_dis_3/result.vtu"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

@@ -4,7 +4,7 @@ CNC uygunluğu `cad step dfm --process cnc` ile denetlendi [Hesap]. **Hiçbiri h
 
 | Parça | Adet | CNC'ye uygun mu | Ne bekliyor |
 |---|---|---|---|
-| **PO-HF / PO-HR porya gövdesi, Rev H1 (hafif)** (ön / arka; sol + SAĞ) | 1+1 / 1+1 | **Evet**, 3 eksen freze, 3 bağlama, 0 hata | Kaptan son onayı, rulman ve segman ölçüsü |
+| **PO-HF / PO-HR porya gövdesi, Rev H2** (ön / arka; sol + SAĞ) | 1+1 / 1+1 | **Evet**, 3 eksen freze, 3 bağlama, 0 hata | Kaptan onayı, eldeki rulmanın ölçümü |
 | **PO-HU üst çatal, PO-HA alt çatal** | 4, 4 | **Evet**, 0 hata. Dört köşede aynı parça | Gövdeyle birlikte |
 | **FL-F ön göbek flanşı, Rev E** | 2 | **Evet**, 0 hata (kama kanalı ucu artık R5) | Rulman ürün teyidi (Ø35 k5) |
 | **DT-F ön disk taşıyıcı, Rev E** | 2 | Evet, kama kanalı broş/erozyon ile | FL-F ile birlikte |
@@ -16,7 +16,14 @@ CNC uygunluğu `cad step dfm --process cnc` ile denetlendi [Hesap]. **Hiçbiri h
 
 Pakette yok: motor asma plakası P1 (4×M8 delik çemberi PCD 62 [VARSAYIM], ölçülmeden kesilmez).
 
-## Porya Rev H1 (28 Aralık, hafifletildi; 27 Aralık STEP'leri ve PO-F, PO-R geçersiz)
+## Porya Rev H2 (1 Ocak 2027, KAPTAN ONAYI BEKLİYOR; H1 gövde STEP'leri geçersiz)
+- **Kaliperi beklemez:** gövdede sabit arayüz var: 2 × M8 (x ±56, y ±36) ve piston penceresi R27 (merkez x ±72). Kaliper, okulda lazerle kesilecek çelik brakete bağlanır; kaliper değişirse yalnız braket değişir. Piston gövdesi en çok ≈Ø50 olmalı.
+- Segman kanalı Ø75 H12. Arka toe kolunda cep yok. Ön gövde 0,861, arka 1,041 kg. DFM 0 hata, 3 bağlama.
+- İşlemeden önce eldeki iki rulmanın dış çapı, iç çapı ve genişliği mikrometreyle ölçülür.
+- DT-F/R tornada yapılabilir ama **disk delikleri ve pilot, disk elde ölçülünce** işlenir; disk Ø170, V13 konumundan 2 mm içeri.
+- Ham malzeme 7075-T651, 60 mm levha: ön 2 × 280×190, arka 2 × 280×230; çatallar 4 × 50×90×50 ve 4 × 70×85×50.
+
+## Porya Rev H1 (ESKİ, 28 Aralık, hafifletildi; 27 Aralık STEP'leri ve PO-F, PO-R geçersiz)
 - Pafta: `CIZIM/PO-H_porya_paftalari.pdf`. Köşe başına: 1 gövde, 1 üst çatal (3 × M8×30 8.8 + pul), 1 alt çatal (4 × M8×25 8.8 + pul), M8 Helicoil 1D. Sıkma yaklaşık 20 N·m [VARSAYIM, cıvata sertifikasıyla teyit], orta kuvvet diş kilidi.
 - En yüksek gerilme 123 MPa, 7075-T651 akma 503 → emniyet ≥4 [Hesap: 3 g çukur, 0,8–1 g fren, 1,2 g viraj ve 3 g + 1,2 g yanal birlikte]. Yorulma ve kaldırıma çarpma hesaplanmadı.
 - **Salıncaklar Rev F:** `5_SALINCAK` klasörü. Eski ön ve arka salıncaklar yapılmaz.

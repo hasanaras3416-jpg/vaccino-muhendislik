@@ -18,17 +18,17 @@
    "refs": []
   }
  ],
- "summary": "solved porya_govde_arka of govde_arka.step: peak 119.2049 MPa, safety factor 4.219",
+ "summary": "solved porya_govde_arka of govde_arka.step: peak 120.2883 MPa, safety factor 4.181",
  "measurements": {
-  "max_von_mises_MPa": 119.2049,
-  "max_von_mises_gauss_MPa": 127.2879,
+  "max_von_mises_MPa": 120.2883,
+  "max_von_mises_gauss_MPa": 109.9342,
   "max_von_mises_at_mm": [
-   -17.8,
+   -26.2,
    -65.0,
    8.0
   ],
   "yield_MPa": 503.0,
-  "max_displacement_mm": 0.508931,
+  "max_displacement_mm": 0.50019,
   "max_displacement_at_mm": [
    22.009,
    -133.5,
@@ -40,27 +40,27 @@
    1449.91
   ],
   "reaction_force_N": [
-   -0.0,
-   2132.1306,
-   -1449.9102
+   0.0,
+   2132.1303,
+   -1449.9101
   ],
   "deformation_scale": 35.0,
-  "safety_factor": 4.219,
+  "safety_factor": 4.181,
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 119.2049,
+    "value": 120.2883,
     "limit": 503.0,
     "unit": "MPa",
-    "ratio": 0.237023,
+    "ratio": 0.239177,
     "close_at": 0.5,
     "margin": 2.0,
     "status": "passes",
     "where": {
-     "ref": "porya_govde_arka/face 61",
+     "ref": "porya_govde_arka/face 67",
      "at": [
-      -17.8,
+      -26.2,
       -65.0,
       8.0
      ]
@@ -68,25 +68,25 @@
    }
   ],
   "mesh": {
-   "elements": 24641,
-   "straightened": 2,
-   "nodes": 46691,
-   "dofs": 140073,
+   "elements": 24736,
+   "straightened": 0,
+   "nodes": 46958,
+   "dofs": 140874,
    "size_mm": 4.0,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 5.325,
-   "solve_s": 9.796,
-   "stress_s": 0.051
+   "mesh_s": 5.117,
+   "solve_s": 9.002,
+   "stress_s": 0.042
   },
   "study": {
    "fixtures": [
     {
      "faces": [
-      "porya_govde_arka/face 80"
+      "porya_govde_arka/face 86"
      ],
      "type": "fixed"
     }
@@ -94,7 +94,7 @@
    "loads": [
     {
      "faces": [
-      "porya_govde_arka/face 48"
+      "porya_govde_arka/face 54"
      ],
      "type": "force",
      "vector_N": [
@@ -105,7 +105,7 @@
     },
     {
      "faces": [
-      "porya_govde_arka/face 47"
+      "porya_govde_arka/face 53"
      ],
      "type": "force",
      "vector_N": [
@@ -116,7 +116,7 @@
     },
     {
      "faces": [
-      "porya_govde_arka/face 46"
+      "porya_govde_arka/face 52"
      ],
      "type": "force",
      "vector_N": [
@@ -127,7 +127,7 @@
     },
     {
      "faces": [
-      "porya_govde_arka/face 76"
+      "porya_govde_arka/face 82"
      ],
      "type": "force",
      "vector_N": [
@@ -138,7 +138,7 @@
     },
     {
      "faces": [
-      "porya_govde_arka/face 75"
+      "porya_govde_arka/face 81"
      ],
      "type": "force",
      "vector_N": [
@@ -149,7 +149,7 @@
     },
     {
      "faces": [
-      "porya_govde_arka/face 74"
+      "porya_govde_arka/face 80"
      ],
      "type": "force",
      "vector_N": [
@@ -160,7 +160,7 @@
     },
     {
      "faces": [
-      "porya_govde_arka/face 73"
+      "porya_govde_arka/face 79"
      ],
      "type": "force",
      "vector_N": [
@@ -192,13 +192,13 @@
   "fixtures": [
    {
     "faces": [
-     "porya_govde_arka/face 80"
+     "porya_govde_arka/face 86"
     ],
     "type": "fixed",
     "reaction_N": [
-     -0.0,
-     2132.1306,
-     -1449.9102
+     0.0,
+     2132.1303,
+     -1449.9101
     ]
    }
   ],
@@ -206,9 +206,9 @@
   "overlaps": [],
   "refined": null,
   "named_faces": {
-   "porya_govde_arka/face 80": {
-    "ref": "porya_govde_arka/face 80",
-    "ordinal": 80,
+   "porya_govde_arka/face 86": {
+    "ref": "porya_govde_arka/face 86",
+    "ordinal": 86,
     "area": 7464.424144929842,
     "center": [
      2.3803181647963356e-12,
@@ -216,9 +216,9 @@
      2.0418375732850855e-16
     ]
    },
-   "porya_govde_arka/face 48": {
-    "ref": "porya_govde_arka/face 48",
-    "ordinal": 48,
+   "porya_govde_arka/face 54": {
+    "ref": "porya_govde_arka/face 54",
+    "ordinal": 54,
     "area": 501.39818751296406,
     "center": [
      -13.999999999999723,
@@ -226,9 +226,9 @@
      -11.5
     ]
    },
-   "porya_govde_arka/face 47": {
-    "ref": "porya_govde_arka/face 47",
-    "ordinal": 47,
+   "porya_govde_arka/face 53": {
+    "ref": "porya_govde_arka/face 53",
+    "ordinal": 53,
     "area": 501.39818751296406,
     "center": [
      14.000000000000277,
@@ -236,9 +236,9 @@
      -11.5
     ]
    },
-   "porya_govde_arka/face 46": {
-    "ref": "porya_govde_arka/face 46",
-    "ordinal": 46,
+   "porya_govde_arka/face 52": {
+    "ref": "porya_govde_arka/face 52",
+    "ordinal": 52,
     "area": 501.39818751296406,
     "center": [
      2.7622348852673895e-13,
@@ -246,9 +246,9 @@
      -11.5
     ]
    },
-   "porya_govde_arka/face 76": {
-    "ref": "porya_govde_arka/face 76",
-    "ordinal": 76,
+   "porya_govde_arka/face 82": {
+    "ref": "porya_govde_arka/face 82",
+    "ordinal": 82,
     "area": 369.45129606218404,
     "center": [
      -21.999999999999723,
@@ -256,9 +256,9 @@
      15.0
     ]
    },
-   "porya_govde_arka/face 75": {
-    "ref": "porya_govde_arka/face 75",
-    "ordinal": 75,
+   "porya_govde_arka/face 81": {
+    "ref": "porya_govde_arka/face 81",
+    "ordinal": 81,
     "area": 369.45129606218404,
     "center": [
      22.000000000000277,
@@ -266,9 +266,9 @@
      15.0
     ]
    },
-   "porya_govde_arka/face 74": {
-    "ref": "porya_govde_arka/face 74",
-    "ordinal": 74,
+   "porya_govde_arka/face 80": {
+    "ref": "porya_govde_arka/face 80",
+    "ordinal": 80,
     "area": 369.45129606218404,
     "center": [
      -21.999999999999723,
@@ -276,9 +276,9 @@
      15.0
     ]
    },
-   "porya_govde_arka/face 73": {
-    "ref": "porya_govde_arka/face 73",
-    "ordinal": 73,
+   "porya_govde_arka/face 79": {
+    "ref": "porya_govde_arka/face 79",
+    "ordinal": 79,
     "area": 369.45129606218404,
     "center": [
      22.000000000000277,
