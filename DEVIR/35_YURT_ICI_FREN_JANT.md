@@ -16,3 +16,11 @@
 [Hesap, mesh] ATV kaliper zarfı (dışa 30, içe 45) iç disk düzeninde girer: disk ile KM arası 51 mm; yalnız porya kaliper kulağı değişir. ATV takımı alınırsa porya kulağı, DT-F/R ve fren hesabı yeniden; salıncak, şase, rulman, flanş aynı. Wilwood PS-1 + 7" disk gelirse çizim değişmez.
 **51c riski:** ATV takımlarında üretici belgesi bulunamadı. Örnek dışında toplu alım, belge cevabından sonra.
 Amortisör DNM 190×51: yurt içi stok bulunamadı.
+
+## LX200 seti ve 1:3 maket (1 Ocak, 2. tur)
+- Kaptan LX200 kaliper (Yantur sol 1.825, stok 5) ve 48-170 4 delikli disk (767,95; EFT 729,55; tahmini teslim 5 Ocak; üstünde MIN TH 3mm) buldu. Sipariş bildirilmedi. Arka da aynı set olacak: 2 sağ + 2 sol + 4 disk = 10.452 TL.
+- Disk fotoğrafı 48 göbeğe ölçeklenince dış çap 170, cıvata çemberi ≈67,5, delik ≈11 [fotoğraftan; önceki 62 tahmininin yerine; ÖLÇÜLECEK].
+- Montaj düzeni (taslak): piston tarafı DIŞARI, çene içeri; bağlantı sacı porya kulağına iç yüzden. Porya kulağı ≈(51; ±30), pistona ≈Ø47 oyuk. Kaliper ölçüsü TEMSİLİ.
+- **Bulgu:** mevcut V13'te alt çatal ile Ø178 disk arası yalnız **0,37 mm** [Ölçüm, mesh]. Yeni disk taşıyıcıda disk ≥2 mm içeri alınmalı; kaliper ölçüsüyle birlikte çözülecek. Maketle bu köşe 1,5 mm kırpıldı.
+- Maket: `export/v13_RevD/4_BASKI_3B/5_ALT_TAKIM_1e3` (betik `araclar/maket_1e3.py`): 5 tabla, 11 ana parça + 11 pim; ağlar kapalı, 360° dönmede temas yok (6° adım).
+- **Amortisör:** 190 mm göz arası, 51 strok, ≈96 N/mm (550 lb/in), tasarım yükü ≈6,3 kN. Yurt içi stok yok (4 arama). Yerli imalat adayı: Nam Oto Amortisör (Ostim/Ankara), bu boyu yapıp yapmadığı sorulacak. ATV ön amortisörleri 27–41 cm: sığmaz.
