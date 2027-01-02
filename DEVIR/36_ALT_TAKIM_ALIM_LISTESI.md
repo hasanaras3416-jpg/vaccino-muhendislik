@@ -35,3 +35,4 @@ Kaptan sepeti hazırladı; sipariş bildirilmedi. Ürün sayfasından teyit: KM6
 **Alım listesinde eksik olanlar:** 6061-T6 levha (3/5/6/8/10 mm, `1_ALT_SASE` D-L: 142 plaka), salıncak boruları E355 (Ø25×3,5 1,9 m; Ø30×2,5 0,8 m; Ø20×2 1,8 m, fire hariç) ve S355 çubuk/sac, M10 10.9 cıvatalar, jant + lastik, fren hidroliği, kemer/koltuk.
 
 **Not (2 Oca):** Nam Oto'ya 1 Ocak'ta giden ekteki iş dosyası eski sürümdü (v10, 154 kg). Mailde yazan ölçüler ve yükler V13'e aittir, doğrudur. Yeni dosya `pr/is_dosyasi/Vaccino_Is_Dosyasi_2027.pdf`; firma yazınca bu gönderilecek.
+**(2 Oca) Nam Oto maili TESLİM EDİLMEDİ:** sunucuları bağlantı kabul etmiyor, siteleri 503 veriyor; Gmail 4 Ocak 22.27'ye (TR) kadar deniyor. Ostim sayfasında ikinci bir adres ve telefonlar var (0312 354 32 44, 0312 385 66 47). Güncel dosyayla yeniden gönderim kaptan onayı bekliyor.

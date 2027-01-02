@@ -270,3 +270,4 @@
 - (1 Oca 8, Hesap A) Kaptan: okulda lazer var; poryadan emin misin? Cevap: şekil doğru, işletmeye hazır değil; 6 açık madde `DEVIR/08` başında.
 - (1 Oca 9, Hesap A) Kaptan: parça beklerken zaman kaybetmeyelim. Porya Rev H2: kaliper için sabit arayüz + lazer braket, segman kanalı düzeltildi, arka toe kolu güçlendi, kaldırım ve rot darbesi hesaplandı (`DEVIR/37`). Yantur ve Yuki teknik servise ölçü/belge maili gönderildi. İşletme onayı bekleniyor.
 - (2 Oca 1, Hesap A) **Kaptan Porya Rev H2'yi onayladı** (önce tek ön porya; rulman ölçümü şart). İş dosyası v3: V13 verileri (694 parça, ≈181 kg, şase 34,6 kg, 860 N·m/°, R 5,88), H2 poryalı 4 yeni görüntü, Ocak takvimi ve üretim durumu tablosu. LiDAR modeli yazılmadı (seçim açık).
+- (2 Oca 2, Hesap A) Nam Oto maili teslim edilemedi (sunucu kapalı). Güncel iş dosyasıyla ikinci adrese gönderim kaptan onayı bekliyor; gönderilmedi.
