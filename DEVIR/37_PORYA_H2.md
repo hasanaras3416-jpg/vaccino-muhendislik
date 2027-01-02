@@ -1,5 +1,5 @@
 # 37 – Porya Rev H2: kaliperi beklemeyen porya (1 Ocak 2027 gece)
-**Kaptan:** parçalar gelene kadar zaman kaybederiz; teknik çizim isteyelim ya da ona göre yapalım. **İşletme onayı henüz yok.**
+**Kaptan:** parçalar gelene kadar zaman kaybederiz; teknik çizim isteyelim ya da ona göre yapalım. **Kaptan Rev H2'yi onayladı (2 Ocak 2027).** Koşul: eldeki rulman ölçülecek, önce tek ön porya.
 Betikler: `src/porya_revh.py`, `araclar/porya_yuk_revh.py`, `porya_fea.py`, `disk_bosluk.py`, `porya_braket_eskiz.py`. Eskiz `rapor/v13/gobek/Vaccino_porya_H2_braket_eskizi.png`.
 
 | Değişen | H1 | H2 |

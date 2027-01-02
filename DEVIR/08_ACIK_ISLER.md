@@ -1,7 +1,7 @@
 # 08 — Açık işler ve bilinen eksikler (öncelik sırasıyla)
 
 ## Yüksek öncelik
-**(1 Oca 2027 gece 3) Porya Rev H2 hazır, KAPTAN ONAYI BEKLİYOR (`DEVIR/37`).** Kaliper sabit arayüzlü çelik brakete bağlanır; porya kaliperi beklemez. Açık: braket çizimi (kaliper ölçüsü), DT-F/R (disk ölçüsü; disk 2 mm içeri), tam araç montajı ve `gobek_montaj.py` hâlâ eski kaliper delikleriyle, kütle +0,1 kg. Yantur ve Yuki'ye ölçü maili gitti. Okulda lazer var [Beyan]; alüminyum kalınlık sınırı sorulacak.
+**(1 Oca 2027 gece 3) Porya Rev H2 KAPTAN ONAYLI (2 Oca, `DEVIR/37`).** CNC'den önce eldeki rulman ölçülür, ilk parça tek ön porya. Kaliper sabit arayüzlü çelik brakete bağlanır; porya kaliperi beklemez. Açık: braket çizimi (kaliper ölçüsü), DT-F/R (disk ölçüsü; disk 2 mm içeri), tam araç montajı ve `gobek_montaj.py` hâlâ eski kaliper delikleriyle, kütle +0,1 kg. Yantur ve Yuki'ye ölçü maili gitti. Okulda lazer var [Beyan]; alüminyum kalınlık sınırı sorulacak.
 
 **(1 Oca 2027 gece) Profil kesimi:** 67 profilin hepsi kesilir (`ZIP/Vaccino_V13_PROFIL_KESIM.zip`), Ø30 borular kesilmez. 29 Aralık'taki "hazır alt takım, yalnız kabin profilleri" kısıtı KALKTI. Nam Oto ve Başkent mailleri gönderildi, cevap bekleniyor. Porya segman kanalı Ø75,5 → Ø75 düzeltilecek (`DEVIR/36`).
 

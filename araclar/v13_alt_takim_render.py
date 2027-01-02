@@ -47,10 +47,15 @@ VW = {"1_alt_takim_on": ([(["T"], 1, YOK)], (2.0, -2.75, 1.75), (-1.38, 0, .33),
       "5_aracta_on": ([(["T"], 1, None)], (1.75, -2.75, 1.75), (-1.38, 0, .36), 42, None), "6_aracta_arka": ([(["T"], 1, None)], (-4.75, 2.55, 1.75), (-1.5, 0, .36), 42, None),
       "7_aracta_on_kose": ([(["T"], 1, TK)], (.75, 1.65, .85), (-.47, .33, .27), 42, None), "8_aracta_arka_kose": ([(["T"], 1, TK + "|koltuk|kemer|bagaj|bolme_saci")], (-3.75, 1.5, 1.15), (-2.45, .08, .28), 42, None),
       "9_aracta_ustten": ([(["T"], 1, "koltuk|kemer|taban_saci|bagaj|bolme_saci|SASE.UST|gosterge|nextion|panel")], (-1.4, -.001, 6.2), (-1.4, 0, 0), 62, None)}
+VW |= {"27_kabuksuz_koyu": ([(["T"], 1, None)], (1.9, -3.0, 1.35), (-1.42, 0, .50), 44, None), "27_kabuksuz": ([(["T"], 1, None)], (1.75, -2.75, 1.75), (-1.38, 0, .42), 42, None),
+       "27_on_kose": ([(["T"], 1, YOK + "|" + TK)], (.62, 1.45, .78), (-.44, .36, .30), 66, (150, 750, -200, 900, 60, 900)), "27_arka_tahrik": ([(["T"], 1, TK + "|koltuk|kemer|bagaj|bolme_saci")], (-3.75, 1.5, 1.15), (-2.45, .08, .28), 42, None),
+       "27_porya": ([(["T"], 1, r"^(?!(porya|SASE D-L_braket|kaliper|fren_diski|rulman|segman|gobek|disk_tas|KM6|saplama|civata_kaliper))")], (.10, 1.50, .50), (-.475, .52, .285), 62, (150, 750, -200, 900, 60, 900))}
 os.makedirs(CK, exist_ok=True)
 for ad in SH:
     D, kam, hed, lens, kt = VW[ad]; sc = sahne()
     for f, al, at in D: yukle(f, al, at, kt)
     bpy.ops.mesh.primitive_plane_add(size=600, location=(0, 0, -.002)); z = bpy.context.active_object; m = bpy.data.materials.new("zemin"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.60, .62, .65, 1); b.inputs["Roughness"].default_value = .32; z.data.materials.append(m)
+    KY = ad.endswith("koyu")
+    if KY: b.inputs["Base Color"].default_value = (.012, .012, .014, 1); b.inputs["Roughness"].default_value = .22; sc.world.node_tree.nodes["Background"].inputs[0].default_value = (.01, .011, .013, 1)
     h = Vector(hed); isik(h + Vector((2.5, -3.2, 3.8)), h, 420, 3.5); isik(h + Vector((-3.5, 3.0, 2.6)), h, 260, 4); isik(h + Vector((0, 0, 4.5)), h, 220, 5)
     c = bpy.data.cameras.new("c"); c.lens = lens; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); o.location = kam; o.rotation_euler = (h - Vector(kam)).to_track_quat("-Z", "Y").to_euler(); sc.camera = o; sc.render.filepath = f"{CK}/{ad}.png"; bpy.ops.render.render(write_still=True); print("RENDER", ad, flush=True)

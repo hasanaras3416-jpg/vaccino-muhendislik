@@ -21,7 +21,7 @@ def sayfa(pdf, s, ad, no, adet, notlar, tablo, eks, balon=()):
     ax = fig.add_subplot(g[1]); kenar(ax, s, k, l); olcu(ax, (m[k], m[l]), (M[k], m[l]), m[l] - 14); olcu(ax, (m[k], m[l]), (m[k], M[l]), m[k] - 8, True); ax.set_title("Yandan", fontsize=10)
     ax = fig.add_subplot(g[2]); ax.axis("off"); t = ax.table(cellText=tablo[1:], colLabels=tablo[0], loc="upper center", cellLoc="center"); t.auto_set_font_size(False); t.set_fontsize(8.5); t.auto_set_column_width(range(len(tablo[0]))); t.scale(1, 1.45)
     ax.text(0, .36, "NOTLAR\n" + "\n".join(f"{n + 1}. {q}" for n, q in enumerate(notlar)), transform=ax.transAxes, va="top", fontsize=9, linespacing=1.5)
-    fig.text(.03, .955, f"{no}  {ad}   ({adet})", fontsize=16, weight="bold"); fig.text(.98, .955, "EN AW-7075-T651 · Rev H2 · 01.01.2027 · genel tolerans ISO 2768-mK · mm · taslak, işletme onayı yok", ha="right", fontsize=9); pdf.savefig(fig); plt.close(fig)
+    fig.text(.03, .955, f"{no}  {ad}   ({adet})", fontsize=16, weight="bold"); fig.text(.98, .955, "EN AW-7075-T651 · Rev H2 · 01.01.2027 · genel tolerans ISO 2768-mK · mm · kaptan onaylı 02.01.2027; rulman ölçülmeden işlenmez", ha="right", fontsize=9); pdf.savefig(fig); plt.close(fig)
 ORT = ["STEP dosyası geçerlidir; pafta ölçü ve tolerans içindir."]
 with PdfPages("export/v13_RevD/3_CNC/CIZIM/PO-H_porya_paftalari.pdf") as pdf:
     for ad, no in (("on", "PO-HF"), ("arka", "PO-HR")):

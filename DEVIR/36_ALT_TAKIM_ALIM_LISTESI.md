@@ -33,3 +33,5 @@ Kaptan sepeti hazırladı; sipariş bildirilmedi. Ürün sayfasından teyit: KM6
 **Düzeltilecek:** porya paftasında 72'lik segman kanalı Ø75,5; ürün sayfası d2 = 75, genişlik 2,65 [Ürün]. CNC'den önce Ø75'e alınacak (PO-HF, PO-HR).
 **Profil kesimi:** pazartesi alım, cuma kesilmiş olacak [Beyan]. Kesimciye `export/v13_RevD/ZIP/Vaccino_V13_PROFIL_KESIM.zip` (67 parça; STEP'ler listeyle boy, kesit, kütle olarak karşılaştırıldı, fark 0). Ø30 borular kesilmez.
 **Alım listesinde eksik olanlar:** 6061-T6 levha (3/5/6/8/10 mm, `1_ALT_SASE` D-L: 142 plaka), salıncak boruları E355 (Ø25×3,5 1,9 m; Ø30×2,5 0,8 m; Ø20×2 1,8 m, fire hariç) ve S355 çubuk/sac, M10 10.9 cıvatalar, jant + lastik, fren hidroliği, kemer/koltuk.
+
+**Not (2 Oca):** Nam Oto'ya 1 Ocak'ta giden ekteki iş dosyası eski sürümdü (v10, 154 kg). Mailde yazan ölçüler ve yükler V13'e aittir, doğrudur. Yeni dosya `pr/is_dosyasi/Vaccino_Is_Dosyasi_2027.pdf`; firma yazınca bu gönderilecek.

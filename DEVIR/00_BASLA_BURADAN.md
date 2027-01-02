@@ -27,7 +27,8 @@
 | `30_SATIN_ALMA_OLCULERI.md` | Satın alınacakların ölçü denetimi, hangi parça neyi bekliyor |
 | `31_HAZIR_ALT_TAKIM.md` | (GEÇERSİZ, 1 Ocak: kendi alt takım, bkz. 35 ve 36) alt takım hazır alınacak; profil listesi, adaylar, bütçe |
 | `32_ESKI_ARABA_SOKUM.md` | Eski arabanın alt takımı, söküm/ölçüm formu, profil siparişi |
-| `37_PORYA_H2.md` | Porya Rev H2: kaliperi beklemeyen arayüz, ek yükler, disk boşluğu (onay bekliyor) |
+| `37_PORYA_H2.md` | Porya Rev H2: kaliperi beklemeyen arayüz, ek yükler, disk boşluğu (kaptan onaylı) |
+| `../pr/is_dosyasi/` | Sponsor iş dosyası v3 (2 Oca, V13 + Rev H2; `araclar/is_dosyasi.py`) |
 | `36_ALT_TAKIM_ALIM_LISTESI.md` | **EN GÜNCEL:** alım listesi, mailler, CAD'de ne güncel, profil kesimi |
 | `33_LIDAR_MID360.md` | LiDAR karşılaştırması: Mid-360 ve JT128, montaj açısı |
 | `27_V13_TAM_ARAC.md` | V13 tam araç montajı (28 Ara): uyarlamalar, denetim, kütle |

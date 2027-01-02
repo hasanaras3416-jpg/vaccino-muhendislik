@@ -1,6 +1,7 @@
 """Vaccino sponsorluk ve iş birliği dosyası (A4 dikey, PDF). HTML üretir, Chromium (Playwright, node) ile basar.
 Çıktı: pr/is_dosyasi/Vaccino_Is_Dosyasi_2027.pdf. Çalıştır: python3 araclar/is_dosyasi.py [--onizleme]
 v2 (9 Ara 2026): kaptan geri bildirimi; tutarlar kaldırıldı (görüşmede, sözlü), sayfa 7 yalnız SEM-G4, iş birliği süreci kartları,
+v3 (2 Ocak 2027): V13 verileri ve görselleri, Rev H2 porya, üretim durumu. Görseller araclar/is_dosyasi_ag.py + v13_alt_takim_render.py (27_*).
 atölye fotoğrafları eski Canva dosyasından (pr/is_dosyasi/gorsel/), kabuksuz lansman görseli tasarim/gt3d/kabuksuz_lansman.py."""
 import base64, io, sys
 from pathlib import Path
@@ -30,11 +31,11 @@ G = "pr/is_dosyasi/gorsel/"
 H = dict(kapak=img(R10 + "koyu/gt_on_34.png", 2200), ust34k=img(R10 + "koyu/gt_ust_34.png", 2000), refk=img(R10 + "koyu/gt_ref_34.png", 2000),
          yank=img("pr/is_dosyasi/yan_kirpik.png", 2000), on34=img(R10 + "gt_on_34.png", 1800),
          arka=img(R10 + "gt_arka.png", 1400), on=img(R10 + "gt_on.png", 1400),
-         sase=img("rapor/plan/foto/sase.png", 1200), onkose=img("rapor/plan/foto/on_kose_tekerli.png", 1000),
-         gobek=img("rapor/plan/foto/gobek.png", 900), arkatahrik=img("rapor/plan/foto/arka_tahrik.png", 1000),
-         gantt=img("rapor/plan/sekil/takvim_gantt.png", 1800),
+         sase=img("rapor/v13/idare/Vaccino_V13_sase_sade.png", 1400), onkose=img(G + "v13_on_kose.jpg", 1400),
+         gobek=img(G + "v13_porya.jpg", 1300), arkatahrik=img(G + "v13_arka_tahrik.jpg", 1300),
+         gantt=img(G + "takvim_ocak.png", 2000),
          eskiz=img("DEVIR/gorseller/eskiz_gt_eskiz_v3.png", 1200), v6b=img("DEVIR/gorseller/v6b_on_34.png", 1200),
-         cad=img("export/vaccino_v10/goruntu/v10_on34.png", 1200), kabuksuz=img(R10 + "koyu/kabuksuz_34.png", 2000),
+         cad=img("rapor/v13/V13_3_saydam_yan.jpg", 1200), kabuksuz=img(G + "v13_kabuksuz_koyu.jpg", 2000),
          semg4=img(G + "semg4_on.png", 2000), odul=img(G + "odul.jpg", 900),
          shell=img(G + "shell-logo.png", 400), teknofest=img(G + "teknofest-logo.png", 400), qr=qr(SITE),
          **{"a_" + k: img(G + f"atolye_{k}.jpg", 700) for k in ("kaynak", "plazma", "arac_kaynak", "taslama")})
@@ -97,15 +98,15 @@ S.append(f'''<section class="sayfa koyu" style="padding:0;background:#030304">
 </div>
 <div style="position:absolute;bottom:14mm;left:18mm;right:18mm;display:flex;justify-content:space-between;align-items:flex-end">
  <div><div style="font:700 13pt 'Inter Display';color:#fff">OİB VACCİNO</div><div style="font-size:8.5pt;color:#a9a7a0;margin-top:1mm">Shell Eco-marathon 2027 · TEKNOFEST Robotaksi 2027</div></div>
- <div style="font:500 7.5pt 'JetBrains Mono';color:var(--gold2);letter-spacing:.15em;text-align:right">TASARIM v10 · ARALIK 2026</div>
+ <div style="font:500 7.5pt 'JetBrains Mono';color:var(--gold2);letter-spacing:.15em;text-align:right">TASARIM V13 · OCAK 2027</div>
 </div></section>''')
 
 # 2 BİZ KİMİZ
-kart2 = [("543", "parça", "Tam aracın dijital modeli: şase, süspansiyon, fren, elektronik ve karbon kabuk tek dosyada"),
+kart2 = [("694", "parça", "Tam aracın dijital modeli: şase, süspansiyon, fren, elektronik ve karbon kabuk"),
          ("SEM-G4", "", "Kendi tasarımımız motor sürücü kartı: 48 V, 1 kW, üç faz"),
-         ("154", "kg", "Sürücüsüz hedef araç kütlesi; alüminyum uzay kafes şase yalnızca 25,7 kg"),
-         ("4 × 2", "salıncak", "Dört köşe çift salıncaklı alt takım; bump steer ≈0°, CNC işlenmiş 7075 porya")]
-kartlar2 = "".join(f'<div class="kart" style="padding:4.5mm"><div class="sayi" style="font-size:{21 if len(a) > 4 else 28}pt">{a}<small> {u}</small></div><div class="etiket">{t}</div></div>' for a, u, t in kart2)
+         ("≈181", "kg", "Sürücüsüz araç kütlesi, sandviç kabukla (hesap); alüminyum şase 34,6 kg, kural sınırı 225 kg"),
+         ("4 × 2", "salıncak", "Dört köşede kendi tasarımımız çift salıncak ve CNC için hazırlanmış 7075 porya")]
+kartlar2 = "".join(f'<div class="kart" style="padding:4.5mm"><div class="sayi" style="font-size:{21 if len(a) > 4 else 27}pt">{a}<small> {u}</small></div><div class="etiket">{t}</div></div>' for a, u, t in kart2)
 S.append(sayfa(f'''
 <div class="ust">01 · Biz kimiz</div><h2>Bir lise takımından<br>beklenmeyeni yaptık.</h2><div class="cizgi"></div>
 <div class="grid2" style="gap:9mm">
@@ -159,21 +160,21 @@ S.append(sayfa(f'''
 
 # 4 ARAÇ
 S.append(sayfa(f'''
-<div class="ust">03 · Araç</div><h2>Vaccino v10</h2><div class="cizgi"></div>
+<div class="ust">03 · Araç</div><h2>Vaccino V13</h2><div class="cizgi"></div>
 <img class="foto" src="{H["yank"]}" style="height:88mm;object-fit:cover">
 <div class="grid4" style="margin-top:7mm">
  <div><div class="sayi">3240<small> mm</small></div><div class="etiket">uzunluk · genişlik 1222 · yükseklik 1210</div></div>
- <div><div class="sayi">154<small> kg</small></div><div class="etiket">sürücüsüz hedef kütle (hesap)</div></div>
+ <div><div class="sayi">181<small> kg</small></div><div class="etiket">sürücüsüz, sandviç kabukla (hesap; kural ≤225)</div></div>
  <div><div class="sayi">48<small> V</small></div><div class="etiket">LiFePO₄ akü, 15s3p, ≈864 Wh</div></div>
- <div><div class="sayi">5,65<small> m</small></div><div class="etiket">dönüş yarıçapı (kural ≤6 m)</div></div>
+ <div><div class="sayi">5,88<small> m</small></div><div class="etiket">dönüş yarıçapı (hesap; kural ≤6 m)</div></div>
 </div>
 <table style="margin-top:8mm">
 <tr><th style="width:30%">Sistem</th><th>Çözüm</th></tr>
-<tr><td>Şase</td><td>6061-T6 alüminyum boru uzay kafes (Ø30×2), 25,7 kg; 700 N takla yükünde güvenlik katsayısı 1,70</td></tr>
-<tr><td>Süspansiyon</td><td>Dört köşe çift salıncak, coilover; bump steer ≈0°; iz 1080 mm, dingil 2000 mm</td></tr>
-<tr><td>Tekerlek ve fren</td><td>Michelin 95/80 R16; CNC 7075-T6 porya; dört diskli hidrolik fren, otonom ikinci ana silindir</td></tr>
+<tr><td>Şase</td><td>6061-T6 alüminyum: 30×50 ve 30×30 profil alt şase, Ø30 boru kafes; toplam 34,6 kg</td></tr>
+<tr><td>Süspansiyon</td><td>Dört köşe çift salıncak, çelik kollar, özel ölçü coilover; iz 1080 mm, dingil 2000 mm</td></tr>
+<tr><td>Tekerlek ve fren</td><td>Michelin 95/80 R16; 7075-T651 porya (Rev H2); dört diskli hidrolik fren, otonom ikinci ana silindir</td></tr>
 <tr><td>Tahrik</td><td>48 V 1 kW motor + diferansiyel, takımın kendi motor sürücüsü SEM-G4</td></tr>
-<tr><td>Otonom donanım</td><td>NVIDIA Jetson AGX Orin, Hesai JT128 LiDAR, ZED 2i stereo kamera, GPS-RTK, 3 × STM32 / CAN</td></tr>
+<tr><td>Otonom donanım</td><td>NVIDIA Jetson AGX Orin, 3B LiDAR, ZED 2i stereo kamera, GPS-RTK, 3 × STM32 / CAN</td></tr>
 <tr><td>Gövde</td><td>Çok parçalı karbon fiber GT kabuk; Konya'da kalıp ve üretim</td></tr>
 </table>''', 4, "Araç"))
 
@@ -184,7 +185,7 @@ S.append(sayfa(f'''
 <div class="grid3" style="margin-top:5mm">
  <div><img class="foto" src="{H["eskiz"]}" style="height:46mm"><div class="alt">1 · Eskiz: oranlar ve karakter çizgileri</div></div>
  <div><img class="foto" src="{H["v6b"]}" style="height:46mm"><div class="alt">2 · 3B stüdyo modeli (Blender)</div></div>
- <div><img class="foto" src="{H["cad"]}" style="height:46mm;background:#e9e9e9"><div class="alt">3 · Mühendislik modeli (CAD), tüm sistemlerle</div></div>
+ <div><img class="foto" src="{H["cad"]}" style="height:46mm;background:#e9e9e9"><div class="alt">3 · V13 mühendislik modeli (CAD), kabuk saydam</div></div>
 </div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:150mm;background:#08090a">
  <img src="{H["kabuksuz"]}" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:132mm;object-fit:cover;object-position:50% 70%">
@@ -192,28 +193,28 @@ S.append(sayfa(f'''
  <div style="position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;align-items:flex-end">
   <div><div class="ust" style="color:var(--gold2);margin-bottom:2mm">Kabuğun altında</div>
   <div class="disp" style="font:700 20pt 'Inter Display';color:#fff;line-height:1.1">Gerçek bir mühendislik ürünü.</div></div>
-  <div style="font-size:8.4pt;color:#a9a7a0;max-width:78mm;line-height:1.5;text-align:right">Alüminyum uzay kafes şase, çift salıncak ve coilover, CNC porya, disk frenler, yarış koltuğu ve LiDAR. Kabuk takılmadan önce her parça yerinde ve kontrol edilmiş.</div>
+  <div style="font-size:8.4pt;color:#a9a7a0;max-width:78mm;line-height:1.5;text-align:right">Alüminyum şase, çift salıncak ve coilover, 7075 porya, disk frenler, yarış koltuğu ve 5 noktalı kemer. V13 dijital modeli, kabuk gizli.</div>
  </div>
 </div>''', 5, "Tasarım", koyu_no=True))
 
 # 6 MÜHENDİSLİK
 S.append(sayfa(f'''
 <div class="ust">05 · Mühendislik</div><h2>Her karar<br>bir hesaba dayanır.</h2><div class="cizgi"></div>
-<div class="grid2" style="gap:6mm">
- <div><img class="foto" src="{H["sase"]}" style="height:74mm;background:#fff"><div class="alt">Alüminyum uzay kafes şase</div></div>
- <div><img class="foto" src="{H["onkose"]}" style="height:74mm;background:#fff"><div class="alt">Çift salıncaklı ön köşe, CNC porya ve disk fren</div></div>
+<div class="grid2" style="gap:5mm;grid-template-columns:1.5fr 1fr">
+ <div><img class="foto" src="{H["sase"]}" style="height:66mm;background:#fff;object-position:30% 50%"><div class="alt">V13 şase: mavi profil alt şase, üstte boru kafes</div></div>
+ <div><img class="foto" src="{H["onkose"]}" style="height:66mm;background:#fff;object-position:72% 50%"><div class="alt">Ön köşe: kırmızı salıncaklar, mavi porya (Rev H2), disk fren</div></div>
 </div>
 <table style="margin-top:7mm">
 <tr><th>Doğrulama</th><th>Sonuç</th><th>Kaynak</th></tr>
-<tr><td>Şase 1 g / 3 g çukur güvenlik katsayısı</td><td>3,93 / 1,31</td><td>Kiriş FEM, PyNite ile doğrulandı</td></tr>
-<tr><td>Burulma rijitliği</td><td>706 N·m/° (hedef ≥600)</td><td>FEM</td></tr>
-<tr><td>Takla koruması (Madde 26), kask boşluğu</td><td>700 N'da SF 1,70 · kask–boru 96 mm (kural ≥50)</td><td>FEM · geometri ölçümü</td></tr>
-<tr><td>Göbek ve porya</td><td>SF ≥ 2,2</td><td>Katı FEA</td></tr>
-<tr><td>Tekerlek açıklığı, tam dönüş + 25 mm yaylanma</td><td>en az 14,5 mm</td><td>Kinematik süpürme</td></tr>
-<tr><td>Tam araç çakışma ve bağlantı kontrolü</td><td>539 parça, boşta parça yok</td><td>Mesh + B-rep tarama</td></tr>
-<tr><td>Şartname geometri kontrolleri</td><td>11/12 · 46h (bagaj) üzerinde çalışılıyor</td><td>Otomatik kontrol betikleri</td></tr>
+<tr><td>Şase düğümleri, 3 g çukur + 0,8 g fren</td><td>en yüksek 104 MPa (kaynaklı bölge için aldığımız sınır 105)</td><td>Katı FEA</td></tr>
+<tr><td>Burulma rijitliği</td><td>860 N·m/° (hedef ≥600)</td><td>Kiriş FEM</td></tr>
+<tr><td>Takla koruması (Madde 26), 700 N</td><td>57 MPa, 2,3 mm esneme · kask boşluğu 97,7 mm (kural ≥50)</td><td>FEM · model ölçümü</td></tr>
+<tr><td>Porya Rev H2: viraj, fren, kaldırım ve rot darbesi</td><td>güvenlik katsayısı ≥2,3</td><td>Katı FEA</td></tr>
+<tr><td>Salıncaklar, 3 g çukur + 0,8 g fren</td><td>güvenlik katsayısı ≥2,0</td><td>Katı FEA</td></tr>
+<tr><td>Hareket taraması: ±40 mm yaylanma × tam direksiyon</td><td>42 konum, şaseyle çakışma yok</td><td>Kinematik + model</td></tr>
+<tr><td>Shell Madde 45 ölçü ve kütle sınırları</td><td>modelde hepsi karşılanıyor; kapı açıklığı (46d) üzerinde çalışıyoruz</td><td>Otomatik kontrol</td></tr>
 </table>
-<p style="margin-top:6mm">Dürüstlük ilkemiz: raporlarımızda ölçüm, hesap ve varsayımı ayrı etiketlerle yazarız. Henüz doğrulanmamış bir değer, doğrulanmış gibi sunulmaz.</p>
+<p style="margin-top:6mm">Bu sonuçlar bilgisayar hesabıdır; şase ve salıncak, üretimden sonra yük deneyleriyle sınanacak. Raporlarımızda ölçüm, hesap ve varsayımı ayrı etiketlerle yazarız. Henüz doğrulanmamış bir değer, doğrulanmış gibi sunulmaz.</p>
 ''', 6, "Mühendislik"))
 
 # 7 SEM-G4
@@ -234,15 +235,18 @@ S.append(sayfa(f'''
 
 # 8 SÜREÇ
 S.append(sayfa(f'''
-<div class="ust">07 · Süreç</div><h2>Bir sezon planı,<br>yedi kalite kapısı.</h2><div class="cizgi"></div>
-<p style="max-width:160mm">Projeyi tarihleri ve ölçütleri belli kapılarla yönetiyoruz. Bir kapıdan geçmek için kanıt gerekir: test tutanağı, ölçüm ya da kayıt. Dokuz riski sahibi ve tetik ölçütüyle izliyoruz.</p>
-<img class="foto" src="{H["gantt"]}" style="height:92mm;object-fit:contain;background:#fff;margin-top:4mm">
-<div class="alt">Sezon takvimi, Aralık 2026 – Haziran 2027 [plan]</div>
-<table style="margin-top:6mm">
-<tr><th style="width:18%">Kapı</th><th>Ölçüt</th></tr>
-<tr><td>G3 Yürür şase</td><td>Şase fiziksel testleri; süspansiyon, fren ve direksiyon çalışır · 28 Şubat</td></tr>
-<tr><td>G6 Otonom tam tur</td><td>Üç ardışık müdahalesiz tur, 20/20 doğru durma, acil durdurma testi · 30 Nisan</td></tr>
-<tr><td>Video</td><td>Robotaksi test videosu, şablon tarihinden üç hafta önce</td></tr>
+<div class="ust">07 · Süreç</div><h2>Tasarımdan<br>üretime geçiyoruz.</h2><div class="cizgi"></div>
+<p style="max-width:160mm">Projeyi tarihi ve ölçütü belli yedi kalite kapısıyla yönetiyoruz. Bir kapıdan geçmek için kanıt gerekir: test tutanağı, ölçüm ya da kayıt.</p>
+<img class="foto" src="{H["gantt"]}" style="height:84mm;object-fit:contain;background:#fff;margin-top:2mm">
+<div class="alt">Sezon takvimi, Aralık 2026 – Haziran 2027 (plan). Kapılar: yürür şase 28 Şubat, otonom tam tur 30 Nisan.</div>
+<table style="margin-top:5mm">
+<tr><th style="width:23%">Alt sistem</th><th style="width:41%">Bugün · Ocak 2027</th><th>Sıradaki adım</th></tr>
+<tr><td>Şase</td><td>Kesim paketi hazır: 67 profil, 142 plaka</td><td>Profil alımı ve kesim; okulda lazerle plaka kesimi, TIG kaynak</td></tr>
+<tr><td>Porya ve göbek</td><td>Porya Rev H2 üretim için onaylandı</td><td>Önce bir ön porya CNC'de; montaj denemesi</td></tr>
+<tr><td>Salıncaklar</td><td>Üretim çizimleri onaylı</td><td>İlk kolun kaynağı ve yük deneyi</td></tr>
+<tr><td>Coilover, fren, direksiyon</td><td>Coilover ve direksiyon için teklif, fren için ölçü istendi</td><td>Örnek parça, ölçüm ve sipariş</td></tr>
+<tr><td>Motor sürücü SEM-G4</td><td>Şema, kart ve yazılım tamam</td><td>Prototip kart ve masa testi</td></tr>
+<tr><td>Karbon kabuk</td><td>Tasarım tamam</td><td>Kalıp ve üretim (Konya)</td></tr>
 </table>''', 8, "Süreç"))
 
 # 9 NEDEN DESTEK
@@ -290,10 +294,10 @@ S.append(sayfa(f'''
 ''', 11, "İş birliği"))
 
 # 12 İHTİYAÇLAR
-ih = [("01", "Şase üretimi", "Alüminyum boru, kesim, TIG kaynak, braketler"),
+ih = [("01", "Şase üretimi", "6061-T6 profil ve levha, TIG kaynak, kaynak mastarı"),
       ("02", "Karbon kabuk", "Kalıp, karbon kumaş, reçine, camlar ve lambalar"),
-      ("03", "Süspansiyon ve direksiyon", "Coilover, rotiller, kremayer"),
-      ("04", "Tekerlek, göbek ve fren", "Lastikler, CNC porya, hidrolik fren seti"),
+      ("03", "Süspansiyon ve direksiyon", "4 özel ölçü coilover, kremayer, E355 çelik boru, rotiller"),
+      ("04", "Tekerlek, göbek ve fren", "7075-T651 levha, CNC işleme, kaliper ve disk, 16 inç jant ve lastik"),
       ("05", "Enerji ve elektronik", "LiFePO₄ hücreler, BMS, kablo; SEM-G4 kart üretimi"),
       ("06", "Otonom donanım", "Jetson AGX Orin, LiDAR, stereo kamera, GPS-RTK"),
       ("07", "Yarış ve lojistik", "Araç taşıma, ulaşım ve konaklama"),
@@ -305,7 +309,7 @@ S.append(sayfa(f'''
 <div class="grid2" style="margin-top:6mm;gap:6mm">
  <img class="foto" src="{H["gobek"]}" style="height:52mm;background:#fff">
  <img class="foto" src="{H["arkatahrik"]}" style="height:52mm;background:#fff">
-</div><div class="alt">CNC tekerlek göbeği ve arka tahrik grubu: dijital modeller ve üretim çizimleri hazır.</div>
+</div><div class="alt">Porya Rev H2 ve arka tahrik grubu, V13 dijital modeli. Kaliper temsilidir.</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:62mm;background:#0c0d0f;padding:13mm 17mm 0">
  <div style="width:22mm;height:1.2mm;background:var(--gold2);margin-bottom:6mm"></div>
  <div class="disp" style="font:800 25pt 'Inter Display';letter-spacing:-.015em;line-height:1.08;color:#fff;text-transform:uppercase">Sizinle birlikte,<br><span style="color:var(--gold2)">beklenenin ötesine</span> geçeceğiz.</div>
